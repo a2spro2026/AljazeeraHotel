@@ -5292,7 +5292,7 @@ window.AJ_SESSION=@json($adminSession);
                                 <tr>
                                     <th scope="col">Date Rés</th>
                                     <th scope="col">Réf Rés</th>
-                                    <th scope="col">N° Chambre</th>
+                                    <th scope="col">N° Chbr</th>
                                     <th scope="col">Nom Client</th>
                                     <th scope="col">N° Identité</th>
                                     <th scope="col">Arrivée</th>
@@ -6149,15 +6149,17 @@ window.AJ_SESSION=@json($adminSession);
         const hit=window.ajOrigines().find(c=>c.id===key||c.label.toLowerCase()===key.toLowerCase());
         return hit?hit.label:key;
     };
-    window.ajNextResaRef=function(log){
-        const list=Array.isArray(log)?log:[];
-        let max=0;
-        list.forEach(x=>{
-            const raw=String(x?.ref||x?.id||'');
-            const m=raw.match(/(\d+)/);
-            if(m)max=Math.max(max,parseInt(m[1],10)||0);
+    window.ajNextResaRef=function(){
+        let resas={};
+        try{resas=JSON.parse(localStorage.getItem('aj_ch_resa')||'{}')||{};}catch(e){}
+        let n=0;
+        Object.keys(resas).forEach(num=>{
+            const r=resas[num];
+            if(!r||!r.validated)return;
+            const st=r.statusChambre||'reservee';
+            if(st==='occupee'||st==='reservee')n+=1;
         });
-        return 'RG'+String(max+1).padStart(4,'0');
+        return 'RG'+String(n+1).padStart(4,'0');
     };
     window.ajOrigineAdd=function(label){
         const name=String(label||'').trim().replace(/\s+/g,' ');
@@ -12537,37 +12539,53 @@ const RESA=(function(){
     }
     function ensureResaRefs(){
         let log=load('aj_resa_log',[]);
-        if(!Array.isArray(log))log=[];
-        const active=log.map((x,i)=>({x,i})).filter(o=>o.x&&!o.x.cancelled);
-        active.sort((a,b)=>{
-            const da=String(a.x.date||'');
-            const db=String(b.x.date||'');
-            if(da!==db)return da.localeCompare(db);
-            return (Number(a.x.at)||0)-(Number(b.x.at)||0)||a.i-b.i;
-        });
-        const map={};
-        let changed=false;
-        active.forEach((o,idx)=>{
-            const code='RG'+String(idx+1).padStart(4,'0');
-            map[String(o.x.num)]=code;
-            if(String(o.x.ref||'')!==code||String(o.x.id||'')!==code){
-                log[o.i]={...o.x,ref:code,id:code};
-                changed=true;
-            }
-        });
-        if(changed)localStorage.setItem('aj_resa_log',JSON.stringify(log));
         let resas=load('aj_ch_resa',{});
-        let resaChanged=false;
-        Object.keys(resas||{}).forEach(num=>{
-            const code=map[String(num)];
-            if(!code||!resas[num])return;
-            if(String(resas[num].ref||'')!==code){
-                resas[num]={...resas[num],ref:code};
+        if(!Array.isArray(log))log=[];
+        if(!resas||typeof resas!=='object')resas={};
+        const live=[];
+        Object.keys(resas).forEach(num=>{
+            const r=resas[num];
+            if(!r||!r.validated)return;
+            const st=r.statusChambre||'reservee';
+            if(st!=='occupee'&&st!=='reservee')return;
+            let bestI=-1,bestAt=-1;
+            log.forEach((x,i)=>{
+                if(!x||x.cancelled||String(x.num)!==String(num))return;
+                const at=Number(x.at)||0;
+                if(at>=bestAt){bestAt=at;bestI=i;}
+            });
+            live.push({
+                num:String(num),
+                i:bestI,
+                date:String((bestI>=0?log[bestI].date:r.date)||''),
+                at:bestI>=0?(Number(log[bestI].at)||0):(Number(r.at)||0)
+            });
+        });
+        live.sort((a,b)=>a.date.localeCompare(b.date)||a.at-b.at||a.num.localeCompare(b.num,undefined,{numeric:true}));
+        const map={};
+        let logChanged=false,resaChanged=false;
+        live.forEach((p,idx)=>{
+            const code='RG'+String(idx+1).padStart(4,'0');
+            map[p.num]=code;
+            if(p.i>=0){
+                const cur=log[p.i];
+                if(String(cur.ref||'')!==code||String(cur.id||'')!==code){
+                    log[p.i]={...cur,ref:code,id:code};
+                    logChanged=true;
+                }
+            }
+            if(String(resas[p.num].ref||'')!==code){
+                resas[p.num]={...resas[p.num],ref:code};
                 resaChanged=true;
             }
         });
+        if(logChanged)localStorage.setItem('aj_resa_log',JSON.stringify(log));
         if(resaChanged)localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
-        return log;
+        if(logChanged||resaChanged){
+            window.AJ_RESA_SYNC?.touchLocal?.();
+            window.AJ_RESA_SYNC?.syncToServer?.();
+        }
+        return{log,map};
     }
     function enrich(row){
         const nuits=num(row.nuits)||1;
@@ -12591,7 +12609,9 @@ const RESA=(function(){
     }
 
     function list(){
-        const log=ensureResaRefs();
+        const ensured=ensureResaRefs();
+        const log=ensured.log||[];
+        const refMap=ensured.map||{};
         const resas=load('aj_ch_resa',{});
         const rows=[];
         const activeNums=new Set();
@@ -12602,11 +12622,11 @@ const RESA=(function(){
             if(st!=='occupee'&&st!=='reservee')return;
             const match=[...log].reverse().find(x=>String(x.num)===String(roomNum)&&!x.cancelled)||{};
             const nuits=num(cur.nuits)||num(match.nuits)||1;
-            const code=match.ref||cur.ref||match.id||(window.ajNextResaRef?window.ajNextResaRef(log):'RG0001');
+            const code=refMap[String(roomNum)]||cur.ref||match.ref||match.id||'RG0001';
             rows.push(enrich({
                 ...match,
                 ...cur,
-                id:match.id||code,
+                id:code,
                 ref:code,
                 num:roomNum,
                 nom:cur.nom||match.nom||'—',
