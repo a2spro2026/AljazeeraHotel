@@ -560,14 +560,22 @@
             background:#f8f3e8 !important;
             box-shadow:0 1px 0 rgba(197,160,89,.28);
         }
-        /* C-Occupées : barre filtres remontée + écart permanent avec le tableau */
-        #ch-occupees{
-            --occ-filters-h:120px;
+        /* C-Occupées : filtres en haut, séparés ; tableau scrollable en dessous */
+        .content:has(#ch-occupees.active){
+            align-items:stretch;
+            overflow:hidden;
+            padding-left:22px;padding-right:22px;padding-bottom:16px;
+        }
+        #ch-occupees.panel.active{
+            display:flex!important;flex-direction:column;
+            flex:1 1 auto;width:100%;max-width:none;
+            min-height:0;height:100%;
         }
         #ch-occupees .occ-filters-wrap{
-            position:sticky!important;top:var(--lock-top)!important;z-index:18!important;
-            margin:0 0 8px;padding:0 0 22px;
-            background:var(--surface);
+            flex:0 0 auto;
+            position:static!important;top:auto!important;z-index:auto!important;
+            margin:0 0 28px;padding:0;
+            background:transparent;
         }
         #ch-occupees .occ-filters{
             position:static!important;top:auto!important;
@@ -4074,14 +4082,15 @@
         .bp-filters{grid-template-columns:repeat(5,minmax(0,1fr)) auto}
         /* ===== C-Occupées — layout page (filtres + thead verrouillés) ===== */
         #ch-occupees.panel > h2.serif{
-            text-align:left;margin:0 0 8px;padding:0;
-            font-size:28px;letter-spacing:.4px;line-height:1.15;color:var(--navy-mid);
+            flex:0 0 auto;
+            text-align:left;margin:0 0 10px;padding:0;
+            font-size:26px;letter-spacing:.4px;line-height:1.15;color:var(--navy-mid);
         }
         #ch-occupees .occ-filters{
             display:grid;
             grid-template-columns:repeat(7,minmax(110px,1fr)) auto;
             gap:12px;align-items:end;
-            width:100%;margin:0;padding:14px 16px;
+            width:100%;margin:0;padding:12px 14px;
             background:#fff !important;
             border:1px solid var(--border-gold);
             border-radius:14px;
@@ -4114,21 +4123,23 @@
             #ch-occupees .occ-filters{grid-template-columns:1fr}
         }
         #ch-occupees .occ-table-panel{
-            display:block;width:100%;margin:0 0 22px;padding:0;
+            flex:1 1 auto;min-height:0;
+            display:flex;flex-direction:column;
+            width:100%;margin:0;padding:0;
             background:#fff;border:1px solid rgba(197,160,89,.4);
             border-radius:16px;box-shadow:var(--shadow-soft);
-            max-height:calc(100vh - var(--topbar-h) - var(--lock-top) - var(--occ-filters-h) - 28px);
             overflow:auto;
             overscroll-behavior:contain;
         }
         #ch-occupees .occ-table-panel .table-wrap{
+            flex:1 1 auto;min-height:0;
             width:100%;margin:0;padding:0;
             overflow:visible !important;
             border:none;border-radius:0;background:transparent;box-shadow:none;
         }
         #ch-occupees table.occ-table{
             width:100%;min-width:1360px;height:auto;
-            table-layout:fixed;border-collapse:collapse !important;border-spacing:0;
+            table-layout:fixed;border-collapse:separate !important;border-spacing:0;
         }
         #ch-occupees table.occ-table th:nth-child(1),
         #ch-occupees table.occ-table td:nth-child(1){width:68px;padding-left:4px;padding-right:4px;font-size:11px}
@@ -12897,15 +12908,8 @@ const RESA=(function(){
         const soldeDue=Math.max(0,mTotal-mPaye);
         set('occKpiSolde',fmtDH(soldeDue));
         document.getElementById('occKpiSolde')?.classList.toggle('is-due',soldeDue>0.009);
-        syncOccFiltersHeight();
     }
 
-    function syncOccFiltersHeight(){
-        const panel=document.getElementById('ch-occupees');
-        const wrap=panel?.querySelector('.occ-filters-wrap');
-        if(!panel||!wrap)return;
-        panel.style.setProperty('--occ-filters-h',Math.ceil(wrap.getBoundingClientRect().height)+'px');
-    }
     function initOccFilters(){
         ['occChambre','occNom','occCin','occOrigine','occTreso'].forEach(id=>{
             document.getElementById(id)?.addEventListener('input',render);
@@ -12917,12 +12921,6 @@ const RESA=(function(){
             ['occMonth','occChambre','occNom','occCin','occResp','occOrigine','occTreso'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
-        syncOccFiltersHeight();
-        window.addEventListener('resize',syncOccFiltersHeight);
-        if(window.ResizeObserver){
-            const wrap=document.querySelector('#ch-occupees .occ-filters-wrap');
-            if(wrap)new ResizeObserver(syncOccFiltersHeight).observe(wrap);
-        }
     }
     initOccFilters();
 
