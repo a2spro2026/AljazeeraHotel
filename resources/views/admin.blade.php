@@ -560,14 +560,19 @@
             background:#f8f3e8 !important;
             box-shadow:0 1px 0 rgba(197,160,89,.28);
         }
-        /* C-Occupées : jamais de sticky (filtres + thead) — évite en-têtes masqués / décalés */
-        #ch-occupees .occ-filters,
-        #ch-occupees.panel table thead th,
-        #ch-occupees .table-wrap thead th{
-            position:static!important;top:auto!important;z-index:auto!important;
-            backdrop-filter:none!important;
+        /* C-Occupées : filtres collés sous KPI ; thead collé en haut du panneau tableau */
+        #ch-occupees{
+            --occ-filters-h:100px;
         }
-        /* Si une barre sticky précède le tableau, l'offset 52px évite le chevauchement */
+        #ch-occupees .occ-filters{
+            position:sticky!important;top:var(--lock-top)!important;z-index:18!important;
+            background:#fff!important;
+            box-shadow:0 6px 18px rgba(8,20,51,.08);
+        }
+        #ch-occupees.panel table.occ-table thead th,
+        #ch-occupees .table-wrap table.occ-table thead th{
+            position:sticky!important;top:0!important;z-index:16!important;
+        }
 
         /* KPI — cartes lumineuses */
         .dash-kpi .card{
@@ -4062,7 +4067,7 @@
         #adm-balance-clients .empty-row td,
         #adm-balance-paiement .empty-row td{height:100%;vertical-align:middle}
         .bp-filters{grid-template-columns:repeat(5,minmax(0,1fr)) auto}
-        /* ===== C-Occupées — layout page (scopé, sans sticky) ===== */
+        /* ===== C-Occupées — layout page (filtres + thead verrouillés) ===== */
         #ch-occupees.panel > h2.serif{
             text-align:left;margin:0 0 12px;padding:0;
             font-size:28px;letter-spacing:.4px;line-height:1.15;color:var(--navy-mid);
@@ -4071,13 +4076,11 @@
             display:grid;
             grid-template-columns:repeat(7,minmax(110px,1fr)) auto;
             gap:12px;align-items:end;
-            position:static !important;top:auto !important;z-index:auto !important;
-            width:100%;margin:0 0 28px;padding:14px 16px;
+            width:100%;margin:0 0 12px;padding:14px 16px;
             background:#fff !important;
             border:1px solid var(--border-gold);
             border-radius:14px;
             box-shadow:0 8px 22px rgba(8,20,51,.08);
-            backdrop-filter:none !important;
         }
         #ch-occupees .occ-filters label{
             display:flex;flex-direction:column;gap:6px;min-width:0;
@@ -4109,7 +4112,9 @@
             display:block;width:100%;margin:0 0 22px;padding:0;
             background:#fff;border:1px solid rgba(197,160,89,.4);
             border-radius:16px;box-shadow:var(--shadow-soft);
-            overflow-x:auto;overflow-y:visible;
+            max-height:calc(100vh - var(--topbar-h) - var(--lock-top) - var(--occ-filters-h) - 48px);
+            overflow:auto;
+            overscroll-behavior:contain;
         }
         #ch-occupees .occ-table-panel .table-wrap{
             width:100%;margin:0;padding:0;
@@ -4159,7 +4164,7 @@
             display:table-cell !important;
             visibility:visible !important;
             opacity:1 !important;
-            position:static !important;top:auto !important;left:auto !important;z-index:auto !important;
+            position:sticky !important;top:0 !important;left:auto !important;z-index:16 !important;
             white-space:nowrap;padding:14px 10px;height:auto !important;min-height:48px;
             max-height:none !important;line-height:1.3;
             font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:700;
@@ -4168,7 +4173,7 @@
             background:#0a1736 !important;
             border-bottom:2px solid var(--gold) !important;
             border-right:1px solid rgba(243,230,196,.14);
-            box-shadow:none !important;transform:none !important;
+            box-shadow:0 2px 6px rgba(8,20,51,.18) !important;transform:none !important;
         }
         #ch-occupees.panel table.occ-table thead th:last-child{border-right:none}
         #ch-occupees table.occ-table td{
@@ -12885,8 +12890,15 @@ const RESA=(function(){
         const soldeDue=Math.max(0,mTotal-mPaye);
         set('occKpiSolde',fmtDH(soldeDue));
         document.getElementById('occKpiSolde')?.classList.toggle('is-due',soldeDue>0.009);
+        syncOccFiltersHeight();
     }
 
+    function syncOccFiltersHeight(){
+        const panel=document.getElementById('ch-occupees');
+        const filters=panel?.querySelector('.occ-filters');
+        if(!panel||!filters)return;
+        panel.style.setProperty('--occ-filters-h',Math.ceil(filters.getBoundingClientRect().height)+'px');
+    }
     function initOccFilters(){
         ['occChambre','occNom','occCin','occOrigine','occTreso'].forEach(id=>{
             document.getElementById(id)?.addEventListener('input',render);
@@ -12898,6 +12910,12 @@ const RESA=(function(){
             ['occMonth','occChambre','occNom','occCin','occResp','occOrigine','occTreso'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
+        syncOccFiltersHeight();
+        window.addEventListener('resize',syncOccFiltersHeight);
+        if(window.ResizeObserver){
+            const filters=document.querySelector('#ch-occupees .occ-filters');
+            if(filters)new ResizeObserver(syncOccFiltersHeight).observe(filters);
+        }
     }
     initOccFilters();
 
