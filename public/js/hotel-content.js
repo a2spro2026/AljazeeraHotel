@@ -67,11 +67,13 @@
         } catch (e) {}
 
         const baseNums = new Set((base.rooms || []).map((r) => String(r.num)));
-        const fromBase = (base.rooms || []).map((room) => {
-            const override = { ...(stored[room.num] || {}) };
-            if (!override.img || override.img === PLACEHOLDER) delete override.img;
-            return normalizeRoom(room.num, { ...room, ...override, type: override.type || room.type }, room);
-        });
+        const fromBase = (base.rooms || [])
+            .filter((room) => !(stored[String(room.num)] && stored[String(room.num)]._deleted))
+            .map((room) => {
+                const override = { ...(stored[room.num] || {}) };
+                if (!override.img || override.img === PLACEHOLDER) delete override.img;
+                return normalizeRoom(room.num, { ...room, ...override, type: override.type || room.type }, room);
+            });
 
         const extras = Object.keys(stored)
             .filter((num) => !baseNums.has(String(num)))
@@ -116,6 +118,98 @@
         saveRoom(num, payload);
         addFloor(floor);
         return getRoom(num);
+    }
+
+    function migrateRoomRefs(oldNum, newNum) {
+        const oldKey = String(oldNum);
+        const newKey = String(newNum);
+        if (oldKey === newKey) return;
+        const moveMap = (key) => {
+            try {
+                const map = JSON.parse(localStorage.getItem(key) || '{}') || {};
+                if (map[oldKey] != null && map[newKey] == null) {
+                    map[newKey] = map[oldKey];
+                    delete map[oldKey];
+                    localStorage.setItem(key, JSON.stringify(map));
+                } else if (map[oldKey] != null && map[newKey] != null) {
+                    delete map[oldKey];
+                    localStorage.setItem(key, JSON.stringify(map));
+                }
+            } catch (e) {}
+        };
+        moveMap('aj_ch_resa');
+        moveMap('aj_ch_status');
+        try {
+            const log = JSON.parse(localStorage.getItem('aj_resa_log') || '[]') || [];
+            let changed = false;
+            const next = log.map((row) => {
+                if (String(row?.num) !== oldKey) return row;
+                changed = true;
+                return { ...row, num: newKey };
+            });
+            if (changed) localStorage.setItem('aj_resa_log', JSON.stringify(next));
+        } catch (e) {}
+        try {
+            const carousel = load(K_CAROUSEL);
+            if (carousel && typeof carousel === 'object') {
+                let changed = false;
+                Object.keys(carousel).forEach((cat) => {
+                    const slides = carousel[cat]?.slides;
+                    if (!Array.isArray(slides)) return;
+                    slides.forEach((slide) => {
+                        if (String(slide?.roomNum) === oldKey) {
+                            slide.roomNum = newKey;
+                            changed = true;
+                        }
+                    });
+                });
+                if (changed) save(K_CAROUSEL, carousel);
+            }
+        } catch (e) {}
+    }
+
+    function updateRoomIdentity(oldNum, data) {
+        const oldKey = String(oldNum || '').trim();
+        const room = getRoom(oldKey);
+        if (!room) throw new Error('Chambre introuvable.');
+        const newNum = String(data?.num != null ? data.num : oldKey).trim();
+        const floor = Number(data?.floor != null ? data.floor : room.floor) || 1;
+        if (!newNum) throw new Error('Le numéro de chambre est obligatoire.');
+        if (!/^[A-Za-z0-9_-]+$/.test(newNum)) throw new Error('Numéro de chambre invalide.');
+        if (!(floor > 0) || !Number.isFinite(floor)) throw new Error('Étage invalide.');
+        if (newNum !== oldKey && getRoom(newNum)) throw new Error('La chambre ' + newNum + ' existe déjà.');
+
+        const stored = load(K_CATALOG) || {};
+        const payload = {
+            ...(stored[oldKey] || {}),
+            title: room.title,
+            type: room.type,
+            floor,
+            price: room.price,
+            desc: room.desc || '',
+            longDesc: room.longDesc || room.desc || '',
+            img: room.img || '',
+            imgs: Array.isArray(room.imgs) ? room.imgs : [],
+            guests: room.guests,
+            size: room.size,
+            view: room.view,
+            bed: room.bed,
+            custom: true,
+            photosCustom: !!room.photosCustom,
+        };
+        delete payload._deleted;
+
+        if (newNum !== oldKey) {
+            stored[newNum] = { ...payload };
+            stored[oldKey] = { ...(stored[oldKey] || {}), _deleted: true };
+            save(K_CATALOG, stored);
+            migrateRoomRefs(oldKey, newNum);
+        } else {
+            stored[oldKey] = { ...(stored[oldKey] || {}), ...payload, floor };
+            save(K_CATALOG, stored);
+        }
+        addFloor(floor);
+        return getRoom(newNum);
     }
 
     function getExtraFloors() {
@@ -217,6 +311,7 @@
         getRoom,
         saveRoom,
         addRoom,
+        updateRoomIdentity,
         getFloors,
         addFloor,
         getCategories,

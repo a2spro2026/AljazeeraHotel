@@ -2692,6 +2692,9 @@
         .et-add-actions{display:flex;gap:10px;margin-top:8px}
         .et-add-actions .btn{flex:1}
         #chEtagesTableBody .et-floor-cell{font-weight:600;color:var(--gold);white-space:nowrap}
+        #ch-etages table th:last-child,
+        #chEtagesTableBody td:last-child{width:72px;text-align:center}
+        #chEtagesTableBody .et-actions{display:flex;justify-content:center;gap:6px}
         #chEtagesTableBody .et-status{
             display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;
             letter-spacing:.3px;text-transform:uppercase;
@@ -5455,10 +5458,11 @@ window.AJ_SESSION=@json($adminSession);
                                     <th>Catégorie</th>
                                     <th>Statut</th>
                                     <th>Prix / nuit</th>
+                                    <th class="no-print">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="chEtagesTableBody">
-                                <tr class="empty-row"><td colspan="6">Aucune donnée.</td></tr>
+                                <tr class="empty-row"><td colspan="7">Aucune donnée.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -11973,6 +11977,8 @@ const CHETAT=(function(){
         if(search)search.value='';
     }
 
+    const ET_EDIT_ICO='<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>';
+
     function renderEtagesTable(){
         const tbody=document.getElementById('chEtagesTableBody');
         if(!tbody)return;
@@ -11987,17 +11993,91 @@ const CHETAT=(function(){
             const emptyMsg=etagesFloorFilter
                 ?`Aucune chambre pour le ${esc(floorLbl(etagesFloorFilter))}.`
                 :'Aucune chambre pour cet étage.';
-            tbody.innerHTML=`<tr class="empty-row"><td colspan="6">${emptyMsg}</td></tr>`;
+            tbody.innerHTML=`<tr class="empty-row"><td colspan="7">${emptyMsg}</td></tr>`;
             return;
         }
-        tbody.innerHTML=sorted.map(r=>`<tr>
+        tbody.innerHTML=sorted.map(r=>`<tr data-num="${esc(r.num)}">
             <td class="et-floor-cell">${floorLbl(r.floor)}</td>
             <td><strong>${esc(r.num)}</strong></td>
             <td>${esc(r.title)}</td>
             <td>${esc(CAT_LBL[r.type]||r.type)}</td>
             <td><span class="et-status st-${r.status}">${STATUS[r.status]}</span></td>
             <td>${fmtP(r.price)}</td>
+            <td class="no-print"><div class="et-actions">
+                <button type="button" class="bc-ico" data-et-edit="${esc(r.num)}" title="Modifier" aria-label="Modifier">${ET_EDIT_ICO}</button>
+            </div></td>
         </tr>`).join('');
+    }
+
+    function showEditRoomModal(num){
+        const box=document.getElementById('rmModalContent');
+        const modal=document.getElementById('rmModal');
+        const overlay=document.getElementById('rmModalOverlay');
+        if(!box||!modal||!overlay){
+            alert('Fenêtre de modification indisponible. Rechargez la page.');
+            return;
+        }
+        if(!window.AJ_HOTEL||typeof window.AJ_HOTEL.updateRoomIdentity!=='function'){
+            alert('Module chambres non chargé. Rechargez la page (Ctrl+F5).');
+            return;
+        }
+        syncFromStorage();
+        const room=roomByNum(num)||window.AJ_HOTEL.getRoom(num);
+        if(!room){alert('Chambre introuvable.');return;}
+        const curFloor=Number(room.floor)||1;
+        modal.classList.add('cc-edit-modal');
+        box.innerHTML=`
+            <div class="cc-edit-body" style="padding-top:22px">
+                <p class="cc-edit-kicker">Hébergement</p>
+                <h3 style="margin:0 0 14px;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--text-dark)">Modifier la chambre</h3>
+                <div class="field"><label for="et_edit_num">N° chambre</label><input type="text" id="et_edit_num" value="${esc(room.num)}" autocomplete="off"></div>
+                <div class="field"><label for="et_edit_floor">N° étage</label><input type="number" id="et_edit_floor" min="1" step="1" value="${curFloor}"></div>
+                <p class="hint" style="text-align:left;margin:0">Vous pouvez changer le numéro de chambre et l'étage.</p>
+                <p id="etEditErr" class="hint" style="display:none;text-align:left;color:#c0392b;margin:8px 0 0"></p>
+                <div class="et-add-actions">
+                    <button type="button" class="btn gold" id="etEditSave">Enregistrer</button>
+                    <button type="button" class="btn ghost" id="etEditCancel">Annuler</button>
+                </div>
+            </div>`;
+        const showErr=msg=>{
+            const el=box.querySelector('#etEditErr');
+            if(!el){alert(msg);return;}
+            el.style.display='block';
+            el.textContent=msg;
+        };
+        const close=()=>{
+            overlay.classList.remove('show');
+            modal.classList.remove('cc-edit-modal');
+        };
+        box.onclick=e=>{
+            if(e.target.closest('#etEditCancel')){
+                e.preventDefault();
+                close();
+                return;
+            }
+            if(!e.target.closest('#etEditSave'))return;
+            e.preventDefault();
+            e.stopPropagation();
+            try{
+                const newNum=(box.querySelector('#et_edit_num')?.value||'').trim();
+                const floor=Number(box.querySelector('#et_edit_floor')?.value)||0;
+                if(!newNum){showErr('Indiquez le numéro de chambre.');return;}
+                if(!(floor>0)){showErr('Indiquez un numéro d\'étage valide.');return;}
+                const updated=window.AJ_HOTEL.updateRoomIdentity(room.num,{num:newNum,floor});
+                clearEtageSearch();
+                etagesFloorFilter=String(updated?.floor||floor);
+                close();
+                refreshAfterCatalogChange();
+                window.AJ_RESA_SYNC?.touchLocal?.();
+                window.AJ_RESA_SYNC?.syncToServer?.();
+                alert('Chambre '+newNum+' — '+floorLbl(updated?.floor||floor)+' enregistrée.');
+            }catch(err){
+                console.error(err);
+                showErr(err&&err.message?err.message:'Impossible d\'enregistrer.');
+            }
+        };
+        overlay.classList.add('show');
+        setTimeout(()=>box.querySelector('#et_edit_num')?.focus(),50);
     }
 
     function showAddModal(){
@@ -12189,6 +12269,12 @@ const CHETAT=(function(){
         e.preventDefault();
         showAddModal();
     });
+    document.getElementById('chEtagesTableBody')?.addEventListener('click',e=>{
+        const btn=e.target.closest('[data-et-edit]');
+        if(!btn)return;
+        e.preventDefault();
+        showEditRoomModal(btn.getAttribute('data-et-edit'));
+    });
 
     function select(num){
         const r=roomByNum(num);
@@ -12267,7 +12353,7 @@ const CHETAT=(function(){
         printForm(r,!!isPdf);
     }
 
-    return{render,renderEtages,select,reserve,openDashRoom,editOccupiedRoom,viewRoom,printRoom,showAddModal,openContenu,openRoomFiche};
+    return{render,renderEtages,select,reserve,openDashRoom,editOccupiedRoom,viewRoom,printRoom,showAddModal,showEditRoomModal,openContenu,openRoomFiche};
 })();
 window.CHETAT=CHETAT;
 
