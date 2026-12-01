@@ -4069,7 +4069,7 @@
         }
         #ch-occupees .occ-filters{
             display:grid;
-            grid-template-columns:repeat(6,minmax(120px,1fr)) auto;
+            grid-template-columns:repeat(7,minmax(110px,1fr)) auto;
             gap:12px;align-items:end;
             position:static !important;top:auto !important;z-index:auto !important;
             width:100%;margin:0 0 28px;padding:14px 16px;
@@ -4117,21 +4117,29 @@
             border:none;border-radius:0;background:transparent;box-shadow:none;
         }
         #ch-occupees table.occ-table{
-            width:100%;min-width:1280px;height:auto;
+            width:100%;min-width:1360px;height:auto;
             table-layout:fixed;border-collapse:collapse !important;border-spacing:0;
         }
+        #ch-occupees table.occ-table th:nth-child(1),
+        #ch-occupees table.occ-table td:nth-child(1){width:68px;padding-left:4px;padding-right:4px;font-size:11px}
         #ch-occupees table.occ-table th:nth-child(2),
         #ch-occupees table.occ-table td:nth-child(2){width:72px;padding-left:4px;padding-right:4px;font-size:11.5px}
         #ch-occupees table.occ-table th:nth-child(3),
         #ch-occupees table.occ-table td:nth-child(3){width:58px;padding-left:4px;padding-right:4px}
         #ch-occupees table.occ-table th:nth-child(4),
-        #ch-occupees table.occ-table td:nth-child(4){width:auto;min-width:220px;white-space:normal;text-align:left}
+        #ch-occupees table.occ-table td:nth-child(4){width:auto;min-width:200px;white-space:normal;text-align:left}
+        #ch-occupees table.occ-table th:nth-child(5),
+        #ch-occupees table.occ-table td:nth-child(5){width:72px;padding-left:4px;padding-right:4px;font-size:11.5px}
         #ch-occupees table.occ-table th:nth-child(8),
-        #ch-occupees table.occ-table td:nth-child(8){width:52px;padding-left:4px;padding-right:4px}
+        #ch-occupees table.occ-table td:nth-child(8){width:48px;padding-left:4px;padding-right:4px}
         #ch-occupees table.occ-table th:nth-child(9),
         #ch-occupees table.occ-table td:nth-child(9),
         #ch-occupees table.occ-table th:nth-child(10),
-        #ch-occupees table.occ-table td:nth-child(10){width:78px;padding-left:6px;padding-right:6px;font-size:11.5px}
+        #ch-occupees table.occ-table td:nth-child(10){width:72px;padding-left:4px;padding-right:4px;font-size:11.5px}
+        #ch-occupees table.occ-table th:nth-child(13),
+        #ch-occupees table.occ-table td:nth-child(13),
+        #ch-occupees table.occ-table th:nth-child(14),
+        #ch-occupees table.occ-table td:nth-child(14){width:78px;padding-left:4px;padding-right:4px;font-size:11px}
         @keyframes occ-solde-blink{
             0%,100%{color:#dc2626;opacity:1}
             50%{color:#b91c1c;opacity:.28}
@@ -5276,13 +5284,14 @@ window.AJ_SESSION=@json($adminSession);
                     </label>
                     <label>N° Chambre<input type="search" id="occChambre" placeholder="Ex. 201" autocomplete="off"></label>
                     <label>Nom Client<input type="search" id="occNom" placeholder="Rechercher un client" autocomplete="off"></label>
-                    <label>N° Identité<input type="search" id="occCin" placeholder="CIN / Passeport" autocomplete="off"></label>
+                    <label>ID CLT<input type="search" id="occCin" placeholder="CIN / Passeport" autocomplete="off"></label>
                     <label>Responsable
                         <select id="occResp">
                             <option value="">Tous</option>
                         </select>
                     </label>
                     <label>Origine<input type="search" id="occOrigine" placeholder="Commercial, Booking…" autocomplete="off"></label>
+                    <label>Trésorerie<input type="search" id="occTreso" placeholder="Caisse, Trésorerie…" autocomplete="off"></label>
                     <button type="button" class="bc-reset" id="occReset">Effacer</button>
                 </div>
                 <div class="occ-table-panel">
@@ -5294,7 +5303,7 @@ window.AJ_SESSION=@json($adminSession);
                                     <th scope="col">Réf Rés</th>
                                     <th scope="col">N° Chbr</th>
                                     <th scope="col">Nom Client</th>
-                                    <th scope="col">N° Identité</th>
+                                    <th scope="col">ID CLT</th>
                                     <th scope="col">Arrivée</th>
                                     <th scope="col">Départ</th>
                                     <th scope="col">Nuits</th>
@@ -5302,13 +5311,15 @@ window.AJ_SESSION=@json($adminSession);
                                     <th scope="col">Montant</th>
                                     <th scope="col">Payé</th>
                                     <th scope="col">Solde</th>
+                                    <th scope="col">T/paie</th>
+                                    <th scope="col">Tréso</th>
                                     <th scope="col">Origine</th>
                                     <th scope="col">Responsable</th>
                                     <th scope="col" class="no-print">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="occTbody">
-                                <tr class="empty-row"><td colspan="15">Aucune chambre occupée.</td></tr>
+                                <tr class="empty-row"><td colspan="17">Aucune chambre occupée.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -12587,12 +12598,29 @@ const RESA=(function(){
         }
         return{log,map};
     }
+    function payTypeShort(v){
+        const t=String(v||'').trim();
+        return ({
+            Esp:'Espèces','Carte Visa':'Carte','Vir mobile':'Mobile',Chq:'Chèque',Eff:'Effet',
+            Vers:'Versement',Transfert:'Transfert','En compte':'En compte',
+            'espèces':'Espèces',especes:'Espèces',carte:'Carte',visa:'Carte'
+        })[t]||(t||'—');
+    }
+    function tresoOf(row){
+        const t=String(row.type||'').trim();
+        if(!t)return '—';
+        if(t==='Esp'||/^esp/i.test(t))return 'Caisse';
+        if(t==='En compte'||/compte/i.test(t))return 'Compte';
+        const bnq=String(row.bnq||'').trim();
+        return bnq||'Trésorerie';
+    }
     function enrich(row){
         const nuits=num(row.nuits)||1;
         const montant=num(row.montant!=null?row.montant:(row.ttc!=null?row.ttc:0));
         const tarif=row.tarif!=null&&row.tarif!==''?num(row.tarif):(nuits?montant/nuits:0);
         const paye=payeOf(row);
         const dateRes=row.at?iso(new Date(num(row.at))):(row.date||'');
+        const type=row.type||'';
         return{
             ...row,
             nuits,
@@ -12601,6 +12629,9 @@ const RESA=(function(){
             paye,
             solde:Math.max(0,montant-paye),
             cin:row.cin||'',
+            type,
+            tpaie:payTypeShort(type),
+            treso:tresoOf(row),
             ref:row.ref||row.id||('RG0001'),
             dateRes,
             depart:row.depart||addDays(row.date,nuits),
@@ -12639,6 +12670,8 @@ const RESA=(function(){
                 montant:(cur.ttc!=null&&cur.ttc!=='')?num(cur.ttc):num(match.montant),
                 mnt:cur.mnt!=null?cur.mnt:match.paye,
                 paye:cur.mnt!=null?cur.mnt:match.paye,
+                type:cur.type||match.type||'',
+                bnq:cur.bnq||match.bnq||'',
                 depart:addDays(cur.date||match.date,nuits),
                 active:true,
                 statut:st
@@ -12730,6 +12763,8 @@ const RESA=(function(){
             <td class="bc-money">${fmtDH(r.montant)}</td>
             <td class="bc-money">${fmtDH(r.paye)}</td>
             <td class="bc-money bc-solde ${r.solde<=0.009?'ok':'due'}">${fmtDH(r.solde)}</td>
+            <td>${esc(r.tpaie||payTypeShort(r.type)||'—')}</td>
+            <td>${esc(r.treso||tresoOf(r)||'—')}</td>
             <td>${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')}</td>
             <td>${esc(r.commercial||'—')}</td>
             <td class="no-print"><div class="bc-actions">
@@ -12775,6 +12810,7 @@ const RESA=(function(){
         const cin=(document.getElementById('occCin')?.value||'').trim().toLowerCase();
         const resp=(document.getElementById('occResp')?.value||'').trim().toLowerCase();
         const origine=(document.getElementById('occOrigine')?.value||'').trim().toLowerCase();
+        const treso=(document.getElementById('occTreso')?.value||'').trim().toLowerCase();
         return occupied.filter(r=>{
             if(month&&occMonthKey(r)!==month)return false;
             if(chambre&&!String(r.num).toLowerCase().includes(chambre))return false;
@@ -12786,6 +12822,7 @@ const RESA=(function(){
                 const id=String(r.canal||'').toLowerCase();
                 if(!label.includes(origine)&&!id.includes(origine))return false;
             }
+            if(treso&&!String(r.treso||tresoOf(r)||'').toLowerCase().includes(treso))return false;
             return true;
         });
     }
@@ -12830,7 +12867,7 @@ const RESA=(function(){
             bindRows(resaTb);
         }
         if(occTb){
-            occTb.innerHTML=occList.length?occList.map(occRowHtml).join(''):'<tr class="empty-row"><td colspan="15">Aucune chambre occupée.</td></tr>';
+            occTb.innerHTML=occList.length?occList.map(occRowHtml).join(''):'<tr class="empty-row"><td colspan="17">Aucune chambre occupée.</td></tr>';
             bindOccRows(occTb);
         }
         const today=iso(new Date());
@@ -12851,14 +12888,14 @@ const RESA=(function(){
     }
 
     function initOccFilters(){
-        ['occChambre','occNom','occCin','occOrigine'].forEach(id=>{
+        ['occChambre','occNom','occCin','occOrigine','occTreso'].forEach(id=>{
             document.getElementById(id)?.addEventListener('input',render);
         });
         ['occMonth','occResp'].forEach(id=>{
             document.getElementById(id)?.addEventListener('change',render);
         });
         document.getElementById('occReset')?.addEventListener('click',()=>{
-            ['occMonth','occChambre','occNom','occCin','occResp','occOrigine'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            ['occMonth','occChambre','occNom','occCin','occResp','occOrigine','occTreso'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
     }
