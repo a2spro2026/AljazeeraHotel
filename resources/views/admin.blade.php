@@ -4152,19 +4152,23 @@
             border:none;border-radius:0;background:transparent;box-shadow:none;
         }
         #ch-occupees table.occ-table{
-            width:100%;min-width:1360px;height:auto;
+            width:100%;min-width:1420px;height:auto;
             table-layout:fixed;border-collapse:separate !important;border-spacing:0;
         }
         #ch-occupees table.occ-table th:nth-child(1),
-        #ch-occupees table.occ-table td:nth-child(1){width:68px;padding-left:4px;padding-right:4px;font-size:11px}
+        #ch-occupees table.occ-table td:nth-child(1),
+        #ch-occupees table.occ-table th:nth-child(7),
+        #ch-occupees table.occ-table td:nth-child(7){width:86px;padding-left:4px;padding-right:4px;font-size:11px}
         #ch-occupees table.occ-table th:nth-child(2),
         #ch-occupees table.occ-table td:nth-child(2){width:72px;padding-left:4px;padding-right:4px;font-size:11.5px}
         #ch-occupees table.occ-table th:nth-child(3),
         #ch-occupees table.occ-table td:nth-child(3){width:58px;padding-left:4px;padding-right:4px}
         #ch-occupees table.occ-table th:nth-child(4),
-        #ch-occupees table.occ-table td:nth-child(4){width:auto;min-width:200px;white-space:normal;text-align:left}
+        #ch-occupees table.occ-table td:nth-child(4){width:auto;min-width:260px;white-space:normal;text-align:left}
         #ch-occupees table.occ-table th:nth-child(5),
         #ch-occupees table.occ-table td:nth-child(5){width:72px;padding-left:4px;padding-right:4px;font-size:11.5px}
+        #ch-occupees table.occ-table th:nth-child(6),
+        #ch-occupees table.occ-table td:nth-child(6){width:86px;padding-left:4px;padding-right:4px;font-size:11px}
         #ch-occupees table.occ-table th:nth-child(8),
         #ch-occupees table.occ-table td:nth-child(8){width:48px;padding-left:4px;padding-right:4px}
         #ch-occupees table.occ-table th:nth-child(9),
