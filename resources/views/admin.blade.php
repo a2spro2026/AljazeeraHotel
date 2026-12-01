@@ -590,8 +590,8 @@
             box-shadow:0 0 16px rgba(201,162,39,.7), 0 0 8px rgba(230,199,90,.5);
         }
         .dash-kpi .card.kpi-chambres .kpi-accent{background:linear-gradient(180deg,#c8dcff,#6b9ef5);box-shadow:0 0 16px rgba(107,158,245,.6)}
-        .dash-kpi .card.kpi-occupees .kpi-accent{background:linear-gradient(180deg,#b0f0c8,#45c878);box-shadow:0 0 16px rgba(69,200,120,.55)}
-        .dash-kpi .card.kpi-charges .kpi-accent{background:linear-gradient(180deg,#ffc0c0,#e07070);box-shadow:0 0 16px rgba(224,112,112,.55)}
+        .dash-kpi .card.kpi-occupees .kpi-accent{background:linear-gradient(180deg,#ffc0c0,#e07070);box-shadow:0 0 16px rgba(224,112,112,.55)}
+        .dash-kpi .card.kpi-charges .kpi-accent{background:linear-gradient(180deg,#b0f0c8,#45c878);box-shadow:0 0 16px rgba(69,200,120,.55)}
         .dash-kpi .card.kpi-soldedu .kpi-accent{background:linear-gradient(180deg,#e0c8f8,#a87fe0);box-shadow:0 0 16px rgba(168,127,224,.55)}
         .dash-kpi .card.kpi-caisse .kpi-accent{background:linear-gradient(180deg,var(--gold-light),var(--gold));box-shadow:0 0 18px rgba(201,162,39,.75)}
         .dash-kpi .card:hover{
@@ -969,11 +969,11 @@
             background:var(--white);border:1px solid var(--border-gold);color:var(--text-dark);
         }
         .ech-leg i{width:10px;height:10px;border-radius:50%;flex-shrink:0;box-shadow:0 0 8px currentColor}
-        .ech-leg.st-occupee i{background:#45c878;color:#45c878}
+        .ech-leg.st-occupee i{background:#e07070;color:#e07070}
         .ech-leg.st-disponible i{background:#e6c75a;color:#e6c75a}
         .ech-leg.st-reservee i{background:#5b9ef5;color:#5b9ef5}
         .ech-leg.st-nettoyage i{background:#8a94a8;color:#8a94a8}
-        .ech-leg.st-maintenance i{background:#e07070;color:#e07070}
+        .ech-leg.st-maintenance i{background:#45c878;color:#45c878}
         .ech-kpi{
             display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-bottom:14px;
         }
@@ -992,12 +992,12 @@
         .ech-kpi .ek-val{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--navy-mid);line-height:1}
         .ech-kpi .ek-card.ek-total .ek-accent{background:linear-gradient(180deg,#c8dcff,#6b9ef5);box-shadow:0 0 12px rgba(107,158,245,.5)}
         .ech-kpi .ek-card.ek-dispo .ek-accent{background:linear-gradient(180deg,#f5e6a0,#e6c75a);box-shadow:0 0 12px rgba(230,199,90,.5)}
-        .ech-kpi .ek-card.ek-occu .ek-accent{background:linear-gradient(180deg,#b0f0c8,#45c878);box-shadow:0 0 12px rgba(69,200,120,.5)}
+        .ech-kpi .ek-card.ek-occu .ek-accent{background:linear-gradient(180deg,#ffc0c0,#e07070);box-shadow:0 0 12px rgba(224,112,112,.5)}
         .ech-kpi .ek-card.ek-resa .ek-accent{background:linear-gradient(180deg,#a8c8ff,#5b9ef5);box-shadow:0 0 12px rgba(91,158,245,.5)}
         .ech-kpi .ek-card.ek-nett .ek-accent{background:linear-gradient(180deg,#b8c0d0,#8a94a8);box-shadow:0 0 12px rgba(138,148,168,.4)}
-        .ech-kpi .ek-card.ek-maint .ek-accent{background:linear-gradient(180deg,#ffc0c0,#e07070);box-shadow:0 0 12px rgba(224,112,112,.5)}
+        .ech-kpi .ek-card.ek-maint .ek-accent{background:linear-gradient(180deg,#b0f0c8,#45c878);box-shadow:0 0 12px rgba(69,200,120,.5)}
         .ech-kpi .ek-card.ek-dispo .ek-val{color:var(--gold)}
-        .ech-kpi .ek-card.ek-occu .ek-val{color:#2a9d5c}
+        .ech-kpi .ek-card.ek-occu .ek-val{color:#c05050}
         .ech-kpi .ek-card.ek-resa .ek-val{color:#4a7fd4}
         .ech-filter{
             background:var(--white);border:1px solid var(--border-gold);color:var(--text-dark);
@@ -1039,10 +1039,10 @@
         .rm-card-main{flex:1;display:flex;flex-direction:column;min-height:0}
         .rm-body{flex:1}
         .rm-card.st-occupee{
-            border-color:rgba(69,200,120,.42);
-            box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 24px rgba(69,200,120,.28),inset 0 0 40px rgba(69,200,120,.06);
+            border-color:rgba(224,112,112,.42);
+            box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 24px rgba(224,112,112,.28),inset 0 0 40px rgba(224,112,112,.06);
         }
-        .rm-card.st-occupee::after{background:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(69,200,120,.16),transparent 68%)}
+        .rm-card.st-occupee::after{background:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(224,112,112,.16),transparent 68%)}
         .rm-card.st-disponible{
             border-color:rgba(230,199,90,.42);
             box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 24px rgba(230,199,90,.26),inset 0 0 40px rgba(230,199,90,.05);
@@ -1059,24 +1059,24 @@
         }
         .rm-card.st-nettoyage::after{background:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(138,148,168,.12),transparent 68%)}
         .rm-card.st-maintenance{
-            border-color:rgba(224,112,112,.42);
-            box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 24px rgba(224,112,112,.28),inset 0 0 40px rgba(224,112,112,.06);
+            border-color:rgba(69,200,120,.42);
+            box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 24px rgba(69,200,120,.28),inset 0 0 40px rgba(69,200,120,.06);
         }
-        .rm-card.st-maintenance::after{background:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(224,112,112,.16),transparent 68%)}
+        .rm-card.st-maintenance::after{background:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(69,200,120,.16),transparent 68%)}
         .rm-card::before{
             content:'';position:absolute;left:0;top:0;bottom:0;width:4px;z-index:2;
         }
-        .rm-card.st-occupee::before{background:linear-gradient(180deg,#9ee8b8,#45c878);box-shadow:0 0 16px rgba(69,200,120,.6)}
+        .rm-card.st-occupee::before{background:linear-gradient(180deg,#ffc0c0,#e07070);box-shadow:0 0 16px rgba(224,112,112,.6)}
         .rm-card.st-disponible::before{background:linear-gradient(180deg,#f5e6a0,#e6c75a);box-shadow:0 0 16px rgba(230,199,90,.6)}
         .rm-card.st-reservee::before{background:linear-gradient(180deg,#a8c8ff,#5b9ef5);box-shadow:0 0 16px rgba(91,158,245,.6)}
         .rm-card.st-nettoyage::before{background:linear-gradient(180deg,#c0c8d8,#8a94a8);box-shadow:0 0 12px rgba(138,148,168,.5)}
-        .rm-card.st-maintenance::before{background:linear-gradient(180deg,#ffc0c0,#e07070);box-shadow:0 0 16px rgba(224,112,112,.6)}
+        .rm-card.st-maintenance::before{background:linear-gradient(180deg,#9ee8b8,#45c878);box-shadow:0 0 16px rgba(69,200,120,.6)}
         .rm-card:hover{transform:none!important}
-        .rm-card.st-occupee:hover{box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 24px rgba(69,200,120,.28)}
+        .rm-card.st-occupee:hover{box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 24px rgba(224,112,112,.28)}
         .rm-card.st-disponible:hover{box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 24px rgba(230,199,90,.28)}
         .rm-card.st-reservee:hover{box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 24px rgba(91,158,245,.28)}
         .rm-card.st-nettoyage:hover{box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 20px rgba(138,148,168,.25)}
-        .rm-card.st-maintenance:hover{box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 24px rgba(224,112,112,.28)}
+        .rm-card.st-maintenance:hover{box-shadow:0 4px 18px rgba(0,0,0,.2),0 0 24px rgba(69,200,120,.28)}
         .rm-img{position:relative;height:118px;overflow:hidden}
         .rm-img img{width:100%;height:100%;object-fit:cover;transform:none!important;transition:none!important}
         .rm-card:hover .rm-img img{transform:none!important}
@@ -1090,11 +1090,11 @@
             font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;
             letter-spacing:1.2px;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.06);
         }
-        .rm-card.st-occupee .rm-badge{background:rgba(69,200,120,.15);color:#9ee8b8;border-top-color:rgba(69,200,120,.25)}
+        .rm-card.st-occupee .rm-badge{background:rgba(224,112,112,.15);color:#ffc0c0;border-top-color:rgba(224,112,112,.25)}
         .rm-card.st-disponible .rm-badge{background:rgba(230,199,90,.12);color:#f3e4a8;border-top-color:rgba(230,199,90,.25)}
         .rm-card.st-reservee .rm-badge{background:rgba(91,158,245,.15);color:#a8c8ff;border-top-color:rgba(91,158,245,.25)}
         .rm-card.st-nettoyage .rm-badge{background:rgba(138,148,168,.12);color:#c0c8d8;border-top-color:rgba(138,148,168,.2)}
-        .rm-card.st-maintenance .rm-badge{background:rgba(224,112,112,.15);color:#ffc0c0;border-top-color:rgba(224,112,112,.25)}
+        .rm-card.st-maintenance .rm-badge{background:rgba(69,200,120,.15);color:#9ee8b8;border-top-color:rgba(69,200,120,.25)}
         .rm-num{
             position:absolute;bottom:8px;left:10px;z-index:2;
             font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#fff;
@@ -1515,8 +1515,8 @@
             font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
             transition:all .25s ease;background:#fff;
         }
-        .rm-st-btn.st-occupee{color:#1f7a45;border-color:rgba(47,168,100,.55);box-shadow:0 0 16px rgba(69,200,120,.12)}
-        .rm-st-btn.st-occupee:hover{background:rgba(69,200,120,.14);box-shadow:0 0 28px rgba(69,200,120,.28);transform:translateY(-2px)}
+        .rm-st-btn.st-occupee{color:#c05050;border-color:rgba(224,112,112,.55);box-shadow:0 0 16px rgba(224,112,112,.12)}
+        .rm-st-btn.st-occupee:hover{background:rgba(224,112,112,.14);box-shadow:0 0 28px rgba(224,112,112,.28);transform:translateY(-2px)}
         .rm-st-btn.st-reservee{color:#2f5fad;border-color:rgba(91,158,245,.55);box-shadow:0 0 16px rgba(91,158,245,.12)}
         .rm-st-btn.st-reservee:hover{background:rgba(91,158,245,.14);box-shadow:0 0 28px rgba(91,158,245,.28);transform:translateY(-2px)}
         .rm-st-btn:disabled{opacity:.55;cursor:wait;transform:none;pointer-events:none}
@@ -1531,8 +1531,8 @@
         .rm-st-btn.st-disponible:hover{background:rgba(230,199,90,.15);box-shadow:0 0 28px rgba(230,199,90,.35);transform:translateY(-2px)}
         .rm-st-btn.st-nettoyage{color:#c0c8d8;border-color:rgba(138,148,168,.5);box-shadow:0 0 16px rgba(138,148,168,.12)}
         .rm-st-btn.st-nettoyage:hover{background:rgba(138,148,168,.15);box-shadow:0 0 28px rgba(138,148,168,.3);transform:translateY(-2px)}
-        .rm-st-btn.st-maintenance{color:#ffc0c0;border-color:rgba(224,112,112,.5);box-shadow:0 0 16px rgba(224,112,112,.12)}
-        .rm-st-btn.st-maintenance:hover{background:rgba(224,112,112,.15);box-shadow:0 0 28px rgba(224,112,112,.35);transform:translateY(-2px)}
+        .rm-st-btn.st-maintenance{color:#9ee8b8;border-color:rgba(69,200,120,.5);box-shadow:0 0 16px rgba(69,200,120,.12)}
+        .rm-st-btn.st-maintenance:hover{background:rgba(69,200,120,.15);box-shadow:0 0 28px rgba(69,200,120,.35);transform:translateY(-2px)}
         .rm-st-btn.is-current{opacity:.45;pointer-events:none}
         .rm-admin-change{margin-top:24px;padding-top:20px;border-top:1px solid rgba(201,162,39,.15)}
         .rm-admin-label{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
@@ -2244,10 +2244,10 @@
             backdrop-filter:blur(8px);border:1px solid transparent;
         }
         .ch-dp-status.st-disponible{background:rgba(209,250,229,.92);color:#047857}
-        .ch-dp-status.st-occupee{background:rgba(219,234,254,.92);color:#1d4ed8}
+        .ch-dp-status.st-occupee{background:rgba(254,226,226,.92);color:#dc2626}
         .ch-dp-status.st-reservee{background:rgba(255,237,213,.92);color:#c2410c}
         .ch-dp-status.st-nettoyage{background:rgba(243,232,255,.92);color:#7c3aed}
-        .ch-dp-status.st-maintenance{background:rgba(254,226,226,.92);color:#dc2626}
+        .ch-dp-status.st-maintenance{background:rgba(209,250,229,.92);color:#059669}
         .ch-dp-hero-info{
             position:absolute;left:16px;right:16px;bottom:14px;z-index:2;
         }
@@ -2412,10 +2412,10 @@
         }
         .ch-stat-card.st-total .ch-stat-ico{background:#dbeafe;color:#2563eb}
         .ch-stat-card.st-dispo .ch-stat-ico{background:#d1fae5;color:#059669}
-        .ch-stat-card.st-occu .ch-stat-ico{background:#dbeafe;color:#1d4ed8}
+        .ch-stat-card.st-occu .ch-stat-ico{background:#fee2e2;color:#dc2626}
         .ch-stat-card.st-resa .ch-stat-ico{background:#ffedd5;color:#d97706}
         .ch-stat-card.st-nett .ch-stat-ico{background:#f3e8ff;color:#7c3aed}
-        .ch-stat-card.st-maint .ch-stat-ico{background:#fee2e2;color:#dc2626}
+        .ch-stat-card.st-maint .ch-stat-ico{background:#d1fae5;color:#059669}
         .ch-stat-body{min-width:0;flex:1}
         .ch-stat-body b{
             display:block;font-size:22px;font-weight:700;color:#1a2332;line-height:1.1;
@@ -2494,11 +2494,11 @@
             font-size:9px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;
         }
         .ch-rc-badge.st-disponible{background:#d1fae5;color:#059669}
-        .ch-rc-badge.st-occupee{background:#dbeafe;color:#2563eb}
+        .ch-rc-badge.st-occupee{background:#fee2e2;color:#dc2626}
         .ch-rc-badge.st-reservee{background:#ffedd5;color:#d97706}
         .ch-rc-badge.st-nettoyage{background:#f3e8ff;color:#7c3aed}
         .ch-rc-badge.st-maintenance{
-            background:#fee2e2;color:#dc2626;
+            background:#d1fae5;color:#059669;
             letter-spacing:0;font-size:8px;max-width:calc(100% - 48px);
             overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
         }
@@ -2665,10 +2665,10 @@
             letter-spacing:.3px;text-transform:uppercase;
         }
         #chEtagesTableBody .et-status.st-disponible{background:#d1fae5;color:#059669}
-        #chEtagesTableBody .et-status.st-occupee{background:#dbeafe;color:#2563eb}
+        #chEtagesTableBody .et-status.st-occupee{background:#fee2e2;color:#dc2626}
         #chEtagesTableBody .et-status.st-reservee{background:#ffedd5;color:#d97706}
         #chEtagesTableBody .et-status.st-nettoyage{background:#f3e8ff;color:#7c3aed}
-        #chEtagesTableBody .et-status.st-maintenance{background:#fee2e2;color:#dc2626}
+        #chEtagesTableBody .et-status.st-maintenance{background:#d1fae5;color:#059669}
 
         .admin-footer{
             text-align:center;padding:18px 24px;margin-top:auto;
@@ -2684,10 +2684,10 @@
             width:56px;height:56px;border-radius:50%;margin:0 auto 18px;
             display:flex;align-items:center;justify-content:center;font-size:26px;
         }
-        .rm-msg.st-occupee .rm-msg-dot{background:rgba(69,200,120,.12);color:#2a9d5c}
+        .rm-msg.st-occupee .rm-msg-dot{background:rgba(224,112,112,.12);color:#c05050}
         .rm-msg.st-reservee .rm-msg-dot{background:rgba(91,158,245,.12);color:#4a7fd4}
         .rm-msg.st-nettoyage .rm-msg-dot{background:rgba(138,148,168,.12);color:#6b7280}
-        .rm-msg.st-maintenance .rm-msg-dot{background:rgba(224,112,112,.12);color:#c05050}
+        .rm-msg.st-maintenance .rm-msg-dot{background:rgba(69,200,120,.12);color:#2a9d5c}
         .rm-form-head{margin-bottom:20px;padding-right:36px}
         .rm-form-grid .field textarea,.rm-form-grid .field select,
         .ba-lines-table .ba-inp,.rm-form-totals .ttl input,
@@ -3047,8 +3047,8 @@
         .dash-kpi .card::before{display:none}
 
         .dash-kpi .card.kpi-chambres{--k:#6ea4ff;--k-a18:rgba(110,164,255,.18);--k-a30:rgba(110,164,255,.30);--k-a35:rgba(110,164,255,.35);--k-a40:rgba(110,164,255,.40);--k-a45:rgba(110,164,255,.45);--k-a55:rgba(110,164,255,.55);--k-a70:rgba(110,164,255,.70)}
-        .dash-kpi .card.kpi-occupees{--k:#4fd08a;--k-a18:rgba(79,208,138,.18);--k-a30:rgba(79,208,138,.30);--k-a35:rgba(79,208,138,.35);--k-a40:rgba(79,208,138,.40);--k-a45:rgba(79,208,138,.45);--k-a55:rgba(79,208,138,.55);--k-a70:rgba(79,208,138,.70)}
-        .dash-kpi .card.kpi-charges{--k:#ff7b7b;--k-a18:rgba(255,123,123,.18);--k-a30:rgba(255,123,123,.30);--k-a35:rgba(255,123,123,.35);--k-a40:rgba(255,123,123,.40);--k-a45:rgba(255,123,123,.45);--k-a55:rgba(255,123,123,.55);--k-a70:rgba(255,123,123,.70)}
+        .dash-kpi .card.kpi-occupees{--k:#ff7b7b;--k-a18:rgba(255,123,123,.18);--k-a30:rgba(255,123,123,.30);--k-a35:rgba(255,123,123,.35);--k-a40:rgba(255,123,123,.40);--k-a45:rgba(255,123,123,.45);--k-a55:rgba(255,123,123,.55);--k-a70:rgba(255,123,123,.70)}
+        .dash-kpi .card.kpi-charges{--k:#4fd08a;--k-a18:rgba(79,208,138,.18);--k-a30:rgba(79,208,138,.30);--k-a35:rgba(79,208,138,.35);--k-a40:rgba(79,208,138,.40);--k-a45:rgba(79,208,138,.45);--k-a55:rgba(79,208,138,.55);--k-a70:rgba(79,208,138,.70)}
         .dash-kpi .card.kpi-soldedu{--k:#b48cff;--k-a18:rgba(180,140,255,.18);--k-a30:rgba(180,140,255,.30);--k-a35:rgba(180,140,255,.35);--k-a40:rgba(180,140,255,.40);--k-a45:rgba(180,140,255,.45);--k-a55:rgba(180,140,255,.55);--k-a70:rgba(180,140,255,.70)}
         .dash-kpi .card.kpi-caisse{--k:#f0c66e;--k-a18:rgba(240,198,110,.18);--k-a30:rgba(240,198,110,.30);--k-a35:rgba(240,198,110,.35);--k-a40:rgba(240,198,110,.40);--k-a45:rgba(240,198,110,.45);--k-a55:rgba(240,198,110,.55);--k-a70:rgba(240,198,110,.70)}
         .section-kpi .card:nth-child(4n+1){--k:#f0c66e;--k-a18:rgba(240,198,110,.18);--k-a30:rgba(240,198,110,.30);--k-a35:rgba(240,198,110,.35);--k-a40:rgba(240,198,110,.40);--k-a45:rgba(240,198,110,.45);--k-a55:rgba(240,198,110,.55);--k-a70:rgba(240,198,110,.70)}
@@ -3057,10 +3057,10 @@
         .section-kpi .card:nth-child(4n+4){--k:#ff7b7b;--k-a18:rgba(255,123,123,.18);--k-a30:rgba(255,123,123,.30);--k-a35:rgba(255,123,123,.35);--k-a40:rgba(255,123,123,.40);--k-a45:rgba(255,123,123,.45);--k-a55:rgba(255,123,123,.55);--k-a70:rgba(255,123,123,.70)}
         .ch-kpi .ch-stat-card.st-total,.ech-kpi .ek-card.ek-total{--k:#f0c66e;--k-a18:rgba(240,198,110,.18);--k-a30:rgba(240,198,110,.30);--k-a35:rgba(240,198,110,.35);--k-a40:rgba(240,198,110,.40);--k-a45:rgba(240,198,110,.45);--k-a55:rgba(240,198,110,.55);--k-a70:rgba(240,198,110,.70)}
         .ch-kpi .ch-stat-card.st-dispo,.ech-kpi .ek-card.ek-dispo{--k:#f5d04a;--k-a18:rgba(245,208,74,.18);--k-a30:rgba(245,208,74,.30);--k-a35:rgba(245,208,74,.35);--k-a40:rgba(245,208,74,.40);--k-a45:rgba(245,208,74,.45);--k-a55:rgba(245,208,74,.55);--k-a70:rgba(245,208,74,.70)}
-        .ch-kpi .ch-stat-card.st-occu,.ech-kpi .ek-card.ek-occu{--k:#4fd08a;--k-a18:rgba(79,208,138,.18);--k-a30:rgba(79,208,138,.30);--k-a35:rgba(79,208,138,.35);--k-a40:rgba(79,208,138,.40);--k-a45:rgba(79,208,138,.45);--k-a55:rgba(79,208,138,.55);--k-a70:rgba(79,208,138,.70)}
+        .ch-kpi .ch-stat-card.st-occu,.ech-kpi .ek-card.ek-occu{--k:#ff7b7b;--k-a18:rgba(255,123,123,.18);--k-a30:rgba(255,123,123,.30);--k-a35:rgba(255,123,123,.35);--k-a40:rgba(255,123,123,.40);--k-a45:rgba(255,123,123,.45);--k-a55:rgba(255,123,123,.55);--k-a70:rgba(255,123,123,.70)}
         .ch-kpi .ch-stat-card.st-resa,.ech-kpi .ek-card.ek-resa{--k:#6ea4ff;--k-a18:rgba(110,164,255,.18);--k-a30:rgba(110,164,255,.30);--k-a35:rgba(110,164,255,.35);--k-a40:rgba(110,164,255,.40);--k-a45:rgba(110,164,255,.45);--k-a55:rgba(110,164,255,.55);--k-a70:rgba(110,164,255,.70)}
         .ch-kpi .ch-stat-card.st-nett,.ech-kpi .ek-card.ek-nett{--k:#aab3c5;--k-a18:rgba(170,179,197,.18);--k-a30:rgba(170,179,197,.30);--k-a35:rgba(170,179,197,.35);--k-a40:rgba(170,179,197,.40);--k-a45:rgba(170,179,197,.45);--k-a55:rgba(170,179,197,.55);--k-a70:rgba(170,179,197,.70)}
-        .ch-kpi .ch-stat-card.st-maint,.ech-kpi .ek-card.ek-maint{--k:#ff7b7b;--k-a18:rgba(255,123,123,.18);--k-a30:rgba(255,123,123,.30);--k-a35:rgba(255,123,123,.35);--k-a40:rgba(255,123,123,.40);--k-a45:rgba(255,123,123,.45);--k-a55:rgba(255,123,123,.55);--k-a70:rgba(255,123,123,.70)}
+        .ch-kpi .ch-stat-card.st-maint,.ech-kpi .ek-card.ek-maint{--k:#4fd08a;--k-a18:rgba(79,208,138,.18);--k-a30:rgba(79,208,138,.30);--k-a35:rgba(79,208,138,.35);--k-a40:rgba(79,208,138,.40);--k-a45:rgba(79,208,138,.45);--k-a55:rgba(79,208,138,.55);--k-a70:rgba(79,208,138,.70)}
 
         /* ligne d'accent lumineuse en bas */
         .dash-kpi .card .kpi-accent,
@@ -3212,10 +3212,10 @@
             box-shadow:0 18px 40px rgba(8,20,51,.14),0 0 0 1px var(--st);
         }
         .dr-card.st-disponible{--st:#e0b43a}
-        .dr-card.st-occupee{--st:#2fa864;cursor:default}
+        .dr-card.st-occupee{--st:#d9534f;cursor:default}
         .dr-card.st-reservee{--st:#3b7be0}
         .dr-card.st-nettoyage{--st:#8a93a3}
-        .dr-card.st-maintenance{--st:#d9534f}
+        .dr-card.st-maintenance{--st:#2fa864}
         .dr-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9e5dc}
         .dr-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
         .dr-card:hover .dr-img img{transform:scale(1.06)}
@@ -3267,7 +3267,7 @@
         .cal-chip b{min-width:18px;padding:1px 6px;border-radius:20px;font-size:10px;text-align:center;background:rgba(212,176,106,.16);color:#8a6a2c}
         .cal-chip.is-on{background:linear-gradient(135deg,var(--tw-navy),var(--tw-indigo));color:#fff;border-color:transparent}
         .cal-chip.is-on b{background:rgba(240,207,133,.25);color:#f3d38a}
-        .cal-chip.st-occupee.is-on{background:#2fa864}
+        .cal-chip.st-occupee.is-on{background:#d9534f}
         .cal-chip.st-reservee.is-on{background:#3b7be0}
         .cal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
         @media(max-width:1400px){.cal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -3282,7 +3282,7 @@
             box-shadow:0 8px 22px rgba(8,20,51,.09);
             min-width:0;aspect-ratio:3/4;background:#1a1520;
         }
-        .cal-card.st-occupee{--st:#2fa864}
+        .cal-card.st-occupee{--st:#d9534f}
         .cal-card.st-reservee{--st:#3b7be0}
         .cal-card::before{
             content:'';position:absolute;left:0;top:0;bottom:0;width:3px;z-index:3;background:var(--st);
@@ -3449,7 +3449,7 @@
             letter-spacing:.6px;text-transform:uppercase;color:#fff;background:#8a93a3;
         }
         .resa-st.st-reservee{background:#3b7be0}
-        .resa-st.st-occupee{background:#2fa864}
+        .resa-st.st-occupee{background:#d9534f}
         .resa-st.st-terminee{background:#aab3c5}
         tr.resa-row:hover td{background:rgba(197,160,89,.06)}
 
@@ -3492,10 +3492,10 @@
         }
         .cc-card:hover{border-color:var(--st);box-shadow:0 14px 32px rgba(8,20,51,.14),0 0 0 1px var(--st)}
         .cc-card.st-disponible{--st:#e0b43a}
-        .cc-card.st-occupee{--st:#2fa864}
+        .cc-card.st-occupee{--st:#d9534f}
         .cc-card.st-reservee{--st:#3b7be0}
         .cc-card.st-nettoyage{--st:#8a93a3}
-        .cc-card.st-maintenance{--st:#d9534f}
+        .cc-card.st-maintenance{--st:#2fa864}
         .cc-img{position:relative;aspect-ratio:4/3;background:#e9e5dc;overflow:hidden}
         .cc-img img{width:100%;height:100%;object-fit:cover;display:block}
         .cc-img::after{
@@ -3608,10 +3608,10 @@
         .cc-st-opt.st-disponible{--st:#e0b43a}
         .cc-st-opt.st-disponible.is-on{color:#2a1f05}
         .cc-st-opt.st-disponible.is-on .cc-dot{background:#2a1f05}
-        .cc-st-opt.st-occupee{--st:#2fa864}
+        .cc-st-opt.st-occupee{--st:#d9534f}
         .cc-st-opt.st-reservee{--st:#3b7be0}
         .cc-st-opt.st-nettoyage{--st:#8a93a3}
-        .cc-st-opt.st-maintenance{--st:#d9534f;letter-spacing:0;font-size:8px;padding:11px 3px}
+        .cc-st-opt.st-maintenance{--st:#2fa864;letter-spacing:0;font-size:8px;padding:11px 3px}
         .cc-photos{
             display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 12px;
         }
@@ -4117,8 +4117,26 @@
             border:none;border-radius:0;background:transparent;box-shadow:none;
         }
         #ch-occupees table.occ-table{
-            width:100%;min-width:1380px;height:auto;
+            width:100%;min-width:1280px;height:auto;
             table-layout:fixed;border-collapse:collapse !important;border-spacing:0;
+        }
+        #ch-occupees table.occ-table th:nth-child(2),
+        #ch-occupees table.occ-table td:nth-child(2){width:78px;padding-left:6px;padding-right:6px;font-size:11.5px}
+        #ch-occupees table.occ-table th:nth-child(4),
+        #ch-occupees table.occ-table td:nth-child(4){width:auto;min-width:160px;white-space:normal;text-align:left}
+        #ch-occupees table.occ-table th:nth-child(8),
+        #ch-occupees table.occ-table td:nth-child(8){width:52px;padding-left:4px;padding-right:4px}
+        #ch-occupees table.occ-table th:nth-child(9),
+        #ch-occupees table.occ-table td:nth-child(9),
+        #ch-occupees table.occ-table th:nth-child(10),
+        #ch-occupees table.occ-table td:nth-child(10){width:78px;padding-left:6px;padding-right:6px;font-size:11.5px}
+        @keyframes occ-solde-blink{
+            0%,100%{color:#dc2626;opacity:1}
+            50%{color:#b91c1c;opacity:.28}
+        }
+        #occKpiSolde.is-due{
+            color:#dc2626!important;
+            animation:occ-solde-blink 1.05s ease-in-out infinite;
         }
         #ch-occupees table.occ-table thead{
             display:table-header-group !important;
@@ -6128,6 +6146,16 @@ window.AJ_SESSION=@json($adminSession);
         if(!key)return '—';
         const hit=window.ajOrigines().find(c=>c.id===key||c.label.toLowerCase()===key.toLowerCase());
         return hit?hit.label:key;
+    };
+    window.ajNextResaRef=function(log){
+        const list=Array.isArray(log)?log:[];
+        let max=0;
+        list.forEach(x=>{
+            const raw=String(x?.ref||x?.id||'');
+            const m=raw.match(/(\d+)/);
+            if(m)max=Math.max(max,parseInt(m[1],10)||0);
+        });
+        return 'RG'+String(max+1).padStart(4,'0');
     };
     window.ajOrigineAdd=function(label){
         const name=String(label||'').trim().replace(/\s+/g,' ');
@@ -9740,12 +9768,11 @@ window.AJ_BELL=(function(){
         writeLS('aj_ch_status',statuses);
         let log=readLS('aj_resa_log',[]);
         if(!Array.isArray(log))log=[];
-        const seq=log.reduce((m,x)=>Math.max(m,parseInt(String(x.id).replace(/\D/g,''),10)||0),0)+1;
-        const logId=item.ref||('R'+String(seq).padStart(4,'0'));
+        const logId=item.ref||(window.ajNextResaRef?window.ajNextResaRef(log):'RG0001');
         const existing=log.findIndex(x=>String(x.num)===num&&!x.cancelled&&(x.ref===item.ref||x.webId===item.id));
         const row={
             id:existing>=0?(log[existing].id||logId):logId,
-            ref:item.ref||logId,
+            ref:item.ref||(existing>=0?(log[existing].ref||logId):logId),
             date:arrivee,
             num,
             floor:'',
@@ -10965,8 +10992,11 @@ const CHETAT=(function(){
             const next=log.slice();
             if(idx>=0)next[idx]={...next[idx],...p,id:next[idx].id,ref:next[idx].ref||d.ref||next[idx].ref};
             else{
-                const seq=next.reduce((m,x)=>Math.max(m,parseInt(String(x.id).replace(/\D/g,''),10)||0),0)+1;
-                next.push({...p,id:'R'+String(seq).padStart(4,'0'),ref:d.ref||('RG'+String(seq).padStart(4,'0'))});
+                const code=window.ajNextResaRef?window.ajNextResaRef(next):(function(){
+                    const seq=next.reduce((m,x)=>Math.max(m,parseInt(String(x.id||x.ref||'').replace(/\D/g,''),10)||0),0)+1;
+                    return 'RG'+String(seq).padStart(4,'0');
+                })();
+                next.push({...p,id:code,ref:d.ref||code});
             }
             commit(next);
         };
@@ -12157,8 +12187,8 @@ const DASH=(function(){
         Object.entries(resas).forEach(([n,r])=>{
             if(!r||!r.validated)return;
             if(log.some(x=>x.num===n&&x.date===r.date&&x.nom===r.nom))return;
-            const seq=log.reduce((m,x)=>Math.max(m,parseInt(String(x.id).replace(/\D/g,''),10)||0),0)+1;
-            log.push({id:'R'+String(seq).padStart(4,'0'),date:r.date||'',num:n,nom:r.nom||'',montant:num(r.ttc),paye:0,at:Date.now()});
+            const code=window.ajNextResaRef?window.ajNextResaRef(log):'RG0001';
+            log.push({id:code,ref:code,date:r.date||'',num:n,nom:r.nom||'',montant:num(r.ttc),paye:0,at:Date.now()});
             changed=true;
         });
         if(changed)localStorage.setItem(K_LOG,JSON.stringify(log));
@@ -12250,7 +12280,7 @@ const DASH=(function(){
 
     function roomsChart(hist){
         const bk=buckets(pRooms);
-        const defs=[['disponible','Disponibles','#e0b43a'],['occupee','Occupées','#2fa864'],['reservee','Réservées','#3b7be0'],['maintenance','Maintenance','#d9534f']];
+        const defs=[['disponible','Disponibles','#e0b43a'],['occupee','Occupées','#d9534f'],['reservee','Réservées','#3b7be0'],['maintenance','Maintenance','#2fa864']];
         const series=defs.map(([k,l,c])=>({label:l,color:c,values:bk.map(b=>{
             const days=Object.keys(hist).filter(d=>keyOf(d,pRooms)===b.k);
             return days.length?Math.round(days.reduce((s,d)=>s+num(hist[d][k]),0)/days.length):0;
@@ -12503,6 +12533,27 @@ const RESA=(function(){
         if(row.mnt!=null&&row.mnt!=='')return num(row.mnt);
         return num(row.paye);
     }
+    function ensureResaRefs(){
+        let log=load('aj_resa_log',[]);
+        if(!Array.isArray(log))log=[];
+        const used=new Set();
+        log.forEach(x=>{
+            const m=String(x.ref||'').match(/^RG(\d+)$/i);
+            if(m)used.add(parseInt(m[1],10));
+        });
+        let next=1;
+        const take=()=>{while(used.has(next))next+=1;used.add(next);return 'RG'+String(next).padStart(4,'0');};
+        let changed=false;
+        log=log.map(x=>{
+            if(x.cancelled)return x;
+            if(/^RG\d{4,}$/i.test(String(x.ref||'')))return x;
+            const code=take();
+            changed=true;
+            return{...x,ref:code,id:(/^RG\d{4,}$/i.test(String(x.id||''))?x.id:code)};
+        });
+        if(changed)localStorage.setItem('aj_resa_log',JSON.stringify(log));
+        return log;
+    }
     function enrich(row){
         const nuits=num(row.nuits)||1;
         const montant=num(row.montant!=null?row.montant:(row.ttc!=null?row.ttc:0));
@@ -12517,7 +12568,7 @@ const RESA=(function(){
             paye,
             solde:Math.max(0,montant-paye),
             cin:row.cin||'',
-            ref:row.ref||row.id||('R-'+row.num),
+            ref:row.ref||row.id||('RG0001'),
             dateRes,
             depart:row.depart||addDays(row.date,nuits),
             commercial:row.commercial||'—'
@@ -12525,7 +12576,7 @@ const RESA=(function(){
     }
 
     function list(){
-        const log=load('aj_resa_log',[]);
+        const log=ensureResaRefs();
         const resas=load('aj_ch_resa',{});
         const rows=[];
         const activeNums=new Set();
@@ -12536,11 +12587,12 @@ const RESA=(function(){
             if(st!=='occupee'&&st!=='reservee')return;
             const match=[...log].reverse().find(x=>String(x.num)===String(roomNum)&&!x.cancelled)||{};
             const nuits=num(cur.nuits)||num(match.nuits)||1;
+            const code=match.ref||cur.ref||match.id||(window.ajNextResaRef?window.ajNextResaRef(log):'RG0001');
             rows.push(enrich({
                 ...match,
                 ...cur,
-                id:match.id||('R-'+roomNum),
-                ref:match.ref||cur.ref||match.id||('R-'+roomNum),
+                id:match.id||code,
+                ref:code,
                 num:roomNum,
                 nom:cur.nom||match.nom||'—',
                 commercial:cur.commercial||match.commercial||'—',
@@ -12758,7 +12810,9 @@ const RESA=(function(){
         set('occKpiActive',occList.length);
         set('occKpiMontant',fmtDH(mTotal));
         set('occKpiPaye',fmtDH(mPaye));
-        set('occKpiSolde',fmtDH(Math.max(0,mTotal-mPaye)));
+        const soldeDue=Math.max(0,mTotal-mPaye);
+        set('occKpiSolde',fmtDH(soldeDue));
+        document.getElementById('occKpiSolde')?.classList.toggle('is-due',soldeDue>0.009);
     }
 
     function initOccFilters(){
@@ -12842,8 +12896,8 @@ const BCL=(function(){
                 if(!hit.cin&&r.cin){hit.cin=r.cin;changed=true;}
                 if((hit.tarif==null||hit.tarif==='')&&r.tarif!=null){hit.tarif=num(r.tarif);changed=true;}
             }else{
-                const seq=log.reduce((m,x)=>Math.max(m,parseInt(String(x.id).replace(/\D/g,''),10)||0),0)+1;
-                log.push({id:'R'+String(seq).padStart(4,'0'),date:r.date||'',num:r.num||numKey,nom:r.nom||'',cin:r.cin||'',nuits:num(r.nuits)||1,tarif:num(r.tarif),montant:num(r.ttc!=null?r.ttc:r.montant),paye:0,type:'',at:Date.now()});
+                const code=window.ajNextResaRef?window.ajNextResaRef(log):'RG0001';
+                log.push({id:code,ref:code,date:r.date||'',num:r.num||numKey,nom:r.nom||'',cin:r.cin||'',nuits:num(r.nuits)||1,tarif:num(r.tarif),montant:num(r.ttc!=null?r.ttc:r.montant),paye:0,type:'',at:Date.now()});
                 changed=true;
             }
         });
