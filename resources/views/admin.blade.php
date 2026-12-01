@@ -5692,6 +5692,7 @@ window.AJ_SESSION=@json($adminSession);
                             <div class="field"><label>ICE</label><input type="text" id="cfg_ice" placeholder="N° ICE" autocomplete="off"></div>
                             <div class="field"><label>Statut</label>
                                 <select id="cfg_statut">
+                                    <option value="2">2 étoiles</option>
                                     <option value="3">3 étoiles</option>
                                     <option value="4">4 étoiles</option>
                                     <option value="5">5 étoiles</option>
