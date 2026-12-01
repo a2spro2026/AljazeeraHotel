@@ -4170,7 +4170,11 @@
         #ch-occupees table.occ-table th:nth-child(9),
         #ch-occupees table.occ-table td:nth-child(9),
         #ch-occupees table.occ-table th:nth-child(10),
-        #ch-occupees table.occ-table td:nth-child(10){width:72px;padding-left:4px;padding-right:4px;font-size:11.5px}
+        #ch-occupees table.occ-table td:nth-child(10),
+        #ch-occupees table.occ-table th:nth-child(11),
+        #ch-occupees table.occ-table td:nth-child(11),
+        #ch-occupees table.occ-table th:nth-child(12),
+        #ch-occupees table.occ-table td:nth-child(12){width:78px;padding-left:4px;padding-right:4px;font-size:11.5px}
         #ch-occupees table.occ-table th:nth-child(13),
         #ch-occupees table.occ-table td:nth-child(13),
         #ch-occupees table.occ-table th:nth-child(14),
