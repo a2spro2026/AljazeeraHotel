@@ -560,14 +560,19 @@
             background:#f8f3e8 !important;
             box-shadow:0 1px 0 rgba(197,160,89,.28);
         }
-        /* C-Occupées : filtres collés sous KPI ; thead collé en haut du panneau tableau */
+        /* C-Occupées : barre filtres remontée + écart permanent avec le tableau */
         #ch-occupees{
-            --occ-filters-h:100px;
+            --occ-filters-h:120px;
+        }
+        #ch-occupees .occ-filters-wrap{
+            position:sticky!important;top:var(--lock-top)!important;z-index:18!important;
+            margin:0 0 8px;padding:0 0 22px;
+            background:var(--surface);
         }
         #ch-occupees .occ-filters{
-            position:sticky!important;top:var(--lock-top)!important;z-index:18!important;
+            position:static!important;top:auto!important;
             background:#fff!important;
-            box-shadow:0 6px 18px rgba(8,20,51,.08);
+            box-shadow:0 8px 22px rgba(8,20,51,.08);
         }
         #ch-occupees.panel table.occ-table thead th,
         #ch-occupees .table-wrap table.occ-table thead th{
@@ -4069,14 +4074,14 @@
         .bp-filters{grid-template-columns:repeat(5,minmax(0,1fr)) auto}
         /* ===== C-Occupées — layout page (filtres + thead verrouillés) ===== */
         #ch-occupees.panel > h2.serif{
-            text-align:left;margin:0 0 12px;padding:0;
+            text-align:left;margin:0 0 8px;padding:0;
             font-size:28px;letter-spacing:.4px;line-height:1.15;color:var(--navy-mid);
         }
         #ch-occupees .occ-filters{
             display:grid;
             grid-template-columns:repeat(7,minmax(110px,1fr)) auto;
             gap:12px;align-items:end;
-            width:100%;margin:0 0 12px;padding:14px 16px;
+            width:100%;margin:0;padding:14px 16px;
             background:#fff !important;
             border:1px solid var(--border-gold);
             border-radius:14px;
@@ -4112,7 +4117,7 @@
             display:block;width:100%;margin:0 0 22px;padding:0;
             background:#fff;border:1px solid rgba(197,160,89,.4);
             border-radius:16px;box-shadow:var(--shadow-soft);
-            max-height:calc(100vh - var(--topbar-h) - var(--lock-top) - var(--occ-filters-h) - 48px);
+            max-height:calc(100vh - var(--topbar-h) - var(--lock-top) - var(--occ-filters-h) - 28px);
             overflow:auto;
             overscroll-behavior:contain;
         }
@@ -5281,23 +5286,25 @@ window.AJ_SESSION=@json($adminSession);
 
             <section class="panel" id="ch-occupees">
                 <h2 class="serif">C-Occupées</h2>
-                <div class="occ-filters" role="search" aria-label="Filtres C-Occupées">
-                    <label>Mois
-                        <select id="occMonth">
-                            <option value="">Tous les mois</option>
-                        </select>
-                    </label>
-                    <label>N° Chambre<input type="search" id="occChambre" placeholder="Ex. 201" autocomplete="off"></label>
-                    <label>Nom Client<input type="search" id="occNom" placeholder="Rechercher un client" autocomplete="off"></label>
-                    <label>ID CLT<input type="search" id="occCin" placeholder="CIN / Passeport" autocomplete="off"></label>
-                    <label>Responsable
-                        <select id="occResp">
-                            <option value="">Tous</option>
-                        </select>
-                    </label>
-                    <label>Origine<input type="search" id="occOrigine" placeholder="Commercial, Booking…" autocomplete="off"></label>
-                    <label>Trésorerie<input type="search" id="occTreso" placeholder="Caisse, Trésorerie…" autocomplete="off"></label>
-                    <button type="button" class="bc-reset" id="occReset">Effacer</button>
+                <div class="occ-filters-wrap">
+                    <div class="occ-filters" role="search" aria-label="Filtres C-Occupées">
+                        <label>Mois
+                            <select id="occMonth">
+                                <option value="">Tous les mois</option>
+                            </select>
+                        </label>
+                        <label>N° Chambre<input type="search" id="occChambre" placeholder="Ex. 201" autocomplete="off"></label>
+                        <label>Nom Client<input type="search" id="occNom" placeholder="Rechercher un client" autocomplete="off"></label>
+                        <label>ID CLT<input type="search" id="occCin" placeholder="CIN / Passeport" autocomplete="off"></label>
+                        <label>Responsable
+                            <select id="occResp">
+                                <option value="">Tous</option>
+                            </select>
+                        </label>
+                        <label>Origine<input type="search" id="occOrigine" placeholder="Commercial, Booking…" autocomplete="off"></label>
+                        <label>Trésorerie<input type="search" id="occTreso" placeholder="Caisse, Trésorerie…" autocomplete="off"></label>
+                        <button type="button" class="bc-reset" id="occReset">Effacer</button>
+                    </div>
                 </div>
                 <div class="occ-table-panel">
                     <div class="table-wrap" id="occBodyWrap">
@@ -12895,9 +12902,9 @@ const RESA=(function(){
 
     function syncOccFiltersHeight(){
         const panel=document.getElementById('ch-occupees');
-        const filters=panel?.querySelector('.occ-filters');
-        if(!panel||!filters)return;
-        panel.style.setProperty('--occ-filters-h',Math.ceil(filters.getBoundingClientRect().height)+'px');
+        const wrap=panel?.querySelector('.occ-filters-wrap');
+        if(!panel||!wrap)return;
+        panel.style.setProperty('--occ-filters-h',Math.ceil(wrap.getBoundingClientRect().height)+'px');
     }
     function initOccFilters(){
         ['occChambre','occNom','occCin','occOrigine','occTreso'].forEach(id=>{
@@ -12913,8 +12920,8 @@ const RESA=(function(){
         syncOccFiltersHeight();
         window.addEventListener('resize',syncOccFiltersHeight);
         if(window.ResizeObserver){
-            const filters=document.querySelector('#ch-occupees .occ-filters');
-            if(filters)new ResizeObserver(syncOccFiltersHeight).observe(filters);
+            const wrap=document.querySelector('#ch-occupees .occ-filters-wrap');
+            if(wrap)new ResizeObserver(syncOccFiltersHeight).observe(wrap);
         }
     }
     initOccFilters();
