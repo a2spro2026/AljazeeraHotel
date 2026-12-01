@@ -4121,9 +4121,11 @@
             table-layout:fixed;border-collapse:collapse !important;border-spacing:0;
         }
         #ch-occupees table.occ-table th:nth-child(2),
-        #ch-occupees table.occ-table td:nth-child(2){width:78px;padding-left:6px;padding-right:6px;font-size:11.5px}
+        #ch-occupees table.occ-table td:nth-child(2){width:72px;padding-left:4px;padding-right:4px;font-size:11.5px}
+        #ch-occupees table.occ-table th:nth-child(3),
+        #ch-occupees table.occ-table td:nth-child(3){width:58px;padding-left:4px;padding-right:4px}
         #ch-occupees table.occ-table th:nth-child(4),
-        #ch-occupees table.occ-table td:nth-child(4){width:auto;min-width:160px;white-space:normal;text-align:left}
+        #ch-occupees table.occ-table td:nth-child(4){width:auto;min-width:220px;white-space:normal;text-align:left}
         #ch-occupees table.occ-table th:nth-child(8),
         #ch-occupees table.occ-table td:nth-child(8){width:52px;padding-left:4px;padding-right:4px}
         #ch-occupees table.occ-table th:nth-child(9),
@@ -12536,22 +12538,35 @@ const RESA=(function(){
     function ensureResaRefs(){
         let log=load('aj_resa_log',[]);
         if(!Array.isArray(log))log=[];
-        const used=new Set();
-        log.forEach(x=>{
-            const m=String(x.ref||'').match(/^RG(\d+)$/i);
-            if(m)used.add(parseInt(m[1],10));
+        const active=log.map((x,i)=>({x,i})).filter(o=>o.x&&!o.x.cancelled);
+        active.sort((a,b)=>{
+            const da=String(a.x.date||'');
+            const db=String(b.x.date||'');
+            if(da!==db)return da.localeCompare(db);
+            return (Number(a.x.at)||0)-(Number(b.x.at)||0)||a.i-b.i;
         });
-        let next=1;
-        const take=()=>{while(used.has(next))next+=1;used.add(next);return 'RG'+String(next).padStart(4,'0');};
+        const map={};
         let changed=false;
-        log=log.map(x=>{
-            if(x.cancelled)return x;
-            if(/^RG\d{4,}$/i.test(String(x.ref||'')))return x;
-            const code=take();
-            changed=true;
-            return{...x,ref:code,id:(/^RG\d{4,}$/i.test(String(x.id||''))?x.id:code)};
+        active.forEach((o,idx)=>{
+            const code='RG'+String(idx+1).padStart(4,'0');
+            map[String(o.x.num)]=code;
+            if(String(o.x.ref||'')!==code||String(o.x.id||'')!==code){
+                log[o.i]={...o.x,ref:code,id:code};
+                changed=true;
+            }
         });
         if(changed)localStorage.setItem('aj_resa_log',JSON.stringify(log));
+        let resas=load('aj_ch_resa',{});
+        let resaChanged=false;
+        Object.keys(resas||{}).forEach(num=>{
+            const code=map[String(num)];
+            if(!code||!resas[num])return;
+            if(String(resas[num].ref||'')!==code){
+                resas[num]={...resas[num],ref:code};
+                resaChanged=true;
+            }
+        });
+        if(resaChanged)localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
         return log;
     }
     function enrich(row){
