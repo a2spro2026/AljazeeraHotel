@@ -1308,6 +1308,45 @@
             .rm-form-grid.heberg-line{flex-wrap:wrap}
             .rm-form-grid.heberg-line .field{flex:1 1 120px}
         }
+        .rf-origine{position:relative}
+        .rf-origine-btn{
+            width:100%;min-height:34px;padding:6px 22px 6px 8px;border-radius:8px;cursor:pointer;text-align:center;
+            border:1px solid var(--border-gold);background:#fff;color:var(--text-dark);
+            font:600 12px 'Montserrat',sans-serif;
+            background-image:linear-gradient(45deg,transparent 50%,#8a6a2f 50%),linear-gradient(135deg,#8a6a2f 50%,transparent 50%);
+            background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;
+            background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+        }
+        .rf-origine-btn:disabled{background-color:#f3f1ec;opacity:.72;cursor:default}
+        .rf-origine-menu{
+            position:absolute;z-index:40;left:0;right:0;top:calc(100% + 4px);min-width:168px;
+            background:#fff;border:1px solid rgba(197,160,89,.55);border-radius:10px;
+            box-shadow:0 12px 28px rgba(10,23,54,.14);padding:6px;
+        }
+        .rf-origine-menu[hidden]{display:none}
+        .rf-origine-opt{
+            display:block;width:100%;border:0;background:transparent;padding:8px 10px;border-radius:8px;
+            font:600 12px 'Montserrat',sans-serif;cursor:pointer;text-align:center;color:#1a2332;
+        }
+        .rf-origine-opt:hover,.rf-origine-opt.is-on{background:rgba(197,160,89,.16);color:#0f2a5c}
+        .rf-origine-bar{display:flex;gap:6px;align-items:stretch}
+        .rf-origine-btn{flex:1;min-width:0}
+        .rf-origine-plus{
+            flex:0 0 34px;width:34px;height:34px;padding:0;border-radius:8px;cursor:pointer;
+            border:1px solid #b8923f;background:#c5a059;color:#fff;
+            font:700 22px/1 'Montserrat',sans-serif;
+        }
+        .rf-origine-plus:disabled{opacity:.4;cursor:default}
+        .rf-origine-new{display:flex;gap:4px;margin-top:6px}
+        .rf-origine-new[hidden]{display:none}
+        .rf-origine-new input{
+            flex:1;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid rgba(197,160,89,.55);
+            font:12px 'Montserrat',sans-serif;text-align:center;color:#1a2332;
+        }
+        .rf-origine-new button{
+            border:0;border-radius:8px;background:#c5a059;color:#fff;font:700 11px 'Montserrat',sans-serif;padding:0 10px;cursor:pointer;
+        }
+        .heberg-line .rf-origine-field{overflow:visible;z-index:3}
         .rf-meals{display:flex;flex-wrap:nowrap;gap:4px;margin:0}
         .rf-meal{
             appearance:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;
@@ -4030,7 +4069,7 @@
         }
         #ch-occupees .occ-filters{
             display:grid;
-            grid-template-columns:repeat(5,minmax(140px,1fr)) auto;
+            grid-template-columns:repeat(6,minmax(120px,1fr)) auto;
             gap:12px;align-items:end;
             position:static !important;top:auto !important;z-index:auto !important;
             width:100%;margin:0 0 28px;padding:14px 16px;
@@ -4078,7 +4117,7 @@
             border:none;border-radius:0;background:transparent;box-shadow:none;
         }
         #ch-occupees table.occ-table{
-            width:100%;min-width:1180px;height:auto;
+            width:100%;min-width:1380px;height:auto;
             table-layout:fixed;border-collapse:collapse !important;border-spacing:0;
         }
         #ch-occupees table.occ-table thead{
@@ -5223,6 +5262,7 @@ window.AJ_SESSION=@json($adminSession);
                             <option value="">Tous</option>
                         </select>
                     </label>
+                    <label>Origine<input type="search" id="occOrigine" placeholder="Commercial, Booking…" autocomplete="off"></label>
                     <button type="button" class="bc-reset" id="occReset">Effacer</button>
                 </div>
                 <div class="occ-table-panel">
@@ -5232,6 +5272,7 @@ window.AJ_SESSION=@json($adminSession);
                                 <tr>
                                     <th scope="col">Date Rés</th>
                                     <th scope="col">Réf Rés</th>
+                                    <th scope="col">N° Chambre</th>
                                     <th scope="col">Nom Client</th>
                                     <th scope="col">N° Identité</th>
                                     <th scope="col">Arrivée</th>
@@ -5241,12 +5282,13 @@ window.AJ_SESSION=@json($adminSession);
                                     <th scope="col">Montant</th>
                                     <th scope="col">Payé</th>
                                     <th scope="col">Solde</th>
+                                    <th scope="col">Origine</th>
                                     <th scope="col">Responsable</th>
                                     <th scope="col" class="no-print">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="occTbody">
-                                <tr class="empty-row"><td colspan="13">Aucune chambre occupée.</td></tr>
+                                <tr class="empty-row"><td colspan="15">Aucune chambre occupée.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -6070,6 +6112,39 @@ window.AJ_SESSION=@json($adminSession);
         if(String(window.AJ_SESSION?.profil||'')==='Direction')return true;
         const row=window.AJ_MENU_AUTH['ch-occupees'];
         return !!(row&&row.modifier);
+    };
+    window.ajOrigines=function(){
+        const base=[{id:'commercial',label:'Commercial'},{id:'comptoir',label:'Comptoir'},{id:'booking',label:'Booking'}];
+        let extra=[];
+        try{extra=JSON.parse(localStorage.getItem('aj_origines')||'[]')||[];}catch(e){}
+        extra.forEach(o=>{
+            if(!o||!o.id||!o.label)return;
+            if(!base.some(b=>b.id===o.id))base.push({id:String(o.id),label:String(o.label)});
+        });
+        return base;
+    };
+    window.ajOrigineLabel=function(id){
+        const key=String(id||'').trim();
+        if(!key)return '—';
+        const hit=window.ajOrigines().find(c=>c.id===key||c.label.toLowerCase()===key.toLowerCase());
+        return hit?hit.label:key;
+    };
+    window.ajOrigineAdd=function(label){
+        const name=String(label||'').trim().replace(/\s+/g,' ');
+        if(!name)return null;
+        const all=window.ajOrigines();
+        const same=all.find(c=>c.label.toLowerCase()===name.toLowerCase());
+        if(same)return same;
+        let id=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+        if(!id)id='origine';
+        let n=1,cid=id;
+        while(all.some(c=>c.id===cid)){n+=1;cid=id+'-'+n;}
+        const item={id:cid,label:name};
+        let extra=[];
+        try{extra=JSON.parse(localStorage.getItem('aj_origines')||'[]')||[];}catch(e){}
+        extra.push(item);
+        localStorage.setItem('aj_origines',JSON.stringify(extra));
+        return item;
     };
     window.ajDashOn=function(id){
         const auth=window.AJ_MENU_AUTH;
@@ -10405,10 +10480,11 @@ const CHETAT=(function(){
         return`<input type="text" id="rf_commercial" class="is-locked-comm" value="${esc(me)}" readonly tabindex="-1" title="Responsable connecté (login)">`;
     }
     const MEALS=[{id:'petit-dej',label:'+ petit déj'},{id:'dej',label:'+ déj'},{id:'diner',label:'+ dîner'}];
-    const CANAUX=[{id:'commercial',label:'Commercial'},{id:'comptoir',label:'Comptoir'},{id:'booking',label:'Booking'}];
     function canalOf(d){
-        const v=String((d&&d.canal)||'').toLowerCase();
-        if(v==='commercial'||v==='comptoir'||v==='booking')return v;
+        const raw=String((d&&d.canal)||'').trim();
+        const all=window.ajOrigines?window.ajOrigines():[];
+        const hit=all.find(c=>c.id===raw||c.id===raw.toLowerCase()||c.label.toLowerCase()===raw.toLowerCase());
+        if(hit)return hit.id;
         if(String((d&&d.source)||'')==='web')return 'booking';
         return 'comptoir';
     }
@@ -10476,8 +10552,21 @@ const CHETAT=(function(){
             <div class="rm-form-sec">
                 <h4 class="rm-form-sec-title">Hébergement</h4>
                 <div class="rm-form-grid heberg-line">
-                    <div class="field"><label>Origine</label>
-                        <select id="rf_canal">${CANAUX.map(c=>`<option value="${c.id}"${canal===c.id?' selected':''}>${esc(c.label)}</option>`).join('')}</select>
+                    <div class="field rf-origine-field"><label>Origine</label>
+                        <div class="rf-origine" id="rfOrigine">
+                            <div class="rf-origine-bar">
+                                <button type="button" class="rf-origine-btn" id="rfOrigineBtn">${esc(window.ajOrigineLabel?window.ajOrigineLabel(canal):canal)}</button>
+                                <button type="button" class="rf-origine-plus" id="rfOrigineAdd" title="Ajouter une origine" aria-label="Ajouter une origine">+</button>
+                            </div>
+                            <input type="hidden" id="rf_canal" value="${esc(canal)}">
+                            <div class="rf-origine-menu" id="rfOrigineMenu" hidden>
+                                <div id="rfOrigineList"></div>
+                            </div>
+                            <div class="rf-origine-new" id="rfOrigineNew" hidden>
+                                <input type="text" id="rfOrigineName" placeholder="Nouvelle origine" maxlength="40" autocomplete="off">
+                                <button type="button" id="rfOrigineOk">OK</button>
+                            </div>
+                        </div>
                     </div>
                     <div class="field" id="rfCommercialWrap"${canal==='commercial'?'':' hidden'}>
                         <label>Commercial</label>
@@ -10813,9 +10902,19 @@ const CHETAT=(function(){
         ['rf_date','rf_nom','rf_nationalite','rf_cin','rf_tel','rf_email','rf_commercial_nom','rf_personnes','rf_nuits','rf_tarif'].forEach(id=>{
             const el=document.getElementById(id);if(el)el.readOnly=ro;
         });
-        ['rf_idType','rf_canal'].forEach(id=>{
+        ['rf_idType'].forEach(id=>{
             const el=document.getElementById(id);if(el)el.disabled=ro;
         });
+        const origineBtn=document.getElementById('rfOrigineBtn');
+        const origineAdd=document.getElementById('rfOrigineAdd');
+        if(origineBtn)origineBtn.disabled=!!ro;
+        if(origineAdd)origineAdd.disabled=!!ro;
+        if(ro){
+            const menu=document.getElementById('rfOrigineMenu');
+            const neu=document.getElementById('rfOrigineNew');
+            if(menu)menu.hidden=true;
+            if(neu)neu.hidden=true;
+        }
         document.querySelectorAll('.rf-meal').forEach(btn=>{btn.disabled=!!ro;});
         const comm=document.getElementById('rf_commercial');
         if(comm){
@@ -11016,6 +11115,71 @@ const CHETAT=(function(){
         openModal(true);
     }
 
+    function bindOrigine(){
+        const root=document.getElementById('rfOrigine');
+        const btn=document.getElementById('rfOrigineBtn');
+        const menu=document.getElementById('rfOrigineMenu');
+        const list=document.getElementById('rfOrigineList');
+        const add=document.getElementById('rfOrigineAdd');
+        const neu=document.getElementById('rfOrigineNew');
+        const name=document.getElementById('rfOrigineName');
+        const hidden=document.getElementById('rf_canal');
+        if(!root||!btn||!menu||!list||!hidden)return;
+        const paint=()=>{
+            const cur=hidden.value||'comptoir';
+            btn.textContent=window.ajOrigineLabel?window.ajOrigineLabel(cur):cur;
+            const all=window.ajOrigines?window.ajOrigines():[];
+            list.innerHTML=all.map(c=>`<button type="button" class="rf-origine-opt${c.id===cur?' is-on':''}" data-id="${esc(c.id)}">${esc(c.label)}</button>`).join('');
+        };
+        const syncCommercial=()=>hidden.dispatchEvent(new Event('change'));
+        paint();
+        btn.addEventListener('click',e=>{
+            e.preventDefault();
+            e.stopPropagation();
+            if(btn.disabled)return;
+            const opening=menu.hidden;
+            menu.hidden=!opening;
+            if(opening&&neu){neu.hidden=true;if(name)name.value='';}
+        });
+        list.addEventListener('click',e=>{
+            const opt=e.target.closest('.rf-origine-opt');
+            if(!opt)return;
+            e.preventDefault();
+            e.stopPropagation();
+            hidden.value=opt.dataset.id||'comptoir';
+            paint();
+            menu.hidden=true;
+            syncCommercial();
+        });
+        add?.addEventListener('click',e=>{
+            e.preventDefault();
+            e.stopPropagation();
+            if(add.disabled)return;
+            menu.hidden=true;
+            if(neu)neu.hidden=false;
+            name?.focus();
+        });
+        const commit=()=>{
+            const item=window.ajOrigineAdd?window.ajOrigineAdd(name?.value||''):null;
+            if(!item)return;
+            hidden.value=item.id;
+            if(name)name.value='';
+            if(neu)neu.hidden=true;
+            paint();
+            menu.hidden=true;
+            syncCommercial();
+        };
+        document.getElementById('rfOrigineOk')?.addEventListener('click',e=>{
+            e.preventDefault();
+            e.stopPropagation();
+            commit();
+        });
+        name?.addEventListener('keydown',e=>{
+            if(e.key==='Enter'){e.preventDefault();commit();}
+        });
+        menu.addEventListener('click',e=>e.stopPropagation());
+    }
+
     function showForm(room,prefill,opts){
         currentRoom=room;
         const saved=getResas()[room.num],data=prefill||saved;
@@ -11034,6 +11198,7 @@ const CHETAT=(function(){
             const wrap=document.getElementById('rfCommercialWrap');
             if(wrap)wrap.hidden=document.getElementById('rf_canal')?.value!=='commercial';
         });
+        bindOrigine();
         document.querySelectorAll('.rf-meal').forEach(btn=>{
             btn.addEventListener('click',()=>{
                 if(locked)return;
@@ -11138,7 +11303,7 @@ const CHETAT=(function(){
         const qrData=encodeURIComponent(recNo+'|'+String(d.nom||'')+'|CH'+String(room.num));
         const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=110x110&margin=0&data='+qrData;
         const payModeLabel=({Esp:'Espèces','Carte Visa':'Carte Visa','Vir mobile':'Virement mobile',Chq:'Chèque',Eff:'Effet',Vers:'Versement',Transfert:'Transfert','En compte':'En compte'})[d.type]||(d.type||'—');
-        const canalLbl=({commercial:'Commercial',comptoir:'Comptoir',booking:'Booking'})[d.canal]||'—';
+        const canalLbl=window.ajOrigineLabel?window.ajOrigineLabel(d.canal):'—';
         const mealLbl={'petit-dej':'Petit déjeuner',dej:'Déjeuner',diner:'Dîner'};
         const repasTxt=(Array.isArray(d.repas)?d.repas:[]).map(id=>mealLbl[id]||id).filter(Boolean).join(' · ')||'—';
         const payExtraRows=cash?'':`
@@ -11578,6 +11743,12 @@ const CHETAT=(function(){
         });
         document.getElementById('rmModalClose')?.addEventListener('click',closeModal);
         document.getElementById('rmModalOverlay')?.addEventListener('click',e=>{if(e.target.id==='rmModalOverlay')closeModal();});
+        document.addEventListener('click',e=>{
+            const root=document.getElementById('rfOrigine');
+            const menu=document.getElementById('rfOrigineMenu');
+            if(!root||!menu||root.contains(e.target))return;
+            menu.hidden=true;
+        });
         bound=true;
     }
 
@@ -12462,6 +12633,7 @@ const RESA=(function(){
         return`<tr class="resa-row" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <td>${frDate(r.dateRes||r.date)}</td>
             <td>${esc(r.ref||r.id)}</td>
+            <td>${esc(r.num||'—')}</td>
             <td>${esc(r.nom||'—')}</td>
             <td>${esc(r.cin||'—')}</td>
             <td>${frDate(r.date)}</td>
@@ -12471,6 +12643,7 @@ const RESA=(function(){
             <td class="bc-money">${fmtDH(r.montant)}</td>
             <td class="bc-money">${fmtDH(r.paye)}</td>
             <td class="bc-money bc-solde ${r.solde<=0.009?'ok':'due'}">${fmtDH(r.solde)}</td>
+            <td>${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')}</td>
             <td>${esc(r.commercial||'—')}</td>
             <td class="no-print"><div class="bc-actions">
                 ${window.ajCanEditOccupied?.()?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>
@@ -12514,12 +12687,18 @@ const RESA=(function(){
         const nom=(document.getElementById('occNom')?.value||'').trim().toLowerCase();
         const cin=(document.getElementById('occCin')?.value||'').trim().toLowerCase();
         const resp=(document.getElementById('occResp')?.value||'').trim().toLowerCase();
+        const origine=(document.getElementById('occOrigine')?.value||'').trim().toLowerCase();
         return occupied.filter(r=>{
             if(month&&occMonthKey(r)!==month)return false;
             if(chambre&&!String(r.num).toLowerCase().includes(chambre))return false;
             if(nom&&!String(r.nom||'').toLowerCase().includes(nom))return false;
             if(cin&&!String(r.cin||'').toLowerCase().includes(cin))return false;
             if(resp&&String(r.commercial||'').trim().toLowerCase()!==resp)return false;
+            if(origine){
+                const label=String(window.ajOrigineLabel?window.ajOrigineLabel(r.canal):r.canal||'').toLowerCase();
+                const id=String(r.canal||'').toLowerCase();
+                if(!label.includes(origine)&&!id.includes(origine))return false;
+            }
             return true;
         });
     }
@@ -12564,7 +12743,7 @@ const RESA=(function(){
             bindRows(resaTb);
         }
         if(occTb){
-            occTb.innerHTML=occList.length?occList.map(occRowHtml).join(''):'<tr class="empty-row"><td colspan="13">Aucune chambre occupée.</td></tr>';
+            occTb.innerHTML=occList.length?occList.map(occRowHtml).join(''):'<tr class="empty-row"><td colspan="15">Aucune chambre occupée.</td></tr>';
             bindOccRows(occTb);
         }
         const today=iso(new Date());
@@ -12583,14 +12762,14 @@ const RESA=(function(){
     }
 
     function initOccFilters(){
-        ['occChambre','occNom','occCin'].forEach(id=>{
+        ['occChambre','occNom','occCin','occOrigine'].forEach(id=>{
             document.getElementById(id)?.addEventListener('input',render);
         });
         ['occMonth','occResp'].forEach(id=>{
             document.getElementById(id)?.addEventListener('change',render);
         });
         document.getElementById('occReset')?.addEventListener('click',()=>{
-            ['occMonth','occChambre','occNom','occCin','occResp'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            ['occMonth','occChambre','occNom','occCin','occResp','occOrigine'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
     }
