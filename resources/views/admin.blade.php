@@ -5686,6 +5686,10 @@ window.AJ_SESSION=@json($adminSession);
                             <div class="field"><label>N° Fixe</label><input type="tel" id="cfg_fixe" placeholder="05 XX XX XX XX"></div>
                             <div class="field"><label>E-mail</label><input type="email" id="cfg_email" placeholder="contact@hotel.com"></div>
                             <div class="field"><label>Site web</label><input type="text" id="cfg_siteweb" placeholder="www.aljazeera-hotel.com"></div>
+                            <div class="field"><label>RC</label><input type="text" id="cfg_rc" placeholder="N° RC" autocomplete="off"></div>
+                            <div class="field"><label>Patente</label><input type="text" id="cfg_patente" placeholder="N° Patente" autocomplete="off"></div>
+                            <div class="field"><label>IF</label><input type="text" id="cfg_if" placeholder="Identifiant fiscal" autocomplete="off"></div>
+                            <div class="field"><label>ICE</label><input type="text" id="cfg_ice" placeholder="N° ICE" autocomplete="off"></div>
                             <div class="field"><label>Statut</label>
                                 <select id="cfg_statut">
                                     <option value="3">3 étoiles</option>
@@ -8678,7 +8682,7 @@ const CFG=(function(){
 
     function loadHotelForm(){
         const h=load(K_HOTEL)||{
-            raison:'Al Jazeera Hotel',gerant:'',ville:'',adresse:'',contact:'',fixe:'',email:'contact@aljazeerahotel.com',siteweb:'',statut:'5'
+            raison:'Al Jazeera Hotel',gerant:'',ville:'',adresse:'',contact:'',fixe:'',email:'contact@aljazeerahotel.com',siteweb:'',rc:'',patente:'',ifiscal:'',ice:'',statut:'5'
         };
         document.getElementById('cfg_raison').value=h.raison||'';
         document.getElementById('cfg_gerant').value=h.gerant||'';
@@ -8688,6 +8692,10 @@ const CFG=(function(){
         document.getElementById('cfg_fixe').value=h.fixe||'';
         document.getElementById('cfg_email').value=h.email||'';
         document.getElementById('cfg_siteweb').value=h.siteweb||'';
+        document.getElementById('cfg_rc').value=h.rc||'';
+        document.getElementById('cfg_patente').value=h.patente||'';
+        document.getElementById('cfg_if').value=h.ifiscal||'';
+        document.getElementById('cfg_ice').value=h.ice||'';
         document.getElementById('cfg_statut').value=h.statut||'5';
     }
 
@@ -8707,6 +8715,10 @@ const CFG=(function(){
                 fixe:g('cfg_fixe')||stored.fixe||'',
                 email:g('cfg_email')||stored.email||'',
                 siteweb:g('cfg_siteweb')||stored.siteweb||'',
+                rc:g('cfg_rc')||stored.rc||'',
+                patente:g('cfg_patente')||stored.patente||'',
+                ifiscal:g('cfg_if')||stored.ifiscal||'',
+                ice:g('cfg_ice')||stored.ice||'',
                 statut:g('cfg_statut')||stored.statut||'5'
             };
         }
@@ -8719,6 +8731,10 @@ const CFG=(function(){
             fixe:stored.fixe||'',
             email:stored.email||'',
             siteweb:stored.siteweb||'',
+            rc:stored.rc||'',
+            patente:stored.patente||'',
+            ifiscal:stored.ifiscal||'',
+            ice:stored.ice||'',
             statut:stored.statut||'5'
         };
     }
@@ -11342,7 +11358,7 @@ const CHETAT=(function(){
     }
 
     function printHotelMeta(){
-        const defaults={raison:'Al Jazeera Hotel',gerant:'',ville:'',adresse:'',contact:'',fixe:'',email:'',siteweb:'',statut:'4'};
+        const defaults={raison:'Al Jazeera Hotel',gerant:'',ville:'',adresse:'',contact:'',fixe:'',email:'',siteweb:'',rc:'',patente:'',ifiscal:'',ice:'',statut:'4'};
         let h={...defaults};
         try{h={...h,...(JSON.parse(localStorage.getItem('aj_cfg_hotel')||'{}')||{})};}catch(e){}
         if(window.CFG?.getHotel){
@@ -11362,6 +11378,10 @@ const CHETAT=(function(){
                 fixe:g('cfg_fixe')||h.fixe||'',
                 email:g('cfg_email')||h.email||'',
                 siteweb:g('cfg_siteweb')||h.siteweb||'',
+                rc:g('cfg_rc')||h.rc||'',
+                patente:g('cfg_patente')||h.patente||'',
+                ifiscal:g('cfg_if')||h.ifiscal||'',
+                ice:g('cfg_ice')||h.ice||'',
                 statut:g('cfg_statut')||h.statut||defaults.statut
             };
         }
@@ -11403,8 +11423,6 @@ const CHETAT=(function(){
         const checkIn=d.checkIn||d.date||today();
         const checkOut=d.checkOut||printAddDays(checkIn,d.nuits||1);
         const cash=isCashPay(d.type);
-        const stars=Math.max(3,Math.min(5,parseInt(hotel.statut||'4',10)||4));
-        const starStr='★'.repeat(stars);
         const now=new Date();
         const timeStr=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
         const logoUrl=(document.querySelector('.login-logo')?.src)
@@ -11428,14 +11446,16 @@ const CHETAT=(function(){
             footBits.push(label?`${label} : ${v}`:v);
         };
         pushFoot('',hotel.raison||'Al Jazeera Hotel');
-        pushFoot('Gérant',hotel.gerant);
         pushFoot('Ville',hotel.ville);
         pushFoot('Adresse',hotel.adresse);
         pushFoot('Tél.',hotel.contact);
         pushFoot('Fixe',hotel.fixe);
         pushFoot('E-mail',hotel.email);
         pushFoot('Site web',hotel.siteweb);
-        if(hotel.statut)footBits.push(`${hotel.statut}★`);
+        pushFoot('RC',hotel.rc);
+        pushFoot('Patente',hotel.patente);
+        pushFoot('IF',hotel.ifiscal);
+        pushFoot('ICE',hotel.ice);
         const sealName=String(hotel.raison||'Al Jazeera Hotel').trim()||'Al Jazeera Hotel';
         const sealBits=sealName.split(/\s+/);
         const sealTop=(sealBits.length>1?sealBits.slice(0,-1).join(' '):sealName).toUpperCase();
@@ -11538,13 +11558,11 @@ const CHETAT=(function(){
                         <img src="${esc(logoUrl)}" alt="Logo">
                         <div>
                             <h1>${esc(hotel.raison||'Al Jazeera Hotel')}</h1>
-                            <div class="stars">${starStr}</div>
                         </div>
                     </div>
                     <div class="coords">
                         ${phone?`<div><b>Tél.</b> ${esc(phone)}</div>`:''}
                         ${email?`<div><b>E-mail</b> ${esc(email)}</div>`:''}
-                        ${hotel.gerant?`<div><b>Gérant</b> ${esc(hotel.gerant)}</div>`:''}
                     </div>
                 </div>
                 <div class="meta">
@@ -11618,7 +11636,6 @@ const CHETAT=(function(){
                     <div class="seal">
                         <b>${esc(sealTop)}</b>
                         <span>${esc(sealBottom)}</span>
-                        <i>${starStr}</i>
                     </div>
                 </footer>
                 <div class="signs">
