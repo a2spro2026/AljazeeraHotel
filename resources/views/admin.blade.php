@@ -937,6 +937,20 @@
         .hb-actions .btn{padding:9px 14px}
         .hb-write-empty{margin:0;font-size:12px;color:#6b7280;line-height:1.45}
         .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+        #cfg-hotel .form-grid{
+            grid-template-columns:repeat(4,minmax(0,1fr));
+            gap:14px 16px;
+        }
+        #cfg-hotel .field-siteweb{grid-column:1 / -1}
+        #cfg-hotel .field-fiscal{min-width:0}
+        @media(max-width:900px){
+            #cfg-hotel .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+            #cfg-hotel .field-siteweb{grid-column:1 / -1}
+        }
+        @media(max-width:560px){
+            #cfg-hotel .form-grid{grid-template-columns:1fr}
+            #cfg-hotel .field-siteweb{grid-column:auto}
+        }
         .form-flex{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:4px;justify-content:center}
         .form-flex .field{display:flex;flex-direction:column;margin-bottom:0}
         .ibtn{background:var(--white);border:1px solid var(--border-gold);color:var(--text-dark);width:32px;height:32px;border-radius:7px;cursor:pointer;font-size:14px;margin-right:5px;transition:all .2s}
@@ -5685,11 +5699,6 @@ window.AJ_SESSION=@json($adminSession);
                             <div class="field"><label>N° Contact</label><input type="tel" id="cfg_contact" placeholder="06 XX XX XX XX"></div>
                             <div class="field"><label>N° Fixe</label><input type="tel" id="cfg_fixe" placeholder="05 XX XX XX XX"></div>
                             <div class="field"><label>E-mail</label><input type="email" id="cfg_email" placeholder="contact@hotel.com"></div>
-                            <div class="field"><label>Site web</label><input type="text" id="cfg_siteweb" placeholder="www.aljazeera-hotel.com"></div>
-                            <div class="field"><label>RC</label><input type="text" id="cfg_rc" placeholder="N° RC" autocomplete="off"></div>
-                            <div class="field"><label>Patente</label><input type="text" id="cfg_patente" placeholder="N° Patente" autocomplete="off"></div>
-                            <div class="field"><label>IF</label><input type="text" id="cfg_if" placeholder="Identifiant fiscal" autocomplete="off"></div>
-                            <div class="field"><label>ICE</label><input type="text" id="cfg_ice" placeholder="N° ICE" autocomplete="off"></div>
                             <div class="field"><label>Statut</label>
                                 <select id="cfg_statut">
                                     <option value="2">2 étoiles</option>
@@ -5698,6 +5707,11 @@ window.AJ_SESSION=@json($adminSession);
                                     <option value="5">5 étoiles</option>
                                 </select>
                             </div>
+                            <div class="field field-siteweb"><label>Site web</label><input type="text" id="cfg_siteweb" placeholder="www.aljazeera-hotel.com"></div>
+                            <div class="field field-fiscal"><label>RC</label><input type="text" id="cfg_rc" placeholder="N° RC" autocomplete="off"></div>
+                            <div class="field field-fiscal"><label>Patente</label><input type="text" id="cfg_patente" placeholder="N° Patente" autocomplete="off"></div>
+                            <div class="field field-fiscal"><label>IF</label><input type="text" id="cfg_if" placeholder="Identifiant fiscal" autocomplete="off"></div>
+                            <div class="field field-fiscal"><label>ICE</label><input type="text" id="cfg_ice" placeholder="N° ICE" autocomplete="off"></div>
                         </div>
                         <div class="actions">
                             <button type="button" class="btn gold" onclick="CFG.saveHotel()">Enregistrer</button>
