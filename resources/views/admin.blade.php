@@ -5726,8 +5726,6 @@ window.AJ_SESSION=@json($adminSession);
                     <label>Statut
                         <select id="archStatut">
                             <option value="">Tous</option>
-                            <option value="occupee">Occupée</option>
-                            <option value="reservee">Réservée</option>
                             <option value="terminee">Terminée</option>
                             <option value="annulee">Annulée</option>
                         </select>
@@ -13559,6 +13557,10 @@ const RESA=(function(){
         const finalNuits=row.openStay?Math.max(row.nuits||1,elapsed):elapsed;
         const finalMontant=row.tarif>0?(window.AJ_CALC?window.AJ_CALC.round2(row.tarif*finalNuits):row.tarif*finalNuits):row.montant;
         const finalSolde=Math.max(0,window.AJ_CALC?window.AJ_CALC.round2(finalMontant-row.paye):(finalMontant-row.paye));
+        if(finalSolde>0.009){
+            alert('Impossible de clôturer le séjour de '+(row.nom||'Client')+' (Chambre '+num+') : un solde de '+fmtDH(finalSolde)+' reste dû.\n\nVeuillez encaisser le règlement complet avant de clôturer.');
+            return;
+        }
         const msg='Clôturer le séjour de '+(row.nom||'Client')+' (Chambre '+num+') ?\n'
             +'Départ : '+frDate(closeDate)+' · '+finalNuits+' nuit(s) · Total : '+fmtDH(finalMontant)
             +'\n\nLa fiche sera enregistrée dans Archive et la chambre redeviendra Disponible.';
@@ -14259,10 +14261,20 @@ const ARCH=(function(){
     const statutLabel={occupee:'Occupée',reservee:'Réservée',terminee:'Terminée',annulee:'Annulée'};
     const ico={
         voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-        print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>'
+        print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
+        pay:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>'
     };
+    const PAY_OPTS=[
+        ['Esp','Espèces'],
+        ['Carte Visa','Carte'],
+        ['Vir mobile','Mobile'],
+        ['Chq','Chèque'],
+        ['Eff','Effet'],
+        ['Vers','Versement'],
+        ['Transfert','Transfert']
+    ];
     function allRows(){
-        const stays=window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:true}):[];
+        const stays=(window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:true}):[]).filter(src=>!src.active);
         return stays.map(src=>{
             const origine=window.ajOrigineLabel?window.ajOrigineLabel(src.canal||'comptoir'):(src.canal||'Comptoir');
             const origineFull=src.canal==='commercial'&&src.commercialNom?`${origine} (${src.commercialNom})`:origine;
@@ -14362,6 +14374,81 @@ const ARCH=(function(){
         w.focus();
         setTimeout(()=>w.print(),250);
     }
+    function openPayModal(r){
+        const m=document.getElementById('archModal');
+        const box=document.getElementById('archDialog');
+        if(!m||!box||!r)return;
+        const curType=PAY_OPTS.some(o=>o[0]===r.type)?r.type:'Esp';
+        box.innerHTML=`<h3>Régler — ${esc(r.ref)} (Ch. ${esc(r.num)})</h3>
+            <p class="bc-sub">${esc(r.nom)} · Total ${money(r.montant)} DH · Payé ${money(r.paye)} DH · Solde ${money(r.solde)} DH</p>
+            <form class="bc-form" id="archPayForm">
+                <label>Montant encaissé (DH)<input type="number" id="archPayAmt" min="0" step="0.01" value="${esc(r.solde)}"></label>
+                <label>Type de paiement<select id="archPayType">${PAY_OPTS.map(([v,l])=>`<option value="${esc(v)}"${v===curType?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
+                <label data-arch-inst hidden>N° Rég<input type="text" id="archPayNreg" value="${esc(r.nreg==='—'?'':r.nreg)}"></label>
+                <label data-arch-inst hidden>Banque<input type="text" id="archPayBnq" value="${esc(r.bnq||'')}"></label>
+                <label data-arch-inst hidden>Nom Tiré<input type="text" id="archPayTire" value="${esc(r.tire==='—'?'':r.tire)}"></label>
+                <label data-arch-inst hidden>Date Encaiss.<input type="date" id="archPayEnc" value="${esc(r.encaisse||'')}"></label>
+            </form>
+            <div class="bc-dialog-actions">
+                <button type="button" class="btn-gold" id="archPaySave">Valider le paiement</button>
+                <button type="button" class="bc-reset" id="archPayCancel">Annuler</button>
+            </div>`;
+        const syncInst=()=>{
+            const t=document.getElementById('archPayType')?.value||'';
+            const inst=t==='Chq'||t==='Eff'||t==='Vers';
+            box.querySelectorAll('[data-arch-inst]').forEach(el=>{el.hidden=!inst;});
+        };
+        syncInst();
+        document.getElementById('archPayType')?.addEventListener('change',syncInst);
+        document.getElementById('archPayCancel')?.addEventListener('click',closeModal);
+        document.getElementById('archPaySave')?.addEventListener('click',()=>{
+            const addAmt=num(document.getElementById('archPayAmt')?.value);
+            if(!(addAmt>0)){alert('Veuillez saisir un montant supérieur à 0.');return;}
+            const type=document.getElementById('archPayType')?.value||'Esp';
+            const inst=type==='Chq'||type==='Eff'||type==='Vers';
+            const nreg=inst?(document.getElementById('archPayNreg')?.value||'').trim():'';
+            const bnq=inst?(document.getElementById('archPayBnq')?.value||'').trim():'';
+            const tire=inst?(document.getElementById('archPayTire')?.value||'').trim():'';
+            const encaisse=inst?(document.getElementById('archPayEnc')?.value||'').trim():'';
+            const round2=v=>window.AJ_CALC?window.AJ_CALC.round2(v):Math.round(v*100)/100;
+            const newPaye=round2(r.paye+addAmt);
+            const newSolde=Math.max(0,round2(r.montant-newPaye));
+
+            let log=read('aj_resa_log',[]);
+            if(!Array.isArray(log))log=[];
+            let hit=-1;
+            for(let i=log.length-1;i>=0;i--){
+                const x=log[i];
+                if(!x||typeof x!=='object')continue;
+                if((x.uid&&x.uid===r.key)||(x.at&&Number(x.at)===Number(r.at))||(String(x.ref||x.id||'')===String(r.ref)&&String(x.num||'')===String(r.num))){
+                    hit=i;break;
+                }
+            }
+            if(hit>=0){
+                log[hit]={...log[hit],paye:newPaye,mnt:newPaye,solde:newSolde,type,nreg,bnq,tire,encaisse};
+                localStorage.setItem('aj_resa_log',JSON.stringify(log));
+            }
+            try{
+                const meta=read('aj_bc_meta',{});
+                if(meta&&(meta[r.key]||meta[r.ref])){
+                    delete meta[r.key];
+                    delete meta[r.ref];
+                    localStorage.setItem('aj_bc_meta',JSON.stringify(meta));
+                }
+            }catch(e){}
+            window.AJ_RESA_SYNC?.touchLocal?.();
+            closeModal();
+            render();
+            window.BCL?.render?.();
+            window.BPY?.render?.();
+            window.RESA?.render?.();
+            window.DASH?.render?.();
+            window.FRNS?.renderDashboard?.();
+            window.AJ_RESA_SYNC?.syncToServer?.();
+        });
+        m.classList.add('show');
+        m.setAttribute('aria-hidden','false');
+    }
     let lastList=[];
     function render(){
         const list=filtered();
@@ -14404,6 +14491,7 @@ const ARCH=(function(){
             <td class="no-print"><div class="bc-actions">
                 <button type="button" class="bc-ico" data-arch="voir" data-idx="${idx}" title="Voir">${ico.voir}</button>
                 <button type="button" class="bc-ico" data-arch="print" data-idx="${idx}" title="Imprimer">${ico.print}</button>
+                ${r.statut==='terminee'&&r.solde>0.009?`<button type="button" class="bc-ico occ-close-btn" data-arch="pay" data-idx="${idx}" title="Payer le solde">${ico.pay}</button>`:''}
             </div></td>
         </tr>`).join(''):'<tr class="empty-row"><td colspan="28">Aucune réservation trouvée.</td></tr>';
     }
@@ -14421,6 +14509,7 @@ const ARCH=(function(){
             if(!r)return;
             if(btn.dataset.arch==='voir')openView(r);
             if(btn.dataset.arch==='print')printArchiveRow(r);
+            if(btn.dataset.arch==='pay')openPayModal(r);
         });
         document.getElementById('archModal')?.addEventListener('click',e=>{if(e.target.id==='archModal')closeModal();});
         document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
