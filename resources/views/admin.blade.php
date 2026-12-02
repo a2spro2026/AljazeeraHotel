@@ -4131,6 +4131,13 @@
         .bp-filters{grid-template-columns:repeat(5,minmax(0,1fr)) auto}
         #adm-archive .bc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
         #adm-archive .arch-filters{grid-template-columns:repeat(6,minmax(110px,1fr)) auto}
+        #adm-archive .arch-filter-btns{display:flex;align-items:center;gap:8px;align-self:end}
+        #adm-archive .arch-print-btn{
+            height:42px;padding:0 16px;border-radius:10px;border:none;cursor:pointer;
+            display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:13px;font-weight:700;
+            white-space:nowrap;
+        }
+        #adm-archive .arch-print-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
         #adm-archive .arch-filters select{
             height:42px;border:1px solid rgba(197,160,89,.35);border-radius:10px;padding:0 10px;
             font-family:inherit;font-size:13.5px;color:var(--text-dark);background:#fff;
@@ -4910,7 +4917,7 @@ window.AJ_USERS_NOMS=@json($hotelUserNames);
                 <div class="sb-sub" id="admSub">
                     <div class="sb-item" data-target="adm-balance-clients"><span class="sb-dot"></span><span class="lbl">Balance Clients</span></div>
                     <div class="sb-item" data-target="adm-balance-paiement"><span class="sb-dot"></span><span class="lbl">Balance Paiement</span></div>
-                    <div class="sb-item" data-target="adm-archive"><span class="sb-dot"></span><span class="lbl">Archive</span></div>
+                    <div class="sb-item" data-target="adm-archive"><span class="sb-dot"></span><span class="lbl">Balance séjours</span></div>
                     <div class="sb-item" data-target="adm-chambres"><span class="sb-dot"></span><span class="lbl">Gestion Chambres</span></div>
                 </div>
             </div>
@@ -5765,8 +5772,8 @@ window.AJ_USERS_NOMS=@json($hotelUserNames);
             <section class="panel" id="adm-archive">
                 <div class="bc-head">
                     <div class="bc-kicker">Administration</div>
-                    <h2 class="serif">Archive des Réservations</h2>
-                    <p class="sub">Toutes les réservations avec l'ensemble des données saisies</p>
+                    <h2 class="serif">Balance séjours</h2>
+                    <p class="sub">Suivi complet des séjours clôturés et annulés</p>
                 </div>
                 <div class="bc-cards">
                     <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Réservations</div><div class="bc-val" id="archCount">0</div></article>
@@ -5787,7 +5794,13 @@ window.AJ_USERS_NOMS=@json($hotelUserNames);
                             <option value="annulee">Annulée</option>
                         </select>
                     </label>
-                    <button type="button" class="bc-reset" id="archReset">Effacer</button>
+                    <div class="arch-filter-btns">
+                        <button type="button" class="bc-reset" id="archReset">Effacer</button>
+                        <button type="button" class="btn-gold arch-print-btn" id="archPrint" title="Imprimer le tableau affiché">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            Imprimer
+                        </button>
+                    </div>
                 </div>
                 <div class="block bc-table-card">
                     <div class="table-wrap">
@@ -8692,7 +8705,7 @@ const CFG=(function(){
         {id:'releve-clt',label:'Relevé Compte Clt',section:'Facturation',hint:'Relevé compte client'},
         {id:'adm-balance-clients',label:'Balance Clients',section:'Administration',hint:'Soldes clients'},
         {id:'adm-balance-paiement',label:'Balance Paiement',section:'Administration',hint:'Suivi des encaissements'},
-        {id:'adm-archive',label:'Archive',section:'Administration',hint:'Archives documentaires'},
+        {id:'adm-archive',label:'Balance séjours',section:'Administration',hint:'Balance des séjours clôturés'},
         {id:'adm-chambres',label:'Gestion Chambres',section:'Administration',hint:'Administration du parc'},
         {id:'ch-etat',label:'Chambres',section:'Hébergement',hint:'État opérationnel des chambres'},
         {id:'ch-etages',label:'Étages',section:'Hébergement',hint:'Organisation par étage'},
@@ -14494,19 +14507,91 @@ const ARCH=(function(){
         m.setAttribute('aria-hidden','false');
         document.getElementById('archClose')?.addEventListener('click',closeModal);
     }
-    function printArchiveRow(r){
-        const fields=[
-            ['Date Rés',showDate(r.dateRes)],['Réf Rés',r.ref],['N° Chambre',r.num],['Étage',r.floor],
-            ['Nom Client',r.nom],['Nationalité',r.nationalite],['Identifiant',r.idType+' — '+r.cin],
-            ['Tél. / E-mail',r.tel+' · '+r.email],['Séjour',showDate(r.date)+' → '+showDate(r.depart)+' ('+r.nuits+' nuit(s), '+r.personnes+' pers.)'],
-            ['Tarif / Montant',money(r.tarif)+' DH · Total '+money(r.montant)+' DH'],
-            ['Payé / Solde',money(r.paye)+' DH · Solde '+money(r.solde)+' DH'],
-            ['Paiement',r.tpaie+' · '+r.treso+(r.nreg&&r.nreg!=='—'?' · N° '+r.nreg:'')],
-            ['Origine / Formules',r.origine+' · '+r.repas],['Responsable / Statut',r.commercial+' · '+(statutLabel[r.statut]||r.statut)]
-        ];
-        const w=window.open('','_blank','width=780,height=700');
+    function printTable(){
+        const list=lastList||[];
+        if(!list.length){alert('Aucun séjour à imprimer.');return;}
+        const filtres=[];
+        const fv=id=>(document.getElementById(id)?.value||'').trim();
+        if(fv('archMonth'))filtres.push('Mois : '+fv('archMonth'));
+        if(fv('archChbr'))filtres.push('N° Chbr : '+fv('archChbr'));
+        if(fv('archNom'))filtres.push('Client : '+fv('archNom'));
+        if(fv('archCin'))filtres.push('ID CLT : '+fv('archCin'));
+        if(fv('archMeta'))filtres.push('Origine/Tréso : '+fv('archMeta'));
+        if(fv('archStatut'))filtres.push('Statut : '+(statutLabel[fv('archStatut')]||fv('archStatut')));
+        const filtTxt=filtres.length?filtres.join(' · '):'Tous les séjours';
+        const totNuits=list.reduce((s,r)=>s+(Number(r.nuits)||0),0);
+        const totMnt=list.reduce((s,r)=>s+(Number(r.montant)||0),0);
+        const totPaye=list.reduce((s,r)=>s+(Number(r.paye)||0),0);
+        const totSolde=list.reduce((s,r)=>s+(Number(r.solde)||0),0);
+        const now=new Date().toLocaleString('fr-FR');
+        const rowsHtml=list.map(r=>`<tr>
+            <td>${esc(showDate(r.dateRes))}</td>
+            <td><strong>${esc(r.ref)}</strong></td>
+            <td>${esc(r.num)}</td>
+            <td class="l">${esc(r.nom)}</td>
+            <td>${esc(r.cin)}</td>
+            <td>${esc(showDate(r.date))}</td>
+            <td>${r.openStay?'Ouverte':esc(showDate(r.depart))}</td>
+            <td>${r.nuits}</td>
+            <td class="r">${money(r.tarif)}</td>
+            <td class="r">${money(r.montant)}</td>
+            <td class="r">${money(r.paye)}</td>
+            <td class="r ${r.solde>0.009?'due':''}">${money(r.solde)}</td>
+            <td>${esc(r.tpaie)}</td>
+            <td>${esc(r.treso)}</td>
+            <td>${esc(r.origine)}</td>
+            <td>${esc(r.commercial)}</td>
+            <td>${esc(statutLabel[r.statut]||r.statut)}</td>
+        </tr>`).join('');
+        const w=window.open('','_blank','width=1120,height=760');
         if(!w)return;
-        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Archive '+esc(r.ref)+'</title><style>body{font-family:Georgia,serif;padding:28px;color:#1a2332}h1{text-align:center;margin:0}p{text-align:center;color:#6b7280}table{width:100%;border-collapse:collapse;margin-top:16px}td{border:1px solid #d9d0bc;padding:8px 10px;font-size:13px}td:first-child{width:34%;background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;font-size:11px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Archive Réservation · '+esc(r.ref)+'</p><table>'+fields.map(f=>'<tr><td>'+esc(f[0])+'</td><td>'+esc(f[1])+'</td></tr>').join('')+'</table></body></html>');
+        w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Balance séjours — Al Jazeera Hotel</title>
+            <style>
+                @page{size:A4 landscape;margin:10mm}
+                body{font-family:Arial,Helvetica,sans-serif;color:#1a2332;margin:0;padding:14px;font-size:11px}
+                .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #c5a059;padding-bottom:8px;margin-bottom:10px}
+                .hd h1{font-family:Georgia,serif;margin:0;font-size:20px;color:#0a1736}
+                .hd .sub{color:#5c6677;font-size:11px;margin-top:3px}
+                .hd .meta{text-align:right;font-size:10.5px;color:#5c6677}
+                .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+                .kpi{border:1px solid #d9d0bc;border-radius:6px;padding:7px 10px;background:#faf8f3}
+                .kpi span{display:block;font-size:9.5px;text-transform:uppercase;color:#6b7280;letter-spacing:.6px}
+                .kpi b{font-size:14px;color:#0a1736}
+                .kpi.due b{color:#b91c1c}
+                table{width:100%;border-collapse:collapse}
+                th,td{border:1px solid #d9d0bc;padding:5px 6px;text-align:center;font-size:10px}
+                thead th{background:#0a1736;color:#f6efdd;text-transform:uppercase;font-size:9px;letter-spacing:.5px}
+                tbody tr:nth-child(even){background:#fbfaf6}
+                td.l{text-align:left}
+                td.r{text-align:right;font-variant-numeric:tabular-nums}
+                td.due{color:#b91c1c;font-weight:700}
+                tfoot td{background:#f3ebd8;font-weight:700;color:#0a1736;border-top:2px solid #c5a059}
+            </style></head><body>
+            <div class="hd">
+                <div><h1>Al Jazeera Hotel — Balance séjours</h1><div class="sub">Filtre : ${esc(filtTxt)}</div></div>
+                <div class="meta">Imprimé le ${esc(now)}<br>${list.length} séjour(s)</div>
+            </div>
+            <div class="kpis">
+                <div class="kpi"><span>Séjours</span><b>${list.length}</b></div>
+                <div class="kpi"><span>Montant Total</span><b>${money(totMnt)} DH</b></div>
+                <div class="kpi"><span>Total Payé</span><b>${money(totPaye)} DH</b></div>
+                <div class="kpi${totSolde>0.009?' due':''}"><span>Total Solde</span><b>${money(totSolde)} DH</b></div>
+            </div>
+            <table>
+                <thead><tr>
+                    <th>Date Rés</th><th>Réf</th><th>Chbr</th><th>Nom Client</th><th>ID CLT</th>
+                    <th>Arrivée</th><th>Départ</th><th>Nuits</th><th>Tarif</th><th>Montant</th>
+                    <th>Payé</th><th>Solde</th><th>T/paie</th><th>Tréso</th><th>Origine</th><th>Responsable</th><th>Statut</th>
+                </tr></thead>
+                <tbody>${rowsHtml}</tbody>
+                <tfoot><tr>
+                    <td colspan="7" class="l">TOTAL (${list.length} séjour${list.length>1?'s':''})</td>
+                    <td>${totNuits}</td><td>—</td>
+                    <td class="r">${money(totMnt)}</td><td class="r">${money(totPaye)}</td><td class="r ${totSolde>0.009?'due':''}">${money(totSolde)}</td>
+                    <td colspan="5"></td>
+                </tr></tfoot>
+            </table>
+        </body></html>`);
         w.document.close();
         w.focus();
         setTimeout(()=>w.print(),250);
@@ -14792,10 +14877,9 @@ const ARCH=(function(){
             <td class="no-print"><div class="bc-actions">
                 <button type="button" class="bc-ico" data-arch="voir" data-idx="${idx}" title="Voir">${ico.voir}</button>
                 <button type="button" class="bc-ico" data-arch="edit" data-idx="${idx}" title="Modifier">${ico.edit}</button>
-                <button type="button" class="bc-ico" data-arch="print" data-idx="${idx}" title="Imprimer">${ico.print}</button>
                 ${r.statut==='terminee'&&r.solde>0.009?`<button type="button" class="bc-ico occ-close-btn" data-arch="pay" data-idx="${idx}" title="Payer le solde">${ico.pay}</button>`:''}
             </div></td>
-        </tr>`).join(''):'<tr class="empty-row"><td colspan="28">Aucune réservation trouvée.</td></tr>';
+        </tr>`).join(''):'<tr class="empty-row"><td colspan="28">Aucun séjour trouvé.</td></tr>';
     }
     function init(){
         ['archMonth','archChbr','archNom','archCin','archMeta'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
@@ -14804,6 +14888,7 @@ const ARCH=(function(){
             ['archMonth','archChbr','archNom','archCin','archMeta','archStatut'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
+        document.getElementById('archPrint')?.addEventListener('click',printTable);
         document.getElementById('archBody')?.addEventListener('click',e=>{
             const btn=e.target.closest('[data-arch]');
             if(!btn)return;
@@ -14811,7 +14896,6 @@ const ARCH=(function(){
             if(!r)return;
             if(btn.dataset.arch==='voir')openView(r);
             if(btn.dataset.arch==='edit')openEditModal(r);
-            if(btn.dataset.arch==='print')printArchiveRow(r);
             if(btn.dataset.arch==='pay')openPayModal(r);
         });
         document.getElementById('archModal')?.addEventListener('click',e=>{if(e.target.id==='archModal')closeModal();});
