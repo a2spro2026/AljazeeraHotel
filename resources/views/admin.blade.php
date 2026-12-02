@@ -516,16 +516,17 @@
             transform:none!important;translate:none!important;
         }
 
-        /* Verrouillage barres d'outils / filtres (sticky dans .content) — hors chambres (évite de masquer les photos) */
+        /* Barres d'outils / filtres : toujours en flux normal au-dessus du tableau (jamais par-dessus les lignes) */
         .ech-filters,
         .bc-filters,
         .panel .row-head{
-            position:sticky;top:var(--lock-top);z-index:18;
-            background:rgba(247,245,240,.97);
-            backdrop-filter:blur(12px);
+            position:static;top:auto;z-index:auto;
+            background:transparent;
+            backdrop-filter:none;
         }
-        .ech-filters,.bc-filters{
-            box-shadow:0 6px 18px rgba(8,20,51,.08);
+        .bc-filters{
+            background:#fff;
+            box-shadow:var(--shadow-soft);
         }
         /* Tableau de bord : pas de sticky — la barre ne doit jamais recouvrir les photos */
         #dashboard .dr-head{
@@ -536,12 +537,14 @@
             padding-top:6px;padding-bottom:8px;margin-top:0;
         }
 
-        /* Verrouillage en-têtes de tableaux — collés sous KPI (+ barre outils ~52px) */
+        /* En-têtes de tableaux : sticky UNIQUEMENT à top:0 dans leur propre conteneur scrollable */
         .table-wrap,
         .da-table-wrap,
         .ba-lines-wrap,
         .ra-bons-wrap{
-            overflow:visible;
+            overflow:auto;
+            max-height:calc(100vh - var(--topbar-h) - var(--lock-top) - 150px);
+            overscroll-behavior:contain;
         }
         .table-wrap table,
         .da-table-wrap table,
@@ -550,13 +553,14 @@
         .panel table{
             border-collapse:separate;border-spacing:0;
         }
+        .panel table thead th{
+            position:static;top:auto;z-index:auto;
+        }
         .table-wrap thead th,
         .da-table-wrap table thead th,
-        #dashboard .da-table thead th,
         .ra-bons-wrap .ra-bons-table thead th,
-        .ba-lines-wrap .ba-lines-table thead th,
-        .panel table thead th{
-            position:sticky;top:calc(var(--lock-top) + 52px);z-index:16;
+        .ba-lines-wrap .ba-lines-table thead th{
+            position:sticky;top:0;z-index:10;
             background:#f8f3e8 !important;
             box-shadow:0 1px 0 rgba(197,160,89,.28);
         }
@@ -4205,7 +4209,7 @@
             overscroll-behavior:contain;
         }
         #ch-occupees .occ-table-panel .table-wrap{
-            flex:1 1 auto;min-height:0;
+            flex:1 1 auto;min-height:0;max-height:none!important;
             width:100%;margin:0;padding:0;
             overflow:visible !important;
             border:none;border-radius:0;background:transparent;box-shadow:none;
