@@ -82,7 +82,7 @@
             const legacy = JSON.parse(localStorage.getItem('aj_ch_rooms') || 'null');
             if (legacy && typeof legacy === 'object') {
                 Object.keys(legacy).forEach((num) => {
-                    stored[num] = { ...(stored[num] || {}), ...legacy[num] };
+                    stored[num] = { ...legacy[num], ...(stored[num] || {}) };
                 });
             }
         } catch (e) {}
@@ -234,22 +234,24 @@
         if (newNum !== oldKey && getRoom(newNum)) throw new Error('La chambre ' + newNum + ' existe déjà.');
 
         const stored = load(K_CATALOG) || {};
+        const pick = (k, def) => (data && Object.prototype.hasOwnProperty.call(data, k) && data[k] !== undefined ? data[k] : def);
+        const nextPrice = Number(pick('price', room.price));
         const payload = {
             ...(stored[oldKey] || {}),
-            title: room.title,
-            type: room.type,
+            title: String(pick('title', room.title) || ('Chambre ' + newNum)).trim(),
+            type: String(pick('type', room.type) || 'single'),
             floor,
-            price: room.price,
-            desc: room.desc || '',
-            longDesc: room.longDesc || room.desc || '',
-            img: room.img || '',
-            imgs: Array.isArray(room.imgs) ? room.imgs : [],
-            guests: room.guests,
-            size: room.size,
-            view: room.view,
-            bed: room.bed,
+            price: Number.isFinite(nextPrice) && nextPrice >= 0 ? nextPrice : (Number(room.price) || 0),
+            desc: pick('desc', room.desc || ''),
+            longDesc: pick('longDesc', room.longDesc || room.desc || ''),
+            img: pick('img', room.img || ''),
+            imgs: Array.isArray(pick('imgs', room.imgs)) ? pick('imgs', room.imgs) : [],
+            guests: pick('guests', room.guests),
+            size: pick('size', room.size),
+            view: pick('view', room.view),
+            bed: pick('bed', room.bed),
             custom: true,
-            photosCustom: !!room.photosCustom,
+            photosCustom: !!pick('photosCustom', room.photosCustom),
         };
         delete payload._deleted;
 

@@ -4,6 +4,7 @@ return [
     'carousel_count' => 4,
     'categories' => [
         ['key' => 'grand-suite', 'title' => 'Grand Suites', 'subtitle' => 'Prestige & raffinement'],
+        ['key' => 'suite-senior', 'title' => 'Suites Senior', 'subtitle' => 'Espace & prestige'],
         ['key' => 'suite-junior', 'title' => 'Suites Junior', 'subtitle' => 'Élégance intimiste'],
         ['key' => 'double', 'title' => 'Chambres Doubles', 'subtitle' => 'Confort à deux'],
         ['key' => 'single', 'title' => 'Chambres Singles', 'subtitle' => 'Élégance et simplicité'],

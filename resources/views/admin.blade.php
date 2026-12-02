@@ -5954,6 +5954,7 @@ window.AJ_USERS_NOMS=@json($hotelUserNames);
                             <select id="chFilterCat" class="ch-select" aria-label="Catégorie">
                                 <option value="">Catégorie : Toutes</option>
                                 <option value="grand-suite">Grand Suite</option>
+                                <option value="suite-senior">Suite Senior</option>
                                 <option value="suite-junior">Suite Junior</option>
                                 <option value="single">Single</option>
                                 <option value="double">Double</option>
@@ -6039,6 +6040,7 @@ window.AJ_USERS_NOMS=@json($hotelUserNames);
                             <select id="ccType" class="cc-select" aria-label="Filtrer par catégorie">
                                 <option value="">Catégorie : Toutes</option>
                                 <option value="grand-suite">Grand Suite</option>
+                                <option value="suite-senior">Suite Senior</option>
                                 <option value="suite-junior">Suite Junior</option>
                                 <option value="single">Single</option>
                                 <option value="double">Double</option>
@@ -9988,11 +9990,12 @@ const CHDISPO=(function(){
     const STATUS={disponible:'Disponible',occupee:'Occupée',reservee:'Réservée',nettoyage:'Nettoyage',maintenance:'Maintenance'};
     const ALL_STATUS=['disponible','occupee','reservee','nettoyage','maintenance'];
     const FILTERS=[['','Toutes'],['disponible','Disponibles'],['occupee','Occupées'],['reservee','Réservées'],['nettoyage','Nettoyage'],['maintenance','Maintenance']];
-    const TYPE_LBL={'grand-suite':'Grand Suite','suite-junior':'Suite Junior',single:'Single',double:'Double',suite:'Grand Suite',familiale:'Double'};
-    const TYPE_OPTS=[['grand-suite','Grand Suite'],['suite-junior','Suite Junior'],['single','Single'],['double','Double']];
+    const TYPE_LBL={'grand-suite':'Grand Suite','suite-senior':'Suite Senior','suite-junior':'Suite Junior',single:'Single',double:'Double',suite:'Grand Suite',familiale:'Double'};
+    const TYPE_OPTS=[['grand-suite','Grand Suite'],['suite-senior','Suite Senior'],['suite-junior','Suite Junior'],['single','Single'],['double','Double']];
     const FLOOR_OPTS=()=>window.AJ_HOTEL?.getFloors?.()?.length?window.AJ_HOTEL.getFloors():[1,2,3];
     const META_DEF={
         'grand-suite':{guests:4,size:'55 m²',view:'Vue panoramique',bed:'Lit King Size'},
+        'suite-senior':{guests:4,size:'50 m²',view:'Vue panoramique',bed:'Lit King Size'},
         'suite-junior':{guests:3,size:'45 m²',view:'Vue mer',bed:'Lit King Size'},
         double:{guests:2,size:'32 m²',view:'Vue jardin',bed:'Lit double'},
         single:{guests:1,size:'28 m²',view:'Vue ville',bed:'Lit Queen'},
@@ -10140,7 +10143,8 @@ const CHDISPO=(function(){
                 <span class="cc-photo-note">Une ou plusieurs photos. La première est affichée sur le site.</span>
             </div>
             <form class="cc-edit-form" id="ccForm" onsubmit="return false" autocomplete="off">
-                <div class="field"><label for="cc_title">Titre</label><input type="text" id="cc_title" value="${esc(room.title)}" placeholder="Nom de la chambre"></div>
+                <div class="field"><label for="cc_num">N° Chambre</label><input type="text" id="cc_num" value="${esc(room.num)}" placeholder="Ex : 101" autocomplete="off"></div>
+                <div class="field"><label for="cc_title">Nom de la chambre</label><input type="text" id="cc_title" value="${esc(room.title)}" placeholder="Nom de la chambre"></div>
                 <div class="field"><label for="cc_type">Catégorie</label>
                     <select id="cc_type">${TYPE_OPTS.map(([k,l])=>`<option value="${k}"${k===type?' selected':''}>${l}</option>`).join('')}</select>
                 </div>
@@ -10190,15 +10194,21 @@ const CHDISPO=(function(){
             });
         });
         document.getElementById('ccSave')?.addEventListener('click',()=>{
+            const nextNum=(document.getElementById('cc_num')?.value||'').trim();
+            if(!nextNum){alert('Le numéro de chambre est obligatoire.');return;}
             const title=(document.getElementById('cc_title')?.value||'').trim();
-            if(!title){alert('Le titre est obligatoire.');return;}
+            if(!title){alert('Le nom de la chambre est obligatoire.');return;}
             const nextType=normalizeType(document.getElementById('cc_type')?.value||type);
             const nextMeta=META_DEF[nextType]||meta;
+            const nextFloor=Number(document.getElementById('cc_floor')?.value)||floor;
+            const priceRaw=Number(document.getElementById('cc_price')?.value);
+            const nextPrice=Number.isFinite(priceRaw)&&priceRaw>=0?priceRaw:0;
             const data={
+                num:nextNum,
                 title,
                 type:nextType,
-                floor:Number(document.getElementById('cc_floor')?.value)||floor,
-                price:Number(document.getElementById('cc_price')?.value)||0,
+                floor:nextFloor,
+                price:nextPrice,
                 guests:room.guests||nextMeta.guests,
                 size:room.size||nextMeta.size,
                 view:room.view||nextMeta.view,
@@ -10210,16 +10220,31 @@ const CHDISPO=(function(){
                 photosCustom:photos.length>0
             };
             try{
-                if(window.AJ_HOTEL)window.AJ_HOTEL.saveRoom(room.num,data);
+                if(window.AJ_HOTEL){
+                    if(typeof window.AJ_HOTEL.updateRoomIdentity==='function'){
+                        window.AJ_HOTEL.updateRoomIdentity(room.num,data);
+                    }else{
+                        window.AJ_HOTEL.saveRoom(room.num,data);
+                    }
+                }
             }catch(err){
-                alert('Les photos sont trop lourdes pour être enregistrées. Retirez-en quelques-unes puis réessayez.');
+                alert(err&&err.message?err.message:'Impossible d\'enregistrer la chambre (vérifiez le numéro ou le poids des photos).');
                 return;
             }
-            if(pickedStatus!==room.status)saveStatus(room.num,pickedStatus);
+            if(pickedStatus!==room.status)saveStatus(nextNum,pickedStatus);
             closeModal();
             render();
-            window.DASH?.render();
-            window.CHETAT?.render();
+            window.CHETAT?.render?.();
+            window.CHETAT?.renderEtages?.();
+            window.DASH?.render?.();
+            window.RESA?.render?.();
+            window.CALEND?.render?.();
+            window.BCL?.render?.();
+            window.BPY?.render?.();
+            window.ARCH?.render?.();
+            window.AJ_RESA_SYNC?.touchLocal?.();
+            window.AJ_RESA_SYNC?.syncToServer?.();
+            window.AJ_STATE_SYNC?.flush?.();
         });
         document.getElementById('ccCancel')?.addEventListener('click',closeModal);
         openModal();
@@ -10728,11 +10753,12 @@ const CHETAT=(function(){
         maintenance:'DSL ! la chambre est en maintenance'
     };
     const MSG_ICON={occupee:'&#128719;',reservee:'&#128467;',nettoyage:'&#128736;',maintenance:'&#9888;'};
-    const TYPE_LBL={'grand-suite':'Grand Suite','suite-junior':'Suite Junior',single:'Single',double:'Double',suite:'Grand Suite',familiale:'Double'};
-    const CAT_LBL={'grand-suite':'Grand Suite','suite-junior':'Suite Junior',single:'Single',double:'Double',suite:'Grand Suite',familiale:'Double'};
-    const CAT_TITLE={'grand-suite':'Grand Suites','suite-junior':'Suites Junior',single:'Chambres Singles',double:'Chambres Doubles',suite:'Grand Suites',familiale:'Chambres Doubles'};
+    const TYPE_LBL={'grand-suite':'Grand Suite','suite-senior':'Suite Senior','suite-junior':'Suite Junior',single:'Single',double:'Double',suite:'Grand Suite',familiale:'Double'};
+    const CAT_LBL={'grand-suite':'Grand Suite','suite-senior':'Suite Senior','suite-junior':'Suite Junior',single:'Single',double:'Double',suite:'Grand Suite',familiale:'Double'};
+    const CAT_TITLE={'grand-suite':'Grand Suites','suite-senior':'Suites Senior','suite-junior':'Suites Junior',single:'Chambres Singles',double:'Chambres Doubles',suite:'Grand Suites',familiale:'Chambres Doubles'};
     const ROOM_META={
         'grand-suite':{guests:4,size:'55 m²',view:'Vue panoramique',bed:'Lit King Size'},
+        'suite-senior':{guests:4,size:'50 m²',view:'Vue panoramique',bed:'Lit King Size'},
         'suite-junior':{guests:3,size:'45 m²',view:'Vue mer',bed:'Lit King Size'},
         double:{guests:2,size:'32 m²',view:'Vue jardin',bed:'Lit double'},
         single:{guests:1,size:'28 m²',view:'Vue ville',bed:'Lit Queen'},
@@ -12864,7 +12890,7 @@ const CHETAT=(function(){
         const preferredFloor=etagesFloorFilter&&floors.some(f=>Number(f)===Number(etagesFloorFilter))
             ?Number(etagesFloorFilter)
             :nextFloor;
-        const typeOpts=[['grand-suite','Grand Suite'],['suite-junior','Suite Junior'],['single','Single'],['double','Double']];
+        const typeOpts=[['grand-suite','Grand Suite'],['suite-senior','Suite Senior'],['suite-junior','Suite Junior'],['single','Single'],['double','Double']];
         modal.classList.add('cc-edit-modal');
         let mode='room';
         const floorOptions=[...floors];
@@ -13140,7 +13166,7 @@ const DASH=(function(){
     const eyeOn='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
     const eyeOff='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg>';
     const esc=s=>{let t=s==null?'':String(s);const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)t=m[3]+'/'+m[2]+'/'+m[1];return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));};
-    const catOf=t=>t==='grand-suite'||t==='suite-junior'||t==='suite'?'suite':(t==='familiale'||t==='double'?'double':'single');
+    const catOf=t=>t==='grand-suite'||t==='suite-senior'||t==='suite-junior'||t==='suite'?'suite':(t==='familiale'||t==='double'?'double':'single');
     const floorLbl=f=>Number(f)===1?'1er étage':`${f}e étage`;
     const sortRooms=(a,b)=>{
         const fa=Number(a.floor)||0,fb=Number(b.floor)||0;
@@ -14801,7 +14827,7 @@ window.ARCH=ARCH;
 /* ===== Calendrier — cadres occupées / réservées ===== */
 const CALEND=(function(){
     const STATUS={occupee:'Occupée',reservee:'Réservée'};
-    const CAT_LBL={'grand-suite':'Grand Suite','suite-junior':'Suite Junior',single:'Single',double:'Double',suite:'Grand Suite',familiale:'Double'};
+    const CAT_LBL={'grand-suite':'Grand Suite','suite-senior':'Suite Senior','suite-junior':'Suite Junior',single:'Single',double:'Double',suite:'Grand Suite',familiale:'Double'};
     const esc=s=>{let t=s==null?'':String(s);const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)t=m[3]+'/'+m[2]+'/'+m[1];return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));};
     const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
     const num=v=>Number(v)||0;
