@@ -1281,8 +1281,10 @@
             border-bottom:1px solid rgba(212,176,106,.28);
         }
         .rm-form-grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+        .rm-form-grid.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+        @media(max-width:900px){.rm-form-grid.cols-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
         @media(max-width:820px){.rm-form-grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media(max-width:520px){.rm-form-grid.cols-4{grid-template-columns:1fr}}
+        @media(max-width:520px){.rm-form-grid.cols-4,.rm-form-grid.cols-5{grid-template-columns:1fr}}
         .rm-form-grid .field.span2{grid-column:span 2}
         .rm-form-grid .field.span3{grid-column:span 3}
         .rm-form-grid .field.span4,.rm-form-grid .field.span2.full{grid-column:1/-1}
@@ -4022,27 +4024,39 @@
         .cu-auth-block .cfg-auth-wrap{margin:0;border:0;border-radius:0;max-height:420px}
         .cu-auth-block .actions{padding:12px 16px 16px;margin:0;justify-content:flex-end}
 
-        /* Balance Clients — occupe toute la zone de travail */
+        /* Balance Clients & Balance Paiement — occupe toute la zone de travail */
         .content:has(#adm-balance-clients.active),
-        .content:has(#adm-balance-paiement.active){
+        .content:has(#adm-balance-paiement.active),
+        .content:has(#adm-archive.active){
             align-items:stretch;padding:18px 22px 22px;
         }
         #adm-balance-clients.panel.active,
-        #adm-balance-paiement.panel.active{
+        #adm-balance-paiement.panel.active,
+        #adm-archive.panel.active{
             display:flex;flex-direction:column;
             width:100%;max-width:none;
             min-height:calc(100vh - var(--topbar-h) - 40px);
         }
-        #adm-balance-clients .bc-head{text-align:center;margin-bottom:16px}
-        #adm-balance-clients .bc-kicker{
+        #adm-balance-clients .bc-head,
+        #adm-balance-paiement .bc-head,
+        #adm-archive .bc-head{text-align:center;margin-bottom:16px}
+        #adm-balance-clients .bc-kicker,
+        #adm-balance-paiement .bc-kicker,
+        #adm-archive .bc-kicker{
             display:inline-flex;align-items:center;gap:8px;
             font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);
         }
-        #adm-balance-clients .bc-kicker::before,#adm-balance-clients .bc-kicker::after{
+        #adm-balance-clients .bc-kicker::before,#adm-balance-clients .bc-kicker::after,
+        #adm-balance-paiement .bc-kicker::before,#adm-balance-paiement .bc-kicker::after,
+        #adm-archive .bc-kicker::before,#adm-archive .bc-kicker::after{
             content:'';width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));
         }
-        #adm-balance-clients .bc-kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
-        #adm-balance-clients h2{margin:8px 0 4px}
+        #adm-balance-clients .bc-kicker::after,
+        #adm-balance-paiement .bc-kicker::after,
+        #adm-archive .bc-kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
+        #adm-balance-clients h2,
+        #adm-balance-paiement h2,
+        #adm-archive h2{margin:8px 0 4px}
         .bc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:16px;width:100%}
         #adm-balance-paiement .bc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
         .bc-card{
@@ -4083,20 +4097,62 @@
             width:100%;min-height:280px;margin-bottom:0;padding:0;overflow:hidden;
         }
         #adm-balance-clients .table-wrap,
-        #adm-balance-paiement .table-wrap{
+        #adm-balance-paiement .table-wrap,
+        #adm-archive .table-wrap{
             flex:1;width:100%;min-height:0;border-radius:16px;
+            overflow:auto!important;max-height:calc(100vh - var(--topbar-h) - 270px);
         }
-        #adm-balance-clients table,
-        #adm-balance-paiement table{width:100%;height:100%;table-layout:fixed}
+        #adm-balance-clients table{width:100%;height:auto;table-layout:fixed}
+        #adm-balance-paiement table{width:100%;min-width:1120px;height:auto;table-layout:auto;border-collapse:separate;border-spacing:0}
+        #adm-balance-paiement thead th{
+            position:sticky!important;top:0!important;z-index:12!important;
+            background:#0a1736!important;color:#f3e6c4!important;
+            white-space:nowrap;padding:12px 10px;font-size:10.5px;letter-spacing:.9px;text-transform:uppercase;
+            border-bottom:2px solid var(--gold)!important;
+        }
+        #adm-balance-paiement td{
+            padding:11px 10px;white-space:nowrap;font-size:12.5px;vertical-align:middle;
+            border-bottom:1px solid rgba(10,23,54,.07);
+        }
+        #adm-balance-paiement td:nth-child(3){white-space:normal;min-width:180px;text-align:left}
         #adm-balance-clients th:last-child,#adm-balance-clients td:last-child,
-        #adm-balance-paiement th:last-child,#adm-balance-paiement td:last-child{width:176px}
-        #adm-balance-clients td,#adm-balance-clients th,
-        #adm-balance-paiement td,#adm-balance-paiement th{padding:16px 10px}
+        #adm-balance-paiement th:last-child,#adm-balance-paiement td:last-child{width:168px}
+        #adm-balance-clients td,#adm-balance-clients th{padding:14px 10px}
         #adm-balance-clients table:has(.empty-row),
-        #adm-balance-paiement table:has(.empty-row){height:100%}
+        #adm-balance-paiement table:has(.empty-row),
+        #adm-archive table:has(.empty-row){height:220px}
         #adm-balance-clients .empty-row td,
-        #adm-balance-paiement .empty-row td{height:100%;vertical-align:middle}
+        #adm-balance-paiement .empty-row td,
+        #adm-archive .empty-row td{height:180px;vertical-align:middle;text-align:center}
         .bp-filters{grid-template-columns:repeat(5,minmax(0,1fr)) auto}
+        #adm-archive .bc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+        #adm-archive .arch-filters{grid-template-columns:repeat(6,minmax(110px,1fr)) auto}
+        #adm-archive .arch-filters select{
+            height:42px;border:1px solid rgba(197,160,89,.35);border-radius:10px;padding:0 10px;
+            font-family:inherit;font-size:13.5px;color:var(--text-dark);background:#fff;
+        }
+        #adm-archive table.arch-table{
+            width:100%;min-width:2100px;height:auto;table-layout:auto;border-collapse:separate;border-spacing:0;
+        }
+        #adm-archive table.arch-table thead th{
+            position:sticky!important;top:0!important;z-index:12!important;
+            background:#0a1736!important;color:#f3e6c4!important;
+            white-space:nowrap;padding:12px 9px;font-size:10px;letter-spacing:.9px;text-transform:uppercase;text-align:center;
+            border-bottom:2px solid var(--gold)!important;border-right:1px solid rgba(243,230,196,.12);
+        }
+        #adm-archive table.arch-table td{
+            white-space:nowrap;padding:10px 9px;font-size:12px;vertical-align:middle;text-align:center;
+            border-bottom:1px solid rgba(10,23,54,.07);border-right:1px solid rgba(10,23,54,.035);background:#fff;
+        }
+        #adm-archive table.arch-table td.arch-left{text-align:left;white-space:normal;min-width:170px}
+        #adm-archive table.arch-table tbody tr:hover td{background:rgba(197,160,89,.06)}
+        @media(max-width:1200px){
+            #adm-archive .bc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+            #adm-archive .arch-filters{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+        }
+        @media(max-width:768px){
+            #adm-archive .arch-filters{grid-template-columns:1fr}
+        }
         /* ===== C-Occupées — layout page (filtres + thead verrouillés) ===== */
         #ch-occupees.panel > h2.serif{
             flex:0 0 auto;
@@ -5269,14 +5325,77 @@ window.AJ_SESSION=@json($adminSession);
                 </div>
             </section>
             <section class="panel" id="adm-archive">
-                <h2 class="serif">Archive</h2>
-                <p class="sub">Documents et dossiers archivés</p>
-                <div class="block">
-                    <div class="row-head"><h3>Archives</h3></div>
-                    <table>
-                        <thead><tr><th>Date</th><th>Dossier</th><th>Type</th><th>Statut</th></tr></thead>
-                        <tbody><tr class="empty-row"><td colspan="4">Aucune donnée.</td></tr></tbody>
-                    </table>
+                <div class="bc-head">
+                    <div class="bc-kicker">Administration</div>
+                    <h2 class="serif">Archive des Réservations</h2>
+                    <p class="sub">Toutes les réservations avec l'ensemble des données saisies</p>
+                </div>
+                <div class="bc-cards">
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Réservations</div><div class="bc-val" id="archCount">0</div></article>
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Montant Total</div><div class="bc-val" id="archTotal">0 <small>DH</small></div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total Payé</div><div class="bc-val" id="archPaid">0 <small>DH</small></div></article>
+                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Total Solde</div><div class="bc-val" id="archDue">0 <small>DH</small></div></article>
+                </div>
+                <div class="bc-filters arch-filters">
+                    <label>Mois<input type="month" id="archMonth"></label>
+                    <label>N° Chbr<input type="search" id="archChbr" placeholder="Ex. 201" autocomplete="off"></label>
+                    <label>Nom Client<input type="search" id="archNom" placeholder="Client…" autocomplete="off"></label>
+                    <label>ID CLT<input type="search" id="archCin" placeholder="CIN / Passeport" autocomplete="off"></label>
+                    <label>Origine / Tréso<input type="search" id="archMeta" placeholder="Comptoir, Caisse…" autocomplete="off"></label>
+                    <label>Statut
+                        <select id="archStatut">
+                            <option value="">Tous</option>
+                            <option value="occupee">Occupée</option>
+                            <option value="reservee">Réservée</option>
+                            <option value="terminee">Terminée</option>
+                            <option value="annulee">Annulée</option>
+                        </select>
+                    </label>
+                    <button type="button" class="bc-reset" id="archReset">Effacer</button>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table class="arch-table">
+                            <thead>
+                                <tr>
+                                    <th>Date Rés</th>
+                                    <th>Réf Rés</th>
+                                    <th>N° Chbr</th>
+                                    <th>Étage</th>
+                                    <th>Nom Client</th>
+                                    <th>Nationalité</th>
+                                    <th>Type ID</th>
+                                    <th>ID CLT</th>
+                                    <th>Tél.</th>
+                                    <th>E-mail</th>
+                                    <th>Arrivée</th>
+                                    <th>Départ</th>
+                                    <th>Nuits</th>
+                                    <th>Pers.</th>
+                                    <th>Tarif</th>
+                                    <th>Montant</th>
+                                    <th>Payé</th>
+                                    <th>Solde</th>
+                                    <th>T/paie</th>
+                                    <th>Tréso</th>
+                                    <th>N° Rég</th>
+                                    <th>Nom Tiré</th>
+                                    <th>Date Encaiss.</th>
+                                    <th>Origine</th>
+                                    <th>Formules</th>
+                                    <th>Responsable</th>
+                                    <th>Statut</th>
+                                    <th class="no-print">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="archBody">
+                                <tr class="empty-row"><td colspan="28">Aucune réservation enregistrée.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bc-modal" id="archModal" aria-hidden="true">
+                    <div class="bc-dialog" id="archDialog" role="dialog" aria-modal="true"></div>
                 </div>
             </section>
             <section class="panel" id="adm-chambres">
@@ -6374,6 +6493,7 @@ window.AJ_SESSION=@json($adminSession);
         if(targetId==='ch-calendrier'&&window.CALEND)window.CALEND.render();
         if(targetId==='adm-balance-clients'&&window.BCL)window.BCL.render();
         if(targetId==='adm-balance-paiement'&&window.BPY)window.BPY.render();
+        if(targetId==='adm-archive'&&window.ARCH)window.ARCH.render();
         if(targetId==='configuration'&&typeof CFG!=='undefined'){
             CFG.render();
             CFG.switchTab(cfgTab||'hotel');
@@ -10004,8 +10124,23 @@ window.AJ_RESA_SYNC=(function(){
     const API=window.AJ_RESA_API;
     const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
     const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
+    const cleanObj=o=>{
+        if(!o||typeof o!=='object'||Array.isArray(o)){
+            if(Array.isArray(o)){
+                const out={};
+                o.forEach((v,i)=>{if(v&&typeof v==='object')out[String(i)]=v;});
+                return out;
+            }
+            return{};
+        }
+        const out={};
+        Object.keys(o).forEach(k=>{if(o[k]!=null&&o[k]!=='')out[k]=o[k];});
+        return out;
+    };
     let localWriteAt=0;
+    let pulledOnce=false;
     const touchLocal=()=>{localWriteAt=Date.now();};
+    const isReady=()=>pulledOnce;
     async function pull(){
         const startedAt=Date.now();
         try{
@@ -10013,19 +10148,22 @@ window.AJ_RESA_SYNC=(function(){
             if(!res.ok)return false;
             const data=await res.json();
             /* Ne pas écraser une saisie locale faite pendant le fetch */
-            if(localWriteAt>startedAt)return false;
-            if(data.resas&&typeof data.resas==='object')localStorage.setItem('aj_ch_resa',JSON.stringify(data.resas));
+            if(localWriteAt>startedAt){pulledOnce=true;return false;}
+            if(data.resas&&typeof data.resas==='object')localStorage.setItem('aj_ch_resa',JSON.stringify(cleanObj(data.resas)));
             if(Array.isArray(data.log))localStorage.setItem('aj_resa_log',JSON.stringify(data.log));
-            if(data.statuses&&typeof data.statuses==='object')localStorage.setItem('aj_ch_status',JSON.stringify(data.statuses));
+            if(data.statuses&&typeof data.statuses==='object')localStorage.setItem('aj_ch_status',JSON.stringify(cleanObj(data.statuses)));
+            pulledOnce=true;
             return true;
         }catch(e){return false;}
     }
     async function push(){
+        /* Protection : jamais écraser le serveur avant le 1er pull initial */
+        if(!pulledOnce)return false;
         try{
             const body={
-                resas:read('aj_ch_resa',{}),
+                resas:cleanObj(read('aj_ch_resa',{})),
                 log:read('aj_resa_log',[]),
-                statuses:read('aj_ch_status',{})
+                statuses:cleanObj(read('aj_ch_status',{}))
             };
             const res=await fetch(API,{
                 method:'POST',credentials:'same-origin',
@@ -10047,6 +10185,7 @@ window.AJ_RESA_SYNC=(function(){
         window.CHDISPO?.render();
         window.BCL?.render();
         window.BPY?.render();
+        window.ARCH?.render();
     }
     async function syncFromServer(){
         const ok=await pull();
@@ -10056,7 +10195,7 @@ window.AJ_RESA_SYNC=(function(){
     async function syncToServer(){
         return push();
     }
-    return{pull,push,syncFromServer,syncToServer,refreshUi,touchLocal};
+    return{pull,push,syncFromServer,syncToServer,refreshUi,touchLocal,isReady};
 })();
 window.ADMIN_ROLE='{{ $adminLogin }}';
 /* ===== Module État Chambres ===== */
@@ -10642,10 +10781,11 @@ const CHETAT=(function(){
         <form id="rfForm" onsubmit="return false">
             <div class="rm-form-sec">
                 <h4 class="rm-form-sec-title">Info technique</h4>
-                <div class="rm-form-grid cols-4">
+                <div class="rm-form-grid cols-5">
                     <div class="field"><label>N° Chambre</label><input type="text" id="rf_num" value="${esc(room.num)}" readonly></div>
                     <div class="field"><label>N° Étage</label><input type="text" id="rf_floor" value="${esc(floorLbl(room.floor))}" readonly></div>
                     <div class="field"><label>Date saisie</label><input type="text" class="js-date" id="rf_date" value="${esc(dateFr(d.date||today()))}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>
+                    <div class="field"><label>Date départ</label><input type="text" class="js-date" id="rf_depart" value="${esc(dateFr(d.depart||printAddDays(d.date||today(),num(d.nuits)||1)))}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>
                     <div class="field"><label>Responsable</label>${commercialFieldHtml(commercial)}</div>
                 </div>
             </div>
@@ -10951,10 +11091,15 @@ const CHETAT=(function(){
         const canal=document.getElementById('rf_canal')?.value||'comptoir';
         const encRaw=document.getElementById('rf_encaisse')?.value||'';
         const mnt=type==='En compte'?0:(num(document.getElementById('rf_mnt')?.value)||totals.ttc);
+        const dateIso=typeof ajIso==='function'?ajIso(document.getElementById('rf_date')?.value):today();
+        const nuitsVal=Math.max(1,num(document.getElementById('rf_nuits')?.value)||1);
+        const departRaw=document.getElementById('rf_depart')?.value||'';
+        const departIso=(typeof ajIso==='function'?ajIso(departRaw):'')||printAddDays(dateIso||today(),nuitsVal);
         return{
             num:document.getElementById('rf_num')?.value,
             floor:document.getElementById('rf_floor')?.value||'',
-            date:typeof ajIso==='function'?ajIso(document.getElementById('rf_date')?.value):today(),
+            date:dateIso,
+            depart:departIso,
             commercial:sessionCommercialName()||document.getElementById('rf_commercial')?.value.trim()||'',
             canal,
             commercialNom:canal==='commercial'?(document.getElementById('rf_commercial_nom')?.value.trim()||''):'',
@@ -11030,7 +11175,7 @@ const CHETAT=(function(){
     }
 
     function setFormReadonly(ro){
-        ['rf_date','rf_nom','rf_nationalite','rf_cin','rf_tel','rf_email','rf_commercial_nom','rf_personnes','rf_nuits','rf_tarif'].forEach(id=>{
+        ['rf_date','rf_depart','rf_nom','rf_nationalite','rf_cin','rf_tel','rf_email','rf_commercial_nom','rf_personnes','rf_nuits','rf_tarif'].forEach(id=>{
             const el=document.getElementById(id);if(el)el.readOnly=ro;
         });
         ['rf_idType'].forEach(id=>{
@@ -11117,6 +11262,7 @@ const CHETAT=(function(){
         window.CALEND?.render();
         window.BCL?.render();
         window.BPY?.render();
+        window.ARCH?.render();
         window.AJ_RESA_SYNC?.syncToServer();
         window.AJ_BELL?.ping?.();
         if(typeof activatePanel==='function'){
@@ -11355,7 +11501,42 @@ const CHETAT=(function(){
                 }
             }
         }
+        const syncDepartFromNuits=()=>{
+            const dateEl=document.getElementById('rf_date');
+            const depEl=document.getElementById('rf_depart');
+            const nuitsEl=document.getElementById('rf_nuits');
+            if(!dateEl||!depEl||!nuitsEl)return;
+            const isoIn=typeof ajIso==='function'?ajIso(dateEl.value):'';
+            const n=Math.max(1,num(nuitsEl.value)||1);
+            if(isoIn)depEl.value=dateFr(printAddDays(isoIn,n));
+        };
+        const syncNuitsFromDepart=()=>{
+            const dateEl=document.getElementById('rf_date');
+            const depEl=document.getElementById('rf_depart');
+            const nuitsEl=document.getElementById('rf_nuits');
+            if(!dateEl||!depEl||!nuitsEl)return;
+            const isoIn=typeof ajIso==='function'?ajIso(dateEl.value):'';
+            const isoOut=typeof ajIso==='function'?ajIso(depEl.value):'';
+            if(!isoIn||!isoOut)return;
+            const d1=new Date(isoIn+'T00:00:00'),d2=new Date(isoOut+'T00:00:00');
+            if(Number.isNaN(d1.getTime())||Number.isNaN(d2.getTime()))return;
+            const diff=Math.round((d2-d1)/86400000);
+            if(diff>=1){
+                nuitsEl.value=String(diff);
+                calcTotals();
+                if(document.getElementById('rfPayPanel')?.classList.contains('is-open')){
+                    const totalEl=document.getElementById('pp_total');
+                    if(totalEl)totalEl.value=fmtAmt(calcTotals().ttc)+' DH';
+                    syncPayPanelSolde();
+                }
+            }
+        };
+        document.getElementById('rf_date')?.addEventListener('change',syncDepartFromNuits);
+        document.getElementById('rf_date')?.addEventListener('blur',syncDepartFromNuits);
+        document.getElementById('rf_depart')?.addEventListener('change',syncNuitsFromDepart);
+        document.getElementById('rf_depart')?.addEventListener('blur',syncNuitsFromDepart);
         ['rf_nuits','rf_tarif','rf_personnes'].forEach(id=>document.getElementById(id)?.addEventListener('input',()=>{
+            if(id==='rf_nuits')syncDepartFromNuits();
             calcTotals();
             if(document.getElementById('rfPayPanel')?.classList.contains('is-open')){
                 const totalEl=document.getElementById('pp_total');
@@ -11448,7 +11629,7 @@ const CHETAT=(function(){
         const recNo=d.ref||('REC-'+year+'-'+seq);
         const dossier=d.ref||('RES-'+year+'-'+seq);
         const checkIn=d.checkIn||d.date||today();
-        const checkOut=d.checkOut||printAddDays(checkIn,d.nuits||1);
+        const checkOut=d.depart||d.checkOut||printAddDays(checkIn,d.nuits||1);
         const cash=isCashPay(d.type);
         const now=new Date();
         const timeStr=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
@@ -12790,7 +12971,7 @@ const RESA=(function(){
         });
         if(logChanged)localStorage.setItem('aj_resa_log',JSON.stringify(log));
         if(resaChanged)localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
-        if(logChanged||resaChanged){
+        if((logChanged||resaChanged)&&window.AJ_RESA_SYNC?.isReady?.()){
             window.AJ_RESA_SYNC?.touchLocal?.();
             window.AJ_RESA_SYNC?.syncToServer?.();
         }
@@ -12923,6 +13104,7 @@ const RESA=(function(){
         window.CHETAT?.render();
         window.BCL?.render();
         window.BPY?.render();
+        window.ARCH?.render();
         window.AJ_RESA_SYNC?.syncToServer();
         window.AJ_BELL?.ping?.();
     }
@@ -13359,15 +13541,15 @@ const BPY=(function(){
         try{log=JSON.parse(localStorage.getItem(K_LOG)||'[]')||[];}catch(e){log=[];}
         const hide=load(K_HIDE)||{};
         const pay=load(K_PAY)||{};
-        return log.filter(r=>!(hide[r.id]&&hide[r.id].deleted)).map(r=>{
+        return log.filter(r=>r&&!r.cancelled&&!(hide[r.id]&&hide[r.id].deleted)).map(r=>{
             const p=pay[r.id]||{};
-            const total=num(r.montant);
-            const mnt=p.paye!=null?num(p.paye):num(r.paye);
+            const total=num(r.montant!=null?r.montant:r.ttc);
+            const mnt=p.paye!=null?num(p.paye):num(r.paye!=null?r.paye:r.mnt);
             const type=p.type!=null?p.type:(r.type||'');
             return{
-                id:r.id,date:r.date||'',ref:r.ref||r.id,nom:r.nom||'',
+                id:r.id||r.ref||('RG-'+r.num+'-'+r.date),date:r.date||'',ref:r.ref||r.id||'—',nom:r.nom||'',
                 mnt,type,nreg:r.nreg||'',bnq:r.bnq||'',tire:r.tire||'',
-                encaisse:r.encaisse||'',total,solde:total-mnt
+                encaisse:r.encaisse||'',total,solde:Math.max(0,total-mnt)
             };
         }).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.ref).localeCompare(String(a.ref)));
     }
@@ -13504,6 +13686,223 @@ const BPY=(function(){
     return{render};
 })();
 window.BPY=BPY;
+
+/* Archive — toutes les réservations avec l'ensemble des données saisies */
+const ARCH=(function(){
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0;};
+    const money=v=>ajMoney(v);
+    const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
+    const showDate=iso=>{
+        if(!iso)return '—';
+        if(typeof ajDate==='function'){const d=ajDate(iso);if(d)return d;}
+        const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+        return m?m[3]+'/'+m[2]+'/'+m[1]:String(iso);
+    };
+    const addDays=(isoDate,days)=>{
+        const raw=String(isoDate||'').slice(0,10);
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))return '';
+        const dt=new Date(raw+'T00:00:00');
+        dt.setDate(dt.getDate()+(num(days)||1));
+        return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+    };
+    const payShort=v=>{
+        const t=String(v||'').trim();
+        return ({Esp:'Espèces','Carte Visa':'Carte','Vir mobile':'Mobile',Chq:'Chèque',Eff:'Effet',Vers:'Versement',Transfert:'Transfert','En compte':'En compte'})[t]||(t||'—');
+    };
+    const tresoOf=r=>{
+        const t=String(r.type||'').trim();
+        if(!t)return '—';
+        if(t==='Esp'||/^esp/i.test(t))return 'Caisse';
+        if(t==='En compte'||/compte/i.test(t))return 'Compte';
+        return String(r.bnq||'').trim()||'Trésorerie';
+    };
+    const mealLbl={'petit-dej':'Petit déj',dej:'Déjeuner',diner:'Dîner'};
+    const repasText=r=>{
+        const list=Array.isArray(r.repas)?r.repas:(typeof r.repas==='string'&&r.repas?r.repas.split(','):[]);
+        return list.map(x=>mealLbl[String(x).trim()]||String(x).trim()).filter(Boolean).join(', ')||'—';
+    };
+    const statutLabel={occupee:'Occupée',reservee:'Réservée',terminee:'Terminée',annulee:'Annulée'};
+    const ico={
+        voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+        print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>'
+    };
+    function allRows(){
+        const log=Array.isArray(read('aj_resa_log',[]))?read('aj_resa_log',[]):[];
+        const resas=read('aj_ch_resa',{});
+        const payMeta=read('aj_bc_meta',{});
+        const out=[];
+        const seenLive=new Set();
+        const normalize=(src,statut)=>{
+            const nuits=Math.max(1,num(src.nuits)||1);
+            const montant=num(src.montant!=null?src.montant:(src.ttc!=null?src.ttc:src.total));
+            const tarif=src.tarif!=null&&src.tarif!==''?num(src.tarif):(nuits?montant/nuits:0);
+            const meta=payMeta[src.id]||payMeta[src.ref]||{};
+            const paye=meta.paye!=null?num(meta.paye):num(src.paye!=null?src.paye:src.mnt);
+            const type=meta.type!=null?meta.type:(src.type||'');
+            const dateRes=src.at?new Date(num(src.at)).toISOString().slice(0,10):(src.date||'');
+            const depart=src.depart||addDays(src.date,nuits);
+            const origine=window.ajOrigineLabel?window.ajOrigineLabel(src.canal||'comptoir'):(src.canal||'Comptoir');
+            const origineFull=src.canal==='commercial'&&src.commercialNom?`${origine} (${src.commercialNom})`:origine;
+            return{
+                key:String(src.at||'')+'|'+String(src.num||'')+'|'+String(src.ref||src.id||''),
+                dateRes,ref:src.ref||src.id||'—',num:String(src.num||'—'),floor:src.floor||'—',
+                nom:src.nom||'—',nationalite:src.nationalite||'—',idType:src.idType||'CIN',cin:src.cin||'—',
+                tel:src.tel||'—',email:src.email||'—',date:src.date||'',depart,nuits,
+                personnes:num(src.personnes)||1,tarif,montant,paye,solde:Math.max(0,montant-paye),
+                type,tpaie:payShort(type),treso:tresoOf({...src,type}),
+                nreg:src.nreg||'—',bnq:src.bnq||'',tire:src.tire||'—',encaisse:src.encaisse||'',
+                origine:origineFull||'—',repas:repasText(src),commercial:src.commercial||'—',
+                statut,at:num(src.at)||0
+            };
+        };
+        Object.keys(resas||{}).forEach(roomNum=>{
+            const cur=resas[roomNum];
+            if(!cur||typeof cur!=='object'||!cur.validated)return;
+            const st=cur.statusChambre||'reservee';
+            if(st!=='occupee'&&st!=='reservee')return;
+            const match=[...log].reverse().find(x=>x&&!x.cancelled&&String(x.num)===String(roomNum))||{};
+            const merged={...match,...cur,num:roomNum,ref:cur.ref||match.ref||match.id||'—'};
+            out.push(normalize(merged,st));
+            seenLive.add(String(roomNum)+'|'+(merged.date||'')+'|'+(merged.nom||''));
+        });
+        log.forEach(x=>{
+            if(!x||typeof x!=='object')return;
+            const sig=String(x.num||'')+'|'+(x.date||'')+'|'+(x.nom||'');
+            if(!x.cancelled&&seenLive.has(sig))return;
+            out.push(normalize(x,x.cancelled?'annulee':'terminee'));
+        });
+        return out.sort((a,b)=>String(b.date||b.dateRes).localeCompare(String(a.date||a.dateRes))||b.at-a.at);
+    }
+    function filtered(){
+        const month=document.getElementById('archMonth')?.value||'';
+        const chbr=(document.getElementById('archChbr')?.value||'').trim().toLowerCase();
+        const nom=(document.getElementById('archNom')?.value||'').trim().toLowerCase();
+        const cin=(document.getElementById('archCin')?.value||'').trim().toLowerCase();
+        const meta=(document.getElementById('archMeta')?.value||'').trim().toLowerCase();
+        const st=document.getElementById('archStatut')?.value||'';
+        return allRows().filter(r=>{
+            if(month&&String(r.date).slice(0,7)!==month&&String(r.dateRes).slice(0,7)!==month)return false;
+            if(chbr&&!r.num.toLowerCase().includes(chbr))return false;
+            if(nom&&!r.nom.toLowerCase().includes(nom))return false;
+            if(cin&&!r.cin.toLowerCase().includes(cin))return false;
+            if(meta&&!(r.origine.toLowerCase().includes(meta)||r.treso.toLowerCase().includes(meta)||r.tpaie.toLowerCase().includes(meta)))return false;
+            if(st&&r.statut!==st)return false;
+            return true;
+        });
+    }
+    function closeModal(){
+        const m=document.getElementById('archModal');
+        if(!m)return;
+        m.classList.remove('show');
+        m.setAttribute('aria-hidden','true');
+    }
+    function openView(r){
+        const m=document.getElementById('archModal');
+        const box=document.getElementById('archDialog');
+        if(!m||!box||!r)return;
+        const fields=[
+            ['Date Rés',showDate(r.dateRes)],['Réf Rés',r.ref],['N° Chambre',r.num],['Étage',r.floor],
+            ['Nom Client',r.nom],['Nationalité',r.nationalite],['Type ID',r.idType],['ID CLT',r.cin],
+            ['Téléphone',r.tel],['E-mail',r.email],['Arrivée',showDate(r.date)],['Départ',showDate(r.depart)],
+            ['Nuits',r.nuits],['Personnes',r.personnes],['Tarif / nuit',money(r.tarif)+' DH'],['Montant',money(r.montant)+' DH'],
+            ['Payé',money(r.paye)+' DH'],['Solde',money(r.solde)+' DH'],['T/paie',r.tpaie],['Trésorerie',r.treso],
+            ['N° Rég',r.nreg],['Nom Tiré',r.tire],['Date Encaiss.',showDate(r.encaisse)],
+            ['Origine',r.origine],['Formules',r.repas],['Responsable',r.commercial],['Statut',statutLabel[r.statut]||r.statut]
+        ];
+        box.innerHTML=`<h3>${esc(r.ref)} — Ch. ${esc(r.num)}</h3><p class="bc-sub">${esc(r.nom)}</p>
+            <div class="bc-grid">${fields.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+            <div class="bc-dialog-actions"><button type="button" class="btn-gold" id="archClose">Fermer</button></div>`;
+        m.classList.add('show');
+        m.setAttribute('aria-hidden','false');
+        document.getElementById('archClose')?.addEventListener('click',closeModal);
+    }
+    function printArchiveRow(r){
+        const fields=[
+            ['Date Rés',showDate(r.dateRes)],['Réf Rés',r.ref],['N° Chambre',r.num],['Étage',r.floor],
+            ['Nom Client',r.nom],['Nationalité',r.nationalite],['Identifiant',r.idType+' — '+r.cin],
+            ['Tél. / E-mail',r.tel+' · '+r.email],['Séjour',showDate(r.date)+' → '+showDate(r.depart)+' ('+r.nuits+' nuit(s), '+r.personnes+' pers.)'],
+            ['Tarif / Montant',money(r.tarif)+' DH · Total '+money(r.montant)+' DH'],
+            ['Payé / Solde',money(r.paye)+' DH · Solde '+money(r.solde)+' DH'],
+            ['Paiement',r.tpaie+' · '+r.treso+(r.nreg&&r.nreg!=='—'?' · N° '+r.nreg:'')],
+            ['Origine / Formules',r.origine+' · '+r.repas],['Responsable / Statut',r.commercial+' · '+(statutLabel[r.statut]||r.statut)]
+        ];
+        const w=window.open('','_blank','width=780,height=700');
+        if(!w)return;
+        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Archive '+esc(r.ref)+'</title><style>body{font-family:Georgia,serif;padding:28px;color:#1a2332}h1{text-align:center;margin:0}p{text-align:center;color:#6b7280}table{width:100%;border-collapse:collapse;margin-top:16px}td{border:1px solid #d9d0bc;padding:8px 10px;font-size:13px}td:first-child{width:34%;background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;font-size:11px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Archive Réservation · '+esc(r.ref)+'</p><table>'+fields.map(f=>'<tr><td>'+esc(f[0])+'</td><td>'+esc(f[1])+'</td></tr>').join('')+'</table></body></html>');
+        w.document.close();
+        w.focus();
+        setTimeout(()=>w.print(),250);
+    }
+    let lastList=[];
+    function render(){
+        const list=filtered();
+        lastList=list;
+        const body=document.getElementById('archBody');
+        if(!body)return;
+        const setHtml=(id,val)=>{const el=document.getElementById(id);if(el)el.innerHTML=val;};
+        setHtml('archCount',String(list.length));
+        setHtml('archTotal',money(list.reduce((s,r)=>s+r.montant,0))+' <small>DH</small>');
+        setHtml('archPaid',money(list.reduce((s,r)=>s+r.paye,0))+' <small>DH</small>');
+        setHtml('archDue',money(list.reduce((s,r)=>s+r.solde,0))+' <small>DH</small>');
+        body.innerHTML=list.length?list.map((r,idx)=>`<tr>
+            <td>${esc(showDate(r.dateRes))}</td>
+            <td><strong>${esc(r.ref)}</strong></td>
+            <td>${esc(r.num)}</td>
+            <td>${esc(r.floor)}</td>
+            <td class="arch-left">${esc(r.nom)}</td>
+            <td>${esc(r.nationalite)}</td>
+            <td>${esc(r.idType)}</td>
+            <td>${esc(r.cin)}</td>
+            <td>${esc(r.tel)}</td>
+            <td>${esc(r.email)}</td>
+            <td>${esc(showDate(r.date))}</td>
+            <td>${esc(showDate(r.depart))}</td>
+            <td>${r.nuits}</td>
+            <td>${r.personnes}</td>
+            <td class="bc-money">${money(r.tarif)}</td>
+            <td class="bc-money">${money(r.montant)}</td>
+            <td class="bc-money">${money(r.paye)}</td>
+            <td class="bc-money bc-solde ${r.solde<=0.009?'ok':'due'}">${money(r.solde)}</td>
+            <td>${esc(r.tpaie)}</td>
+            <td>${esc(r.treso)}</td>
+            <td>${esc(r.nreg)}</td>
+            <td>${esc(r.tire)}</td>
+            <td>${esc(showDate(r.encaisse))}</td>
+            <td>${esc(r.origine)}</td>
+            <td>${esc(r.repas)}</td>
+            <td>${esc(r.commercial)}</td>
+            <td><span class="resa-st st-${esc(r.statut)}">${esc(statutLabel[r.statut]||r.statut)}</span></td>
+            <td class="no-print"><div class="bc-actions">
+                <button type="button" class="bc-ico" data-arch="voir" data-idx="${idx}" title="Voir">${ico.voir}</button>
+                <button type="button" class="bc-ico" data-arch="print" data-idx="${idx}" title="Imprimer">${ico.print}</button>
+            </div></td>
+        </tr>`).join(''):'<tr class="empty-row"><td colspan="28">Aucune réservation trouvée.</td></tr>';
+    }
+    function init(){
+        ['archMonth','archChbr','archNom','archCin','archMeta'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
+        document.getElementById('archStatut')?.addEventListener('change',render);
+        document.getElementById('archReset')?.addEventListener('click',()=>{
+            ['archMonth','archChbr','archNom','archCin','archMeta','archStatut'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            render();
+        });
+        document.getElementById('archBody')?.addEventListener('click',e=>{
+            const btn=e.target.closest('[data-arch]');
+            if(!btn)return;
+            const r=lastList[Number(btn.dataset.idx)];
+            if(!r)return;
+            if(btn.dataset.arch==='voir')openView(r);
+            if(btn.dataset.arch==='print')printArchiveRow(r);
+        });
+        document.getElementById('archModal')?.addEventListener('click',e=>{if(e.target.id==='archModal')closeModal();});
+        document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+        render();
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+    else init();
+    return{render};
+})();
+window.ARCH=ARCH;
 
 /* ===== Calendrier — cadres occupées / réservées ===== */
 const CALEND=(function(){

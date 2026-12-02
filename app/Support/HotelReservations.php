@@ -11,6 +11,79 @@ class HotelReservations
         return storage_path('app/hotel_reservations.json');
     }
 
+    public static function backupDir(): string
+    {
+        return storage_path('app/backups');
+    }
+
+    private static function cleanMap(mixed $raw): array
+    {
+        if (! is_array($raw)) {
+            return [];
+        }
+        $out = [];
+        foreach ($raw as $k => $v) {
+            if ($v === null || $v === '') {
+                continue;
+            }
+            $out[(string) $k] = $v;
+        }
+
+        return $out;
+    }
+
+    private static function logKey(array $row): string
+    {
+        if (! empty($row['at'])) {
+            return 'at:'.$row['at'].':'.($row['num'] ?? '');
+        }
+
+        return 'k:'.($row['date'] ?? '').'|'.($row['num'] ?? '').'|'.mb_strtolower(trim((string) ($row['nom'] ?? '')));
+    }
+
+    private static function mergeLogs(array $existing, array $incoming): array
+    {
+        if ($existing === []) {
+            return array_values($incoming);
+        }
+        $byKey = [];
+        foreach ($existing as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            $byKey[self::logKey($row)] = $row;
+        }
+        foreach ($incoming as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            $k = self::logKey($row);
+            $byKey[$k] = isset($byKey[$k]) ? array_merge($byKey[$k], $row) : $row;
+        }
+
+        return array_values($byKey);
+    }
+
+    private static function snapshotCurrent(): void
+    {
+        $path = self::path();
+        if (! File::exists($path)) {
+            return;
+        }
+        $dir = self::backupDir();
+        File::ensureDirectoryExists($dir);
+        $stamp = now()->format('Y-m-d_H-i-s');
+        $dest = $dir.DIRECTORY_SEPARATOR."hotel_reservations_{$stamp}.json";
+        if (! File::exists($dest)) {
+            File::copy($path, $dest);
+        }
+        $files = glob($dir.DIRECTORY_SEPARATOR.'hotel_reservations_*.json') ?: [];
+        rsort($files);
+        foreach (array_slice($files, 50) as $old) {
+            @unlink($old);
+        }
+    }
+
     public static function load(): array
     {
         $path = self::path();
@@ -18,33 +91,39 @@ class HotelReservations
             return ['resas' => new \stdClass, 'log' => [], 'statuses' => new \stdClass];
         }
 
-        $data = json_decode(File::get($path), true);
+        $data = json_decode(File::get($path), true) ?: [];
+        $resas = self::cleanMap($data['resas'] ?? []);
+        $statuses = self::cleanMap($data['statuses'] ?? []);
 
         return [
-            'resas' => $data['resas'] ?? new \stdClass,
-            'log' => is_array($data['log'] ?? null) ? $data['log'] : [],
-            'statuses' => $data['statuses'] ?? new \stdClass,
+            'resas' => $resas === [] ? new \stdClass : (object) $resas,
+            'log' => is_array($data['log'] ?? null) ? array_values($data['log']) : [],
+            'statuses' => $statuses === [] ? new \stdClass : (object) $statuses,
         ];
     }
 
     public static function save(array $payload): array
     {
-        $resas = $payload['resas'] ?? [];
-        $statuses = $payload['statuses'] ?? [];
-        if (is_array($resas) && $resas === []) {
-            $resas = new \stdClass;
-        } elseif (is_array($resas)) {
-            $resas = (object) $resas;
-        }
-        if (is_array($statuses) && $statuses === []) {
-            $statuses = new \stdClass;
-        } elseif (is_array($statuses)) {
-            $statuses = (object) $statuses;
-        }
+        $existing = File::exists(self::path())
+            ? (json_decode(File::get(self::path()), true) ?: [])
+            : [];
+
+        self::snapshotCurrent();
+
+        $resasArr = self::cleanMap($payload['resas'] ?? []);
+        $statusesArr = self::cleanMap($payload['statuses'] ?? []);
+        $incomingLog = is_array($payload['log'] ?? null) ? array_values($payload['log']) : [];
+        $existingLog = is_array($existing['log'] ?? null) ? array_values($existing['log']) : [];
+
+        // Protège l'historique : ne jamais perdre d'anciennes entrées log lors d'une synchro
+        $mergedLog = self::mergeLogs($existingLog, $incomingLog);
+
+        $resas = $resasArr === [] ? new \stdClass : (object) $resasArr;
+        $statuses = $statusesArr === [] ? new \stdClass : (object) $statusesArr;
 
         $data = [
             'resas' => $resas,
-            'log' => is_array($payload['log'] ?? null) ? array_values($payload['log']) : [],
+            'log' => $mergedLog,
             'statuses' => $statuses,
             'updated_at' => now()->toIso8601String(),
         ];
