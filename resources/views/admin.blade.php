@@ -4288,7 +4288,12 @@
         #ch-occupees table.occ-table tbody tr:last-child td{border-bottom:none}
         #ch-occupees table.occ-table tbody tr:hover td{background:rgba(197,160,89,.05)}
         #ch-occupees table.occ-table th:last-child,
-        #ch-occupees table.occ-table td:last-child{width:132px}
+        #ch-occupees table.occ-table td:last-child{width:160px}
+        .bc-ico.occ-close-btn:hover{background:#1f7a45;border-color:#1f7a45;color:#fff}
+        .occ-open-tag{
+            display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;
+            background:rgba(197,160,89,.16);color:#8a6420;letter-spacing:.3px;
+        }
         #adm-balance-clients th{white-space:nowrap}
         .bc-money{font-variant-numeric:tabular-nums;font-weight:600}
         .bc-solde.ok{color:#1f8a4c}
@@ -4702,7 +4707,7 @@ window.AJ_SESSION=@json($adminSession);
                         <svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
                     </div>
                     <div class="kpi-body">
-                        <span class="l">Total Charges</span>
+                        <span class="l">Total C-Occupées</span>
                         <div class="n money"><span class="amt" id="kpiCharges">0.00</span><span class="unit">DH</span></div>
                     </div>
                 </div>
@@ -7383,13 +7388,68 @@ const FRNS = (function(){
 
     /* ---- TABLEAU DE BORD ---- */
     function renderDashboard(){
-        const frns=get(K.f);
-        const soldeGlobal=frns.reduce((s,f)=>s+soldeFrns(f),0);
-        document.getElementById('kpiChambres').textContent='22';
-        document.getElementById('kpiOccupees').textContent='0';
-        document.getElementById('kpiCharges').textContent=fmtKpi(0);
-        document.getElementById('kpiSoldeDu').textContent=fmtKpi(soldeGlobal);
-        document.getElementById('kpiCaisse').textContent=fmtKpi(0);
+        const readLS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
+        const catalog=window.AJ_HOTEL?.getCatalog?.()||[];
+        const resas=readLS('aj_ch_resa',{});
+        const log=Array.isArray(readLS('aj_resa_log',[]))?readLS('aj_resa_log',[]):[];
+        const payMeta=readLS('aj_bc_meta',{});
+        const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+        const diffDays=(a,b)=>{
+            if(!a||!b)return 0;
+            const d1=new Date(String(a).slice(0,10)+'T00:00:00'),d2=new Date(String(b).slice(0,10)+'T00:00:00');
+            if(Number.isNaN(d1.getTime())||Number.isNaN(d2.getTime()))return 0;
+            return Math.round((d2-d1)/86400000);
+        };
+        const isCash=t=>{
+            const s=String(t||'').trim().toLowerCase();
+            return s==='esp'||s.startsWith('esp');
+        };
+        const nowIso=todayIso();
+        let occCount=0,occTotal=0,occSolde=0,caisseTotal=0;
+        const liveSigs=new Set();
+        Object.keys(resas||{}).forEach(roomNum=>{
+            const cur=resas[roomNum];
+            if(!cur||typeof cur!=='object'||!cur.validated)return;
+            const st=cur.statusChambre||'reservee';
+            if(st!=='occupee')return;
+            occCount++;
+            const match=[...log].reverse().find(x=>x&&!x.cancelled&&String(x.num)===String(roomNum))||{};
+            const dateIn=cur.date||match.date||'';
+            const openStay=!!(cur.openStay||(cur.depart===''&&!match.depart));
+            const depart=!openStay?(cur.depart||match.depart||''):'';
+            let nuits=num(cur.nuits)||num(match.nuits)||1;
+            if(openStay&&dateIn){
+                nuits=Math.max(1,diffDays(dateIn,nowIso));
+            }else if(dateIn&&depart){
+                const d=diffDays(dateIn,depart);
+                if(d>=1)nuits=d;
+            }
+            const tarif=cur.tarif!=null&&cur.tarif!==''?num(cur.tarif):num(match.tarif);
+            const montant=tarif>0?tarif*nuits:((cur.ttc!=null&&cur.ttc!=='')?num(cur.ttc):num(match.montant));
+            const code=cur.ref||match.ref||match.id||'';
+            const pm=payMeta[code]||payMeta[match.id]||{};
+            const paye=pm.paye!=null?num(pm.paye):num(cur.mnt!=null?cur.mnt:match.paye);
+            const type=pm.type!=null?pm.type:(cur.type||match.type||'');
+            occTotal+=montant;
+            occSolde+=Math.max(0,montant-paye);
+            if(isCash(type))caisseTotal+=paye;
+            liveSigs.add(String(roomNum)+'|'+dateIn+'|'+(cur.nom||match.nom||''));
+        });
+        log.forEach(x=>{
+            if(!x||x.cancelled)return;
+            const sig=String(x.num||'')+'|'+(x.date||'')+'|'+(x.nom||'');
+            if(liveSigs.has(sig))return;
+            const pm=payMeta[x.id]||payMeta[x.ref]||{};
+            const paye=pm.paye!=null?num(pm.paye):num(x.paye!=null?x.paye:x.mnt);
+            const type=pm.type!=null?pm.type:(x.type||'');
+            if(isCash(type))caisseTotal+=paye;
+        });
+        const setTxt=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+        setTxt('kpiChambres',String(catalog.length||22));
+        setTxt('kpiOccupees',String(occCount));
+        setTxt('kpiCharges',fmtKpi(occTotal));
+        setTxt('kpiSoldeDu',fmtKpi(occSolde));
+        setTxt('kpiCaisse',fmtKpi(caisseTotal));
     }
 
     /* ---- IMPRIMER / EXPORTER ---- */
@@ -10190,6 +10250,7 @@ window.AJ_RESA_SYNC=(function(){
         window.BCL?.render();
         window.BPY?.render();
         window.ARCH?.render();
+        window.FRNS?.renderDashboard?.();
     }
     async function syncFromServer(){
         const ok=await pull();
@@ -10789,7 +10850,7 @@ const CHETAT=(function(){
                     <div class="field"><label>N° Chambre</label><input type="text" id="rf_num" value="${esc(room.num)}" readonly></div>
                     <div class="field"><label>N° Étage</label><input type="text" id="rf_floor" value="${esc(floorLbl(room.floor))}" readonly></div>
                     <div class="field"><label>Date saisie</label><input type="text" class="js-date" id="rf_date" value="${esc(dateFr(d.date||today()))}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>
-                    <div class="field"><label>Date départ</label><input type="text" class="js-date" id="rf_depart" value="${esc(dateFr(d.depart||printAddDays(d.date||today(),num(d.nuits)||1)))}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>
+                    <div class="field"><label>Date départ</label><input type="text" class="js-date" id="rf_depart" value="${esc(!d.openStay&&d.depart?dateFr(d.depart):'')}" placeholder="Ouverte (facultatif)" maxlength="10" inputmode="numeric" autocomplete="off"></div>
                     <div class="field"><label>Responsable</label>${commercialFieldHtml(commercial)}</div>
                 </div>
             </div>
@@ -11097,13 +11158,15 @@ const CHETAT=(function(){
         const mnt=type==='En compte'?0:(num(document.getElementById('rf_mnt')?.value)||totals.ttc);
         const dateIso=typeof ajIso==='function'?ajIso(document.getElementById('rf_date')?.value):today();
         const nuitsVal=Math.max(1,num(document.getElementById('rf_nuits')?.value)||1);
-        const departRaw=document.getElementById('rf_depart')?.value||'';
-        const departIso=(typeof ajIso==='function'?ajIso(departRaw):'')||printAddDays(dateIso||today(),nuitsVal);
+        const departRaw=(document.getElementById('rf_depart')?.value||'').trim();
+        const departIso=departRaw?(typeof ajIso==='function'?ajIso(departRaw):''):'';
+        const openStay=!departIso;
         return{
             num:document.getElementById('rf_num')?.value,
             floor:document.getElementById('rf_floor')?.value||'',
             date:dateIso,
             depart:departIso,
+            openStay,
             commercial:sessionCommercialName()||document.getElementById('rf_commercial')?.value.trim()||'',
             canal,
             commercialNom:canal==='commercial'?(document.getElementById('rf_commercial_nom')?.value.trim()||''):'',
@@ -11267,6 +11330,7 @@ const CHETAT=(function(){
         window.BCL?.render();
         window.BPY?.render();
         window.ARCH?.render();
+        window.FRNS?.renderDashboard?.();
         window.AJ_RESA_SYNC?.syncToServer();
         window.AJ_BELL?.ping?.();
         if(typeof activatePanel==='function'){
@@ -11510,6 +11574,7 @@ const CHETAT=(function(){
             const depEl=document.getElementById('rf_depart');
             const nuitsEl=document.getElementById('rf_nuits');
             if(!dateEl||!depEl||!nuitsEl)return;
+            if(!depEl.value.trim())return;
             const isoIn=typeof ajIso==='function'?ajIso(dateEl.value):'';
             const n=Math.max(1,num(nuitsEl.value)||1);
             if(isoIn)depEl.value=dateFr(printAddDays(isoIn,n));
@@ -12998,14 +13063,34 @@ const RESA=(function(){
         return bnq||'Trésorerie';
     }
     function enrich(row){
-        const nuits=num(row.nuits)||1;
-        const montant=num(row.montant!=null?row.montant:(row.ttc!=null?row.ttc:0));
-        const tarif=row.tarif!=null&&row.tarif!==''?num(row.tarif):(nuits?montant/nuits:0);
+        const dateIn=String(row.date||'').slice(0,10);
+        const openStay=!!(row.active&&(row.openStay||!row.depart));
+        const todayStr=iso(new Date());
+        const diffDays=(a,b)=>{
+            if(!a||!b)return 0;
+            const d1=new Date(String(a).slice(0,10)+'T00:00:00'),d2=new Date(String(b).slice(0,10)+'T00:00:00');
+            if(Number.isNaN(d1.getTime())||Number.isNaN(d2.getTime()))return 0;
+            return Math.round((d2-d1)/86400000);
+        };
+        let nuits=Math.max(1,num(row.nuits)||1);
+        let depart=openStay?'':String(row.depart||'').slice(0,10);
+        if(openStay&&dateIn){
+            nuits=Math.max(1,diffDays(dateIn,todayStr));
+        }else if(dateIn&&depart){
+            const d=diffDays(dateIn,depart);
+            if(d>=1)nuits=d;
+        }else if(!openStay&&dateIn){
+            depart=addDays(dateIn,nuits);
+        }
+        const rawMontant=num(row.montant!=null?row.montant:(row.ttc!=null?row.ttc:0));
+        const tarif=row.tarif!=null&&row.tarif!==''?num(row.tarif):(nuits?rawMontant/nuits:0);
+        const montant=tarif>0?tarif*nuits:rawMontant;
         const paye=payeOf(row);
         const dateRes=row.at?iso(new Date(num(row.at))):(row.date||'');
         const type=row.type||'';
         return{
             ...row,
+            openStay,
             nuits,
             montant,
             tarif,
@@ -13017,7 +13102,7 @@ const RESA=(function(){
             treso:tresoOf(row),
             ref:row.ref||row.id||('RG0001'),
             dateRes,
-            depart:row.depart||addDays(row.date,nuits),
+            depart,
             commercial:row.commercial||'—'
         };
     }
@@ -13037,6 +13122,8 @@ const RESA=(function(){
             const match=[...log].reverse().find(x=>String(x.num)===String(roomNum)&&!x.cancelled)||{};
             const nuits=num(cur.nuits)||num(match.nuits)||1;
             const code=refMap[String(roomNum)]||cur.ref||match.ref||match.id||'RG0001';
+            const openStay=!!(cur.openStay||(cur.depart===''&&!match.depart));
+            const depart=openStay?'':(cur.depart||match.depart||'');
             rows.push(enrich({
                 ...match,
                 ...cur,
@@ -13055,7 +13142,8 @@ const RESA=(function(){
                 paye:cur.mnt!=null?cur.mnt:match.paye,
                 type:cur.type||match.type||'',
                 bnq:cur.bnq||match.bnq||'',
-                depart:addDays(cur.date||match.date,nuits),
+                depart,
+                openStay,
                 active:true,
                 statut:st
             }));
@@ -13069,7 +13157,7 @@ const RESA=(function(){
             }
             if(activeNums.has(String(x.num))&&cur?.validated)return;
             const nuits=num(x.nuits)||1;
-            rows.push(enrich({...x,nuits,depart:addDays(x.date,nuits),active:false,statut:'terminee'}));
+            rows.push(enrich({...x,nuits,depart:x.depart||addDays(x.date,nuits),openStay:false,active:false,statut:'terminee'}));
         });
         return rows.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||num(b.at)-num(a.at));
     }
@@ -13109,6 +13197,101 @@ const RESA=(function(){
         window.BCL?.render();
         window.BPY?.render();
         window.ARCH?.render();
+        window.FRNS?.renderDashboard?.();
+        window.AJ_RESA_SYNC?.syncToServer();
+        window.AJ_BELL?.ping?.();
+    }
+
+    function closeStay(num){
+        if(!num)return;
+        const row=list().find(x=>x.active&&String(x.num)===String(num));
+        if(!row)return;
+        const closeDate=row.openStay||!row.depart?iso(new Date()):row.depart;
+        const d1=row.date?new Date(String(row.date).slice(0,10)+'T00:00:00'):null;
+        const d2=new Date(String(closeDate).slice(0,10)+'T00:00:00');
+        const finalNuits=(d1&&!Number.isNaN(d1.getTime())&&!Number.isNaN(d2.getTime()))
+            ?Math.max(1,Math.round((d2-d1)/86400000))
+            :Math.max(1,row.nuits||1);
+        const finalMontant=row.tarif>0?row.tarif*finalNuits:row.montant;
+        const finalSolde=Math.max(0,finalMontant-row.paye);
+        const msg='Clôturer le séjour de '+(row.nom||'Client')+' (Chambre '+num+') ?\n'
+            +'Départ : '+frDate(closeDate)+' · '+finalNuits+' nuit(s) · Total : '+fmtDH(finalMontant)
+            +'\n\nLa fiche sera enregistrée dans Archive et la chambre redeviendra Disponible.';
+        if(!confirm(msg))return;
+
+        const resas=load('aj_ch_resa',{});
+        const cur=resas[num]||{};
+        delete resas[num];
+        localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
+
+        const statuses=load('aj_ch_status',{});
+        statuses[num]='disponible';
+        localStorage.setItem('aj_ch_status',JSON.stringify(statuses));
+
+        let log=load('aj_resa_log',[]);
+        if(!Array.isArray(log))log=[];
+        const finalized={
+            ...cur,
+            id:row.ref||row.id||cur.ref||('RG'+Date.now()),
+            ref:row.ref||row.id||cur.ref||('RG'+Date.now()),
+            num:String(num),
+            floor:cur.floor||row.floor||'',
+            date:row.date||cur.date||'',
+            depart:closeDate,
+            openStay:false,
+            nuits:finalNuits,
+            tarif:row.tarif,
+            sous:finalMontant,
+            montant:finalMontant,
+            ttc:finalMontant,
+            total:finalMontant,
+            paye:row.paye,
+            mnt:row.paye,
+            solde:finalSolde,
+            nom:row.nom||cur.nom||'',
+            cin:row.cin||cur.cin||'',
+            idType:cur.idType||row.idType||'CIN',
+            nationalite:cur.nationalite||row.nationalite||'',
+            tel:cur.tel||row.tel||'',
+            email:cur.email||row.email||'',
+            personnes:cur.personnes||row.personnes||1,
+            canal:cur.canal||row.canal||'comptoir',
+            commercialNom:cur.commercialNom||row.commercialNom||'',
+            repas:cur.repas||row.repas||[],
+            type:row.type||cur.type||'',
+            nreg:cur.nreg||row.nreg||'',
+            bnq:cur.bnq||row.bnq||'',
+            tire:cur.tire||row.tire||'',
+            encaisse:cur.encaisse||row.encaisse||'',
+            commercial:row.commercial||cur.commercial||'',
+            statusChambre:'terminee',
+            statut:'terminee',
+            closed:true,
+            closedAt:Date.now(),
+            at:row.at||cur.at||Date.now()
+        };
+        let matchedIdx=-1;
+        for(let i=log.length-1;i>=0;i--){
+            const x=log[i];
+            if(!x||x.cancelled)continue;
+            if(String(x.num)===String(num)&&String(x.date||'')===String(finalized.date||'')&&String(x.nom||'')===String(finalized.nom||'')){
+                matchedIdx=i;break;
+            }
+        }
+        if(matchedIdx>=0)log[matchedIdx]={...log[matchedIdx],...finalized};
+        else log.push(finalized);
+        localStorage.setItem('aj_resa_log',JSON.stringify(log));
+
+        window.AJ_RESA_SYNC?.touchLocal?.();
+        render();
+        window.DASH?.render();
+        window.CALEND?.render();
+        window.CHETAT?.render();
+        window.CHDISPO?.render();
+        window.BCL?.render();
+        window.BPY?.render();
+        window.ARCH?.render();
+        window.FRNS?.renderDashboard?.();
         window.AJ_RESA_SYNC?.syncToServer();
         window.AJ_BELL?.ping?.();
     }
@@ -13116,7 +13299,8 @@ const RESA=(function(){
     const OCC_ICO={
         voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
         edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>',
-        print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>'
+        print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
+        close:'<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>'
     };
 
     function rowHtml(r){
@@ -13141,7 +13325,7 @@ const RESA=(function(){
             <td>${esc(r.nom||'—')}</td>
             <td>${esc(r.cin||'—')}</td>
             <td>${frDate(r.date)}</td>
-            <td>${frDate(r.depart)}</td>
+            <td>${r.openStay?'<span class="occ-open-tag">Ouverte</span>':frDate(r.depart)}</td>
             <td>${r.nuits}</td>
             <td class="bc-money">${fmtDH(r.tarif)}</td>
             <td class="bc-money">${fmtDH(r.montant)}</td>
@@ -13154,7 +13338,8 @@ const RESA=(function(){
             <td class="no-print"><div class="bc-actions">
                 ${window.ajCanEditOccupied?.()?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>
                 <button type="button" class="bc-ico" data-occ="edit" data-num="${esc(r.num)}" title="Modifier">${OCC_ICO.edit}</button>
-                <button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" title="Imprimer">${OCC_ICO.print}</button>`:'—'}
+                <button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" title="Imprimer">${OCC_ICO.print}</button>`:''}
+                <button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer le séjour">${OCC_ICO.close}</button>
             </div></td>
         </tr>`;
     }
@@ -13235,6 +13420,7 @@ const RESA=(function(){
                 else editRow(n);
             }
             if(btn.dataset.occ==='print')printRow(n);
+            if(btn.dataset.occ==='close')closeStay(n);
         });
     }
 
@@ -13269,6 +13455,7 @@ const RESA=(function(){
         const soldeDue=Math.max(0,mTotal-mPaye);
         set('occKpiSolde',fmtDH(soldeDue));
         document.getElementById('occKpiSolde')?.classList.toggle('is-due',soldeDue>0.009);
+        window.FRNS?.renderDashboard?.();
     }
 
     function initOccFilters(){
