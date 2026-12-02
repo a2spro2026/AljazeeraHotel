@@ -157,40 +157,66 @@ class HotelReservations
         ];
     }
 
+    private static function atomicWrite(string $path, string $json): void
+    {
+        File::ensureDirectoryExists(dirname($path));
+        $tmp = $path.'.tmp.'.getmypid().'.'.bin2hex(random_bytes(4));
+        File::put($tmp, $json);
+        if (! @rename($tmp, $path)) {
+            File::put($path, $json);
+            @unlink($tmp);
+        }
+    }
+
     public static function save(array $payload): array
     {
-        $existing = File::exists(self::path())
-            ? (json_decode(File::get(self::path()), true) ?: [])
-            : [];
-
-        self::snapshotCurrent();
-
-        $resasArr = self::cleanResas($payload['resas'] ?? []);
-        $statusesArr = self::cleanMap($payload['statuses'] ?? []);
-        $incomingLog = is_array($payload['log'] ?? null) ? array_values($payload['log']) : [];
-        $existingLog = is_array($existing['log'] ?? null) ? array_values($existing['log']) : [];
-
-        // Protège l'historique : fusionne sans doublons (même en cas de renommage de chambre)
-        $mergedLog = self::mergeLogs($existingLog, $incomingLog);
-
-        $resas = $resasArr === [] ? new \stdClass : (object) $resasArr;
-        $statuses = $statusesArr === [] ? new \stdClass : (object) $statusesArr;
-
-        $data = [
-            'resas' => $resas,
-            'log' => $mergedLog,
-            'statuses' => $statuses,
-            'updated_at' => now()->toIso8601String(),
-        ];
-
         File::ensureDirectoryExists(dirname(self::path()));
-        File::put(self::path(), json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+        $lock = @fopen(self::path().'.lock', 'c');
+        if ($lock) {
+            @flock($lock, LOCK_EX);
+        }
 
-        return [
-            'resas' => $data['resas'],
-            'log' => $data['log'],
-            'statuses' => $data['statuses'],
-            'updated_at' => $data['updated_at'],
-        ];
+        try {
+            $existing = File::exists(self::path())
+                ? (json_decode(File::get(self::path()), true) ?: [])
+                : [];
+
+            self::snapshotCurrent();
+
+            $resasArr = self::cleanResas($payload['resas'] ?? []);
+            $statusesArr = self::cleanMap($payload['statuses'] ?? []);
+            $incomingLog = is_array($payload['log'] ?? null) ? array_values($payload['log']) : [];
+            $existingLog = is_array($existing['log'] ?? null) ? array_values($existing['log']) : [];
+
+            // Protège l'historique : fusionne sans doublons (même en cas de renommage de chambre)
+            $mergedLog = self::mergeLogs($existingLog, $incomingLog);
+
+            $resas = $resasArr === [] ? new \stdClass : (object) $resasArr;
+            $statuses = $statusesArr === [] ? new \stdClass : (object) $statusesArr;
+
+            $data = [
+                'resas' => $resas,
+                'log' => $mergedLog,
+                'statuses' => $statuses,
+                'updated_at' => now()->toIso8601String(),
+            ];
+
+            $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+            if ($json !== false) {
+                self::atomicWrite(self::path(), $json);
+            }
+
+            return [
+                'resas' => $data['resas'],
+                'log' => $data['log'],
+                'statuses' => $data['statuses'],
+                'updated_at' => $data['updated_at'],
+            ];
+        } finally {
+            if ($lock) {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+            }
+        }
     }
 }

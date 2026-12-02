@@ -111,42 +111,92 @@ class HotelState
         return $out;
     }
 
+    private static function atomicWrite(string $path, string $json): void
+    {
+        File::ensureDirectoryExists(dirname($path));
+        $tmp = $path.'.tmp.'.getmypid().'.'.bin2hex(random_bytes(4));
+        File::put($tmp, $json);
+        if (! @rename($tmp, $path)) {
+            File::put($path, $json);
+            @unlink($tmp);
+        }
+    }
+
+    private static function mergeStatusLog(array $existing, array $incoming): array
+    {
+        $byKey = [];
+        foreach (array_merge($existing, $incoming) as $ev) {
+            if (! is_array($ev) || empty($ev['num']) || empty($ev['to'])) {
+                continue;
+            }
+            $k = ($ev['ts'] ?? ($ev['at'] ?? '')).'|'.($ev['num'] ?? '').'|'.($ev['to'] ?? '');
+            $byKey[$k] = $ev;
+        }
+        $list = array_values($byKey);
+        usort($list, fn ($a, $b) => ((int) ($a['ts'] ?? 0)) <=> ((int) ($b['ts'] ?? 0)));
+
+        return count($list) > 2000 ? array_slice($list, -2000) : $list;
+    }
+
     public static function savePatch(array $patch): array
     {
-        $existing = File::exists(self::path())
-            ? (json_decode(File::get(self::path()), true) ?: [])
-            : [];
-
-        $keys = is_array($existing['keys'] ?? null) ? $existing['keys'] : [];
-        $timestamps = is_array($existing['timestamps'] ?? null) ? $existing['timestamps'] : [];
-
-        $changed = false;
-        $nowMs = (int) round(microtime(true) * 1000);
-
-        foreach (self::ALLOWED_KEYS as $k) {
-            if (! array_key_exists($k, $patch)) {
-                continue;
-            }
-            $val = $patch[$k];
-            if ($val === null) {
-                continue;
-            }
-            $keys[$k] = $val;
-            $timestamps[$k] = $nowMs;
-            $changed = true;
+        File::ensureDirectoryExists(dirname(self::path()));
+        $lock = @fopen(self::path().'.lock', 'c');
+        if ($lock) {
+            @flock($lock, LOCK_EX);
         }
 
-        if ($changed) {
-            self::snapshotCurrent();
-            $data = [
-                'keys' => $keys === [] ? new \stdClass : (object) $keys,
-                'timestamps' => $timestamps === [] ? new \stdClass : (object) $timestamps,
-                'updated_at' => now()->toIso8601String(),
-            ];
-            File::ensureDirectoryExists(dirname(self::path()));
-            File::put(self::path(), json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
-        }
+        try {
+            $existing = File::exists(self::path())
+                ? (json_decode(File::get(self::path()), true) ?: [])
+                : [];
 
-        return self::load();
+            $keys = is_array($existing['keys'] ?? null) ? $existing['keys'] : [];
+            $timestamps = is_array($existing['timestamps'] ?? null) ? $existing['timestamps'] : [];
+
+            $changed = false;
+            $nowMs = (int) round(microtime(true) * 1000);
+
+            foreach (self::ALLOWED_KEYS as $k) {
+                if (! array_key_exists($k, $patch)) {
+                    continue;
+                }
+                $val = $patch[$k];
+                if ($val === null) {
+                    continue;
+                }
+                // Protection anti-écrasement : un client vide ne doit pas effacer un catalogue/journal existant
+                if ($k === 'aj_ch_status_log' && is_array($val)) {
+                    $prevLog = is_array($keys[$k] ?? null) ? $keys[$k] : [];
+                    $val = self::mergeStatusLog($prevLog, $val);
+                } elseif (in_array($k, ['aj_ch_catalog', 'aj_ch_floors', 'aj_cfg_carousel'], true)
+                    && is_array($val) && $val === [] && ! empty($keys[$k])) {
+                    continue;
+                }
+                $keys[$k] = $val;
+                $timestamps[$k] = $nowMs;
+                $changed = true;
+            }
+
+            if ($changed) {
+                self::snapshotCurrent();
+                $data = [
+                    'keys' => $keys === [] ? new \stdClass : (object) $keys,
+                    'timestamps' => $timestamps === [] ? new \stdClass : (object) $timestamps,
+                    'updated_at' => now()->toIso8601String(),
+                ];
+                $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+                if ($json !== false) {
+                    self::atomicWrite(self::path(), $json);
+                }
+            }
+
+            return self::load();
+        } finally {
+            if ($lock) {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+            }
+        }
     }
 }
