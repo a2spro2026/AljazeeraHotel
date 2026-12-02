@@ -4150,6 +4150,47 @@
         }
         #adm-archive table.arch-table td.arch-left{text-align:left;white-space:normal;min-width:170px}
         #adm-archive table.arch-table tbody tr:hover td{background:rgba(197,160,89,.06)}
+        /* Archive — titre, KPI, filtres et en-têtes verrouillés ; seules les saisies défilent */
+        .content:has(#adm-archive.active){
+            height:calc(100vh - var(--topbar-h));
+            overflow:hidden !important;
+            padding:16px 22px 18px;
+        }
+        #adm-archive.panel.active{
+            height:100%;min-height:0;overflow:hidden;
+        }
+        #adm-archive .bc-head,
+        #adm-archive .bc-cards,
+        #adm-archive .arch-filters{flex:0 0 auto}
+        #adm-archive .bc-head{margin-bottom:10px}
+        #adm-archive .bc-cards{margin-bottom:12px}
+        #adm-archive .arch-filters{margin-bottom:12px}
+        #adm-archive .bc-table-card{
+            flex:1 1 auto;min-height:0;
+        }
+        #adm-archive .table-wrap{
+            flex:1 1 auto;min-height:0;max-height:none !important;
+            overflow:auto !important;overscroll-behavior:contain;
+        }
+        #archModal .bc-dialog.arch-edit-dlg{
+            max-width:780px;max-height:90vh;overflow:auto;
+        }
+        #archModal .arch-edit-grid{
+            display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;
+        }
+        #archModal .arch-edit-grid label{
+            display:flex;flex-direction:column;gap:5px;
+            font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);
+        }
+        #archModal .arch-edit-grid input,
+        #archModal .arch-edit-grid select{
+            height:38px;border:1px solid rgba(197,160,89,.38);border-radius:9px;padding:0 10px;
+            font-family:inherit;font-size:13px;color:var(--text-dark);background:#fff;
+        }
+        #archModal .arch-edit-grid input[readonly]{background:#f4f6f9;color:#475569;font-weight:600}
+        @media(max-width:768px){
+            #archModal .arch-edit-grid{grid-template-columns:1fr}
+        }
         @media(max-width:1200px){
             #adm-archive .bc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
             #adm-archive .arch-filters{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
@@ -14283,6 +14324,7 @@ const ARCH=(function(){
     const statutLabel={occupee:'Occupée',reservee:'Réservée',terminee:'Terminée',annulee:'Annulée'};
     const ico={
         voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+        edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>',
         print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
         pay:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>'
     };
@@ -14355,6 +14397,8 @@ const ARCH=(function(){
     }
     function closeModal(){
         const m=document.getElementById('archModal');
+        const box=document.getElementById('archDialog');
+        if(box)box.classList.remove('arch-edit-dlg');
         if(!m)return;
         m.classList.remove('show');
         m.setAttribute('aria-hidden','true');
@@ -14471,6 +14515,170 @@ const ARCH=(function(){
         m.classList.add('show');
         m.setAttribute('aria-hidden','false');
     }
+    function openEditModal(r){
+        const m=document.getElementById('archModal');
+        const box=document.getElementById('archDialog');
+        if(!m||!box||!r)return;
+        box.classList.add('arch-edit-dlg');
+        const allPayOpts=[...PAY_OPTS,['En compte','En compte']];
+        const curType=allPayOpts.some(o=>o[0]===r.type)?r.type:'Esp';
+        const cleanVal=v=>(v==null||v==='—')?'':String(v);
+        const origines=window.ajOrigines?window.ajOrigines():[{id:'comptoir',label:'Comptoir'},{id:'booking',label:'Booking'},{id:'commercial',label:'Commercial'}];
+        const curCanal=(function(){
+            let log=read('aj_resa_log',[]);
+            const hit=(Array.isArray(log)?log:[]).find(x=>x&&((x.uid&&x.uid===r.key)||(x.at&&Number(x.at)===Number(r.at))||(String(x.ref||x.id||'')===String(r.ref)&&String(x.num||'')===String(r.num))));
+            return hit?.canal||'comptoir';
+        })();
+        if(curCanal&&!origines.some(o=>o.id===curCanal))origines.push({id:curCanal,label:curCanal});
+        box.innerHTML=`<h3>Modifier — ${esc(r.ref)} (Ch. ${esc(r.num)})</h3>
+            <p class="bc-sub">Modification des informations saisies sur la réservation archivée</p>
+            <form id="archEditForm" class="arch-edit-grid" onsubmit="return false">
+                <label>Nom Client<input type="text" id="ae_nom" value="${esc(cleanVal(r.nom))}"></label>
+                <label>Nationalité<input type="text" id="ae_nat" value="${esc(cleanVal(r.nationalite))}"></label>
+                <label>ID CLT<input type="text" id="ae_cin" value="${esc(cleanVal(r.cin))}"></label>
+                <label>Téléphone<input type="text" id="ae_tel" value="${esc(cleanVal(r.tel))}"></label>
+                <label>E-mail<input type="email" id="ae_email" value="${esc(cleanVal(r.email))}"></label>
+                <label>N° Chambre<input type="text" id="ae_num" value="${esc(cleanVal(r.num))}"></label>
+                <label>Étage<input type="text" id="ae_floor" value="${esc(cleanVal(r.floor))}"></label>
+                <label>Arrivée<input type="date" id="ae_date" value="${esc(cleanVal(r.date))}"></label>
+                <label>Départ<input type="date" id="ae_depart" value="${esc(cleanVal(r.depart))}"></label>
+                <label>Nuités<input type="number" id="ae_nuits" min="1" step="1" value="${esc(r.nuits)}"></label>
+                <label>Personnes<input type="number" id="ae_pers" min="1" step="1" value="${esc(r.personnes)}"></label>
+                <label>Tarif / nuit (DH)<input type="number" id="ae_tarif" min="0" step="0.01" value="${esc(r.tarif)}"></label>
+                <label>Montant Total (DH)<input type="number" id="ae_montant" min="0" step="0.01" value="${esc(r.montant)}"></label>
+                <label>Montant Payé (DH)<input type="number" id="ae_paye" min="0" step="0.01" value="${esc(r.paye)}"></label>
+                <label>Solde (DH)<input type="text" id="ae_solde" value="${esc(money(r.solde))}" readonly></label>
+                <label>Type de paiement<select id="ae_type">${allPayOpts.map(([v,l])=>`<option value="${esc(v)}"${v===curType?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
+                <label>Origine<select id="ae_canal">${origines.map(o=>`<option value="${esc(o.id)}"${o.id===curCanal?' selected':''}>${esc(o.label)}</option>`).join('')}</select></label>
+                <label>Responsable<input type="text" id="ae_comm" value="${esc(cleanVal(r.commercial))}"></label>
+                <label data-ae-inst>N° Rég<input type="text" id="ae_nreg" value="${esc(cleanVal(r.nreg))}"></label>
+                <label data-ae-inst>Banque<input type="text" id="ae_bnq" value="${esc(cleanVal(r.bnq))}"></label>
+                <label data-ae-inst>Nom Tiré<input type="text" id="ae_tire" value="${esc(cleanVal(r.tire))}"></label>
+                <label data-ae-inst>Date Encaiss.<input type="date" id="ae_enc" value="${esc(cleanVal(r.encaisse))}"></label>
+            </form>
+            <div class="bc-dialog-actions">
+                <button type="button" class="btn-gold" id="aeSave">Enregistrer</button>
+                <button type="button" class="bc-reset" id="aeCancel">Annuler</button>
+            </div>`;
+        const round2=v=>window.AJ_CALC?window.AJ_CALC.round2(v):Math.round(num(v)*100)/100;
+        const recalcSolde=()=>{
+            const mnt=num(document.getElementById('ae_montant')?.value);
+            const t=document.getElementById('ae_type')?.value||'';
+            const payEl=document.getElementById('ae_paye');
+            if(t==='En compte'&&payEl)payEl.value='0';
+            const pay=t==='En compte'?0:num(payEl?.value);
+            const soldeEl=document.getElementById('ae_solde');
+            if(soldeEl)soldeEl.value=money(Math.max(0,round2(mnt-pay)));
+        };
+        const recalcMontant=()=>{
+            const n=Math.max(1,num(document.getElementById('ae_nuits')?.value)||1);
+            const t=num(document.getElementById('ae_tarif')?.value);
+            const mEl=document.getElementById('ae_montant');
+            if(mEl)mEl.value=String(round2(n*t));
+            recalcSolde();
+        };
+        const syncDates=()=>{
+            const dIn=document.getElementById('ae_date')?.value||'';
+            const dOut=document.getElementById('ae_depart')?.value||'';
+            if(dIn&&dOut&&window.AJ_CALC){
+                const d=window.AJ_CALC.diffDays(dIn,dOut);
+                if(d>=1){
+                    const nEl=document.getElementById('ae_nuits');
+                    if(nEl)nEl.value=String(d);
+                    recalcMontant();
+                }
+            }
+        };
+        const syncInst=()=>{
+            const t=document.getElementById('ae_type')?.value||'';
+            const inst=t==='Chq'||t==='Eff'||t==='Vers';
+            box.querySelectorAll('[data-ae-inst]').forEach(el=>{el.hidden=!inst;});
+            recalcSolde();
+        };
+        syncInst();
+        document.getElementById('ae_date')?.addEventListener('change',syncDates);
+        document.getElementById('ae_depart')?.addEventListener('change',syncDates);
+        document.getElementById('ae_nuits')?.addEventListener('input',()=>{
+            const dIn=document.getElementById('ae_date')?.value||'';
+            const n=Math.max(1,num(document.getElementById('ae_nuits')?.value)||1);
+            if(dIn&&window.AJ_CALC){
+                const depEl=document.getElementById('ae_depart');
+                if(depEl)depEl.value=window.AJ_CALC.addDays(dIn,n);
+            }
+            recalcMontant();
+        });
+        document.getElementById('ae_tarif')?.addEventListener('input',recalcMontant);
+        document.getElementById('ae_montant')?.addEventListener('input',recalcSolde);
+        document.getElementById('ae_paye')?.addEventListener('input',recalcSolde);
+        document.getElementById('ae_type')?.addEventListener('change',syncInst);
+        document.getElementById('aeCancel')?.addEventListener('click',closeModal);
+        document.getElementById('aeSave')?.addEventListener('click',()=>{
+            const nom=(document.getElementById('ae_nom')?.value||'').trim();
+            if(!nom){alert('Le nom du client est obligatoire.');return;}
+            const nuits=Math.max(1,Math.round(num(document.getElementById('ae_nuits')?.value)||1));
+            const tarif=round2(num(document.getElementById('ae_tarif')?.value));
+            const montant=round2(num(document.getElementById('ae_montant')?.value));
+            const type=document.getElementById('ae_type')?.value||'Esp';
+            const paye=type==='En compte'?0:round2(num(document.getElementById('ae_paye')?.value));
+            const solde=Math.max(0,round2(montant-paye));
+            const inst=type==='Chq'||type==='Eff'||type==='Vers';
+            const patch={
+                nom,
+                nationalite:(document.getElementById('ae_nat')?.value||'').trim(),
+                cin:(document.getElementById('ae_cin')?.value||'').trim(),
+                tel:(document.getElementById('ae_tel')?.value||'').trim(),
+                email:(document.getElementById('ae_email')?.value||'').trim(),
+                num:(document.getElementById('ae_num')?.value||r.num).trim(),
+                floor:(document.getElementById('ae_floor')?.value||'').trim(),
+                date:(document.getElementById('ae_date')?.value||r.date).trim(),
+                depart:(document.getElementById('ae_depart')?.value||r.depart).trim(),
+                nuits,
+                personnes:Math.max(1,Math.round(num(document.getElementById('ae_pers')?.value)||1)),
+                tarif,
+                sous:montant,ht:montant,ttc:montant,montant,total:montant,
+                paye,mnt:paye,solde,type,
+                canal:document.getElementById('ae_canal')?.value||'comptoir',
+                commercial:(document.getElementById('ae_comm')?.value||'').trim(),
+                nreg:inst?(document.getElementById('ae_nreg')?.value||'').trim():'',
+                bnq:inst?(document.getElementById('ae_bnq')?.value||'').trim():'',
+                tire:inst?(document.getElementById('ae_tire')?.value||'').trim():'',
+                encaisse:inst?(document.getElementById('ae_enc')?.value||'').trim():''
+            };
+            let log=read('aj_resa_log',[]);
+            if(!Array.isArray(log))log=[];
+            let hit=-1;
+            for(let i=log.length-1;i>=0;i--){
+                const x=log[i];
+                if(!x||typeof x!=='object')continue;
+                if((x.uid&&x.uid===r.key)||(x.at&&Number(x.at)===Number(r.at))||(String(x.ref||x.id||'')===String(r.ref)&&String(x.num||'')===String(r.num))){
+                    hit=i;break;
+                }
+            }
+            if(hit>=0){
+                log[hit]={...log[hit],...patch};
+                localStorage.setItem('aj_resa_log',JSON.stringify(log));
+            }
+            try{
+                const meta=read('aj_bc_meta',{});
+                if(meta&&(meta[r.key]||meta[r.ref])){
+                    delete meta[r.key];
+                    delete meta[r.ref];
+                    localStorage.setItem('aj_bc_meta',JSON.stringify(meta));
+                }
+            }catch(e){}
+            window.AJ_RESA_SYNC?.touchLocal?.();
+            closeModal();
+            render();
+            window.RESA?.render?.();
+            window.BCL?.render?.();
+            window.BPY?.render?.();
+            window.DASH?.render?.();
+            window.FRNS?.renderDashboard?.();
+            window.AJ_RESA_SYNC?.syncToServer?.();
+        });
+        m.classList.add('show');
+        m.setAttribute('aria-hidden','false');
+    }
     let lastList=[];
     function render(){
         const list=filtered();
@@ -14512,6 +14720,7 @@ const ARCH=(function(){
             <td><span class="resa-st st-${esc(r.statut)}">${esc(statutLabel[r.statut]||r.statut)}</span></td>
             <td class="no-print"><div class="bc-actions">
                 <button type="button" class="bc-ico" data-arch="voir" data-idx="${idx}" title="Voir">${ico.voir}</button>
+                <button type="button" class="bc-ico" data-arch="edit" data-idx="${idx}" title="Modifier">${ico.edit}</button>
                 <button type="button" class="bc-ico" data-arch="print" data-idx="${idx}" title="Imprimer">${ico.print}</button>
                 ${r.statut==='terminee'&&r.solde>0.009?`<button type="button" class="bc-ico occ-close-btn" data-arch="pay" data-idx="${idx}" title="Payer le solde">${ico.pay}</button>`:''}
             </div></td>
@@ -14530,6 +14739,7 @@ const ARCH=(function(){
             const r=lastList[Number(btn.dataset.idx)];
             if(!r)return;
             if(btn.dataset.arch==='voir')openView(r);
+            if(btn.dataset.arch==='edit')openEditModal(r);
             if(btn.dataset.arch==='print')printArchiveRow(r);
             if(btn.dataset.arch==='pay')openPayModal(r);
         });
