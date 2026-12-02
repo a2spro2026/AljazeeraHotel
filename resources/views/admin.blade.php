@@ -4592,7 +4592,31 @@ window.AJ_CALC=(function(){
             const prev=map.get(key);
             map.set(key,prev?{...prev,...row}:row);
         });
-        return Array.from(map.values());
+        /* 2e passe anti-doublon métier : même date + même chambre + même client (non annulé) */
+        const byStay=new Map();
+        Array.from(map.values()).forEach((row,idx)=>{
+            if(row.cancelled){
+                byStay.set('c:'+idx+':'+logKeyOf(row,idx),row);
+                return;
+            }
+            const date=String(row.date||'').slice(0,10);
+            const rnum=String(row.num||'').trim();
+            const nom=String(row.nom||'').trim().toLowerCase();
+            if(date&&rnum&&nom){
+                const sk='s:'+date+'|'+rnum+'|'+nom;
+                const prev=byStay.get(sk);
+                if(prev){
+                    const prevClosed=isClosedLog(prev);
+                    const rowClosed=isClosedLog(row);
+                    byStay.set(sk,(prevClosed&&!rowClosed)?{...row,...prev}:{...prev,...row});
+                    return;
+                }
+                byStay.set(sk,row);
+            }else{
+                byStay.set('o:'+idx+':'+logKeyOf(row,idx),row);
+            }
+        });
+        return Array.from(byStay.values());
     }
 
     function normalizeStay(src,opts){
@@ -4668,17 +4692,24 @@ window.AJ_CALC=(function(){
             if(!cur||typeof cur!=='object'||!cur.validated)return;
             const st=cur.statusChambre||'reservee';
             if(st!=='occupee'&&st!=='reservee')return;
-            let match=null,matchIdx=-1;
+            const curNom=String(cur.nom||'').trim().toLowerCase();
+            const curDate=String(cur.date||'').slice(0,10);
+            let match=null;
             for(let i=log.length-1;i>=0;i--){
                 const x=log[i];
-                if(!isActiveLog(x))continue;
+                if(!x||x.cancelled)continue;
+                const xNom=String(x.nom||'').trim().toLowerCase();
+                const xDate=String(x.date||'').slice(0,10);
                 const sameUid=cur.uid&&x.uid&&String(cur.uid)===String(x.uid);
                 const sameAt=cur.at&&x.at&&String(cur.at)===String(x.at);
-                const sameRoomClient=String(x.num)===String(roomNum)
-                    &&(!cur.nom||!x.nom||String(x.nom).trim().toLowerCase()===String(cur.nom).trim().toLowerCase());
-                if(sameUid||sameAt||sameRoomClient){match=x;matchIdx=i;break;}
+                const sameStay=curDate&&curNom&&xDate===curDate&&xNom===curNom&&(String(x.num)===String(roomNum)||sameUid||sameAt);
+                const sameActiveRoom=isActiveLog(x)&&String(x.num)===String(roomNum)&&(!curNom||!xNom||xNom===curNom);
+                if(sameUid||sameAt||sameStay||sameActiveRoom){
+                    matchedKeys.add(logKeyOf(x,i));
+                    if(!match&&isActiveLog(x))match=x;
+                    else if(!match)match=x;
+                }
             }
-            if(match)matchedKeys.add(logKeyOf(match,matchIdx));
             const merged={
                 ...(match||{}),
                 ...cur,
@@ -6661,11 +6692,19 @@ window.AJ_SESSION=@json($adminSession);
         const row=auth[id];
         return !!(row&&['saisir','modifier','supprimer','imprimer','voir'].some(k=>row[k]));
     };
-    window.ajCanEditOccupied=function(){
+    window.ajOccPerm=function(perm){
         if(window.AJ_MENU_AUTH==null)return true;
         if(String(window.AJ_SESSION?.profil||'')==='Direction')return true;
         const row=window.AJ_MENU_AUTH['ch-occupees'];
-        return !!(row&&row.modifier);
+        if(!row)return false;
+        if(perm==='voir')return !!(row.voir||row.modifier||row.saisir||row.imprimer);
+        if(perm==='imprimer')return !!(row.imprimer||row.voir||row.modifier);
+        if(perm==='modifier')return !!row.modifier;
+        if(perm==='cloturer')return !!(row.modifier||row.saisir||row.supprimer||row.voir);
+        return !!row[perm];
+    };
+    window.ajCanEditOccupied=function(){
+        return window.ajOccPerm('modifier');
     };
     window.ajOrigines=function(){
         const base=[{id:'commercial',label:'Commercial'},{id:'comptoir',label:'Comptoir'},{id:'booking',label:'Booking'}];
@@ -10351,7 +10390,7 @@ window.AJ_BELL=(function(){
         writeLS('aj_ch_status',statuses);
         let log=readLS('aj_resa_log',[]);
         if(!Array.isArray(log))log=[];
-        const logId=item.ref||(window.ajNextResaRef?window.ajNextResaRef(log):'RG0001');
+        const logId=(item.ref&&/^RG\d+$/i.test(String(item.ref).trim()))?String(item.ref).trim().toUpperCase():(window.ajNextResaRef?window.ajNextResaRef(log):'RG0001');
         const existing=log.findIndex(x=>String(x.num)===num&&!x.cancelled&&(x.ref===item.ref||x.webId===item.id));
         const row={
             id:existing>=0?(log[existing].id||logId):logId,
@@ -10647,7 +10686,26 @@ const CHETAT=(function(){
     };
     const saveRoomStatus=(n,st)=>{const s=getStatuses();s[String(n)]=st;setStatuses(s);};
     const saveRoomData=(n,d)=>{if(window.AJ_HOTEL)window.AJ_HOTEL.saveRoom(n,d);};
-    const roomByNum=n=>ROOMS.find(r=>r.num===n);
+    const roomByNum=n=>ROOMS.find(r=>String(r.num)===String(n));
+    const roomOrFallback=(n,saved)=>{
+        const found=roomByNum(n);
+        if(found)return found;
+        const key=String(n||'');
+        const floorMatch=String(saved?.floor||'').match(/(\d+)/);
+        const floorNum=floorMatch?Number(floorMatch[1]):1;
+        return{
+            num:key,
+            title:saved?.title||('Chambre '+key),
+            type:'single',
+            floor:floorNum||1,
+            price:num(saved?.tarif)||0,
+            status:saved?.statusChambre||'occupee',
+            img:'/images/rooms/default.svg',
+            imgs:['/images/rooms/default.svg'],
+            desc:'',
+            longDesc:''
+        };
+    };
     const metaFor=r=>{
         const m={...(ROOM_META[r.type]||ROOM_META.single)};
         ['guests','size','view','bed'].forEach(k=>{if(r[k]!=null&&r[k]!=='')m[k]=r[k];});
@@ -11886,15 +11944,20 @@ const CHETAT=(function(){
 
     function showForm(room,prefill,opts){
         currentRoom=room;
-        const saved=getResas()[room.num],data=prefill||saved;
+        const saved=getResas()[String(room.num)],data=prefill||saved;
         const occupied=stayOccupied(room,saved);
-        if(occupied&&!(opts&&opts.fromOcc&&window.ajCanEditOccupied?.()))return;
+        const canOpenOcc=!!(opts&&opts.fromOcc&&(
+            (opts.occEdit&&window.ajOccPerm?.('modifier'))||
+            (opts.print&&window.ajOccPerm?.('imprimer'))||
+            (opts.view&&window.ajOccPerm?.('voir'))
+        ));
+        if(occupied&&!canOpenOcc)return;
         const box=document.getElementById('rmModalContent');
         if(!box)return;
         box.innerHTML=formHtml(room,data);
         calcTotals();
         syncPayFields();
-        occEditOpen=!!(opts&&opts.occEdit&&window.ajCanEditOccupied?.());
+        occEditOpen=!!(opts&&opts.occEdit&&window.ajOccPerm?.('modifier'));
         const locked=!!(opts&&opts.view)||(occupied&&!occEditOpen)||(!occupied&&!!(saved?.validated&&!prefill&&!(opts&&opts.edit)));
         bindIdDocUpload(locked);
         bindPayPills(locked);
@@ -12933,29 +12996,32 @@ const CHETAT=(function(){
 
     function editOccupiedRoom(num){
         syncFromStorage();
-        const r=roomByNum(num);
-        if(!r)return;
-        const saved=getResas()[r.num];
-        if(!window.ajCanEditOccupied?.())return;
-        showForm(r,saved||null,{edit:true,occEdit:true,fromOcc:true});
+        const key=String(num||'');
+        const saved=getResas()[key];
+        const r=roomOrFallback(key,saved);
+        if(!r||!saved)return;
+        if(!window.ajOccPerm?.('modifier'))return;
+        showForm(r,saved,{edit:true,occEdit:true,fromOcc:true});
     }
 
     function viewRoom(num){
         syncFromStorage();
-        const r=roomByNum(num);
+        const key=String(num||'');
+        const saved=getResas()[key];
+        const r=roomOrFallback(key,saved);
         if(!r)return;
-        const saved=getResas()[r.num];
-        if(stayOccupied(r,saved)&&!window.ajCanEditOccupied?.())return;
+        if(stayOccupied(r,saved)&&!window.ajOccPerm?.('voir'))return;
         showForm(r,saved||null,stayOccupied(r,saved)?{view:true,fromOcc:true}:{view:true});
     }
 
     function printRoom(num,isPdf){
         syncFromStorage();
-        const r=roomByNum(num);
+        const key=String(num||'');
+        const saved=getResas()[key];
+        const r=roomOrFallback(key,saved);
         if(!r)return;
-        const saved=getResas()[r.num];
-        if(stayOccupied(r,saved)&&!window.ajCanEditOccupied?.())return;
-        showForm(r,saved||null,stayOccupied(r,saved)?{view:true,fromOcc:true}:{edit:true});
+        if(stayOccupied(r,saved)&&!window.ajOccPerm?.('imprimer'))return;
+        showForm(r,saved||null,stayOccupied(r,saved)?{view:true,print:true,fromOcc:true}:{edit:true});
         printForm(r,!!isPdf);
     }
 
@@ -13347,6 +13413,12 @@ const RESA=(function(){
         if(!resas||typeof resas!=='object')resas={};
         const isActive=x=>window.AJ_CALC?window.AJ_CALC.isActiveLog(x):(x&&!x.cancelled&&!x.closed&&x.statusChambre!=='terminee');
         let logChanged=false,resaChanged=false;
+        const usedRefs=new Set();
+        log.forEach(x=>{
+            if(!x||typeof x!=='object'||isActive(x))return;
+            const rf=String(x.ref||x.id||'').trim().toUpperCase();
+            if(/^RG\d+$/.test(rf))usedRefs.add(rf);
+        });
         Object.keys(resas).forEach(roomNum=>{
             const r=resas[roomNum];
             if(!r||typeof r!=='object'||!r.validated)return;
@@ -13358,10 +13430,15 @@ const RESA=(function(){
                 const at=Number(x.at)||0;
                 if(at>=bestAt){bestAt=at;bestI=i;}
             });
-            let code=String(r.ref||(bestI>=0?(log[bestI].ref||log[bestI].id):'')||'').trim();
-            if(!code){
+            let code=String(r.ref||(bestI>=0?(log[bestI].ref||log[bestI].id):'')||'').trim().toUpperCase();
+            if(!/^RG\d+$/.test(code)||usedRefs.has(code)){
                 code=window.ajNextResaRef?window.ajNextResaRef(log):'RG0001';
+                while(usedRefs.has(code)){
+                    const m=code.match(/^RG0*(\d+)$/);
+                    code='RG'+String((m?parseInt(m[1],10):0)+1).padStart(4,'0');
+                }
             }
+            usedRefs.add(code);
             if(String(r.ref||'')!==code||String(r.num||'')!==String(roomNum)){
                 resas[roomNum]={...r,num:String(roomNum),ref:code};
                 resaChanged=true;
@@ -13609,10 +13686,10 @@ const RESA=(function(){
             <td>${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')}</td>
             <td>${esc(r.commercial||'—')}</td>
             <td class="no-print"><div class="bc-actions">
-                ${window.ajCanEditOccupied?.()?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>
-                <button type="button" class="bc-ico" data-occ="edit" data-num="${esc(r.num)}" title="Modifier">${OCC_ICO.edit}</button>
-                <button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" title="Imprimer">${OCC_ICO.print}</button>`:''}
-                <button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer le séjour">${OCC_ICO.close}</button>
+                ${window.ajOccPerm?.('voir')?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>`:''}
+                ${window.ajOccPerm?.('modifier')?`<button type="button" class="bc-ico" data-occ="edit" data-num="${esc(r.num)}" title="Modifier">${OCC_ICO.edit}</button>`:''}
+                ${window.ajOccPerm?.('imprimer')?`<button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" title="Imprimer">${OCC_ICO.print}</button>`:''}
+                ${window.ajOccPerm?.('cloturer')?`<button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer le séjour">${OCC_ICO.close}</button>`:''}
             </div></td>
         </tr>`;
     }

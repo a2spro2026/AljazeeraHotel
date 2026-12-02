@@ -86,7 +86,34 @@ class HotelReservations
             $byKey[$k] = isset($byKey[$k]) ? array_merge($byKey[$k], $row) : $row;
         }
 
-        return array_values($byKey);
+        // 2e passe anti-doublon métier : même date + même chambre + même client (non annulé)
+        $byStay = [];
+        foreach ($byKey as $row) {
+            if (! empty($row['cancelled'])) {
+                $byStay['c:'.self::logKey($row)] = $row;
+                continue;
+            }
+            $date = substr((string) ($row['date'] ?? ''), 0, 10);
+            $num = trim((string) ($row['num'] ?? ''));
+            $nom = mb_strtolower(trim((string) ($row['nom'] ?? '')));
+            if ($date !== '' && $num !== '' && $nom !== '') {
+                $sk = "s:{$date}|{$num}|{$nom}";
+                if (isset($byStay[$sk])) {
+                    $prev = $byStay[$sk];
+                    $prevClosed = ! empty($prev['closed']) || (($prev['statusChambre'] ?? '') === 'terminee');
+                    $rowClosed = ! empty($row['closed']) || (($row['statusChambre'] ?? '') === 'terminee');
+                    $byStay[$sk] = ($prevClosed && ! $rowClosed)
+                        ? array_merge($row, $prev)
+                        : array_merge($prev, $row);
+                    continue;
+                }
+                $byStay[$sk] = $row;
+            } else {
+                $byStay['o:'.self::logKey($row)] = $row;
+            }
+        }
+
+        return array_values($byStay);
     }
 
     private static function snapshotCurrent(): void
