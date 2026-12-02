@@ -15277,13 +15277,32 @@ const GESTCH=(function(){
     const LBL={dispo:'Disponible',occ:'Occupée',nett:'Nettoyage',maint:'Maintenance',fut:'À venir'};
     const SHORT={dispo:'Dispo',occ:'Occ.',nett:'Nett.',maint:'Maint.',fut:'—'};
     const CAT_LBL={'grand-suite':'Grand Suite','suite-senior':'Suite Senior','suite-junior':'Suite Junior',single:'Single',double:'Double',suite:'Grand Suite',familiale:'Double'};
-    const DAYS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+    const DAYS=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
     const MONTHS=['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
     const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
     const isoDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     const frDate=s=>s&&/^\d{4}-\d{2}-\d{2}/.test(String(s))?`${String(s).slice(8,10)}/${String(s).slice(5,7)}/${String(s).slice(0,4)}`:(s||'—');
     const shortFr=s=>s&&/^\d{4}-\d{2}-\d{2}/.test(String(s))?`${String(s).slice(8,10)}/${String(s).slice(5,7)}`:'';
+    function toIso(v){
+        if(!v&&v!==0)return '';
+        if(typeof v==='number'&&Number.isFinite(v))return isoDate(new Date(v));
+        const s=String(v).trim();
+        if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);
+        const m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+        if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+        return '';
+    }
+    function addDaysIso(iso,n){
+        if(!iso)return '';
+        const p=iso.split('-').map(Number);
+        const d=new Date(p[0],p[1]-1,p[2]+(Number(n)||0));
+        return isoDate(d);
+    }
+    function dayNameOf(iso){
+        const p=iso.split('-').map(Number);
+        return DAYS[new Date(p[0],p[1]-1,p[2]).getDay()]||'';
+    }
     const normSt=st=>{
         const s=String(st||'').toLowerCase();
         if(s==='occupee'||s==='occ'||s==='reservee')return 'occ';
@@ -15296,52 +15315,44 @@ const GESTCH=(function(){
         if(t==='familiale')return 'double';
         return CAT_LBL[t]?t:'single';
     };
-    function currentIsoWeek(){
-        const d=new Date();
-        const target=new Date(d.valueOf());
-        const dayNr=(d.getDay()+6)%7;
-        target.setDate(target.getDate()-dayNr+3);
-        const firstThu=target.valueOf();
-        target.setMonth(0,1);
-        if(target.getDay()!==4)target.setMonth(0,1+((4-target.getDay())+7)%7);
-        const weekNo=1+Math.ceil((firstThu-target)/604800000);
-        return `${d.getFullYear()}-W${String(weekNo).padStart(2,'0')}`;
-    }
-    function weekDates(weekStr){
-        const m=String(weekStr||'').match(/^(\d{4})-W(\d{2})$/);
-        const now=new Date();
-        let mon;
-        if(m){
-            const y=Number(m[1]), w=Number(m[2]);
-            const jan4=new Date(y,0,4);
-            const dow=(jan4.getDay()+6)%7;
-            mon=new Date(y,0,4-dow+(w-1)*7);
-        }else{
-            const dow=(now.getDay()+6)%7;
-            mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow);
-        }
-        const out=[];
-        for(let i=0;i<7;i++){
-            const d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i);
-            out.push(isoDate(d));
-        }
-        return out;
-    }
-    function monthDates(monthStr){
+    function monthDaysCount(monthStr){
         const m=String(monthStr||'').match(/^(\d{4})-(\d{2})$/);
         const now=new Date();
         const y=m?Number(m[1]):now.getFullYear();
         const mo=m?Number(m[2]):(now.getMonth()+1);
-        const days=new Date(y,mo,0).getDate();
+        return {y,mo,days:new Date(y,mo,0).getDate()};
+    }
+    function monthWeeksMeta(monthStr){
+        const {y,mo,days}=monthDaysCount(monthStr);
+        const mm=String(mo).padStart(2,'0');
+        const out=[];
+        for(let w=1,start=1;start<=days;w++,start+=7){
+            const end=Math.min(days,start+6);
+            const dates=[];
+            for(let d=start;d<=end;d++)dates.push(`${y}-${mm}-${String(d).padStart(2,'0')}`);
+            out.push({w,start,end,dates,label:`Semaine ${w} (${String(start).padStart(2,'0')} → ${String(end).padStart(2,'0')})`});
+        }
+        return out;
+    }
+    function weekDates(monthStr,weekIdx){
+        const weeks=monthWeeksMeta(monthStr);
+        const hit=weeks.find(x=>x.w===Number(weekIdx))||weeks[0];
+        return hit?hit.dates:[];
+    }
+    function monthDates(monthStr){
+        const {y,mo,days}=monthDaysCount(monthStr);
+        const mm=String(mo).padStart(2,'0');
         const out=[];
         for(let i=1;i<=days;i++){
-            out.push(`${y}-${String(mo).padStart(2,'0')}-${String(i).padStart(2,'0')}`);
+            out.push(`${y}-${mm}-${String(i).padStart(2,'0')}`);
         }
         return out;
     }
 
     let period='semaine';
-    let periodVal='';
+    let periodMonth='';
+    let periodWeek=0;
+    let periodYear='';
     let bound=false;
     let lastRendered=[];
 
@@ -15355,61 +15366,86 @@ const GESTCH=(function(){
             :load('aj_resa_log',[]).filter(x=>x&&!x.cancelled);
 
         const staysByRoom={};
-        stays.forEach(s=>{
-            const k=String(s.num||'');
-            if(!k||!s.date)return;
-            const start=String(s.date).slice(0,10);
-            let end='';
-            if(s.active&&(s.openStay||!s.depart))end=todayStr;
-            else if(s.depart)end=String(s.depart).slice(0,10);
-            else{
-                const d=new Date(start+'T00:00:00');
-                d.setDate(d.getDate()+Math.max(1,Number(s.nuits)||1));
-                end=isoDate(d);
-            }
+        const pushStay=(num,start,end,active,ref,nom)=>{
+            const k=String(num||'').trim();
+            if(!k||!start)return;
+            const safeEnd=end&&end>=start?end:start;
             if(!staysByRoom[k])staysByRoom[k]=[];
-            staysByRoom[k].push({start,end,active:!!s.active,ref:s.ref||'',nom:s.nom||''});
+            staysByRoom[k].push({start,end:safeEnd,active:!!active,ref:ref||'',nom:nom||''});
+        };
+        stays.forEach(s=>{
+            const k=String(s.num||'').trim();
+            const start=toIso(s.date||s.dateRes||s.at);
+            if(!k||!start)return;
+            let end='';
+            const dep=toIso(s.depart);
+            if(s.active&&(s.openStay||!dep))end=todayStr>=start?todayStr:start;
+            else if(dep)end=dep;
+            else end=addDaysIso(start,Math.max(1,Number(s.nuits)||1));
+            pushStay(k,start,end,s.active,s.ref,s.nom);
+        });
+        // Sécurité supplémentaire : inclure toute réservation active directement depuis aj_ch_resa si absente
+        Object.keys(resas||{}).forEach(roomNum=>{
+            const r=resas[roomNum];
+            if(!r||typeof r!=='object'||!r.validated)return;
+            const st=String(r.statusChambre||'occupee').toLowerCase();
+            if(st!=='occupee'&&st!=='reservee')return;
+            const start=toIso(r.date||r.at)||todayStr;
+            const dep=toIso(r.depart);
+            const end=(r.openStay||!dep)?(todayStr>=start?todayStr:start):dep;
+            const k=String(roomNum).trim();
+            const exists=(staysByRoom[k]||[]).some(x=>x.active&&x.start===start);
+            if(!exists)pushStay(k,start,end,true,r.ref,r.nom);
         });
 
         const logByRoom={};
         statusLog.forEach(ev=>{
             if(!ev||!ev.num)return;
-            const k=String(ev.num);
+            const k=String(ev.num).trim();
             if(!logByRoom[k])logByRoom[k]=[];
             logByRoom[k].push(ev);
         });
 
         function currentStatus(num){
-            const k=String(num);
+            const k=String(num).trim();
             const r=resas[k];
             if(r?.validated)return normSt(r.statusChambre||'occupee');
             if(statuses[k])return normSt(statuses[k]);
             return 'dispo';
         }
 
+        function hasStayOn(num,dateStr){
+            const rs=staysByRoom[String(num).trim()]||[];
+            for(let i=0;i<rs.length;i++){
+                const s=rs[i];
+                if(dateStr>=s.start&&(dateStr<s.end||dateStr===s.start||(s.active&&dateStr<=s.end)))return true;
+            }
+            return false;
+        }
+
         function statusOnDate(num,dateStr){
-            const k=String(num);
+            const k=String(num).trim();
             if(dateStr===todayStr)return currentStatus(k);
-            // 1. Journal explicite des changements de statut ce jour-là (le plus récent du jour gagne)
+            // 1. Journal explicite des changements de statut ce jour-là (maintenance / nettoyage / occupée)
             const evs=logByRoom[k]||[];
             let dayEv=null;
             for(let i=evs.length-1;i>=0;i--){
-                const d=String(evs[i].date||evs[i].at||'').slice(0,10);
+                const d=toIso(evs[i].date||evs[i].at);
                 if(d===dateStr){dayEv=evs[i];break;}
             }
-            if(dayEv)return normSt(dayEv.to);
-            // 2. Séjours (actifs et archivés)
-            const rs=staysByRoom[k]||[];
-            for(let i=0;i<rs.length;i++){
-                const s=rs[i];
-                if(dateStr>=s.start&&(dateStr<s.end||(s.active&&dateStr<=s.end)))return 'occ';
+            const stayHere=hasStayOn(k,dateStr);
+            if(dayEv){
+                const st=normSt(dayEv.to);
+                if(st!=='dispo'||!stayHere)return st;
             }
+            // 2. Séjours (actifs et archivés)
+            if(stayHere)return 'occ';
             // 3. Jour futur sans séjour planifié
             if(dateStr>todayStr)return 'fut';
             // 4. Dernier changement de statut antérieur s'il était Maintenance/Nettoyage et pas encore levé
             let prevEv=null;
             for(let i=evs.length-1;i>=0;i--){
-                const d=String(evs[i].date||evs[i].at||'').slice(0,10);
+                const d=toIso(evs[i].date||evs[i].at);
                 if(d&&d<dateStr){prevEv=evs[i];break;}
             }
             if(prevEv&&(normSt(prevEv.to)==='maint'||normSt(prevEv.to)==='nett'))return normSt(prevEv.to);
@@ -15423,51 +15459,73 @@ const GESTCH=(function(){
         const w=document.getElementById('gcPeriodPicker');
         if(!w)return;
         const now=new Date();
+        const curMonth=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+        if(!/^\d{4}-\d{2}$/.test(periodMonth))periodMonth=curMonth;
+        if(!/^\d{4}$/.test(periodYear))periodYear=String(now.getFullYear());
         if(period==='semaine'){
-            if(!/^\d{4}-W\d{2}$/.test(periodVal))periodVal=currentIsoWeek();
-            w.innerHTML=`<label for="gcPVal">Semaine</label><input type="week" id="gcPVal" value="${esc(periodVal)}">`;
+            const weeks=monthWeeksMeta(periodMonth);
+            if(!periodWeek||!weeks.some(x=>x.w===Number(periodWeek))){
+                periodWeek=periodMonth===curMonth?Math.ceil(now.getDate()/7):1;
+            }
+            w.innerHTML=`<div style="display:flex;gap:8px;align-items:flex-end">
+                <div class="gc-f"><label for="gcPMonth">Mois</label><input type="month" id="gcPMonth" value="${esc(periodMonth)}"></div>
+                <div class="gc-f"><label for="gcPWeek">Semaine</label><select id="gcPWeek">${weeks.map(x=>`<option value="${x.w}"${x.w===Number(periodWeek)?' selected':''}>${esc(x.label)}</option>`).join('')}</select></div>
+            </div>`;
+            document.getElementById('gcPMonth')?.addEventListener('change',e=>{
+                periodMonth=e.target.value||curMonth;
+                periodWeek=1;
+                renderPicker();
+                render();
+            });
+            document.getElementById('gcPWeek')?.addEventListener('change',e=>{
+                periodWeek=Number(e.target.value)||1;
+                render();
+            });
         }else if(period==='mois'){
-            if(!/^\d{4}-\d{2}$/.test(periodVal))periodVal=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-            w.innerHTML=`<label for="gcPVal">Mois</label><input type="month" id="gcPVal" value="${esc(periodVal)}">`;
+            w.innerHTML=`<label for="gcPVal">Mois</label><input type="month" id="gcPVal" value="${esc(periodMonth)}">`;
+            document.getElementById('gcPVal')?.addEventListener('change',e=>{
+                periodMonth=e.target.value||curMonth;
+                render();
+            });
         }else{
             const y=now.getFullYear();
-            if(!/^\d{4}$/.test(periodVal))periodVal=String(y);
             const yrs=[y+1,y,y-1,y-2];
-            w.innerHTML=`<label for="gcPVal">Année</label><select id="gcPVal">${yrs.map(yr=>`<option value="${yr}"${String(yr)===periodVal?' selected':''}>${yr}</option>`).join('')}</select>`;
+            w.innerHTML=`<label for="gcPVal">Année</label><select id="gcPVal">${yrs.map(yr=>`<option value="${yr}"${String(yr)===periodYear?' selected':''}>${yr}</option>`).join('')}</select>`;
+            document.getElementById('gcPVal')?.addEventListener('change',e=>{
+                periodYear=e.target.value||String(y);
+                render();
+            });
         }
-        document.getElementById('gcPVal')?.addEventListener('change',e=>{
-            periodVal=e.target.value||'';
-            render();
-        });
     }
 
     function headLabel(){
         if(period==='semaine'){
-            const ds=weekDates(periodVal);
-            return `Statut — Semaine (${shortFr(ds[0])} → ${shortFr(ds[6])})`;
+            const ds=weekDates(periodMonth,periodWeek);
+            return ds.length?`Statut — Semaine ${periodWeek} (${shortFr(ds[0])} → ${shortFr(ds[ds.length-1])})`:'Statut — Semaine';
         }
         if(period==='mois'){
-            const ds=monthDates(periodVal);
-            return `Statut — Mois (${periodVal}) · Jour par jour (1 → ${ds.length})`;
+            const ds=monthDates(periodMonth);
+            return `Statut — Mois (${periodMonth}) · Jour par jour (1 → ${ds.length})`;
         }
-        return `Statut — Année (${periodVal}) · Jan → Déc`;
+        return `Statut — Année (${periodYear}) · Jan → Déc`;
     }
 
     function renderStatutCell(room,ctx){
         if(period==='semaine'){
-            const ds=weekDates(periodVal);
-            return `<div class="gc-wk-grid">`+ds.map((d,i)=>{
+            const ds=weekDates(periodMonth,periodWeek);
+            return `<div class="gc-wk-grid" style="grid-template-columns:repeat(${ds.length||7},minmax(62px,1fr))">`+ds.map(d=>{
                 const st=ctx.statusOnDate(room.num,d);
-                return `<div class="gc-wk-cell ${st}" title="${DAYS[i]} ${frDate(d)} : ${LBL[st]}"><span>${DAYS[i]} ${shortFr(d)}</span>${SHORT[st]}</div>`;
+                const dn=dayNameOf(d);
+                return `<div class="gc-wk-cell ${st}" title="${dn} ${frDate(d)} : ${LBL[st]}"><span>${dn} ${shortFr(d)}</span>${SHORT[st]}</div>`;
             }).join('')+`</div>`;
         }
         if(period==='mois'){
-            const ds=monthDates(periodVal);
+            const ds=monthDates(periodMonth);
             const cnt={occ:0,dispo:0,nett:0,maint:0};
             const cells=ds.map((d,i)=>{
                 const st=ctx.statusOnDate(room.num,d);
                 if(cnt[st]!=null)cnt[st]++;
-                return `<div class="gc-mo-day ${st}" title="${frDate(d)} : ${LBL[st]}">${i+1}</div>`;
+                return `<div class="gc-mo-day ${st}" title="${dayNameOf(d)} ${frDate(d)} : ${LBL[st]}">${i+1}</div>`;
             }).join('');
             return `<div class="gc-mo-wrap">
                 <div class="gc-mo-strip" style="grid-template-columns:repeat(${ds.length},minmax(10px,1fr))">${cells}</div>
@@ -15479,7 +15537,7 @@ const GESTCH=(function(){
                 </div>
             </div>`;
         }
-        const y=Number(periodVal)||new Date().getFullYear();
+        const y=Number(periodYear)||new Date().getFullYear();
         const tot={occ:0,dispo:0,nett:0,maint:0};
         const bars=MONTHS.map((mLbl,idx)=>{
             const ds=monthDates(`${y}-${String(idx+1).padStart(2,'0')}`);
@@ -15594,7 +15652,7 @@ const GESTCH=(function(){
     function render(){
         const tbody=document.getElementById('gcBody');
         if(!tbody)return;
-        if(!document.getElementById('gcPVal'))renderPicker();
+        if(!document.getElementById('gcPVal')&&!document.getElementById('gcPMonth'))renderPicker();
         const ctx=buildContext();
         const q=(document.getElementById('gcSearch')?.value||'').trim().toLowerCase();
         const cat=document.getElementById('gcCat')?.value||'';
@@ -15637,7 +15695,6 @@ const GESTCH=(function(){
                 const btn=e.target.closest('.gc-tab');
                 if(!btn)return;
                 period=btn.dataset.p||'semaine';
-                periodVal='';
                 document.querySelectorAll('#gcPeriodTabs .gc-tab').forEach(b=>{
                     const on=b===btn;
                     b.classList.toggle('on',on);
