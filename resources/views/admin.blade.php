@@ -4215,25 +4215,25 @@
             border:none;border-radius:0;background:transparent;box-shadow:none;
         }
         #ch-occupees table.occ-table{
-            width:100%;min-width:1420px;height:auto;
+            width:100%;min-width:1760px;height:auto;
             table-layout:fixed;border-collapse:separate !important;border-spacing:0;
         }
         #ch-occupees table.occ-table th:nth-child(1),
-        #ch-occupees table.occ-table td:nth-child(1),
-        #ch-occupees table.occ-table th:nth-child(7),
-        #ch-occupees table.occ-table td:nth-child(7){width:86px;padding-left:4px;padding-right:4px;font-size:11px}
+        #ch-occupees table.occ-table td:nth-child(1){width:96px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(2),
-        #ch-occupees table.occ-table td:nth-child(2){width:72px;padding-left:4px;padding-right:4px;font-size:11.5px}
+        #ch-occupees table.occ-table td:nth-child(2){width:86px;text-align:center;font-weight:600}
         #ch-occupees table.occ-table th:nth-child(3),
-        #ch-occupees table.occ-table td:nth-child(3){width:58px;padding-left:4px;padding-right:4px}
+        #ch-occupees table.occ-table td:nth-child(3){width:82px;text-align:center;font-weight:700}
         #ch-occupees table.occ-table th:nth-child(4),
-        #ch-occupees table.occ-table td:nth-child(4){width:auto;min-width:260px;white-space:normal;text-align:left}
+        #ch-occupees table.occ-table td:nth-child(4){width:auto;min-width:220px;white-space:normal;text-align:left}
         #ch-occupees table.occ-table th:nth-child(5),
-        #ch-occupees table.occ-table td:nth-child(5){width:72px;padding-left:4px;padding-right:4px;font-size:11.5px}
+        #ch-occupees table.occ-table td:nth-child(5){width:104px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(6),
-        #ch-occupees table.occ-table td:nth-child(6){width:86px;padding-left:4px;padding-right:4px;font-size:11px}
+        #ch-occupees table.occ-table td:nth-child(6),
+        #ch-occupees table.occ-table th:nth-child(7),
+        #ch-occupees table.occ-table td:nth-child(7){width:96px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(8),
-        #ch-occupees table.occ-table td:nth-child(8){width:48px;padding-left:4px;padding-right:4px}
+        #ch-occupees table.occ-table td:nth-child(8){width:62px;text-align:center;font-weight:600}
         #ch-occupees table.occ-table th:nth-child(9),
         #ch-occupees table.occ-table td:nth-child(9),
         #ch-occupees table.occ-table th:nth-child(10),
@@ -4241,11 +4241,17 @@
         #ch-occupees table.occ-table th:nth-child(11),
         #ch-occupees table.occ-table td:nth-child(11),
         #ch-occupees table.occ-table th:nth-child(12),
-        #ch-occupees table.occ-table td:nth-child(12){width:78px;padding-left:4px;padding-right:4px;font-size:11.5px}
+        #ch-occupees table.occ-table td:nth-child(12){width:94px;text-align:right}
         #ch-occupees table.occ-table th:nth-child(13),
-        #ch-occupees table.occ-table td:nth-child(13),
+        #ch-occupees table.occ-table td:nth-child(13){width:90px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(14),
-        #ch-occupees table.occ-table td:nth-child(14){width:78px;padding-left:4px;padding-right:4px;font-size:11px}
+        #ch-occupees table.occ-table td:nth-child(14){width:86px;text-align:center}
+        #ch-occupees table.occ-table th:nth-child(15),
+        #ch-occupees table.occ-table td:nth-child(15){width:116px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table th:nth-child(16),
+        #ch-occupees table.occ-table td:nth-child(16){width:132px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table th:nth-child(17),
+        #ch-occupees table.occ-table td:nth-child(17){width:156px;text-align:center}
         @keyframes occ-solde-blink{
             0%,100%{color:#dc2626;opacity:1}
             50%{color:#b91c1c;opacity:.28}
@@ -4269,7 +4275,7 @@
             white-space:nowrap;padding:14px 10px;height:auto !important;min-height:48px;
             max-height:none !important;line-height:1.3;
             font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:700;
-            letter-spacing:1.1px;text-transform:uppercase;text-align:center;
+            letter-spacing:.9px;text-transform:uppercase;text-align:center !important;
             color:#f3e6c4 !important;
             background:#0a1736 !important;
             border-bottom:2px solid var(--gold) !important;
@@ -4278,7 +4284,7 @@
         }
         #ch-occupees.panel table.occ-table thead th:last-child{border-right:none}
         #ch-occupees table.occ-table td{
-            white-space:nowrap;padding:13px 10px;font-size:12.5px;vertical-align:middle;
+            white-space:nowrap;padding:12px 8px;font-size:12px;vertical-align:middle;
             border-bottom:1px solid rgba(10,23,54,.06);
             border-right:1px solid rgba(10,23,54,.035);
             background:#fff;
@@ -4287,8 +4293,6 @@
         #ch-occupees table.occ-table td:last-child{border-right:none}
         #ch-occupees table.occ-table tbody tr:last-child td{border-bottom:none}
         #ch-occupees table.occ-table tbody tr:hover td{background:rgba(197,160,89,.05)}
-        #ch-occupees table.occ-table th:last-child,
-        #ch-occupees table.occ-table td:last-child{width:160px}
         .bc-ico.occ-close-btn:hover{background:#1f7a45;border-color:#1f7a45;color:#fff}
         .occ-open-tag{
             display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;
