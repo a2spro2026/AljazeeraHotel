@@ -4209,40 +4209,35 @@
         .content:has(#adm-chambres.active){
             height:calc(100vh - var(--topbar-h));
             overflow:hidden !important;
-            padding:16px 22px 18px;
+            padding:10px 20px 14px;
         }
         #adm-chambres.panel.active{
             display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;
         }
-        #adm-chambres .gc-head{text-align:center;margin-bottom:10px;flex:0 0 auto}
-        #adm-chambres .gc-kicker{
-            display:inline-flex;align-items:center;gap:12px;font-size:10.5px;font-weight:700;
-            letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);
+        #adm-chambres .gc-top-row{
+            display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+            margin-bottom:8px;flex:0 0 auto;
         }
-        #adm-chambres .gc-kicker::before,#adm-chambres .gc-kicker::after{
-            content:'';width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));
-        }
-        #adm-chambres .gc-kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
-        #adm-chambres h2.serif{margin:4px 0 2px}
+        #adm-chambres h2.serif{margin:0;font-size:24px;line-height:1.1;white-space:nowrap}
         #adm-chambres .gc-kpis{
-            display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px;flex:0 0 auto;
+            display:grid;grid-template-columns:repeat(4,minmax(118px,1fr));gap:8px;flex:0 1 auto;margin:0;
         }
         #adm-chambres .gc-kpi{
-            background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:14px;padding:11px 16px;
-            position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(10,23,54,.04);
+            background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:10px;padding:6px 12px;
+            position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(10,23,54,.04);
+            display:flex;align-items:center;justify-content:space-between;gap:10px;
         }
-        #adm-chambres .gc-kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+        #adm-chambres .gc-kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3.5px}
         #adm-chambres .gc-kpi.dispo::before{background:#15803d}
         #adm-chambres .gc-kpi.occ::before{background:#dc2626}
         #adm-chambres .gc-kpi.nett::before{background:#1d4ed8}
         #adm-chambres .gc-kpi.maint::before{background:#b45309}
-        #adm-chambres .gc-kpi-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--muted)}
-        #adm-chambres .gc-kpi-val{font-size:22px;font-weight:700;margin-top:3px;color:var(--tw-navy)}
-        #adm-chambres .gc-kpi-sub{font-size:11px;color:var(--muted);margin-top:1px}
+        #adm-chambres .gc-kpi-lbl{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+        #adm-chambres .gc-kpi-val{font-size:18px;font-weight:700;line-height:1;color:var(--tw-navy)}
         #adm-chambres .gc-bar{
-            display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;
-            background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:14px;padding:10px 14px;
-            margin-bottom:10px;flex:0 0 auto;box-shadow:0 4px 14px rgba(10,23,54,.04);
+            display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;
+            background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:12px;padding:8px 12px;
+            margin-bottom:7px;flex:0 0 auto;box-shadow:0 3px 10px rgba(10,23,54,.04);
         }
         #adm-chambres .gc-tabs{display:inline-flex;background:#f3efe6;padding:4px;border-radius:11px;gap:4px}
         #adm-chambres .gc-tab{
@@ -6007,12 +6002,10 @@ window.AJ_USERS_NOMS=@json($hotelUserNames);
                 </div>
             </section>
             <section class="panel" id="adm-chambres">
-                <div class="gc-head">
-                    <div class="gc-kicker">Administration</div>
+                <div class="gc-top-row">
                     <h2 class="serif">Gestion Chambres</h2>
-                    <p class="sub">Historique et suivi des statuts par chambre — Semaine / Mois / Année</p>
+                    <div class="gc-kpis" id="gcKpis"></div>
                 </div>
-                <div class="gc-kpis" id="gcKpis"></div>
                 <div class="gc-bar">
                     <div class="gc-tabs" id="gcPeriodTabs" role="tablist">
                         <button type="button" class="gc-tab on" data-p="semaine" role="tab" aria-selected="true">Semaine</button>
@@ -15677,10 +15670,10 @@ const GESTCH=(function(){
         const kpis=document.getElementById('gcKpis');
         if(kpis){
             kpis.innerHTML=`
-                <div class="gc-kpi dispo"><div class="gc-kpi-lbl">Disponibles</div><div class="gc-kpi-val">${cnt.dispo}</div><div class="gc-kpi-sub">Prêtes à réserver</div></div>
-                <div class="gc-kpi occ"><div class="gc-kpi-lbl">Occupées</div><div class="gc-kpi-val">${cnt.occ}</div><div class="gc-kpi-sub">Séjours en cours</div></div>
-                <div class="gc-kpi nett"><div class="gc-kpi-lbl">Nettoyage</div><div class="gc-kpi-val">${cnt.nett}</div><div class="gc-kpi-sub">House Keeping</div></div>
-                <div class="gc-kpi maint"><div class="gc-kpi-lbl">Maintenance</div><div class="gc-kpi-val">${cnt.maint}</div><div class="gc-kpi-sub">Service Technique</div></div>`;
+                <div class="gc-kpi dispo"><span class="gc-kpi-lbl">Disponibles</span><b class="gc-kpi-val">${cnt.dispo}</b></div>
+                <div class="gc-kpi occ"><span class="gc-kpi-lbl">Occupées</span><b class="gc-kpi-val">${cnt.occ}</b></div>
+                <div class="gc-kpi nett"><span class="gc-kpi-lbl">Nettoyage</span><b class="gc-kpi-val">${cnt.nett}</b></div>
+                <div class="gc-kpi maint"><span class="gc-kpi-lbl">Maintenance</span><b class="gc-kpi-val">${cnt.maint}</b></div>`;
         }
         tbody.innerHTML=list.length?list.map(r=>`<tr data-gc-num="${esc(r.num)}" title="Cliquer pour voir l'historique détaillé">
             <td><span class="gc-room-num">${esc(r.num)}</span></td>
