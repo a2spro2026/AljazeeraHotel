@@ -4,6 +4,24 @@
     const K_FLOORS = 'aj_ch_floors';
     const PLACEHOLDER = '/images/rooms/default.svg';
 
+    function floorLbl(f) {
+        const n = Number(f) || 1;
+        return n === 1 ? '1er étage' : n + 'e étage';
+    }
+
+    /* Hydrate localStorage depuis l'état serveur si présent (source de vérité multi-PC) */
+    (function hydrateFromServer() {
+        const srv = global.AJ_SERVER_CATALOG;
+        if (!srv || typeof srv !== 'object') return;
+        [K_CATALOG, K_FLOORS, K_CAROUSEL].forEach((k) => {
+            if (Object.prototype.hasOwnProperty.call(srv, k) && srv[k] != null) {
+                try {
+                    localStorage.setItem(k, JSON.stringify(srv[k]));
+                } catch (e) {}
+            }
+        });
+    })();
+
     function load(key) {
         try {
             return JSON.parse(localStorage.getItem(key) || 'null');
@@ -14,6 +32,9 @@
 
     function save(key, value) {
         localStorage.setItem(key, JSON.stringify(value));
+        if (global.AJ_STATE_SYNC && typeof global.AJ_STATE_SYNC.markDirty === 'function') {
+            global.AJ_STATE_SYNC.markDirty(key);
+        }
     }
 
     function defaults() {
@@ -120,52 +141,85 @@
         return getRoom(num);
     }
 
-    function migrateRoomRefs(oldNum, newNum) {
+    function migrateRoomRefs(oldNum, newNum, newFloor) {
         const oldKey = String(oldNum);
         const newKey = String(newNum);
-        if (oldKey === newKey) return;
-        const moveMap = (key) => {
-            try {
-                const map = JSON.parse(localStorage.getItem(key) || '{}') || {};
-                if (map[oldKey] != null && map[newKey] == null) {
-                    map[newKey] = map[oldKey];
-                    delete map[oldKey];
-                    localStorage.setItem(key, JSON.stringify(map));
-                } else if (map[oldKey] != null && map[newKey] != null) {
-                    delete map[oldKey];
-                    localStorage.setItem(key, JSON.stringify(map));
+        const floorText = newFloor ? floorLbl(newFloor) : null;
+
+        try {
+            const resas = JSON.parse(localStorage.getItem('aj_ch_resa') || '{}') || {};
+            let resaChanged = false;
+            if (oldKey !== newKey && resas[oldKey] != null) {
+                if (resas[newKey] == null) {
+                    const entry = typeof resas[oldKey] === 'object' ? { ...resas[oldKey] } : resas[oldKey];
+                    if (entry && typeof entry === 'object') {
+                        entry.num = newKey;
+                        if (floorText) entry.floor = floorText;
+                    }
+                    resas[newKey] = entry;
                 }
-            } catch (e) {}
-        };
-        moveMap('aj_ch_resa');
-        moveMap('aj_ch_status');
+                delete resas[oldKey];
+                resaChanged = true;
+            } else if (oldKey === newKey && floorText && resas[oldKey] && typeof resas[oldKey] === 'object') {
+                resas[oldKey] = { ...resas[oldKey], floor: floorText };
+                resaChanged = true;
+            }
+            if (resaChanged) localStorage.setItem('aj_ch_resa', JSON.stringify(resas));
+        } catch (e) {}
+
+        if (oldKey !== newKey) {
+            const moveMap = (key, syncKey) => {
+                try {
+                    const map = JSON.parse(localStorage.getItem(key) || '{}') || {};
+                    if (map[oldKey] != null && map[newKey] == null) {
+                        map[newKey] = map[oldKey];
+                        delete map[oldKey];
+                        localStorage.setItem(key, JSON.stringify(map));
+                        if (syncKey && global.AJ_STATE_SYNC?.markDirty) global.AJ_STATE_SYNC.markDirty(key);
+                    } else if (map[oldKey] != null && map[newKey] != null) {
+                        delete map[oldKey];
+                        localStorage.setItem(key, JSON.stringify(map));
+                        if (syncKey && global.AJ_STATE_SYNC?.markDirty) global.AJ_STATE_SYNC.markDirty(key);
+                    }
+                } catch (e) {}
+            };
+            moveMap('aj_ch_status', false);
+            moveMap('aj_ch_contenu', true);
+        }
+
         try {
             const log = JSON.parse(localStorage.getItem('aj_resa_log') || '[]') || [];
             let changed = false;
             const next = log.map((row) => {
-                if (String(row?.num) !== oldKey) return row;
-                changed = true;
-                return { ...row, num: newKey };
+                if (!row || String(row.num) !== oldKey) return row;
+                if (row.closed || row.cancelled || row.statusChambre === 'terminee') return row;
+                const patched = { ...row, num: newKey };
+                if (floorText) patched.floor = floorText;
+                if (patched.num !== row.num || patched.floor !== row.floor) changed = true;
+                return patched;
             });
             if (changed) localStorage.setItem('aj_resa_log', JSON.stringify(next));
         } catch (e) {}
-        try {
-            const carousel = load(K_CAROUSEL);
-            if (carousel && typeof carousel === 'object') {
-                let changed = false;
-                Object.keys(carousel).forEach((cat) => {
-                    const slides = carousel[cat]?.slides;
-                    if (!Array.isArray(slides)) return;
-                    slides.forEach((slide) => {
-                        if (String(slide?.roomNum) === oldKey) {
-                            slide.roomNum = newKey;
-                            changed = true;
-                        }
+
+        if (oldKey !== newKey) {
+            try {
+                const carousel = load(K_CAROUSEL);
+                if (carousel && typeof carousel === 'object') {
+                    let changed = false;
+                    Object.keys(carousel).forEach((cat) => {
+                        const slides = carousel[cat]?.slides;
+                        if (!Array.isArray(slides)) return;
+                        slides.forEach((slide) => {
+                            if (String(slide?.roomNum) === oldKey) {
+                                slide.roomNum = newKey;
+                                changed = true;
+                            }
+                        });
                     });
-                });
-                if (changed) save(K_CAROUSEL, carousel);
-            }
-        } catch (e) {}
+                    if (changed) save(K_CAROUSEL, carousel);
+                }
+            } catch (e) {}
+        }
     }
 
     function updateRoomIdentity(oldNum, data) {
@@ -203,10 +257,11 @@
             stored[newNum] = { ...payload };
             stored[oldKey] = { ...(stored[oldKey] || {}), _deleted: true };
             save(K_CATALOG, stored);
-            migrateRoomRefs(oldKey, newNum);
+            migrateRoomRefs(oldKey, newNum, floor);
         } else {
             stored[oldKey] = { ...(stored[oldKey] || {}), ...payload, floor };
             save(K_CATALOG, stored);
+            migrateRoomRefs(oldKey, oldKey, floor);
         }
         addFloor(floor);
         return getRoom(newNum);

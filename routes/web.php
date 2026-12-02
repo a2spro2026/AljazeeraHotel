@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\HabillageController;
 use App\Http\Controllers\HotelReservationController;
+use App\Http\Controllers\HotelStateController;
 use App\Http\Controllers\HotelUserController;
 use App\Http\Controllers\HotelWebReservationController;
 use App\Models\HotelUser;
@@ -112,6 +113,11 @@ Route::prefix('admin/api/users')->controller(HotelUserController::class)->group(
 });
 
 Route::prefix('admin/api/reservations')->controller(HotelReservationController::class)->group(function () {
+    Route::get('/', 'index');
+    Route::post('/', 'store');
+});
+
+Route::prefix('admin/api/state')->controller(HotelStateController::class)->group(function () {
     Route::get('/', 'index');
     Route::post('/', 'store');
 });

@@ -32,19 +32,44 @@ class HotelReservations
         return $out;
     }
 
-    private static function logKey(array $row): string
+    private static function cleanResas(mixed $raw): array
     {
-        if (! empty($row['at'])) {
-            return 'at:'.$row['at'].':'.($row['num'] ?? '');
+        $map = self::cleanMap($raw);
+        foreach ($map as $k => $v) {
+            if (is_array($v)) {
+                $v['num'] = (string) $k;
+                $map[$k] = $v;
+            }
         }
 
-        return 'k:'.($row['date'] ?? '').'|'.($row['num'] ?? '').'|'.mb_strtolower(trim((string) ($row['nom'] ?? '')));
+        return $map;
+    }
+
+    private static function logKey(array $row): string
+    {
+        if (! empty($row['uid'])) {
+            return 'uid:'.(string) $row['uid'];
+        }
+        $nom = mb_strtolower(trim((string) ($row['nom'] ?? '')));
+        if (! empty($row['at'])) {
+            return 'at:'.(string) $row['at'].'|'.$nom;
+        }
+
+        return 'k:'.($row['date'] ?? '').'|'.$nom.'|'.($row['num'] ?? '');
     }
 
     private static function mergeLogs(array $existing, array $incoming): array
     {
         if ($existing === []) {
-            return array_values($incoming);
+            $byKey = [];
+            foreach ($incoming as $row) {
+                if (! is_array($row)) {
+                    continue;
+                }
+                $byKey[self::logKey($row)] = $row;
+            }
+
+            return array_values($byKey);
         }
         $byKey = [];
         foreach ($existing as $row) {
@@ -92,13 +117,16 @@ class HotelReservations
         }
 
         $data = json_decode(File::get($path), true) ?: [];
-        $resas = self::cleanMap($data['resas'] ?? []);
+        $resas = self::cleanResas($data['resas'] ?? []);
         $statuses = self::cleanMap($data['statuses'] ?? []);
+        $rawLog = is_array($data['log'] ?? null) ? array_values($data['log']) : [];
+        $dedupLog = self::mergeLogs([], $rawLog);
 
         return [
             'resas' => $resas === [] ? new \stdClass : (object) $resas,
-            'log' => is_array($data['log'] ?? null) ? array_values($data['log']) : [],
+            'log' => $dedupLog,
             'statuses' => $statuses === [] ? new \stdClass : (object) $statuses,
+            'updated_at' => $data['updated_at'] ?? null,
         ];
     }
 
@@ -110,12 +138,12 @@ class HotelReservations
 
         self::snapshotCurrent();
 
-        $resasArr = self::cleanMap($payload['resas'] ?? []);
+        $resasArr = self::cleanResas($payload['resas'] ?? []);
         $statusesArr = self::cleanMap($payload['statuses'] ?? []);
         $incomingLog = is_array($payload['log'] ?? null) ? array_values($payload['log']) : [];
         $existingLog = is_array($existing['log'] ?? null) ? array_values($existing['log']) : [];
 
-        // Protège l'historique : ne jamais perdre d'anciennes entrées log lors d'une synchro
+        // Protège l'historique : fusionne sans doublons (même en cas de renommage de chambre)
         $mergedLog = self::mergeLogs($existingLog, $incomingLog);
 
         $resas = $resasArr === [] ? new \stdClass : (object) $resasArr;
@@ -135,6 +163,7 @@ class HotelReservations
             'resas' => $data['resas'],
             'log' => $data['log'],
             'statuses' => $data['statuses'],
+            'updated_at' => $data['updated_at'],
         ];
     }
 }

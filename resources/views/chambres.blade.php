@@ -317,8 +317,8 @@
 @endsection
 
 @push('scripts')
-<script>window.AJ_HOTEL_DEFAULTS=@json(config('hotel_rooms'));</script>
-<script src="{{ asset('js/hotel-content.js') }}"></script>
+<script>window.AJ_HOTEL_DEFAULTS=@json(config('hotel_rooms'));window.AJ_SERVER_CATALOG=@json(\App\Support\HotelState::publicCatalog());</script>
+<script src="{{ asset('js/hotel-content.js') }}?v={{ filemtime(public_path('js/hotel-content.js')) }}"></script>
 <script>
 (function(){
     const AUTO_MS=4500;
