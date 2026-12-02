@@ -4205,6 +4205,164 @@
         @media(max-width:768px){
             #adm-archive .arch-filters{grid-template-columns:1fr}
         }
+        /* ===== Gestion Chambres (#adm-chambres) — Suivi statuts Semaine / Mois / Année ===== */
+        .content:has(#adm-chambres.active){
+            height:calc(100vh - var(--topbar-h));
+            overflow:hidden !important;
+            padding:16px 22px 18px;
+        }
+        #adm-chambres.panel.active{
+            display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;
+        }
+        #adm-chambres .gc-head{text-align:center;margin-bottom:10px;flex:0 0 auto}
+        #adm-chambres .gc-kicker{
+            display:inline-flex;align-items:center;gap:12px;font-size:10.5px;font-weight:700;
+            letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);
+        }
+        #adm-chambres .gc-kicker::before,#adm-chambres .gc-kicker::after{
+            content:'';width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));
+        }
+        #adm-chambres .gc-kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
+        #adm-chambres h2.serif{margin:4px 0 2px}
+        #adm-chambres .gc-kpis{
+            display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px;flex:0 0 auto;
+        }
+        #adm-chambres .gc-kpi{
+            background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:14px;padding:11px 16px;
+            position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(10,23,54,.04);
+        }
+        #adm-chambres .gc-kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+        #adm-chambres .gc-kpi.dispo::before{background:#15803d}
+        #adm-chambres .gc-kpi.occ::before{background:#dc2626}
+        #adm-chambres .gc-kpi.nett::before{background:#1d4ed8}
+        #adm-chambres .gc-kpi.maint::before{background:#b45309}
+        #adm-chambres .gc-kpi-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--muted)}
+        #adm-chambres .gc-kpi-val{font-size:22px;font-weight:700;margin-top:3px;color:var(--tw-navy)}
+        #adm-chambres .gc-kpi-sub{font-size:11px;color:var(--muted);margin-top:1px}
+        #adm-chambres .gc-bar{
+            display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;
+            background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:14px;padding:10px 14px;
+            margin-bottom:10px;flex:0 0 auto;box-shadow:0 4px 14px rgba(10,23,54,.04);
+        }
+        #adm-chambres .gc-tabs{display:inline-flex;background:#f3efe6;padding:4px;border-radius:11px;gap:4px}
+        #adm-chambres .gc-tab{
+            border:none;background:transparent;padding:8px 16px;border-radius:8px;cursor:pointer;
+            font:700 12px inherit;color:var(--tw-navy);transition:.15s;
+        }
+        #adm-chambres .gc-tab.on{
+            background:linear-gradient(135deg,#0a1736,#1a2a5e);color:#f6e7c1;box-shadow:0 3px 10px rgba(10,23,54,.18);
+        }
+        #adm-chambres .gc-filters{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end}
+        #adm-chambres .gc-f{display:flex;flex-direction:column;gap:4px}
+        #adm-chambres .gc-f label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+        #adm-chambres .gc-f input,#adm-chambres .gc-f select{
+            height:36px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;
+            font:500 12.5px inherit;color:var(--text-dark);background:#fff;
+        }
+        #adm-chambres .gc-print-btn{
+            height:36px;padding:0 14px;border-radius:9px;border:none;cursor:pointer;
+            display:inline-flex;align-items:center;gap:6px;font:700 12px inherit;white-space:nowrap;
+        }
+        #adm-chambres .gc-print-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+        #adm-chambres .gc-legend{
+            display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:11.5px;font-weight:600;
+            margin:0 0 8px 4px;flex:0 0 auto;color:var(--text-dark);
+        }
+        #adm-chambres .gc-leg{display:inline-flex;align-items:center;gap:6px}
+        #adm-chambres .gc-dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+        #adm-chambres .gc-dot.dispo{background:#15803d}
+        #adm-chambres .gc-dot.occ{background:#dc2626}
+        #adm-chambres .gc-dot.nett{background:#1d4ed8}
+        #adm-chambres .gc-dot.maint{background:#b45309}
+        #adm-chambres .gc-dot.fut{background:#e5e7eb;border:1px solid #cbd5e1}
+        #adm-chambres .gc-card{
+            flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+            background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:16px;overflow:hidden;
+            box-shadow:0 8px 24px rgba(10,23,54,.05);
+        }
+        #adm-chambres .gc-table-wrap{
+            flex:1 1 auto;min-height:0;overflow:auto !important;overscroll-behavior:contain;
+        }
+        #adm-chambres table.gc-table{
+            width:100%;border-collapse:separate;border-spacing:0;min-width:960px;
+        }
+        #adm-chambres table.gc-table thead th{
+            position:sticky!important;top:0!important;z-index:12!important;
+            background:#0a1736!important;color:#f3e6c4!important;
+            padding:12px 10px;font-size:10.5px;letter-spacing:.9px;text-transform:uppercase;
+            border-bottom:2px solid var(--gold)!important;border-right:1px solid rgba(243,230,196,.12);
+            text-align:center;white-space:nowrap;
+        }
+        #adm-chambres table.gc-table thead th.l{text-align:left}
+        #adm-chambres table.gc-table tbody td{
+            padding:10px 10px;font-size:12.5px;border-bottom:1px solid rgba(10,23,54,.07);
+            border-right:1px solid rgba(10,23,54,.04);vertical-align:middle;text-align:center;background:#fff;
+        }
+        #adm-chambres table.gc-table tbody td.l{text-align:left}
+        #adm-chambres table.gc-table tbody tr{cursor:pointer}
+        #adm-chambres table.gc-table tbody tr:hover td{background:rgba(197,160,89,.07)}
+        .gc-room-num{
+            display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:28px;
+            border-radius:8px;background:rgba(10,23,54,.07);font-weight:700;color:#0a1736;
+        }
+        .gc-cat-tag{
+            display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;
+            background:#f5efe0;color:#7a5b1e;border:1px solid rgba(197,160,89,.35);white-space:nowrap;
+        }
+        .gc-badge{
+            display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+            font-size:11px;font-weight:700;white-space:nowrap;
+        }
+        .gc-badge.dispo{background:#dcfce7;color:#15803d}
+        .gc-badge.occ{background:#fee2e2;color:#dc2626}
+        .gc-badge.nett{background:#dbeafe;color:#1d4ed8}
+        .gc-badge.maint{background:#fef3c7;color:#b45309}
+        .gc-wk-grid{display:grid;grid-template-columns:repeat(7,minmax(62px,1fr));gap:5px;min-width:460px}
+        .gc-wk-cell{
+            border-radius:8px;padding:5px 4px;font-size:10px;font-weight:700;text-align:center;
+            display:flex;flex-direction:column;gap:2px;
+        }
+        .gc-wk-cell span{font-size:9px;opacity:.78;font-weight:600}
+        .gc-wk-cell.dispo{background:#dcfce7;color:#15803d}
+        .gc-wk-cell.occ{background:#fee2e2;color:#dc2626}
+        .gc-wk-cell.nett{background:#dbeafe;color:#1d4ed8}
+        .gc-wk-cell.maint{background:#fef3c7;color:#b45309}
+        .gc-wk-cell.fut{background:#f1f5f9;color:#94a3b8}
+        .gc-mo-wrap{display:flex;flex-direction:column;gap:5px;min-width:480px}
+        .gc-mo-strip{display:grid;gap:2px}
+        .gc-mo-day{
+            height:22px;border-radius:3px;font-size:8.5px;font-weight:700;color:#fff;
+            display:flex;align-items:center;justify-content:center;
+        }
+        .gc-mo-day.dispo{background:#15803d}
+        .gc-mo-day.occ{background:#dc2626}
+        .gc-mo-day.nett{background:#1d4ed8}
+        .gc-mo-day.maint{background:#b45309}
+        .gc-mo-day.fut{background:#e5e7eb;color:#94a3b8}
+        .gc-sum{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:600}
+        .gc-sum .s-dispo{color:#15803d}
+        .gc-sum .s-occ{color:#dc2626}
+        .gc-sum .s-nett{color:#1d4ed8}
+        .gc-sum .s-maint{color:#b45309}
+        .gc-yr-wrap{display:flex;flex-direction:column;gap:5px;min-width:520px}
+        .gc-yr-grid{display:grid;grid-template-columns:repeat(12,minmax(36px,1fr));gap:4px}
+        .gc-yr-m{display:flex;flex-direction:column;align-items:center;gap:3px}
+        .gc-yr-bar{width:100%;height:14px;border-radius:4px;overflow:hidden;display:flex;background:#e5e7eb}
+        .gc-yr-bar i{display:block;height:100%}
+        .gc-yr-bar i.occ{background:#dc2626}
+        .gc-yr-bar i.dispo{background:#15803d}
+        .gc-yr-bar i.nett{background:#1d4ed8}
+        .gc-yr-bar i.maint{background:#b45309}
+        .gc-yr-m small{font-size:9.5px;color:var(--muted);font-weight:600}
+        #gcModal .gc-hist-list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;margin-top:12px}
+        #gcModal .gc-hist-item{
+            display:flex;justify-content:space-between;align-items:center;gap:10px;
+            padding:9px 12px;border-radius:10px;background:#faf8f3;border:1px solid rgba(197,160,89,.25);font-size:12px;
+        }
+        #gcModal .gc-hist-item small{color:var(--muted);font-size:11px}
+        @media(max-width:1100px){
+            #adm-chambres .gc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+        }
         /* ===== C-Occupées — layout page (filtres + thead verrouillés) ===== */
         #ch-occupees.panel > h2.serif{
             flex:0 0 auto;
@@ -4461,7 +4619,7 @@ window.AJ_STATE_SYNC=(function(){
         'aj_ch_catalog','aj_ch_floors','aj_cfg_carousel','aj_cfg_hotel',
         'aj_ch_contenu','aj_origines','aj_bc_meta','aj_bp_meta',
         'aj_frns','aj_bons','aj_regls','aj_stock_mv','aj_stock_etat',
-        'aj_pers','aj_ch_hist'
+        'aj_pers','aj_ch_hist','aj_ch_status_log'
     ]);
     const origSetItem=Storage.prototype.setItem;
     let suppress=false;
@@ -4580,6 +4738,7 @@ window.AJ_STATE_SYNC=(function(){
         window.BCL?.render?.();
         window.BPY?.render?.();
         window.ARCH?.render?.();
+        window.GESTCH?.render?.();
         window.FRNS?.renderFiche?.();
         window.FRNS?.renderSelects?.();
         window.FRNS?.renderBalance?.();
@@ -5848,14 +6007,77 @@ window.AJ_USERS_NOMS=@json($hotelUserNames);
                 </div>
             </section>
             <section class="panel" id="adm-chambres">
-                <h2 class="serif">Gestion Chambres</h2>
-                <p class="sub">Pilotage administratif des chambres</p>
-                <div class="block">
-                    <div class="row-head"><h3>Chambres</h3></div>
-                    <table>
-                        <thead><tr><th>N°</th><th>Catégorie</th><th>Étage</th><th>Statut</th></tr></thead>
-                        <tbody><tr class="empty-row"><td colspan="4">Aucune donnée.</td></tr></tbody>
-                    </table>
+                <div class="gc-head">
+                    <div class="gc-kicker">Administration</div>
+                    <h2 class="serif">Gestion Chambres</h2>
+                    <p class="sub">Historique et suivi des statuts par chambre — Semaine / Mois / Année</p>
+                </div>
+                <div class="gc-kpis" id="gcKpis"></div>
+                <div class="gc-bar">
+                    <div class="gc-tabs" id="gcPeriodTabs" role="tablist">
+                        <button type="button" class="gc-tab on" data-p="semaine" role="tab" aria-selected="true">Semaine</button>
+                        <button type="button" class="gc-tab" data-p="mois" role="tab" aria-selected="false">Mois</button>
+                        <button type="button" class="gc-tab" data-p="annee" role="tab" aria-selected="false">Année</button>
+                    </div>
+                    <div class="gc-filters">
+                        <div class="gc-f" id="gcPeriodPicker"></div>
+                        <div class="gc-f">
+                            <label for="gcSearch">Recherche</label>
+                            <input type="search" id="gcSearch" placeholder="N° ou Titre…" autocomplete="off">
+                        </div>
+                        <div class="gc-f">
+                            <label for="gcCat">Catégorie</label>
+                            <select id="gcCat">
+                                <option value="">Toutes</option>
+                                <option value="grand-suite">Grand Suite</option>
+                                <option value="suite-senior">Suite Senior</option>
+                                <option value="suite-junior">Suite Junior</option>
+                                <option value="double">Double</option>
+                                <option value="single">Single</option>
+                            </select>
+                        </div>
+                        <div class="gc-f">
+                            <label for="gcStatus">Statut actuel</label>
+                            <select id="gcStatus">
+                                <option value="">Tous</option>
+                                <option value="dispo">Disponible</option>
+                                <option value="occ">Occupée</option>
+                                <option value="nett">Nettoyage</option>
+                                <option value="maint">Maintenance</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn-gold gc-print-btn" id="gcPrint" title="Imprimer le tableau">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            Imprimer
+                        </button>
+                    </div>
+                </div>
+                <div class="gc-legend">
+                    <span class="gc-leg"><i class="gc-dot dispo"></i> Disponible</span>
+                    <span class="gc-leg"><i class="gc-dot occ"></i> Occupée</span>
+                    <span class="gc-leg"><i class="gc-dot nett"></i> Nettoyage</span>
+                    <span class="gc-leg"><i class="gc-dot maint"></i> Maintenance</span>
+                    <span class="gc-leg"><i class="gc-dot fut"></i> À venir</span>
+                </div>
+                <div class="gc-card">
+                    <div class="gc-table-wrap">
+                        <table class="gc-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:110px">N° Chambre</th>
+                                    <th class="l" style="width:210px">Titre Chambre</th>
+                                    <th style="width:140px">Catégorie</th>
+                                    <th class="l" id="gcStatutHead">Statut — Semaine</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gcBody">
+                                <tr class="empty-row"><td colspan="4">Chargement…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bc-modal" id="gcModal" aria-hidden="true">
+                    <div class="bc-dialog" id="gcDialog" role="dialog" aria-modal="true"></div>
                 </div>
             </section>
 
@@ -6776,6 +6998,38 @@ window.AJ_USERS_NOMS=@json($hotelUserNames);
     window.ajCanEditOccupied=function(){
         return window.ajOccPerm('modifier');
     };
+    window.ajLogRoomStatus=function(num,toStatus,note,fromStatus){
+        if(!num||!toStatus)return;
+        try{
+            const key='aj_ch_status_log';
+            const list=JSON.parse(localStorage.getItem(key)||'[]')||[];
+            const now=new Date();
+            const iso=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+            const by=String(window.AJ_SESSION?.nom||window.AJ_SESSION?.login||'Direction').trim();
+            const prev=fromStatus||(()=>{
+                for(let i=list.length-1;i>=0;i--){
+                    if(String(list[i]?.num)===String(num))return list[i].to||'disponible';
+                }
+                return 'disponible';
+            })();
+            const last=list[list.length-1];
+            if(last&&String(last.num)===String(num)&&last.to===toStatus&&last.date===iso&&(Date.now()-(last.ts||0))<4000)return;
+            list.push({
+                num:String(num),
+                from:String(prev),
+                to:String(toStatus),
+                date:iso,
+                at:now.toISOString(),
+                ts:Date.now(),
+                by,
+                note:String(note||'').trim()
+            });
+            const trimmed=list.length>2000?list.slice(list.length-2000):list;
+            localStorage.setItem(key,JSON.stringify(trimmed));
+            window.AJ_STATE_SYNC?.markDirty?.(key);
+            window.GESTCH?.render?.();
+        }catch(e){}
+    };
     window.ajResponsablesList=function(extra){
         const raw=[];
         if(Array.isArray(window.AJ_USERS_NOMS))raw.push(...window.AJ_USERS_NOMS);
@@ -6994,6 +7248,7 @@ window.AJ_USERS_NOMS=@json($hotelUserNames);
         if(targetId==='adm-balance-clients'&&window.BCL)window.BCL.render();
         if(targetId==='adm-balance-paiement'&&window.BPY)window.BPY.render();
         if(targetId==='adm-archive'&&window.ARCH)window.ARCH.render();
+        if(targetId==='adm-chambres'&&window.GESTCH)window.GESTCH.render();
         if(targetId==='configuration'&&typeof CFG!=='undefined'){
             CFG.render();
             CFG.switchTab(cfgTab||'hotel');
@@ -10038,6 +10293,7 @@ const CHDISPO=(function(){
 
     function saveStatus(num,st){
         const statuses=load(K_STATUS);
+        const prevSt=statuses[num]||'disponible';
         statuses[num]=st;
         store(K_STATUS,statuses);
         const resas=load(K_RESA);
@@ -10047,9 +10303,11 @@ const CHDISPO=(function(){
             }else delete resas[num];
             store(K_RESA,resas);
         }
+        window.ajLogRoomStatus?.(num,st,'Config Chambres',prevSt);
         window.RESA?.render();
         window.CALEND?.render();
         window.DASH?.render();
+        window.GESTCH?.render?.();
         window.AJ_RESA_SYNC?.syncToServer();
         window.AJ_BELL?.ping?.();
         if((st==='occupee'||st==='reservee')&&typeof activatePanel==='function'){
@@ -10810,7 +11068,13 @@ const CHETAT=(function(){
         localStorage.setItem(K_STATUS,JSON.stringify(o));
         window.AJ_RESA_SYNC?.touchLocal?.();
     };
-    const saveRoomStatus=(n,st)=>{const s=getStatuses();s[String(n)]=st;setStatuses(s);};
+    const saveRoomStatus=(n,st)=>{
+        const s=getStatuses();
+        const prev=s[String(n)]||'disponible';
+        s[String(n)]=st;
+        setStatuses(s);
+        window.ajLogRoomStatus?.(n,st,'État des chambres',prev);
+    };
     const saveRoomData=(n,d)=>{if(window.AJ_HOTEL)window.AJ_HOTEL.saveRoom(n,d);};
     const roomByNum=n=>ROOMS.find(r=>String(r.num)===String(n));
     const roomOrFallback=(n,saved)=>{
@@ -15007,6 +15271,398 @@ const CALEND=(function(){
     return{render};
 })();
 window.CALEND=CALEND;
+
+/* ===== Gestion Chambres — Suivi historique des statuts (Semaine / Mois / Année) ===== */
+const GESTCH=(function(){
+    const LBL={dispo:'Disponible',occ:'Occupée',nett:'Nettoyage',maint:'Maintenance',fut:'À venir'};
+    const SHORT={dispo:'Dispo',occ:'Occ.',nett:'Nett.',maint:'Maint.',fut:'—'};
+    const CAT_LBL={'grand-suite':'Grand Suite','suite-senior':'Suite Senior','suite-junior':'Suite Junior',single:'Single',double:'Double',suite:'Grand Suite',familiale:'Double'};
+    const DAYS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+    const MONTHS=['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
+    const isoDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const frDate=s=>s&&/^\d{4}-\d{2}-\d{2}/.test(String(s))?`${String(s).slice(8,10)}/${String(s).slice(5,7)}/${String(s).slice(0,4)}`:(s||'—');
+    const shortFr=s=>s&&/^\d{4}-\d{2}-\d{2}/.test(String(s))?`${String(s).slice(8,10)}/${String(s).slice(5,7)}`:'';
+    const normSt=st=>{
+        const s=String(st||'').toLowerCase();
+        if(s==='occupee'||s==='occ'||s==='reservee')return 'occ';
+        if(s==='nettoyage'||s==='nett')return 'nett';
+        if(s==='maintenance'||s==='maint')return 'maint';
+        return 'dispo';
+    };
+    const normCat=t=>{
+        if(t==='suite')return 'grand-suite';
+        if(t==='familiale')return 'double';
+        return CAT_LBL[t]?t:'single';
+    };
+    function currentIsoWeek(){
+        const d=new Date();
+        const target=new Date(d.valueOf());
+        const dayNr=(d.getDay()+6)%7;
+        target.setDate(target.getDate()-dayNr+3);
+        const firstThu=target.valueOf();
+        target.setMonth(0,1);
+        if(target.getDay()!==4)target.setMonth(0,1+((4-target.getDay())+7)%7);
+        const weekNo=1+Math.ceil((firstThu-target)/604800000);
+        return `${d.getFullYear()}-W${String(weekNo).padStart(2,'0')}`;
+    }
+    function weekDates(weekStr){
+        const m=String(weekStr||'').match(/^(\d{4})-W(\d{2})$/);
+        const now=new Date();
+        let mon;
+        if(m){
+            const y=Number(m[1]), w=Number(m[2]);
+            const jan4=new Date(y,0,4);
+            const dow=(jan4.getDay()+6)%7;
+            mon=new Date(y,0,4-dow+(w-1)*7);
+        }else{
+            const dow=(now.getDay()+6)%7;
+            mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow);
+        }
+        const out=[];
+        for(let i=0;i<7;i++){
+            const d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i);
+            out.push(isoDate(d));
+        }
+        return out;
+    }
+    function monthDates(monthStr){
+        const m=String(monthStr||'').match(/^(\d{4})-(\d{2})$/);
+        const now=new Date();
+        const y=m?Number(m[1]):now.getFullYear();
+        const mo=m?Number(m[2]):(now.getMonth()+1);
+        const days=new Date(y,mo,0).getDate();
+        const out=[];
+        for(let i=1;i<=days;i++){
+            out.push(`${y}-${String(mo).padStart(2,'0')}-${String(i).padStart(2,'0')}`);
+        }
+        return out;
+    }
+
+    let period='semaine';
+    let periodVal='';
+    let bound=false;
+    let lastRendered=[];
+
+    function buildContext(){
+        const todayStr=isoDate(new Date());
+        const statuses=load('aj_ch_status',{});
+        const resas=load('aj_ch_resa',{});
+        const statusLog=load('aj_ch_status_log',[]);
+        const stays=window.AJ_CALC
+            ?window.AJ_CALC.allStays({includeCancelled:false})
+            :load('aj_resa_log',[]).filter(x=>x&&!x.cancelled);
+
+        const staysByRoom={};
+        stays.forEach(s=>{
+            const k=String(s.num||'');
+            if(!k||!s.date)return;
+            const start=String(s.date).slice(0,10);
+            let end='';
+            if(s.active&&(s.openStay||!s.depart))end=todayStr;
+            else if(s.depart)end=String(s.depart).slice(0,10);
+            else{
+                const d=new Date(start+'T00:00:00');
+                d.setDate(d.getDate()+Math.max(1,Number(s.nuits)||1));
+                end=isoDate(d);
+            }
+            if(!staysByRoom[k])staysByRoom[k]=[];
+            staysByRoom[k].push({start,end,active:!!s.active,ref:s.ref||'',nom:s.nom||''});
+        });
+
+        const logByRoom={};
+        statusLog.forEach(ev=>{
+            if(!ev||!ev.num)return;
+            const k=String(ev.num);
+            if(!logByRoom[k])logByRoom[k]=[];
+            logByRoom[k].push(ev);
+        });
+
+        function currentStatus(num){
+            const k=String(num);
+            const r=resas[k];
+            if(r?.validated)return normSt(r.statusChambre||'occupee');
+            if(statuses[k])return normSt(statuses[k]);
+            return 'dispo';
+        }
+
+        function statusOnDate(num,dateStr){
+            const k=String(num);
+            if(dateStr===todayStr)return currentStatus(k);
+            // 1. Journal explicite des changements de statut ce jour-là (le plus récent du jour gagne)
+            const evs=logByRoom[k]||[];
+            let dayEv=null;
+            for(let i=evs.length-1;i>=0;i--){
+                const d=String(evs[i].date||evs[i].at||'').slice(0,10);
+                if(d===dateStr){dayEv=evs[i];break;}
+            }
+            if(dayEv)return normSt(dayEv.to);
+            // 2. Séjours (actifs et archivés)
+            const rs=staysByRoom[k]||[];
+            for(let i=0;i<rs.length;i++){
+                const s=rs[i];
+                if(dateStr>=s.start&&(dateStr<s.end||(s.active&&dateStr<=s.end)))return 'occ';
+            }
+            // 3. Jour futur sans séjour planifié
+            if(dateStr>todayStr)return 'fut';
+            // 4. Dernier changement de statut antérieur s'il était Maintenance/Nettoyage et pas encore levé
+            let prevEv=null;
+            for(let i=evs.length-1;i>=0;i--){
+                const d=String(evs[i].date||evs[i].at||'').slice(0,10);
+                if(d&&d<dateStr){prevEv=evs[i];break;}
+            }
+            if(prevEv&&(normSt(prevEv.to)==='maint'||normSt(prevEv.to)==='nett'))return normSt(prevEv.to);
+            return 'dispo';
+        }
+
+        return {todayStr,currentStatus,statusOnDate,logByRoom,staysByRoom};
+    }
+
+    function renderPicker(){
+        const w=document.getElementById('gcPeriodPicker');
+        if(!w)return;
+        const now=new Date();
+        if(period==='semaine'){
+            if(!/^\d{4}-W\d{2}$/.test(periodVal))periodVal=currentIsoWeek();
+            w.innerHTML=`<label for="gcPVal">Semaine</label><input type="week" id="gcPVal" value="${esc(periodVal)}">`;
+        }else if(period==='mois'){
+            if(!/^\d{4}-\d{2}$/.test(periodVal))periodVal=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+            w.innerHTML=`<label for="gcPVal">Mois</label><input type="month" id="gcPVal" value="${esc(periodVal)}">`;
+        }else{
+            const y=now.getFullYear();
+            if(!/^\d{4}$/.test(periodVal))periodVal=String(y);
+            const yrs=[y+1,y,y-1,y-2];
+            w.innerHTML=`<label for="gcPVal">Année</label><select id="gcPVal">${yrs.map(yr=>`<option value="${yr}"${String(yr)===periodVal?' selected':''}>${yr}</option>`).join('')}</select>`;
+        }
+        document.getElementById('gcPVal')?.addEventListener('change',e=>{
+            periodVal=e.target.value||'';
+            render();
+        });
+    }
+
+    function headLabel(){
+        if(period==='semaine'){
+            const ds=weekDates(periodVal);
+            return `Statut — Semaine (${shortFr(ds[0])} → ${shortFr(ds[6])})`;
+        }
+        if(period==='mois'){
+            const ds=monthDates(periodVal);
+            return `Statut — Mois (${periodVal}) · Jour par jour (1 → ${ds.length})`;
+        }
+        return `Statut — Année (${periodVal}) · Jan → Déc`;
+    }
+
+    function renderStatutCell(room,ctx){
+        if(period==='semaine'){
+            const ds=weekDates(periodVal);
+            return `<div class="gc-wk-grid">`+ds.map((d,i)=>{
+                const st=ctx.statusOnDate(room.num,d);
+                return `<div class="gc-wk-cell ${st}" title="${DAYS[i]} ${frDate(d)} : ${LBL[st]}"><span>${DAYS[i]} ${shortFr(d)}</span>${SHORT[st]}</div>`;
+            }).join('')+`</div>`;
+        }
+        if(period==='mois'){
+            const ds=monthDates(periodVal);
+            const cnt={occ:0,dispo:0,nett:0,maint:0};
+            const cells=ds.map((d,i)=>{
+                const st=ctx.statusOnDate(room.num,d);
+                if(cnt[st]!=null)cnt[st]++;
+                return `<div class="gc-mo-day ${st}" title="${frDate(d)} : ${LBL[st]}">${i+1}</div>`;
+            }).join('');
+            return `<div class="gc-mo-wrap">
+                <div class="gc-mo-strip" style="grid-template-columns:repeat(${ds.length},minmax(10px,1fr))">${cells}</div>
+                <div class="gc-sum">
+                    <span class="s-occ">${cnt.occ}j Occupée</span>
+                    <span class="s-dispo">${cnt.dispo}j Disponible</span>
+                    <span class="s-nett">${cnt.nett}j Nettoyage</span>
+                    <span class="s-maint">${cnt.maint}j Maintenance</span>
+                </div>
+            </div>`;
+        }
+        const y=Number(periodVal)||new Date().getFullYear();
+        const tot={occ:0,dispo:0,nett:0,maint:0};
+        const bars=MONTHS.map((mLbl,idx)=>{
+            const ds=monthDates(`${y}-${String(idx+1).padStart(2,'0')}`);
+            const mc={occ:0,dispo:0,nett:0,maint:0};
+            ds.forEach(d=>{
+                const st=ctx.statusOnDate(room.num,d);
+                if(mc[st]!=null){mc[st]++;tot[st]++;}
+            });
+            const sum=mc.occ+mc.dispo+mc.nett+mc.maint;
+            const tip=`${mLbl} ${y} : ${mc.occ}j Occ · ${mc.dispo}j Dispo · ${mc.nett}j Nett · ${mc.maint}j Maint`;
+            return `<div class="gc-yr-m" title="${tip}">
+                <div class="gc-yr-bar">${sum?`
+                    <i class="occ" style="width:${(mc.occ/sum*100).toFixed(1)}%"></i>
+                    <i class="dispo" style="width:${(mc.dispo/sum*100).toFixed(1)}%"></i>
+                    <i class="nett" style="width:${(mc.nett/sum*100).toFixed(1)}%"></i>
+                    <i class="maint" style="width:${(mc.maint/sum*100).toFixed(1)}%"></i>
+                `:''}</div>
+                <small>${mLbl}</small>
+            </div>`;
+        }).join('');
+        return `<div class="gc-yr-wrap">
+            <div class="gc-yr-grid">${bars}</div>
+            <div class="gc-sum">
+                <span class="s-occ">${tot.occ}j Occupée</span>
+                <span class="s-dispo">${tot.dispo}j Disponible</span>
+                <span class="s-nett">${tot.nett}j Nettoyage</span>
+                <span class="s-maint">${tot.maint}j Maintenance</span>
+            </div>
+        </div>`;
+    }
+
+    function openDetail(room,ctx){
+        const m=document.getElementById('gcModal');
+        const box=document.getElementById('gcDialog');
+        if(!m||!box||!room)return;
+        const cur=ctx.currentStatus(room.num);
+        const evs=(ctx.logByRoom[String(room.num)]||[]).slice().reverse();
+        const stays=(ctx.staysByRoom[String(room.num)]||[]).slice().sort((a,b)=>String(b.start).localeCompare(String(a.start))).slice(0,10);
+        const evHtml=evs.length?evs.slice(0,25).map(ev=>{
+            const dt=ev.at?new Date(ev.at).toLocaleString('fr-FR'):frDate(ev.date);
+            return `<div class="gc-hist-item">
+                <div>
+                    <span class="gc-badge ${normSt(ev.from)}">${LBL[normSt(ev.from)]}</span> → <span class="gc-badge ${normSt(ev.to)}">${LBL[normSt(ev.to)]}</span>
+                    ${ev.note?`<div style="margin-top:4px;font-size:11.5px">${esc(ev.note)}</div>`:''}
+                </div>
+                <div style="text-align:right"><b>${esc(ev.by||'Direction')}</b><br><small>${esc(dt)}</small></div>
+            </div>`;
+        }).join(''):'<p style="color:var(--muted);font-size:12px;margin:8px 0">Aucun changement manuel enregistré pour le moment. Les changements futurs s\'afficheront ici automatiquement.</p>';
+        const stayHtml=stays.length?`<div style="margin-top:14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--gold)">Séjours enregistrés</div>
+            <div class="gc-hist-list" style="max-height:180px">${stays.map(s=>`<div class="gc-hist-item">
+                <div><strong>${esc(s.ref||'Séjour')}</strong> — ${esc(s.nom||'Client')}</div>
+                <div style="text-align:right"><span class="gc-badge occ">${esc(frDate(s.start))} → ${esc(frDate(s.end))}</span></div>
+            </div>`).join('')}</div>`:'';
+        box.innerHTML=`<h3>Chambre ${esc(room.num)} — ${esc(room.title)}</h3>
+            <p class="bc-sub">${esc(CAT_LBL[normCat(room.type)]||room.type)} · Statut actuel : <span class="gc-badge ${cur}">${LBL[cur]}</span></p>
+            <div class="gc-hist-list">${evHtml}</div>
+            ${stayHtml}
+            <div class="bc-dialog-actions"><button type="button" class="btn-gold" id="gcClose">Fermer</button></div>`;
+        m.classList.add('show');
+        m.setAttribute('aria-hidden','false');
+        document.getElementById('gcClose')?.addEventListener('click',()=>{m.classList.remove('show');m.setAttribute('aria-hidden','true');});
+    }
+
+    function printTable(){
+        const tbody=document.getElementById('gcBody');
+        if(!tbody||!lastRendered.length){alert('Aucune chambre à imprimer.');return;}
+        const now=new Date().toLocaleString('fr-FR');
+        const headTxt=headLabel();
+        const w=window.open('','_blank','width=1120,height=760');
+        if(!w)return;
+        w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Gestion Chambres — Al Jazeera Hotel</title>
+            <style>
+                @page{size:A4 landscape;margin:10mm}
+                body{font-family:Arial,Helvetica,sans-serif;color:#1a2332;margin:0;padding:14px;font-size:11px}
+                .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #c5a059;padding-bottom:8px;margin-bottom:10px}
+                .hd h1{font-family:Georgia,serif;margin:0;font-size:20px;color:#0a1736}
+                table{width:100%;border-collapse:collapse}
+                th,td{border:1px solid #d9d0bc;padding:6px 8px;font-size:10.5px;vertical-align:middle}
+                thead th{background:#0a1736;color:#f6efdd;text-transform:uppercase;font-size:9.5px}
+                .gc-room-num{font-weight:700}
+                .gc-cat-tag{font-weight:600;color:#7a5b1e}
+                .gc-wk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+                .gc-wk-cell{padding:3px;border-radius:4px;text-align:center;font-size:9px;font-weight:700}
+                .gc-wk-cell span{display:block;font-size:8px}
+                .gc-wk-cell.dispo,.gc-mo-day.dispo{background:#dcfce7;color:#15803d}
+                .gc-wk-cell.occ,.gc-mo-day.occ{background:#fee2e2;color:#dc2626}
+                .gc-wk-cell.nett,.gc-mo-day.nett{background:#dbeafe;color:#1d4ed8}
+                .gc-wk-cell.maint,.gc-mo-day.maint{background:#fef3c7;color:#b45309}
+                .gc-wk-cell.fut,.gc-mo-day.fut{background:#f1f5f9;color:#94a3b8}
+                .gc-mo-strip{display:grid;gap:2px}
+                .gc-mo-day{height:16px;font-size:7.5px;display:flex;align-items:center;justify-content:center;font-weight:700;border-radius:2px}
+                .gc-sum{margin-top:4px;font-size:9.5px;display:flex;gap:8px}
+                .gc-yr-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+                .gc-yr-bar{height:10px;display:flex;background:#e5e7eb;border-radius:3px;overflow:hidden}
+                .gc-yr-bar i.occ{background:#dc2626}.gc-yr-bar i.dispo{background:#15803d}.gc-yr-bar i.nett{background:#1d4ed8}.gc-yr-bar i.maint{background:#b45309}
+                .gc-yr-m{text-align:center;font-size:8px}
+            </style></head><body>
+            <div class="hd">
+                <div><h1>Al Jazeera Hotel — Gestion Chambres</h1><div>${esc(headTxt)}</div></div>
+                <div>Imprimé le ${esc(now)} · ${lastRendered.length} chambre(s)</div>
+            </div>
+            <table>
+                <thead><tr><th>N° Chambre</th><th>Titre Chambre</th><th>Catégorie</th><th>${esc(headTxt)}</th></tr></thead>
+                <tbody>${tbody.innerHTML}</tbody>
+            </table>
+        </body></html>`);
+        w.document.close();
+        w.focus();
+        setTimeout(()=>w.print(),250);
+    }
+
+    function render(){
+        const tbody=document.getElementById('gcBody');
+        if(!tbody)return;
+        if(!document.getElementById('gcPVal'))renderPicker();
+        const ctx=buildContext();
+        const q=(document.getElementById('gcSearch')?.value||'').trim().toLowerCase();
+        const cat=document.getElementById('gcCat')?.value||'';
+        const st=document.getElementById('gcStatus')?.value||'';
+        const catalog=(window.AJ_HOTEL?window.AJ_HOTEL.getCatalog():[])
+            .slice()
+            .sort((a,b)=>String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
+        const list=catalog.filter(r=>{
+            const c=normCat(r.type);
+            const cur=ctx.currentStatus(r.num);
+            if(q&&!(String(r.num).toLowerCase().includes(q)||String(r.title||'').toLowerCase().includes(q)))return false;
+            if(cat&&c!==cat)return false;
+            if(st&&cur!==st)return false;
+            return true;
+        });
+        lastRendered=list;
+        const head=document.getElementById('gcStatutHead');
+        if(head)head.textContent=headLabel();
+
+        const cnt={dispo:0,occ:0,nett:0,maint:0};
+        list.forEach(r=>{const c=ctx.currentStatus(r.num);if(cnt[c]!=null)cnt[c]++;});
+        const kpis=document.getElementById('gcKpis');
+        if(kpis){
+            kpis.innerHTML=`
+                <div class="gc-kpi dispo"><div class="gc-kpi-lbl">Disponibles</div><div class="gc-kpi-val">${cnt.dispo}</div><div class="gc-kpi-sub">Prêtes à réserver</div></div>
+                <div class="gc-kpi occ"><div class="gc-kpi-lbl">Occupées</div><div class="gc-kpi-val">${cnt.occ}</div><div class="gc-kpi-sub">Séjours en cours</div></div>
+                <div class="gc-kpi nett"><div class="gc-kpi-lbl">Nettoyage</div><div class="gc-kpi-val">${cnt.nett}</div><div class="gc-kpi-sub">House Keeping</div></div>
+                <div class="gc-kpi maint"><div class="gc-kpi-lbl">Maintenance</div><div class="gc-kpi-val">${cnt.maint}</div><div class="gc-kpi-sub">Service Technique</div></div>`;
+        }
+        tbody.innerHTML=list.length?list.map(r=>`<tr data-gc-num="${esc(r.num)}" title="Cliquer pour voir l'historique détaillé">
+            <td><span class="gc-room-num">${esc(r.num)}</span></td>
+            <td class="l"><strong>${esc(r.title||'Chambre '+r.num)}</strong></td>
+            <td><span class="gc-cat-tag">${esc(CAT_LBL[normCat(r.type)]||r.type)}</span></td>
+            <td class="l">${renderStatutCell(r,ctx)}</td>
+        </tr>`).join(''):'<tr class="empty-row"><td colspan="4">Aucune chambre trouvée.</td></tr>';
+
+        if(!bound){
+            bound=true;
+            document.getElementById('gcPeriodTabs')?.addEventListener('click',e=>{
+                const btn=e.target.closest('.gc-tab');
+                if(!btn)return;
+                period=btn.dataset.p||'semaine';
+                periodVal='';
+                document.querySelectorAll('#gcPeriodTabs .gc-tab').forEach(b=>{
+                    const on=b===btn;
+                    b.classList.toggle('on',on);
+                    b.setAttribute('aria-selected',on?'true':'false');
+                });
+                renderPicker();
+                render();
+            });
+            ['gcSearch','gcCat','gcStatus'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
+            document.getElementById('gcPrint')?.addEventListener('click',printTable);
+            tbody.addEventListener('click',e=>{
+                const tr=e.target.closest('tr[data-gc-num]');
+                if(!tr)return;
+                const room=lastRendered.find(r=>String(r.num)===String(tr.dataset.gcNum));
+                if(room)openDetail(room,buildContext());
+            });
+            document.getElementById('gcModal')?.addEventListener('click',e=>{
+                if(e.target.id==='gcModal'){e.target.classList.remove('show');e.target.setAttribute('aria-hidden','true');}
+            });
+        }
+    }
+
+    return{render};
+})();
+window.GESTCH=GESTCH;
 window.AJ_RESA_SYNC?.syncFromServer(true);
 window.AJ_RESA_SYNC?.startAutoSync?.();
 </script>

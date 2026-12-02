@@ -22,6 +22,7 @@ class HotelState
         'aj_stock_etat',
         'aj_pers',
         'aj_ch_hist',
+        'aj_ch_status_log',
     ];
 
     public const PUBLIC_KEYS = [
