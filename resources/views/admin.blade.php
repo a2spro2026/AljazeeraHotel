@@ -4860,10 +4860,12 @@ window.AJ_CALC=(function(){
         'kind' => $adminUser?->kind ?: 'user',
         'login' => $adminLogin,
     ];
+    $hotelUserNames = \App\Models\HotelUser::orderBy('nom')->pluck('nom')->filter()->unique()->values()->all();
 @endphp
 <script>
 window.AJ_MENU_AUTH=@json($menuAuth);
 window.AJ_SESSION=@json($adminSession);
+window.AJ_USERS_NOMS=@json($hotelUserNames);
 </script>
 <div class="admin-wrap sb-collapsed">
     <aside class="sidebar" id="sidebar">
@@ -11239,15 +11241,27 @@ const CHETAT=(function(){
     function commercialNames(){
         let list=[];
         try{list=JSON.parse(localStorage.getItem('aj_cfg_users_noms')||localStorage.getItem('aj_cfg_commerciaux')||'[]')||[];}catch(e){}
-        return [...new Set((list||[]).map(c=>c&&String(c.nom||'').trim()).filter(Boolean))]
+        const fromDb=Array.isArray(window.AJ_USERS_NOMS)?window.AJ_USERS_NOMS:[];
+        const fromLs=(list||[]).map(c=>typeof c==='string'?c:(c&&c.nom));
+        const me=sessionCommercialName();
+        return [...new Set([...fromDb,...fromLs,me].map(v=>String(v||'').trim()).filter(Boolean))]
             .sort((a,b)=>String(a).localeCompare(String(b),'fr',{sensitivity:'base'}));
     }
     function sessionCommercialName(){
         const s=window.AJ_SESSION||{};
         return String(s.nom||s.login||'').trim();
     }
+    function canEditCommercial(){
+        const s=window.AJ_SESSION||{};
+        return window.AJ_MENU_AUTH==null||String(s.profil||'')==='Direction';
+    }
 
     function commercialFieldHtml(selected){
+        if(canEditCommercial()){
+            const val=String(selected||sessionCommercialName()||'').trim();
+            const names=[...new Set([...commercialNames(),val].filter(Boolean))];
+            return`<input type="text" id="rf_commercial" list="rf_commercial_list" value="${esc(val)}" placeholder="Nom du responsable" autocomplete="off"><datalist id="rf_commercial_list">${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>`;
+        }
         const me=sessionCommercialName()||selected||'';
         return`<input type="text" id="rf_commercial" class="is-locked-comm" value="${esc(me)}" readonly tabindex="-1" title="Responsable connecté (login)">`;
     }
@@ -11606,7 +11620,9 @@ const CHETAT=(function(){
             date:dateIso,
             depart:departIso,
             openStay,
-            commercial:sessionCommercialName()||document.getElementById('rf_commercial')?.value.trim()||'',
+            commercial:canEditCommercial()
+                ?(document.getElementById('rf_commercial')?.value.trim()||sessionCommercialName()||'')
+                :(sessionCommercialName()||document.getElementById('rf_commercial')?.value.trim()||''),
             canal,
             commercialNom:canal==='commercial'?(document.getElementById('rf_commercial_nom')?.value.trim()||''):'',
             nom:document.getElementById('rf_nom')?.value.trim(),
@@ -11701,7 +11717,8 @@ const CHETAT=(function(){
         const comm=document.getElementById('rf_commercial');
         if(comm){
             if(comm.classList.contains('is-locked-comm')){comm.readOnly=true;comm.disabled=false;}
-            else comm.disabled=ro;
+            else if(comm.tagName==='INPUT'){comm.readOnly=!!ro;comm.disabled=false;}
+            else comm.disabled=!!ro;
         }
         ['rfDocImport','rfDocClear'].forEach(id=>{
             const btn=document.getElementById(id);
@@ -14550,7 +14567,7 @@ const ARCH=(function(){
                 <label>Solde (DH)<input type="text" id="ae_solde" value="${esc(money(r.solde))}" readonly></label>
                 <label>Type de paiement<select id="ae_type">${allPayOpts.map(([v,l])=>`<option value="${esc(v)}"${v===curType?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
                 <label>Origine<select id="ae_canal">${origines.map(o=>`<option value="${esc(o.id)}"${o.id===curCanal?' selected':''}>${esc(o.label)}</option>`).join('')}</select></label>
-                <label>Responsable<input type="text" id="ae_comm" value="${esc(cleanVal(r.commercial))}"></label>
+                <label>Responsable<input type="text" id="ae_comm" list="ae_comm_list" value="${esc(cleanVal(r.commercial))}" autocomplete="off"><datalist id="ae_comm_list">${[...new Set([...(Array.isArray(window.AJ_USERS_NOMS)?window.AJ_USERS_NOMS:[]),cleanVal(r.commercial)].map(v=>String(v||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'})).map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist></label>
                 <label data-ae-inst>N° Rég<input type="text" id="ae_nreg" value="${esc(cleanVal(r.nreg))}"></label>
                 <label data-ae-inst>Banque<input type="text" id="ae_bnq" value="${esc(cleanVal(r.bnq))}"></label>
                 <label data-ae-inst>Nom Tiré<input type="text" id="ae_tire" value="${esc(cleanVal(r.tire))}"></label>
