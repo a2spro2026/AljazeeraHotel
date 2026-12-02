@@ -4294,6 +4294,15 @@
             display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;
             background:rgba(197,160,89,.16);color:#8a6420;letter-spacing:.3px;
         }
+        #ch-occupees table.occ-table tbody tr.is-closed td{
+            background:#f1f3f6;color:#7b8494;
+        }
+        #ch-occupees table.occ-table tbody tr.is-closed:hover td{background:#e9edf2}
+        #ch-occupees table.occ-table tbody tr.is-closed td.bc-solde{color:#7b8494!important}
+        .occ-closed-tag{
+            display:inline-block;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:700;
+            background:#e2e6ec;color:#5c6575;letter-spacing:.4px;text-transform:uppercase;
+        }
         #adm-balance-clients th{white-space:nowrap}
         .bc-money{font-variant-numeric:tabular-nums;font-weight:600}
         .bc-solde.ok{color:#1f8a4c}
@@ -4736,9 +4745,10 @@ window.AJ_CALC=(function(){
         const catalog=window.AJ_HOTEL?.getCatalog?.()||[];
         const stays=allStays({includeCancelled:false});
         const occupied=stays.filter(r=>r.active&&r.statut==='occupee');
-        const occTotal=round2(occupied.reduce((s,r)=>s+r.montant,0));
-        const occPaye=round2(occupied.reduce((s,r)=>s+r.paye,0));
-        const occSolde=round2(occupied.reduce((s,r)=>s+r.solde,0));
+        const occAndClosed=stays.filter(r=>r.statut==='occupee'||r.statut==='terminee');
+        const occTotal=round2(occAndClosed.reduce((s,r)=>s+Math.max(0,r.montant-r.solde),0));
+        const occPaye=round2(occAndClosed.reduce((s,r)=>s+r.paye,0));
+        const occSolde=round2(occAndClosed.reduce((s,r)=>s+r.solde,0));
         const caisseEsp=round2(stays.filter(r=>isCash(r.type)).reduce((s,r)=>s+r.paye,0));
         return{
             totalRooms:catalog.length,
@@ -13670,14 +13680,23 @@ const RESA=(function(){
     }
 
     function occRowHtml(r){
-        return`<tr class="resa-row" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
+        const closed=!r.active||r.statut==='terminee';
+        const actionsHtml=closed
+            ?`<span class="occ-closed-tag">Clôturée</span>`
+            :`<div class="bc-actions">
+                ${window.ajOccPerm?.('voir')?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>`:''}
+                ${window.ajOccPerm?.('modifier')?`<button type="button" class="bc-ico" data-occ="edit" data-num="${esc(r.num)}" title="Modifier">${OCC_ICO.edit}</button>`:''}
+                ${window.ajOccPerm?.('imprimer')?`<button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" title="Imprimer">${OCC_ICO.print}</button>`:''}
+                ${window.ajOccPerm?.('cloturer')?`<button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer le séjour">${OCC_ICO.close}</button>`:''}
+            </div>`;
+        return`<tr class="resa-row${closed?' is-closed':''}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <td>${frDate(r.dateRes||r.date)}</td>
             <td>${esc(r.ref||r.id)}</td>
             <td>${esc(r.num||'—')}</td>
             <td>${esc(r.nom||'—')}</td>
             <td>${esc(r.cin||'—')}</td>
             <td>${frDate(r.date)}</td>
-            <td>${r.openStay?'<span class="occ-open-tag">Ouverte</span>':frDate(r.depart)}</td>
+            <td>${!closed&&r.openStay?'<span class="occ-open-tag">Ouverte</span>':frDate(r.depart)}</td>
             <td>${r.nuits}</td>
             <td class="bc-money">${fmtDH(r.tarif)}</td>
             <td class="bc-money">${fmtDH(r.montant)}</td>
@@ -13687,12 +13706,7 @@ const RESA=(function(){
             <td>${esc(r.treso||tresoOf(r)||'—')}</td>
             <td>${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')}</td>
             <td>${esc(r.commercial||'—')}</td>
-            <td class="no-print"><div class="bc-actions">
-                ${window.ajOccPerm?.('voir')?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>`:''}
-                ${window.ajOccPerm?.('modifier')?`<button type="button" class="bc-ico" data-occ="edit" data-num="${esc(r.num)}" title="Modifier">${OCC_ICO.edit}</button>`:''}
-                ${window.ajOccPerm?.('imprimer')?`<button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" title="Imprimer">${OCC_ICO.print}</button>`:''}
-                ${window.ajOccPerm?.('cloturer')?`<button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer le séjour">${OCC_ICO.close}</button>`:''}
-            </div></td>
+            <td class="no-print">${actionsHtml}</td>
         </tr>`;
     }
 
@@ -13779,7 +13793,10 @@ const RESA=(function(){
     function render(){
         const all=list();
         const reserved=all.filter(r=>r.statut==='reservee'||r.statut==='terminee');
-        const occupied=all.filter(r=>r.statut==='occupee');
+        const refNum=r=>{const m=String(r.ref||r.id||'').match(/(\d+)/);return m?parseInt(m[1],10):0;};
+        const occupied=all
+            .filter(r=>r.statut==='occupee'||r.statut==='terminee')
+            .sort((a,b)=>refNum(b)-refNum(a)||String(b.date||'').localeCompare(String(a.date||'')));
         fillOccSelects(occupied);
         const occList=occFiltered(occupied);
         const resaTb=document.getElementById('resaTbody');
@@ -13799,12 +13816,13 @@ const RESA=(function(){
         set('resaKpiArr',resaActive.filter(r=>r.date===today).length);
         set('resaKpiDep',resaActive.filter(r=>r.depart===today).length);
         set('resaKpiTotal',reserved.length);
-        const mTotal=occList.reduce((s,r)=>s+num(r.montant),0);
+        const occActiveCount=occList.filter(r=>r.active&&r.statut==='occupee').length;
+        const mTotal=occList.reduce((s,r)=>s+Math.max(0,num(r.montant)-num(r.solde)),0);
         const mPaye=occList.reduce((s,r)=>s+num(r.paye),0);
-        set('occKpiActive',occList.length);
+        const soldeDue=occList.reduce((s,r)=>s+num(r.solde),0);
+        set('occKpiActive',occActiveCount);
         set('occKpiMontant',fmtDH(mTotal));
         set('occKpiPaye',fmtDH(mPaye));
-        const soldeDue=Math.max(0,mTotal-mPaye);
         set('occKpiSolde',fmtDH(soldeDue));
         document.getElementById('occKpiSolde')?.classList.toggle('is-due',soldeDue>0.009);
         window.FRNS?.renderDashboard?.();
