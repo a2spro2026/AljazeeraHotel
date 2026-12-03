@@ -4364,6 +4364,63 @@
         @media(max-width:1100px){
             #adm-chambres .gc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
         }
+        /* ===== Vue d'ensemble (#adm-vue) — Tableau de bord du parc ===== */
+        #adm-vue .ve-top-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+        #adm-vue h2.serif{margin:0;font-size:24px;line-height:1.1;white-space:nowrap}
+        #adm-vue .ve-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:12px;padding:8px 12px;box-shadow:0 3px 10px rgba(10,23,54,.04)}
+        #adm-vue .ve-tabs{display:inline-flex;background:#f3efe6;padding:4px;border-radius:11px;gap:4px}
+        #adm-vue .ve-tab{border:none;background:transparent;padding:8px 16px;border-radius:8px;cursor:pointer;font:700 12px inherit;color:var(--tw-navy);transition:.15s}
+        #adm-vue .ve-tab.on{background:linear-gradient(135deg,#0a1736,#1a2a5e);color:#f6e7c1;box-shadow:0 3px 10px rgba(10,23,54,.18)}
+        #adm-vue .ve-picker{display:flex;gap:8px;align-items:flex-end}
+        #adm-vue .ve-f{display:flex;flex-direction:column;gap:4px}
+        #adm-vue .ve-f label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+        #adm-vue .ve-f input,#adm-vue .ve-f select{height:36px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;font:500 12.5px inherit;color:var(--text-dark);background:#fff}
+        #adm-vue .ve-stat-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
+        #adm-vue .ve-stat{background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 18px rgba(10,23,54,.05)}
+        #adm-vue .ve-ico{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+        #adm-vue .ve-ico svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+        #adm-vue .ve-stat span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#0a1736}
+        #adm-vue .ve-stat b{display:block;font-size:30px;font-weight:800;color:#0a1736;line-height:1.1}
+        #adm-vue .ve-stat small{font-size:10px;color:var(--muted);font-weight:600}
+        #adm-vue .ve-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+        #adm-vue .ve-row2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+        #adm-vue .ve-panel{background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(10,23,54,.05);display:flex;flex-direction:column}
+        #adm-vue .ve-panel h3{margin:0;background:#0a1736;color:#fff;font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;text-align:center;padding:10px}
+        #adm-vue .ve-body{padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:center}
+        #adm-vue svg text{font-family:inherit}
+        #adm-vue .ve-donut-wrap{display:flex;align-items:center;gap:16px}
+        #adm-vue .ve-donut{width:160px;height:160px;flex:0 0 auto}
+        #adm-vue .ve-legend{display:flex;flex-direction:column;gap:9px;font-size:12px;font-weight:600}
+        #adm-vue .ve-legend div{display:flex;align-items:center;gap:8px}
+        #adm-vue .ve-legend i{width:13px;height:13px;border-radius:50%;display:inline-block;flex:0 0 auto}
+        #adm-vue .ve-occ-foot{margin-top:12px;border-top:1px solid rgba(10,23,54,.08);padding-top:10px}
+        #adm-vue .ve-occ-foot p{margin:0 0 7px;text-align:right;font-size:12px;font-weight:600}
+        #adm-vue .ve-occ-foot p b{font-size:22px;font-weight:800;color:#0a1736}
+        #adm-vue .ve-progress{height:10px;border-radius:99px;background:#e5e7eb;overflow:hidden}
+        #adm-vue .ve-progress i{display:block;height:100%;border-radius:99px;background:#0a1736}
+        #adm-vue .ve-bars svg{width:100%;height:210px;display:block}
+        #adm-vue .ve-axis{fill:var(--muted);font-size:10.5px;font-weight:600}
+        #adm-vue table.ve-cat{width:100%;border-collapse:separate;border-spacing:0;border:1px solid rgba(10,23,54,.1);border-radius:10px;overflow:hidden}
+        #adm-vue table.ve-cat th{background:#0a1736;color:#fff;font-size:12px;font-weight:700;padding:10px;text-align:center;border-right:1px solid rgba(255,255,255,.12)}
+        #adm-vue table.ve-cat td{padding:9px 10px;font-size:13px;font-weight:600;text-align:center;border-top:1px solid rgba(10,23,54,.08);border-right:1px solid rgba(10,23,54,.08)}
+        #adm-vue table.ve-cat th:last-child,#adm-vue table.ve-cat td:last-child{border-right:none}
+        #adm-vue table.ve-cat th:first-child,#adm-vue table.ve-cat td:first-child{text-align:left}
+        #adm-vue .ve-cat-name{display:flex;align-items:center;gap:10px;font-weight:700}
+        #adm-vue .ve-cat-name svg{width:20px;height:20px;fill:#0a1736;flex:0 0 auto}
+        #adm-vue .ve-rate{display:flex;align-items:center;gap:10px}
+        #adm-vue .ve-rate .ve-track{flex:1;height:10px;border-radius:99px;background:#e5e7eb;overflow:hidden}
+        #adm-vue .ve-rate .ve-track i{display:block;height:100%;border-radius:99px}
+        #adm-vue .ve-rate b{font-size:12.5px;min-width:38px;text-align:right}
+        #adm-vue .ve-sum-row{display:flex;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid rgba(10,23,54,.08)}
+        #adm-vue .ve-sum-row:last-child{border-bottom:none}
+        #adm-vue .ve-sum-row svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+        #adm-vue .ve-sum-row span{font-size:13px;font-weight:600}
+        #adm-vue .ve-sum-row b{font-size:19px;font-weight:800;color:#0a1736;margin-left:4px}
+        #adm-vue .ve-empty{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 6px}
+        @media(max-width:1200px){
+            #adm-vue .ve-stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+            #adm-vue .ve-row3,#adm-vue .ve-row2{grid-template-columns:1fr}
+        }
         /* ===== C-Occupées — layout page (filtres + thead verrouillés) ===== */
         #ch-occupees.panel > h2.serif{
             flex:0 0 auto;
@@ -4740,6 +4797,7 @@ window.AJ_STATE_SYNC=(function(){
         window.BPY?.render?.();
         window.ARCH?.render?.();
         window.GESTCH?.render?.();
+        window.VUEENS?.render?.();
         window.FRNS?.renderFiche?.();
         window.FRNS?.renderSelects?.();
         window.FRNS?.renderBalance?.();
@@ -5074,14 +5132,15 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 <div class="sb-parent" id="admParent">
                     <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V10M10 21V10M14 21V10M18 21V10"/><path d="M3 10h18"/><path d="M12 3l9 7H3l9-7z"/><path d="M12 10v4"/><circle cx="12" cy="16.5" r="1.2"/></svg></span>
                     <span class="lbl">Administration</span>
-                    <span class="sb-badge">4</span>
+                    <span class="sb-badge">5</span>
                     <span class="caret">&#9662;</span>
                 </div>
                 <div class="sb-sub" id="admSub">
-                    <div class="sb-item" data-target="adm-balance-clients"><span class="sb-dot"></span><span class="lbl">Balance Clients</span></div>
-                    <div class="sb-item" data-target="adm-balance-paiement"><span class="sb-dot"></span><span class="lbl">Balance Paiement</span></div>
+                    <div class="sb-item" data-target="adm-vue"><span class="sb-dot"></span><span class="lbl">Vue d'ensemble</span></div>
                     <div class="sb-item" data-target="adm-archive"><span class="sb-dot"></span><span class="lbl">Balance séjours</span></div>
+                    <div class="sb-item" data-target="adm-balance-clients"><span class="sb-dot"></span><span class="lbl">Balance Clients</span></div>
                     <div class="sb-item" data-target="adm-chambres"><span class="sb-dot"></span><span class="lbl">Gestion Chambres</span></div>
+                    <div class="sb-item" data-target="adm-balance-paiement"><span class="sb-dot"></span><span class="lbl">Balance Paiement</span></div>
                 </div>
             </div>
 
@@ -5858,6 +5917,30 @@ window.AJ_IS_DEV=@json($isDeveloper);
             </section>
 
             {{-- ADMINISTRATION --}}
+            <section class="panel" id="adm-vue">
+                <div class="ve-top-row">
+                    <h2 class="serif">Vue d'ensemble</h2>
+                    <div class="ve-bar">
+                        <div class="ve-tabs" id="veTabs" role="tablist">
+                            <button type="button" class="ve-tab on" data-p="semaine" role="tab" aria-selected="true">Semaine</button>
+                            <button type="button" class="ve-tab" data-p="mois" role="tab" aria-selected="false">Mois</button>
+                            <button type="button" class="ve-tab" data-p="annee" role="tab" aria-selected="false">Année</button>
+                        </div>
+                        <div class="ve-picker" id="vePicker"></div>
+                    </div>
+                </div>
+                <div class="ve-stat-row" id="veStats"></div>
+                <div class="ve-row3">
+                    <div class="ve-panel"><h3>Taux d'occupation global</h3><div class="ve-body" id="veOcc"></div></div>
+                    <div class="ve-panel"><h3>Répartition des chambres</h3><div class="ve-body ve-bars" id="veBars"></div></div>
+                    <div class="ve-panel"><h3>Statut des chambres</h3><div class="ve-body" id="veStat"></div></div>
+                </div>
+                <div class="ve-row2">
+                    <div class="ve-panel"><h3>Activité par catégorie de chambre</h3><div class="ve-body" id="veCat"></div></div>
+                    <div class="ve-panel"><h3>Résumé de la période</h3><div class="ve-body" id="veSum"></div></div>
+                </div>
+            </section>
+
             <section class="panel" id="adm-balance-clients">
                 <div class="bc-head">
                     <div class="bc-kicker">Administration</div>
@@ -7251,6 +7334,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(targetId==='adm-balance-paiement'&&window.BPY)window.BPY.render();
         if(targetId==='adm-archive'&&window.ARCH)window.ARCH.render();
         if(targetId==='adm-chambres'&&window.GESTCH)window.GESTCH.render();
+        if(targetId==='adm-vue'&&window.VUEENS)window.VUEENS.render();
         if(targetId==='configuration'&&typeof CFG!=='undefined'){
             CFG.render();
             CFG.switchTab(cfgTab||'hotel');
@@ -8960,10 +9044,11 @@ const CFG=(function(){
         {id:'fact-clt',label:'Facture client',section:'Facturation',hint:'Factures clients'},
         {id:'regl-clt',label:'Règl Client',section:'Facturation',hint:'Encaissements clients'},
         {id:'releve-clt',label:'Relevé Compte Clt',section:'Facturation',hint:'Relevé compte client'},
-        {id:'adm-balance-clients',label:'Balance Clients',section:'Administration',hint:'Soldes clients'},
-        {id:'adm-balance-paiement',label:'Balance Paiement',section:'Administration',hint:'Suivi des encaissements'},
+        {id:'adm-vue',label:'Vue d\'ensemble',section:'Administration',hint:'Tableau de bord du parc'},
         {id:'adm-archive',label:'Balance séjours',section:'Administration',hint:'Balance des séjours clôturés'},
+        {id:'adm-balance-clients',label:'Balance Clients',section:'Administration',hint:'Soldes clients'},
         {id:'adm-chambres',label:'Gestion Chambres',section:'Administration',hint:'Administration du parc'},
+        {id:'adm-balance-paiement',label:'Balance Paiement',section:'Administration',hint:'Suivi des encaissements'},
         {id:'ch-etat',label:'Chambres',section:'Hébergement',hint:'État opérationnel des chambres'},
         {id:'ch-etages',label:'Étages',section:'Hébergement',hint:'Organisation par étage'},
         {id:'ch-dispo',label:'Config Chambres',section:'Hébergement',hint:'Paramétrage chambres'},
@@ -10310,6 +10395,7 @@ const CHDISPO=(function(){
         window.CALEND?.render();
         window.DASH?.render();
         window.GESTCH?.render?.();
+        window.VUEENS?.render?.();
         window.AJ_RESA_SYNC?.syncToServer();
         window.AJ_BELL?.ping?.();
         if((st==='occupee'||st==='reservee')&&typeof activatePanel==='function'){
@@ -15717,9 +15803,231 @@ const GESTCH=(function(){
         }
     }
 
-    return{render};
+    return{render,buildContext,normCat,monthWeeksMeta,weekDates,monthDates};
 })();
 window.GESTCH=GESTCH;
+
+const VUEENS=(function(){
+    const G=window.GESTCH;
+    const KEYS=['occ','dispo','nett','maint'];
+    const COLORS={occ:'#dc2626',dispo:'#15803d',nett:'#1d4ed8',maint:'#b45309'};
+    const NAMES={occ:'Occupées',dispo:'Disponibles',nett:'En nettoyage',maint:'En maintenance'};
+    const CATS=[
+        {k:'single',l:'Single',c:'#15803d',ico:'single'},
+        {k:'double',l:'Double',c:'#1d4ed8',ico:'double'},
+        {k:'suite-junior',l:'Suite Junior',c:'#f59e0b',ico:'suite'},
+        {k:'suite-senior',l:'Suite Senior',c:'#8b5cf6',ico:'suite'},
+        {k:'grand-suite',l:'Grand Suite',c:'#c5a059',ico:'crown'}
+    ];
+    const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+    const ICONS={
+        bed:'<path d="M3 18V8M21 18v-5a3 3 0 0 0-3-3h-8v8M3 14h18M3 18h18"/><circle cx="7" cy="11" r="1.8"/>',
+        hanger:'<path d="M8 3h8v18H8z"/><circle cx="12" cy="7" r="1.6"/><path d="M9.5 14l1.8 1.8 3.4-3.6"/>',
+        key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+        broom:'<path d="M14 4l6 6M9 9l6 6M4 20l6-6M9 9c-3 1-5 4-5 11 7 0 10-2 11-5"/>',
+        wrench:'<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 1 1-3-3l7.7-7.7a4 4 0 0 0-2-2z"/><path d="M14.7 6.3L17 4l3 3-2.3 2.3"/>',
+        chart:'<path d="M4 20V14M10 20V10M16 20V6M3 20h18M4 10l6-4 5 3 6-6"/>',
+        people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14.5 14.6c2.8-.3 5.5 1.6 5.5 5.4"/>',
+        moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+        cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
+    };
+    const CAT_ICONS={
+        single:'<circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/>',
+        double:'<circle cx="8" cy="8" r="3.3"/><circle cx="16" cy="8" r="3.3"/><path d="M1.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5zM12 20c0-.6.1-1.2.2-1.8.8-2.7 3.1-4.7 5.8-4.7 3.6 0 4.5 2.9 4.5 6.5z"/>',
+        suite:'<path d="M2 19v-8h4V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3h4v8h-2v-2H4v2z"/>',
+        crown:'<path d="M3 18L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11z"/><rect x="3" y="19" width="18" height="2" rx="1"/>'
+    };
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const frDate=s=>s?`${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}`:'';
+    const svgIco=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+
+    let period='semaine', pMonth='', pWeek=0, pYear='', bound=false;
+
+    function ensureDefaults(){
+        const now=new Date();
+        const curMonth=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+        if(!/^\d{4}-\d{2}$/.test(pMonth))pMonth=curMonth;
+        if(!/^\d{4}$/.test(pYear))pYear=String(now.getFullYear());
+        const weeks=G.monthWeeksMeta(pMonth);
+        if(!pWeek||!weeks.some(x=>x.w===Number(pWeek)))pWeek=pMonth===curMonth?Math.ceil(now.getDate()/7):1;
+        return {curMonth,weeks,year:now.getFullYear()};
+    }
+
+    function periodDates(){
+        if(period==='semaine')return G.weekDates(pMonth,pWeek);
+        if(period==='mois')return G.monthDates(pMonth);
+        const out=[];
+        for(let m=1;m<=12;m++)out.push(...G.monthDates(`${pYear}-${String(m).padStart(2,'0')}`));
+        return out;
+    }
+
+    function periodLabel(){
+        const [y,m]=pMonth.split('-');
+        if(period==='semaine'){
+            const ds=periodDates();
+            return ds.length?`Semaine ${pWeek} · ${frDate(ds[0])} → ${frDate(ds[ds.length-1])}`:`Semaine ${pWeek}`;
+        }
+        if(period==='mois')return `${MONTHS[Number(m)-1]||''} ${y}`;
+        return `Année ${pYear}`;
+    }
+
+    function renderPicker(){
+        const w=document.getElementById('vePicker');
+        if(!w)return;
+        const {curMonth,weeks,year}=ensureDefaults();
+        if(period==='semaine'){
+            w.innerHTML=`<div class="ve-f"><label for="vePMonth">Mois</label><input type="month" id="vePMonth" value="${esc(pMonth)}"></div>
+                <div class="ve-f"><label for="vePWeek">Semaine</label><select id="vePWeek">${weeks.map(x=>`<option value="${x.w}"${x.w===Number(pWeek)?' selected':''}>${esc(x.label)}</option>`).join('')}</select></div>`;
+            document.getElementById('vePMonth')?.addEventListener('change',e=>{pMonth=e.target.value||curMonth;pWeek=1;renderPicker();render();});
+            document.getElementById('vePWeek')?.addEventListener('change',e=>{pWeek=Number(e.target.value)||1;render();});
+        }else if(period==='mois'){
+            w.innerHTML=`<div class="ve-f"><label for="vePVal">Mois</label><input type="month" id="vePVal" value="${esc(pMonth)}"></div>`;
+            document.getElementById('vePVal')?.addEventListener('change',e=>{pMonth=e.target.value||curMonth;render();});
+        }else{
+            const yrs=[year+1,year,year-1,year-2];
+            w.innerHTML=`<div class="ve-f"><label for="vePVal">Année</label><select id="vePVal">${yrs.map(yr=>`<option value="${yr}"${String(yr)===pYear?' selected':''}>${yr}</option>`).join('')}</select></div>`;
+            document.getElementById('vePVal')?.addEventListener('change',e=>{pYear=e.target.value||String(year);render();});
+        }
+    }
+
+    function compute(){
+        const ctx=G.buildContext();
+        const dates=periodDates().filter(d=>d<=ctx.todayStr);
+        const catalog=window.AJ_HOTEL?window.AJ_HOTEL.getCatalog():[];
+        const perCat={};
+        CATS.forEach(c=>{perCat[c.k]={n:0,occ:0,dispo:0,nett:0,maint:0};});
+        const tot={occ:0,dispo:0,nett:0,maint:0};
+        catalog.forEach(r=>{
+            const pc=perCat[G.normCat(r.type)]||perCat.single;
+            pc.n++;
+            dates.forEach(d=>{
+                let st=ctx.statusOnDate(r.num,d);
+                if(!KEYS.includes(st))st='dispo';
+                tot[st]++;pc[st]++;
+            });
+        });
+        return {parc:catalog.length,days:dates.length,tot,perCat};
+    }
+
+    // Arrondit des moyennes pour que leur somme fasse exactement le total
+    function roundTo(values,total){
+        const out=values.map(v=>Math.floor(v));
+        let rest=total-out.reduce((s,v)=>s+v,0);
+        values.map((v,i)=>[v-Math.floor(v),i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(rest>0){out[i]++;rest--;}});
+        return out;
+    }
+
+    function donut(segs,center,sub,opts){
+        opts=opts||{};
+        const R=56, SW=opts.sw||22, C=2*Math.PI*R;
+        const total=segs.reduce((s,x)=>s+x.v,0);
+        let acc=0, labels='';
+        const arcs=total>0?segs.map(s=>{
+            const len=s.v/total*C;
+            const el=`<circle cx="80" cy="80" r="${R}" fill="none" stroke="${s.c}" stroke-width="${SW}" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 80 80)"/>`;
+            if(opts.pctLabels&&s.v/total>=0.04){
+                const a=((acc+len/2)/C)*2*Math.PI-Math.PI/2;
+                labels+=`<text x="${(80+R*Math.cos(a)).toFixed(1)}" y="${(80+R*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${Math.round(s.v/total*100)}%</text>`;
+            }
+            acc+=len;return el;
+        }).join(''):'';
+        const mid=center!==''?`<text x="80" y="${sub?80:86}" text-anchor="middle" font-size="30" font-weight="800" fill="#0a1736">${center}</text>${sub?`<text x="80" y="98" text-anchor="middle" font-size="10" font-weight="600" fill="#6b7280">${sub}</text>`:''}`:'';
+        return `<svg class="ve-donut" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="${R}" fill="none" stroke="#e5e7eb" stroke-width="${SW}"/>${arcs}${labels}${mid}</svg>`;
+    }
+
+    function bars(vals){
+        const W=360,H=210,pl=30,pr=8,pt=22,pb=30, iw=W-pl-pr, ih=H-pt-pb;
+        const max=Math.max(5,Math.ceil(Math.max(...vals.map(v=>v.v))/5)*5);
+        const step=max>40?10:5;
+        const y=v=>pt+ih-v/max*ih;
+        let grid='';
+        for(let v=0;v<=max;v+=step)grid+=`<line x1="${pl}" y1="${y(v)}" x2="${W-pr}" y2="${y(v)}" stroke="rgba(10,23,54,.08)"/><text class="ve-axis" x="${pl-6}" y="${y(v)+3.5}" text-anchor="end">${v}</text>`;
+        const slot=iw/vals.length, bw=slot*0.56;
+        const out=vals.map((b,i)=>{
+            const x=pl+slot*i+(slot-bw)/2, h=ih*b.v/max;
+            return `<rect x="${x.toFixed(1)}" y="${(pt+ih-Math.max(h,1.5)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,1.5).toFixed(1)}" rx="3" fill="${b.c}"/>
+                <text x="${(x+bw/2).toFixed(1)}" y="${(pt+ih-h-6).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#0a1736">${b.v}</text>
+                <text class="ve-axis" x="${(x+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle">${esc(b.l)}</text>`;
+        }).join('');
+        return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}<line x1="${pl}" y1="${y(0)}" x2="${W-pr}" y2="${y(0)}" stroke="rgba(10,23,54,.3)"/>${out}</svg>`;
+    }
+
+    function render(){
+        const root=document.getElementById('adm-vue');
+        if(!root||!root.classList.contains('active')||!G)return;
+        if(!document.getElementById('vePVal')&&!document.getElementById('vePMonth'))renderPicker();
+        ensureDefaults();
+        const d=compute();
+        const P=d.parc, days=d.days;
+        const avgArr=days?roundTo(KEYS.map(k=>d.tot[k]/days),P):[0,0,0,0];
+        const A={};KEYS.forEach((k,i)=>{A[k]=avgArr[i];});
+        const rate=days&&P?d.tot.occ/(days*P):0, ratePct=Math.round(rate*100);
+        const sub=!days?'période à venir':period==='semaine'?'moy. / jour sur la semaine':period==='mois'?'moy. / jour sur le mois':'moy. / jour sur l\'année';
+
+        const cards=[
+            {l:'Total chambres',v:P,c:'#0a1736',i:'bed',s:'parc de l\'hôtel'},
+            {l:'Chambres occupées',v:A.occ,c:COLORS.occ,i:'hanger',s:sub},
+            {l:'Chambres disponibles',v:A.dispo,c:COLORS.dispo,i:'key',s:sub},
+            {l:'En nettoyage',v:A.nett,c:COLORS.nett,i:'broom',s:sub},
+            {l:'En maintenance',v:A.maint,c:COLORS.maint,i:'wrench',s:sub}
+        ];
+        const stats=document.getElementById('veStats');
+        if(stats)stats.innerHTML=cards.map(c=>`<div class="ve-stat"><div class="ve-ico" style="background:${c.c}">${svgIco(ICONS[c.i])}</div><div><span>${c.l}</span><b>${c.v}</b><small>${c.s}</small></div></div>`).join('');
+
+        const occ=document.getElementById('veOcc');
+        if(occ)occ.innerHTML=`<div class="ve-donut-wrap">${donut([{v:rate,c:'#0a1736'},{v:1-rate,c:'#e5e7eb'}],ratePct+'%','Taux d\'occupation')}
+            <div class="ve-legend"><div><i style="background:#0a1736"></i>Occupées : ${A.occ} chambres</div><div><i style="background:#d1d5db"></i>Non occupées : ${P-A.occ} chambres</div></div></div>
+            <div class="ve-occ-foot"><p><b>${A.occ}</b> / ${P} chambres occupées</p><div class="ve-progress"><i style="width:${ratePct}%"></i></div></div>`;
+
+        const br=document.getElementById('veBars');
+        if(br)br.innerHTML=bars(KEYS.map(k=>({v:A[k],c:COLORS[k],l:NAMES[k]})));
+
+        const totAll=KEYS.reduce((s,k)=>s+d.tot[k],0);
+        const st=document.getElementById('veStat');
+        if(st)st.innerHTML=totAll?`<div class="ve-donut-wrap">${donut(KEYS.map(k=>({v:d.tot[k],c:COLORS[k]})),'','',{pctLabels:true,sw:34})}
+            <div class="ve-legend">${KEYS.map(k=>`<div><i style="background:${COLORS[k]}"></i>${NAMES[k]} : ${A[k]} (${Math.round(d.tot[k]/totAll*100)}%)</div>`).join('')}</div></div>`
+            :'<div class="ve-empty">Aucune donnée pour cette période.</div>';
+
+        const cat=document.getElementById('veCat');
+        if(cat){
+            const rows=CATS.filter(c=>d.perCat[c.k].n>0).map(c=>{
+                const p=d.perCat[c.k];
+                const t=days?p.occ/(days*p.n):0;
+                const [o,dp]=days?roundTo([p.occ/days,(p.dispo+p.nett+p.maint)/days],p.n):[0,p.n];
+                return `<tr><td><div class="ve-cat-name">${svgIco(CAT_ICONS[c.ico])}${esc(c.l)}</div></td><td>${p.n}</td><td>${o}</td><td>${dp}</td>
+                    <td><div class="ve-rate"><span class="ve-track"><i style="width:${Math.round(t*100)}%;background:${c.c}"></i></span><b>${Math.round(t*100)}%</b></div></td></tr>`;
+            }).join('');
+            cat.innerHTML=`<table class="ve-cat"><thead><tr><th>Catégorie</th><th>Total</th><th>Occupées</th><th>Disponibles</th><th style="width:34%">Taux d'occupation</th></tr></thead>
+                <tbody>${rows||'<tr><td colspan="5" class="ve-empty">Aucune chambre configurée.</td></tr>'}</tbody></table>`;
+        }
+
+        const sm=document.getElementById('veSum');
+        if(sm)sm.innerHTML=`
+            <div class="ve-sum-row">${svgIco(ICONS.chart)}<span>Taux d'occupation :</span><b>${ratePct}%</b></div>
+            <div class="ve-sum-row">${svgIco(ICONS.people)}<span>Chambres occupées :</span><b>${A.occ}</b></div>
+            <div class="ve-sum-row">${svgIco(ICONS.moon)}<span>Nuitées vendues :</span><b>${d.tot.occ}</b></div>
+            <div class="ve-sum-row">${svgIco(ICONS.cal)}<span>Période :</span><b style="font-size:14px">${esc(periodLabel())}</b></div>`;
+
+        if(!bound){
+            bound=true;
+            document.getElementById('veTabs')?.addEventListener('click',e=>{
+                const btn=e.target.closest('.ve-tab');
+                if(!btn)return;
+                period=btn.dataset.p||'semaine';
+                document.querySelectorAll('#veTabs .ve-tab').forEach(b=>{
+                    const on=b===btn;
+                    b.classList.toggle('on',on);
+                    b.setAttribute('aria-selected',on?'true':'false');
+                });
+                renderPicker();
+                render();
+            });
+        }
+    }
+
+    return{render};
+})();
+window.VUEENS=VUEENS;
 window.AJ_RESA_SYNC?.syncFromServer(true);
 window.AJ_RESA_SYNC?.startAutoSync?.();
 </script>
