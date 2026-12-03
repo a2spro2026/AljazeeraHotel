@@ -5028,11 +5028,14 @@ window.AJ_CALC=(function(){
         'login' => $adminLogin,
     ];
     $hotelUserNames = \App\Models\HotelUser::orderBy('nom')->pluck('nom')->filter()->unique()->values()->all();
+    $devLogin = (string) config('admin_spaces.developer_login', '');
+    $isDeveloper = $devLogin !== '' && strcasecmp(trim((string) $adminLogin), $devLogin) === 0;
 @endphp
 <script>
 window.AJ_MENU_AUTH=@json($menuAuth);
 window.AJ_SESSION=@json($adminSession);
 window.AJ_USERS_NOMS=@json($hotelUserNames);
+window.AJ_IS_DEV=@json($isDeveloper);
 </script>
 <div class="admin-wrap sb-collapsed">
     <aside class="sidebar" id="sidebar">
@@ -11583,8 +11586,7 @@ const CHETAT=(function(){
         return String(s.nom||s.login||'').trim();
     }
     function canEditCommercial(){
-        const s=window.AJ_SESSION||{};
-        return window.AJ_MENU_AUTH==null||String(s.profil||'')==='Direction';
+        return window.AJ_IS_DEV===true;
     }
 
     function commercialFieldHtml(selected){

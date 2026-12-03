@@ -2,6 +2,10 @@
 
 return [
 
+    // Login du compte développeur autorisé à modifier le champ Responsable.
+    // Laisser vide pour désactiver la modification pour tout le monde.
+    'developer_login' => env('SPACE_DEVELOPER_LOGIN', ''),
+
     'admin' => [
         'label'    => 'Direction',
         'login'    => env('SPACE_DIRECTION_LOGIN'),
