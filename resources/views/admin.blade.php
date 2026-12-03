@@ -4376,16 +4376,26 @@
         #adm-vue .ve-f label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
         #adm-vue .ve-f input,#adm-vue .ve-f select{height:36px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;font:500 12.5px inherit;color:var(--text-dark);background:#fff}
         #adm-vue .ve-stat-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
-        #adm-vue .ve-stat{background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 18px rgba(10,23,54,.05)}
-        #adm-vue .ve-ico{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-        #adm-vue .ve-ico svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-        #adm-vue .ve-stat span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#0a1736}
-        #adm-vue .ve-stat b{display:block;font-size:30px;font-weight:800;color:#0a1736;line-height:1.1}
-        #adm-vue .ve-stat small{font-size:10px;color:var(--muted);font-weight:600}
+        #adm-vue .ve-stat{
+            position:relative;overflow:hidden;border-radius:16px;padding:16px;min-height:128px;
+            display:flex;flex-direction:column;gap:10px;color:#fff;
+            background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 10px 24px var(--sh);
+        }
+        #adm-vue .ve-stat::after{content:'';position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+        #adm-vue .ve-stat-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+        #adm-vue .ve-stat-lbl{font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+        #adm-vue .ve-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:rgba(255,255,255,.2)}
+        #adm-vue .ve-ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+        #adm-vue .ve-stat-val{font-size:34px;font-weight:800;line-height:1}
+        #adm-vue .ve-stat-val small{font-size:12px;font-weight:700;margin-left:6px;opacity:.75}
+        #adm-vue .ve-stat-mini{height:6px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.25)}
+        #adm-vue .ve-stat-mini i{display:block;height:100%;border-radius:99px;background:#fff}
+        #adm-vue .ve-stat-sub{font-size:10.5px;font-weight:600;opacity:.85}
+        #adm-vue .ve-pill{display:inline-flex;min-width:34px;justify-content:center;padding:3px 9px;border-radius:99px;font-weight:700;font-size:12px}
         #adm-vue .ve-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
         #adm-vue .ve-row2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
         #adm-vue .ve-panel{background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(10,23,54,.05);display:flex;flex-direction:column}
-        #adm-vue .ve-panel h3{margin:0;background:#0a1736;color:#fff;font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;text-align:center;padding:10px}
+        #adm-vue .ve-panel h3{margin:0;background:#0a1736;color:#fff;font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;text-align:center;padding:10px;border-bottom:2px solid var(--gold)}
         #adm-vue .ve-body{padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:center}
         #adm-vue svg text{font-family:inherit}
         #adm-vue .ve-donut-wrap{display:flex;align-items:center;gap:16px}
@@ -4397,7 +4407,7 @@
         #adm-vue .ve-occ-foot p{margin:0 0 7px;text-align:right;font-size:12px;font-weight:600}
         #adm-vue .ve-occ-foot p b{font-size:22px;font-weight:800;color:#0a1736}
         #adm-vue .ve-progress{height:10px;border-radius:99px;background:#e5e7eb;overflow:hidden}
-        #adm-vue .ve-progress i{display:block;height:100%;border-radius:99px;background:#0a1736}
+        #adm-vue .ve-progress i{display:block;height:100%;border-radius:99px}
         #adm-vue .ve-bars svg{width:100%;height:210px;display:block}
         #adm-vue .ve-axis{fill:var(--muted);font-size:10.5px;font-weight:600}
         #adm-vue table.ve-cat{width:100%;border-collapse:separate;border-spacing:0;border:1px solid rgba(10,23,54,.1);border-radius:10px;overflow:hidden}
@@ -15810,7 +15820,15 @@ window.GESTCH=GESTCH;
 const VUEENS=(function(){
     const G=window.GESTCH;
     const KEYS=['occ','dispo','nett','maint'];
-    const COLORS={occ:'#dc2626',dispo:'#15803d',nett:'#1d4ed8',maint:'#b45309'};
+    // Palette Prestige : [principale, dégradé, teinte claire]
+    const PAL={
+        total:['#0a1736','#24386e','#e8ebf3'],
+        occ:['#9f1239','#e11d48','#fde7ec'],
+        dispo:['#047857','#10b981','#dff7ee'],
+        nett:['#0e7490','#22b8cf','#def5f9'],
+        maint:['#b45309','#f59e0b','#fdf1dc']
+    };
+    const COLORS={occ:PAL.occ[0],dispo:PAL.dispo[0],nett:PAL.nett[0],maint:PAL.maint[0]};
     const NAMES={occ:'Occupées',dispo:'Disponibles',nett:'En nettoyage',maint:'En maintenance'};
     const CATS=[
         {k:'single',l:'Single',c:'#15803d',ico:'single'},
@@ -15821,11 +15839,11 @@ const VUEENS=(function(){
     ];
     const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
     const ICONS={
-        bed:'<path d="M3 18V8M21 18v-5a3 3 0 0 0-3-3h-8v8M3 14h18M3 18h18"/><circle cx="7" cy="11" r="1.8"/>',
-        hanger:'<path d="M8 3h8v18H8z"/><circle cx="12" cy="7" r="1.6"/><path d="M9.5 14l1.8 1.8 3.4-3.6"/>',
-        key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
-        broom:'<path d="M14 4l6 6M9 9l6 6M4 20l6-6M9 9c-3 1-5 4-5 11 7 0 10-2 11-5"/>',
-        wrench:'<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 1 1-3-3l7.7-7.7a4 4 0 0 0-2-2z"/><path d="M14.7 6.3L17 4l3 3-2.3 2.3"/>',
+        total:'<path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M10 21v-3h4v3"/>',
+        occ:'<path d="M2 18v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6M2 18h20M2 21v-3M22 21v-3"/><circle cx="7" cy="7" r="2.2"/><path d="M11 10V7.5a1.5 1.5 0 0 1 1.5-1.5H19a2 2 0 0 1 2 2v2"/>',
+        dispo:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M17 6l3 3M14.5 8.5l2 2"/>',
+        nett:'<path d="M14 3l7 7M11.5 5.5l7 7"/><path d="M10 9l-6.5 6.5c-.8.8-.8 2.2 0 3l2 2c.8.8 2.2.8 3 0L15 14"/><path d="M5 3v2M4 4h2M19 17v2M18 18h2"/>',
+        maint:'<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 1 1-3-3l7.7-7.7a4 4 0 0 0-2-2z"/><path d="M14.7 6.3L17 4l3 3-2.3 2.3"/>',
         chart:'<path d="M4 20V14M10 20V10M16 20V6M3 20h18M4 10l6-4 5 3 6-6"/>',
         people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14.5 14.6c2.8-.3 5.5 1.6 5.5 5.4"/>',
         moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
@@ -15943,13 +15961,14 @@ const VUEENS=(function(){
         let grid='';
         for(let v=0;v<=max;v+=step)grid+=`<line x1="${pl}" y1="${y(v)}" x2="${W-pr}" y2="${y(v)}" stroke="rgba(10,23,54,.08)"/><text class="ve-axis" x="${pl-6}" y="${y(v)+3.5}" text-anchor="end">${v}</text>`;
         const slot=iw/vals.length, bw=slot*0.56;
+        const defs=vals.map((b,i)=>`<linearGradient id="veBarG${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b.c2||b.c}"/><stop offset="1" stop-color="${b.c}"/></linearGradient>`).join('');
         const out=vals.map((b,i)=>{
             const x=pl+slot*i+(slot-bw)/2, h=ih*b.v/max;
-            return `<rect x="${x.toFixed(1)}" y="${(pt+ih-Math.max(h,1.5)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,1.5).toFixed(1)}" rx="3" fill="${b.c}"/>
+            return `<rect x="${x.toFixed(1)}" y="${(pt+ih-Math.max(h,1.5)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,1.5).toFixed(1)}" rx="5" fill="url(#veBarG${i})"/>
                 <text x="${(x+bw/2).toFixed(1)}" y="${(pt+ih-h-6).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#0a1736">${b.v}</text>
                 <text class="ve-axis" x="${(x+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle">${esc(b.l)}</text>`;
         }).join('');
-        return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}<line x1="${pl}" y1="${y(0)}" x2="${W-pr}" y2="${y(0)}" stroke="rgba(10,23,54,.3)"/>${out}</svg>`;
+        return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>${defs}</defs>${grid}<line x1="${pl}" y1="${y(0)}" x2="${W-pr}" y2="${y(0)}" stroke="rgba(10,23,54,.3)"/>${out}</svg>`;
     }
 
     function render(){
@@ -15964,23 +15983,31 @@ const VUEENS=(function(){
         const rate=days&&P?d.tot.occ/(days*P):0, ratePct=Math.round(rate*100);
         const sub=!days?'période à venir':period==='semaine'?'moy. / jour sur la semaine':period==='mois'?'moy. / jour sur le mois':'moy. / jour sur l\'année';
 
+        const pctOf=v=>P?Math.round(v/P*100):0;
         const cards=[
-            {l:'Total chambres',v:P,c:'#0a1736',i:'bed',s:'parc de l\'hôtel'},
-            {l:'Chambres occupées',v:A.occ,c:COLORS.occ,i:'hanger',s:sub},
-            {l:'Chambres disponibles',v:A.dispo,c:COLORS.dispo,i:'key',s:sub},
-            {l:'En nettoyage',v:A.nett,c:COLORS.nett,i:'broom',s:sub},
-            {l:'En maintenance',v:A.maint,c:COLORS.maint,i:'wrench',s:sub}
+            {k:'total',l:'Total chambres',v:P,s:'parc de l\'hôtel',p:P?100:0},
+            {k:'occ',l:'Chambres occupées',v:A.occ,s:sub,p:pctOf(A.occ)},
+            {k:'dispo',l:'Chambres disponibles',v:A.dispo,s:sub,p:pctOf(A.dispo)},
+            {k:'nett',l:'En nettoyage',v:A.nett,s:sub,p:pctOf(A.nett)},
+            {k:'maint',l:'En maintenance',v:A.maint,s:sub,p:pctOf(A.maint)}
         ];
         const stats=document.getElementById('veStats');
-        if(stats)stats.innerHTML=cards.map(c=>`<div class="ve-stat"><div class="ve-ico" style="background:${c.c}">${svgIco(ICONS[c.i])}</div><div><span>${c.l}</span><b>${c.v}</b><small>${c.s}</small></div></div>`).join('');
+        if(stats)stats.innerHTML=cards.map(c=>{
+            const [c1,c2]=PAL[c.k];
+            return `<div class="ve-stat" style="--c1:${c1};--c2:${c2};--sh:${c1}40">
+                <div class="ve-stat-head"><span class="ve-stat-lbl">${c.l}</span><div class="ve-ico">${svgIco(ICONS[c.k])}</div></div>
+                <div class="ve-stat-val">${c.v}${c.k!=='total'?`<small>${c.p}%</small>`:''}</div>
+                <div class="ve-stat-mini"><i style="width:${c.p}%"></i></div>
+                <div class="ve-stat-sub">${c.s}</div></div>`;
+        }).join('');
 
         const occ=document.getElementById('veOcc');
-        if(occ)occ.innerHTML=`<div class="ve-donut-wrap">${donut([{v:rate,c:'#0a1736'},{v:1-rate,c:'#e5e7eb'}],ratePct+'%','Taux d\'occupation')}
-            <div class="ve-legend"><div><i style="background:#0a1736"></i>Occupées : ${A.occ} chambres</div><div><i style="background:#d1d5db"></i>Non occupées : ${P-A.occ} chambres</div></div></div>
-            <div class="ve-occ-foot"><p><b>${A.occ}</b> / ${P} chambres occupées</p><div class="ve-progress"><i style="width:${ratePct}%"></i></div></div>`;
+        if(occ)occ.innerHTML=`<div class="ve-donut-wrap">${donut([{v:rate,c:PAL.occ[0]},{v:1-rate,c:'#e5e7eb'}],ratePct+'%','Taux d\'occupation')}
+            <div class="ve-legend"><div><i style="background:${PAL.occ[0]}"></i>Occupées : ${A.occ} chambres</div><div><i style="background:#d1d5db"></i>Non occupées : ${P-A.occ} chambres</div></div></div>
+            <div class="ve-occ-foot"><p><b>${A.occ}</b> / ${P} chambres occupées</p><div class="ve-progress"><i style="width:${ratePct}%;background:linear-gradient(90deg,${PAL.occ[1]},${PAL.occ[0]})"></i></div></div>`;
 
         const br=document.getElementById('veBars');
-        if(br)br.innerHTML=bars(KEYS.map(k=>({v:A[k],c:COLORS[k],l:NAMES[k]})));
+        if(br)br.innerHTML=bars(KEYS.map(k=>({v:A[k],c:PAL[k][0],c2:PAL[k][1],l:NAMES[k]})));
 
         const totAll=KEYS.reduce((s,k)=>s+d.tot[k],0);
         const st=document.getElementById('veStat');
@@ -15994,8 +16021,10 @@ const VUEENS=(function(){
                 const p=d.perCat[c.k];
                 const t=days?p.occ/(days*p.n):0;
                 const [o,dp]=days?roundTo([p.occ/days,(p.dispo+p.nett+p.maint)/days],p.n):[0,p.n];
-                return `<tr><td><div class="ve-cat-name">${svgIco(CAT_ICONS[c.ico])}${esc(c.l)}</div></td><td>${p.n}</td><td>${o}</td><td>${dp}</td>
-                    <td><div class="ve-rate"><span class="ve-track"><i style="width:${Math.round(t*100)}%;background:${c.c}"></i></span><b>${Math.round(t*100)}%</b></div></td></tr>`;
+                return `<tr><td><div class="ve-cat-name">${svgIco(CAT_ICONS[c.ico])}${esc(c.l)}</div></td><td>${p.n}</td>
+                    <td><span class="ve-pill" style="background:${PAL.occ[2]};color:${PAL.occ[0]}">${o}</span></td>
+                    <td><span class="ve-pill" style="background:${PAL.dispo[2]};color:${PAL.dispo[0]}">${dp}</span></td>
+                    <td><div class="ve-rate"><span class="ve-track"><i style="width:${Math.round(t*100)}%;background:linear-gradient(90deg,${PAL.occ[1]},${PAL.occ[0]})"></i></span><b>${Math.round(t*100)}%</b></div></td></tr>`;
             }).join('');
             cat.innerHTML=`<table class="ve-cat"><thead><tr><th>Catégorie</th><th>Total</th><th>Occupées</th><th>Disponibles</th><th style="width:34%">Taux d'occupation</th></tr></thead>
                 <tbody>${rows||'<tr><td colspan="5" class="ve-empty">Aucune chambre configurée.</td></tr>'}</tbody></table>`;
