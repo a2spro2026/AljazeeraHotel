@@ -1457,6 +1457,12 @@
             .rf-pay-panel-grid,.rf-pay-panel-grid.is-inst{grid-template-columns:1fr}
         }
         .rm-form-head.simple h3{margin:0 0 14px}
+        .rm-form-head.rf-head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+        .rm-form-head.rf-head-row h3{margin:0 0 14px}
+        .rf-head-resp{display:flex;flex-direction:column;gap:4px;min-width:210px;margin-bottom:14px}
+        .rf-head-resp label{font-size:9.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+        .rf-head-resp select,.rf-head-resp input{height:36px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;font:600 13px 'Montserrat',sans-serif;background:#fff;color:var(--text-dark)}
+        .rf-head-resp input[readonly],.rf-head-resp input.is-locked-comm{background:#f4f6f9;color:#475569}
         .rm-form-head.simple p{display:none}
         .rm-form-head.simple .rm-occ-lock{
             display:block;margin:0 0 14px;padding:8px 12px;border-radius:8px;
@@ -11561,6 +11567,7 @@ const CHETAT=(function(){
         return PAY_PILLS.find(p=>p.id===id)?.mode||'simple';
     };
     const isCashPay=t=>payModeOf(t)==='simple';
+    const nowHm=()=>{const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');};
     const dateFr=v=>{
         if(!v)return typeof ajDate==='function'?ajDate(today()):today();
         if(typeof ajDate==='function'&&/^\d{4}-\d{2}-\d{2}/.test(String(v)))return ajDate(v);
@@ -11617,16 +11624,16 @@ const CHETAT=(function(){
                 ?`<div class="rf-doc-pdf">PDF · ${esc(d.idDocName||'document.pdf')}</div>`
                 :`<img src="${esc(d.idDoc)}" alt="Pièce d'identité">`)
             :`<div class="rf-doc-ph"><em>Importer</em><span>Photo ou PDF du document</span></div>`;
-        return`<div class="rm-form-head simple"><h3>Réservation — Chambre ${esc(room.num)}</h3></div>
+        return`<div class="rm-form-head simple rf-head-row"><h3>Réservation — Chambre ${esc(room.num)}</h3><div class="rf-head-resp"><label>Responsable</label>${commercialFieldHtml(commercial)}</div></div>
         <form id="rfForm" onsubmit="return false">
             <div class="rm-form-sec">
                 <h4 class="rm-form-sec-title">Info technique</h4>
                 <div class="rm-form-grid cols-5">
                     <div class="field"><label>N° Chambre</label><input type="text" id="rf_num" value="${esc(room.num)}" readonly></div>
                     <div class="field"><label>N° Étage</label><input type="text" id="rf_floor" value="${esc(floorLbl(room.floor))}" readonly></div>
-                    <div class="field"><label>Date saisie</label><input type="text" class="js-date" id="rf_date" value="${esc(dateFr(d.date||today()))}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>
+                    <div class="field"><label>Date saisie</label><input type="text" id="rf_date" value="${esc(dateFr(d.date||today()))}" readonly tabindex="-1"></div>
+                    <div class="field"><label>Heure saisie</label><input type="text" id="rf_heure" value="${esc(d.heure||(d.date?'—':nowHm()))}" readonly tabindex="-1"></div>
                     <div class="field"><label>Date départ</label><input type="text" class="js-date" id="rf_depart" value="${esc(!d.openStay&&d.depart?dateFr(d.depart):'')}" placeholder="Ouverte (facultatif)" maxlength="10" inputmode="numeric" autocomplete="off"></div>
-                    <div class="field"><label>Responsable</label>${commercialFieldHtml(commercial)}</div>
                 </div>
             </div>
             <div class="rm-pers-doc">
@@ -11942,6 +11949,7 @@ const CHETAT=(function(){
             num:document.getElementById('rf_num')?.value,
             floor:document.getElementById('rf_floor')?.value||'',
             date:dateIso,
+            heure:(document.getElementById('rf_heure')?.value||'').trim(),
             depart:departIso,
             openStay,
             commercial:canEditCommercial()
