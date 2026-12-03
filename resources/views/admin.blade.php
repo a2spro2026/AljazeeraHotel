@@ -3247,47 +3247,54 @@
         .dr-floor-label:first-child{margin-top:0}
 
         .dr-card{
-            --st:#d4b06a;
+            --st:#c5a059;--st2:#e7c77f;--st-t:#f7f0e1;
             background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;
-            border:1px solid rgba(212,176,106,.2);
-            box-shadow:0 6px 22px rgba(8,20,51,.07);
+            border:2px solid var(--st);
+            box-shadow:0 8px 22px rgba(8,20,51,.08);
             transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
             display:flex;flex-direction:column;height:100%;min-width:0;
         }
         .dr-card:hover{
-            border-color:var(--st);
-            box-shadow:0 18px 40px rgba(8,20,51,.14),0 0 0 1px var(--st);
+            box-shadow:0 16px 36px rgba(8,20,51,.16),0 0 0 3px var(--st-t);
         }
-        .dr-card.st-disponible{--st:#e0b43a}
-        .dr-card.st-occupee{--st:#d9534f;cursor:default}
-        .dr-card.st-reservee{--st:#3b7be0}
-        .dr-card.st-nettoyage{--st:#8a93a3}
-        .dr-card.st-maintenance{--st:#2fa864}
+        .dr-card.st-disponible{--st:#047857;--st2:#10b981;--st-t:#dff7ee}
+        .dr-card.st-occupee{--st:#9f1239;--st2:#e11d48;--st-t:#fde7ec;cursor:default}
+        .dr-card.st-reservee{--st:#3730a3;--st2:#6366f1;--st-t:#e8e9fd}
+        .dr-card.st-nettoyage{--st:#0e7490;--st2:#22b8cf;--st-t:#def5f9}
+        .dr-card.st-maintenance{--st:#b45309;--st2:#f59e0b;--st-t:#fdf1dc}
         .dr-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9e5dc}
         .dr-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
         .dr-card:hover .dr-img img{transform:scale(1.06)}
         .dr-card.st-occupee:hover .dr-img img{transform:none}
-        .dr-img::after{
-            content:'';position:absolute;inset:0;pointer-events:none;
-            background:linear-gradient(180deg,rgba(8,20,51,0) 55%,rgba(8,20,51,.55) 100%);
+        .dr-card.st-occupee .dr-img img,.dr-card.st-maintenance .dr-img img{filter:saturate(.55) brightness(.85)}
+        .dr-band{
+            position:absolute;left:0;right:0;bottom:0;z-index:1;
+            display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:9px 12px;
+            background:linear-gradient(90deg,var(--st),var(--st2));color:#fff;
+            font:800 11px 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;
         }
-        .dr-badge{
-            position:absolute;top:12px;left:12px;z-index:1;
-            max-width:calc(100% - 58px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-            padding:5px 11px;border-radius:30px;font:700 10px 'Montserrat',sans-serif;letter-spacing:.8px;
-            text-transform:uppercase;color:#fff;background:var(--st);
-            box-shadow:0 0 0 2px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.25);
-        }
-        .dr-card.st-disponible .dr-badge{color:#2a1f05}
-        .dr-card.st-maintenance .dr-badge{
-            letter-spacing:0;font-size:8px;padding:4px 8px;
-        }
+        .dr-band svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
         .dr-num{
-            position:absolute;left:12px;bottom:10px;z-index:1;
-            font:700 13px 'Montserrat',sans-serif;letter-spacing:1px;color:#fff;
-            text-shadow:0 2px 8px rgba(0,0,0,.5);
+            position:absolute;left:12px;bottom:9px;z-index:2;
+            font:800 13px 'Montserrat',sans-serif;letter-spacing:1px;color:#fff;
+            text-shadow:0 2px 8px rgba(0,0,0,.45);
         }
-        .dr-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1;border-top:3px solid var(--st)}
+        .dr-occ-info{
+            font-size:11px;font-weight:600;line-height:1.35;color:var(--st);
+            background:var(--st-t);border-radius:8px;padding:6px 9px;
+            overflow:hidden;text-overflow:ellipsis;
+        }
+        #dashboard .dr-chip.st-disponible{--c:#047857;--t:#dff7ee}
+        #dashboard .dr-chip.st-occupee{--c:#9f1239;--t:#fde7ec}
+        #dashboard .dr-chip.st-reservee{--c:#3730a3;--t:#e8e9fd}
+        #dashboard .dr-chip.st-nettoyage{--c:#0e7490;--t:#def5f9}
+        #dashboard .dr-chip.st-maintenance{--c:#b45309;--t:#fdf1dc}
+        #dashboard .dr-chip[class*="st-"]::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c);flex:0 0 auto}
+        #dashboard .dr-chip[class*="st-"] b{background:var(--t);color:var(--c)}
+        #dashboard .dr-chip[class*="st-"].is-on{background:var(--c);color:#fff}
+        #dashboard .dr-chip[class*="st-"].is-on::before{background:#fff}
+        #dashboard .dr-chip[class*="st-"].is-on b{background:rgba(255,255,255,.25);color:#fff}
+        .dr-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
         .dr-body h3{
             font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--text-dark);
             line-height:1.2;margin:0;
@@ -13535,6 +13542,23 @@ const DASH=(function(){
     const FILTERS=[['','Toutes'],['disponible','Disponibles'],['occupee','Occupées'],['reservee','Réservées'],['nettoyage','Nettoyage'],['maintenance','Maintenance']];
     const CAT_CARDS=[['suite','Suites','Grand Suite & Junior'],['single','Single','Chambres singles'],['double','Double','Chambres doubles']];
     const CAT_LBL={suite:'Suite',single:'Single',double:'Double'};
+    const stSvg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+    const ST_ICO={
+        disponible:stSvg('<path d="M20 6L9 17l-5-5"/>'),
+        occupee:stSvg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+        reservee:stSvg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+        nettoyage:stSvg('<path d="M14 3l7 7M10 9l-6.5 6.5c-.8.8-.8 2.2 0 3l2 2c.8.8 2.2.8 3 0L15 14"/><path d="M5 3v2M4 4h2"/>'),
+        maintenance:stSvg('<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 1 1-3-3l7.7-7.7a4 4 0 0 0-2-2z"/>')
+    };
+    const occInfo=r=>{
+        const x=r.resa;
+        if(!x||(r.status!=='occupee'&&r.status!=='reservee'))return '';
+        const nom=String(x.nom||'').trim()||'Client';
+        const when=r.status==='reservee'
+            ?(x.date?'Arrivée : '+esc(x.date):'')
+            :(x.depart&&!x.openStay?'Départ : '+esc(x.depart):'Séjour ouvert');
+        return `<div class="dr-occ-info" title="${esc(nom)}">${r.status==='reservee'?'Réservée par':'Client :'} ${esc(nom)}${when?'<br>'+when:''}</div>`;
+    };
     const K_HIDDEN='aj_dash_rooms_hidden',K_FILT='aj_dash_filters_hidden',K_HIST='aj_ch_hist',K_LOG='aj_resa_log';
     const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
     const PERIODS=[['jour','Jour'],['mois','Mois'],['annee','Année']];
@@ -13719,9 +13743,10 @@ const DASH=(function(){
         const statuses=load('aj_ch_status'),resas=load('aj_ch_resa');
         return base.map(r=>{
             let st=r.status||'disponible';
-            if(resas[r.num]?.validated)st=resas[r.num].statusChambre||'reservee';
+            const resa=resas[r.num]?.validated?resas[r.num]:null;
+            if(resa)st=resa.statusChambre||'reservee';
             else if(statuses[r.num])st=statuses[r.num];
-            return{...r,status:STATUS[st]?st:'disponible'};
+            return{...r,status:STATUS[st]?st:'disponible',resa};
         });
     }
 
@@ -13802,13 +13827,14 @@ const DASH=(function(){
             <article class="dr-card st-${r.status}" data-num="${esc(r.num)}" data-status="${esc(r.status)}" role="button" tabindex="${r.status==='occupee'?'-1':'0'}">
                 <div class="dr-img">
                     <img src="${esc(r.img)}" alt="${esc(r.title)}" loading="lazy">
-                    <span class="dr-badge st-${r.status}">${STATUS[r.status]}</span>
+                    <span class="dr-band">${ST_ICO[r.status]||''}${STATUS[r.status]}</span>
                     <span class="dr-num">N° ${esc(r.num)}</span>
                     <button type="button" class="dr-fiche" data-num="${esc(r.num)}" title="Fiche contenu" aria-label="Fiche contenu chambre ${esc(r.num)}">${ficheIco}${contenuN?`<span class="ch-rc-file-n">${contenuN}</span>`:''}</button>
                 </div>
                 <div class="dr-body">
                     <span class="dr-cat-tag">${esc(CAT_LBL[cat]||cat)}</span>
                     <h3>${esc(r.title)}</h3>
+                    ${occInfo(r)}
                     <div class="dr-foot">
                         <span class="dr-floor">${esc(floorLbl(r.floor))}</span>
                         <span class="dr-price">${ajMoneyDH(r.price||0)} <small>/ nuit</small></span>
