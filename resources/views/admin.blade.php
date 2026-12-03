@@ -13953,13 +13953,10 @@ const RESA=(function(){
         const finalNuits=row.openStay?Math.max(row.nuits||1,elapsed):elapsed;
         const finalMontant=row.tarif>0?(window.AJ_CALC?window.AJ_CALC.round2(row.tarif*finalNuits):row.tarif*finalNuits):row.montant;
         const finalSolde=Math.max(0,window.AJ_CALC?window.AJ_CALC.round2(finalMontant-row.paye):(finalMontant-row.paye));
-        if(finalSolde>0.009){
-            alert('Impossible de clôturer le séjour de '+(row.nom||'Client')+' (Chambre '+num+') : un solde de '+fmtDH(finalSolde)+' reste dû.\n\nVeuillez encaisser le règlement complet avant de clôturer.');
-            return;
-        }
         const msg='Clôturer le séjour de '+(row.nom||'Client')+' (Chambre '+num+') ?\n'
             +'Départ : '+frDate(closeDate)+' · '+finalNuits+' nuit(s) · Total : '+fmtDH(finalMontant)
-            +'\n\nLa fiche sera enregistrée dans Archive et la chambre redeviendra Disponible.';
+            +(finalSolde>0.009?'\nSolde dû : '+fmtDH(finalSolde)+' (restera visible dans Balance séjours)':'')
+            +'\n\nLa fiche sera enregistrée dans Balance séjours et la chambre redeviendra Disponible.';
         if(!confirm(msg))return;
 
         const resas=load('aj_ch_resa',{});
