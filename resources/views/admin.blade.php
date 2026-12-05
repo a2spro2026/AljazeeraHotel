@@ -16132,28 +16132,13 @@ const GESTCH=(function(){
         if(cur==='dispo'){
             box.innerHTML=`<h3>Chambre ${esc(room.num)} — ${esc(room.title)}</h3>
                 <p class="bc-sub">${esc(CAT_LBL[normCat(room.type)]||room.type)} · Statut actuel : <span class="gc-badge dispo">${LBL.dispo}</span></p>
-                <div class="gc-choice">
-                    <button type="button" class="gc-choice-btn" id="gcOccNormal">
-                        <strong>Occupation normale</strong>
-                        <span>Ouvrir le formulaire de réservation à la date du jour.</span>
-                    </button>
-                    <button type="button" class="gc-choice-btn is-late" id="gcLate">
-                        <strong>Saisie tardive</strong>
-                        <span>Enregistrer une occupation oubliée avec une date d'arrivée passée. Recalcule le suivi Gestion Chambres.</span>
-                    </button>
-                </div>
-                <div class="bc-dialog-actions">
-                    <button type="button" class="btn ghost" id="gcHist">Historique</button>
-                    <button type="button" class="btn-gold" id="gcClose">Fermer</button>
+                <div class="bc-dialog-actions" style="margin-top:22px">
+                    <button type="button" class="btn-gold" id="gcLate">Saisie tardive</button>
+                    <button type="button" class="btn ghost" id="gcClose">Fermer</button>
                 </div>`;
             m.classList.add('show');
             m.setAttribute('aria-hidden','false');
             document.getElementById('gcClose')?.addEventListener('click',closeGcModal);
-            document.getElementById('gcHist')?.addEventListener('click',()=>renderHistDetail(room,ctx));
-            document.getElementById('gcOccNormal')?.addEventListener('click',()=>{
-                closeGcModal();
-                window.CHETAT?.reserve?.(room.num);
-            });
             document.getElementById('gcLate')?.addEventListener('click',()=>{
                 closeGcModal();
                 window.CHETAT?.lateEntry?.(room.num);
@@ -16246,7 +16231,7 @@ const GESTCH=(function(){
                 <div class="gc-kpi nett"><span class="gc-kpi-lbl">Nettoyage</span><b class="gc-kpi-val">${cnt.nett}</b></div>
                 <div class="gc-kpi maint"><span class="gc-kpi-lbl">Maintenance</span><b class="gc-kpi-val">${cnt.maint}</b></div>`;
         }
-        tbody.innerHTML=list.length?list.map(r=>`<tr data-gc-num="${esc(r.num)}" title="${ctx.currentStatus(r.num)==='dispo'?'Cliquer pour occupation ou saisie tardive':'Cliquer pour voir l\'historique détaillé'}">
+        tbody.innerHTML=list.length?list.map(r=>`<tr data-gc-num="${esc(r.num)}" title="${ctx.currentStatus(r.num)==='dispo'?'Cliquer pour saisie tardive':'Cliquer pour voir l\'historique détaillé'}">
             <td><span class="gc-room-num">${esc(r.num)}</span></td>
             <td class="l"><strong>${esc(r.title||'Chambre '+r.num)}</strong></td>
             <td><span class="gc-cat-tag">${esc(CAT_LBL[normCat(r.type)]||r.type)}</span></td>
