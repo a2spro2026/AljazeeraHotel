@@ -12813,20 +12813,21 @@ const CHETAT=(function(){
         currentRoom=room;
         const saved=getResas()[String(room.num)],data=prefill||saved;
         const occupied=stayOccupied(room,saved);
+        const isLate=!!(opts&&opts.lateEntry);
         const canOpenOcc=!!(opts&&opts.fromOcc&&(
             (opts.occEdit&&window.ajOccPerm?.('modifier'))||
             (opts.print&&window.ajOccPerm?.('imprimer'))||
             (opts.view&&window.ajOccPerm?.('voir'))
         ));
-        if(occupied&&!canOpenOcc)return;
+        if(occupied&&!canOpenOcc&&!isLate)return;
         const box=document.getElementById('rmModalContent');
         if(!box)return;
-        lateEntryOpen=!!(opts&&opts.lateEntry);
+        lateEntryOpen=isLate;
         occEditOpen=!!(opts&&opts.occEdit&&window.ajOccPerm?.('modifier'));
         box.innerHTML=formHtml(room,data);
         calcTotals();
         syncPayFields();
-        const locked=!!(opts&&opts.view)||(occupied&&!occEditOpen)||(!occupied&&!!(saved?.validated&&!prefill&&!(opts&&opts.edit)&&!lateEntryOpen));
+        const locked=!!(opts&&opts.view)||(occupied&&!occEditOpen&&!lateEntryOpen)||(!occupied&&!!(saved?.validated&&!prefill&&!(opts&&opts.edit)&&!lateEntryOpen));
         bindIdDocUpload(locked);
         bindPayPills(locked);
         document.getElementById('rf_canal')?.addEventListener('change',()=>{
