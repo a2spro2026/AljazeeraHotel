@@ -485,8 +485,8 @@
             .dash-kpi,.ch-kpi,.section-kpi{left:0;padding:18px 20px}
         }
         .dash-kpi .cards{
-            display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));
-            gap:20px;margin-bottom:0;max-width:100%;
+            display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));
+            gap:14px;margin-bottom:0;max-width:100%;
         }
         .section-kpi .cards{
             display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
@@ -494,6 +494,7 @@
         }
         .section-kpi[data-cols="3"] .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
         .section-kpi[data-cols="5"] .cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+        @media(max-width:1500px){.dash-kpi .cards{grid-template-columns:repeat(4, minmax(0, 1fr))}}
         @media(max-width:1200px){
             .dash-kpi .cards{grid-template-columns:repeat(3, minmax(0, 1fr))}
             .section-kpi .cards,.section-kpi[data-cols="3"] .cards,.section-kpi[data-cols="5"] .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -615,8 +616,20 @@
         .dash-kpi .card.kpi-chambres .kpi-accent{background:linear-gradient(180deg,#c8dcff,#6b9ef5);box-shadow:0 0 16px rgba(107,158,245,.6)}
         .dash-kpi .card.kpi-occupees .kpi-accent{background:linear-gradient(180deg,#ffc0c0,#e07070);box-shadow:0 0 16px rgba(224,112,112,.55)}
         .dash-kpi .card.kpi-charges .kpi-accent{background:linear-gradient(180deg,#b0f0c8,#45c878);box-shadow:0 0 16px rgba(69,200,120,.55)}
+        .dash-kpi .card.kpi-paye .kpi-accent{background:linear-gradient(180deg,#9ee8b8,#2fa864);box-shadow:0 0 16px rgba(47,168,100,.55)}
         .dash-kpi .card.kpi-soldedu .kpi-accent{background:linear-gradient(180deg,#e0c8f8,#a87fe0);box-shadow:0 0 16px rgba(168,127,224,.55)}
         .dash-kpi .card.kpi-caisse .kpi-accent{background:linear-gradient(180deg,var(--gold-light),var(--gold));box-shadow:0 0 18px rgba(201,162,39,.75)}
+        .dash-kpi .card.kpi-treso .kpi-accent{background:linear-gradient(180deg,#a8c8ff,#5b9ef5);box-shadow:0 0 16px rgba(91,158,245,.55)}
+        .dash-kpi .card.kpi-treso{display:flex;flex-direction:column}
+        .dash-kpi .card.kpi-treso .kpi-body{padding-right:8px;flex:1}
+        .dash-kpi .card.kpi-treso .kpi-icon-wrap{display:none}
+        .dash-kpi .card.kpi-treso select{
+            width:100%;margin-top:8px;height:30px;border-radius:8px;
+            border:1px solid rgba(255,255,255,.28);background:rgba(8,20,51,.35);
+            color:#fff;font:600 11px 'Montserrat',sans-serif;padding:0 8px;outline:none;cursor:pointer;
+        }
+        .dash-kpi .card.kpi-treso select:focus{border-color:rgba(240,198,110,.7);box-shadow:0 0 0 2px rgba(240,198,110,.2)}
+        .dash-kpi .card.kpi-treso select option{color:#1a2332;background:#fff}
         .dash-kpi .card:hover{
             transform:none;
             border-color:rgba(197,160,89,.35);
@@ -3097,8 +3110,10 @@
         .dash-kpi .card.kpi-chambres{--k:#6ea4ff;--k-a18:rgba(110,164,255,.18);--k-a30:rgba(110,164,255,.30);--k-a35:rgba(110,164,255,.35);--k-a40:rgba(110,164,255,.40);--k-a45:rgba(110,164,255,.45);--k-a55:rgba(110,164,255,.55);--k-a70:rgba(110,164,255,.70)}
         .dash-kpi .card.kpi-occupees{--k:#ff7b7b;--k-a18:rgba(255,123,123,.18);--k-a30:rgba(255,123,123,.30);--k-a35:rgba(255,123,123,.35);--k-a40:rgba(255,123,123,.40);--k-a45:rgba(255,123,123,.45);--k-a55:rgba(255,123,123,.55);--k-a70:rgba(255,123,123,.70)}
         .dash-kpi .card.kpi-charges{--k:#4fd08a;--k-a18:rgba(79,208,138,.18);--k-a30:rgba(79,208,138,.30);--k-a35:rgba(79,208,138,.35);--k-a40:rgba(79,208,138,.40);--k-a45:rgba(79,208,138,.45);--k-a55:rgba(79,208,138,.55);--k-a70:rgba(79,208,138,.70)}
+        .dash-kpi .card.kpi-paye{--k:#2fa864;--k-a18:rgba(47,168,100,.18);--k-a30:rgba(47,168,100,.30);--k-a35:rgba(47,168,100,.35);--k-a40:rgba(47,168,100,.40);--k-a45:rgba(47,168,100,.45);--k-a55:rgba(47,168,100,.55);--k-a70:rgba(47,168,100,.70)}
         .dash-kpi .card.kpi-soldedu{--k:#b48cff;--k-a18:rgba(180,140,255,.18);--k-a30:rgba(180,140,255,.30);--k-a35:rgba(180,140,255,.35);--k-a40:rgba(180,140,255,.40);--k-a45:rgba(180,140,255,.45);--k-a55:rgba(180,140,255,.55);--k-a70:rgba(180,140,255,.70)}
         .dash-kpi .card.kpi-caisse{--k:#f0c66e;--k-a18:rgba(240,198,110,.18);--k-a30:rgba(240,198,110,.30);--k-a35:rgba(240,198,110,.35);--k-a40:rgba(240,198,110,.40);--k-a45:rgba(240,198,110,.45);--k-a55:rgba(240,198,110,.55);--k-a70:rgba(240,198,110,.70)}
+        .dash-kpi .card.kpi-treso{--k:#5b9ef5;--k-a18:rgba(91,158,245,.18);--k-a30:rgba(91,158,245,.30);--k-a35:rgba(91,158,245,.35);--k-a40:rgba(91,158,245,.40);--k-a45:rgba(91,158,245,.45);--k-a55:rgba(91,158,245,.55);--k-a70:rgba(91,158,245,.70)}
         .section-kpi .card:nth-child(4n+1){--k:#f0c66e;--k-a18:rgba(240,198,110,.18);--k-a30:rgba(240,198,110,.30);--k-a35:rgba(240,198,110,.35);--k-a40:rgba(240,198,110,.40);--k-a45:rgba(240,198,110,.45);--k-a55:rgba(240,198,110,.55);--k-a70:rgba(240,198,110,.70)}
         .section-kpi .card:nth-child(4n+2){--k:#4fd08a;--k-a18:rgba(79,208,138,.18);--k-a30:rgba(79,208,138,.30);--k-a35:rgba(79,208,138,.35);--k-a40:rgba(79,208,138,.40);--k-a45:rgba(79,208,138,.45);--k-a55:rgba(79,208,138,.55);--k-a70:rgba(79,208,138,.70)}
         .section-kpi .card:nth-child(4n+3){--k:#6ea4ff;--k-a18:rgba(110,164,255,.18);--k-a30:rgba(110,164,255,.30);--k-a35:rgba(110,164,255,.35);--k-a40:rgba(110,164,255,.40);--k-a45:rgba(110,164,255,.45);--k-a55:rgba(110,164,255,.55);--k-a70:rgba(110,164,255,.70)}
@@ -5043,23 +5058,35 @@ window.AJ_CALC=(function(){
         return rows.sort((a,b)=>String(b.date||b.dateRes).localeCompare(String(a.date||a.dateRes))||num(b.at)-num(a.at));
     }
 
+    function tresoLabel(row){
+        const t=String(row?.type||'').trim();
+        if(!t)return '—';
+        if(t==='Esp'||/^esp/i.test(t))return 'Caisse';
+        if(t==='En compte'||/compte/i.test(t))return 'Compte';
+        const bnq=String(row?.bnq||'').trim();
+        return bnq||'Trésorerie';
+    }
     function kpis(){
         const catalog=window.AJ_HOTEL?.getCatalog?.()||[];
         const stays=allStays({includeCancelled:false});
-        const occupied=stays.filter(r=>r.active&&r.statut==='occupee');
+        // Actuelles + anciennes (comme C-Occupées)
         const occAndClosed=stays.filter(r=>r.statut==='occupee'||r.statut==='terminee');
-        const occTotal=round2(occAndClosed.reduce((s,r)=>s+Math.max(0,r.montant-r.solde),0));
-        const occPaye=round2(occAndClosed.reduce((s,r)=>s+r.paye,0));
-        const occSolde=round2(occAndClosed.reduce((s,r)=>s+r.solde,0));
-        const caisseEsp=round2(stays.filter(r=>isCash(r.type)).reduce((s,r)=>s+r.paye,0));
+        const occTotal=round2(occAndClosed.reduce((s,r)=>s+num(r.montant),0));
+        const occPaye=round2(occAndClosed.reduce((s,r)=>s+num(r.paye),0));
+        const occSolde=round2(occAndClosed.reduce((s,r)=>s+num(r.solde),0));
+        const caisseEsp=round2(stays.filter(r=>isCash(r.type)).reduce((s,r)=>s+num(r.paye),0));
+        const tresoNames=[...new Set(occAndClosed.map(tresoLabel).filter(n=>n&&n!=='—'))]
+            .sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
         return{
             totalRooms:catalog.length,
-            occCount:occupied.length,
+            occCount:occAndClosed.length,
             occTotal,
             occPaye,
             occSolde,
             caisseEsp,
-            occupied,
+            tresoNames,
+            occAndClosed,
+            occupied:occAndClosed.filter(r=>r.active&&r.statut==='occupee'),
             stays
         };
     }
@@ -5067,7 +5094,7 @@ window.AJ_CALC=(function(){
     return{
         read,num,round2,localIso,todayIso,diffDays,addDays,
         isCash,isEnCompte,isClosedLog,isActiveLog,
-        logKeyOf,dedupLog,normalizeStay,allStays,kpis
+        logKeyOf,dedupLog,normalizeStay,allStays,kpis,tresoLabel
     };
 })();
 </script>
@@ -5397,8 +5424,19 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
                     </div>
                     <div class="kpi-body">
-                        <span class="l">Total C-Occupées</span>
+                        <span class="l">Montant total</span>
                         <div class="n money"><span class="amt" id="kpiCharges">0.00</span><span class="unit">DH</span></div>
+                    </div>
+                </div>
+                <div class="card kpi-paye">
+                    <span class="kpi-accent"></span>
+                    <span class="kpi-shine"></span>
+                    <div class="kpi-icon-wrap">
+                        <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="l">Montant payé</span>
+                        <div class="n money"><span class="amt" id="kpiPaye">0.00</span><span class="unit">DH</span></div>
                     </div>
                 </div>
                 <div class="card kpi-soldedu">
@@ -5408,7 +5446,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 7l2-4h4l2 4"/><path d="M7 17h10"/><path d="M9 21h6"/></svg>
                     </div>
                     <div class="kpi-body">
-                        <span class="l">Total Solde Du</span>
+                        <span class="l">Solde dû</span>
                         <div class="n money"><span class="amt" id="kpiSoldeDu">0.00</span><span class="unit">DH</span></div>
                     </div>
                 </div>
@@ -5421,6 +5459,17 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <div class="kpi-body">
                         <span class="l">Total Caisse</span>
                         <div class="n money"><span class="amt" id="kpiCaisse">0.00</span><span class="unit">DH</span></div>
+                    </div>
+                </div>
+                <div class="card kpi-treso">
+                    <span class="kpi-accent"></span>
+                    <span class="kpi-shine"></span>
+                    <div class="kpi-body">
+                        <span class="l">Trésorerie</span>
+                        <div class="n money"><span class="amt" id="kpiTreso">0.00</span><span class="unit">DH</span></div>
+                        <select id="kpiTresoSel" aria-label="Choisir une trésorerie">
+                            <option value="">Choisir…</option>
+                        </select>
                     </div>
                 </div>
             </div>
@@ -8259,13 +8308,36 @@ const FRNS = (function(){
 
     /* ---- TABLEAU DE BORD ---- */
     function renderDashboard(){
-        const k=window.AJ_CALC?window.AJ_CALC.kpis():{totalRooms:0,occCount:0,occTotal:0,occSolde:0,caisseEsp:0};
+        const k=window.AJ_CALC?window.AJ_CALC.kpis():{totalRooms:0,occCount:0,occTotal:0,occPaye:0,occSolde:0,caisseEsp:0,tresoNames:[],occAndClosed:[]};
         const setTxt=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
         setTxt('kpiChambres',String(k.totalRooms));
         setTxt('kpiOccupees',String(k.occCount));
         setTxt('kpiCharges',fmtKpi(k.occTotal));
+        setTxt('kpiPaye',fmtKpi(k.occPaye||0));
         setTxt('kpiSoldeDu',fmtKpi(k.occSolde));
         setTxt('kpiCaisse',fmtKpi(k.caisseEsp));
+        const sel=document.getElementById('kpiTresoSel');
+        if(sel){
+            const cur=sel.value;
+            const names=Array.isArray(k.tresoNames)?k.tresoNames:[];
+            sel.innerHTML='<option value="">Choisir…</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+            if(names.includes(cur))sel.value=cur;
+            const chosen=(sel.value||'').trim();
+            const tresoLbl=window.AJ_CALC?.tresoLabel||(r=>{
+                const t=String(r?.type||'').trim();
+                if(!t)return '—';
+                if(t==='Esp'||/^esp/i.test(t))return 'Caisse';
+                if(t==='En compte'||/compte/i.test(t))return 'Compte';
+                return String(r?.bnq||'').trim()||'Trésorerie';
+            });
+            const rows=Array.isArray(k.occAndClosed)?k.occAndClosed:[];
+            const amt=chosen?rows.reduce((s,r)=>s+(tresoLbl(r)===chosen?(Number(r.paye)||0):0),0):0;
+            setTxt('kpiTreso',fmtKpi(amt));
+            if(!sel.dataset.bound){
+                sel.dataset.bound='1';
+                sel.addEventListener('change',()=>renderDashboard());
+            }
+        }
     }
 
     /* ---- IMPRIMER / EXPORTER ---- */
