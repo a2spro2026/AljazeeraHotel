@@ -9,7 +9,7 @@
     }
 
     function ajMoneyDH(value) {
-        return ajMoney(value) + ' DH';
+        return ajMoney(value);
     }
 
     global.ajMoney = ajMoney;

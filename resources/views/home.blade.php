@@ -553,7 +553,7 @@
                     <span>&#127749; {{ $view }}</span>
                 </div>
                 <div class="home-room-foot">
-                    <div class="home-room-price room-price">{{ number_format($room['price'], 2, '.', ' ') }} DH <small>/ nuit</small></div>
+                    <div class="home-room-price room-price">{{ number_format($room['price'], 2, '.', ' ') }} <small>/ nuit</small></div>
                     <button type="button" class="btn-room" data-room-details="{{ $num }}">Voir les détails</button>
                 </div>
             </div>

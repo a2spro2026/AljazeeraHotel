@@ -5435,7 +5435,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     </div>
                     <div class="kpi-body">
                         <span class="l">Montant total</span>
-                        <div class="n money"><span class="amt" id="kpiCharges">0.00</span><span class="unit">DH</span></div>
+                        <div class="n money"><span class="amt" id="kpiCharges">0.00</span></div>
                     </div>
                 </div>
                 <div class="card kpi-paye">
@@ -5446,7 +5446,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     </div>
                     <div class="kpi-body">
                         <span class="l">Montant payé</span>
-                        <div class="n money"><span class="amt" id="kpiPaye">0.00</span><span class="unit">DH</span></div>
+                        <div class="n money"><span class="amt" id="kpiPaye">0.00</span></div>
                     </div>
                 </div>
                 <div class="card kpi-soldedu">
@@ -5457,7 +5457,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     </div>
                     <div class="kpi-body">
                         <span class="l">Solde dû</span>
-                        <div class="n money"><span class="amt" id="kpiSoldeDu">0.00</span><span class="unit">DH</span></div>
+                        <div class="n money"><span class="amt" id="kpiSoldeDu">0.00</span></div>
                     </div>
                 </div>
                 <div class="card kpi-caisse">
@@ -5468,7 +5468,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     </div>
                     <div class="kpi-body">
                         <span class="l">Total Caisse</span>
-                        <div class="n money"><span class="amt" id="kpiCaisse">0.00</span><span class="unit">DH</span></div>
+                        <div class="n money"><span class="amt" id="kpiCaisse">0.00</span></div>
                     </div>
                 </div>
                 <div class="card kpi-treso">
@@ -5476,7 +5476,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <span class="kpi-shine"></span>
                     <div class="kpi-body">
                         <span class="l">Trésorerie</span>
-                        <div class="n money"><span class="amt" id="kpiTreso">0.00</span><span class="unit">DH</span></div>
+                        <div class="n money"><span class="amt" id="kpiTreso">0.00</span></div>
                         <select id="kpiTresoSel" aria-label="Choisir une trésorerie">
                             <option value="">Choisir…</option>
                         </select>
@@ -5542,10 +5542,10 @@ window.AJ_IS_DEV=@json($isDeveloper);
         {{-- KPI fixes — Facturation client --}}
         <div class="section-kpi hidden" data-for="fact-clt" aria-hidden="true">
             <div class="cards">
-                <div class="card"><div class="n">284 500 DH</div><div class="l">Chiffre du mois</div></div>
+                <div class="card"><div class="n">284 500.00</div><div class="l">Chiffre du mois</div></div>
                 <div class="card"><div class="n">112</div><div class="l">Factures payées</div></div>
                 <div class="card"><div class="n">9</div><div class="l">Impayées</div></div>
-                <div class="card"><div class="n">18 200 DH</div><div class="l">En attente</div></div>
+                <div class="card"><div class="n">18 200.00</div><div class="l">En attente</div></div>
             </div>
         </div>
 
@@ -5563,11 +5563,11 @@ window.AJ_IS_DEV=@json($isDeveloper);
         <div class="section-kpi hidden" data-for="ch-occupees" data-cols="5" aria-hidden="true">
             <div class="cards">
                 <div class="card"><div class="n" id="occKpiActive">0</div><div class="l">Chambres occupées</div></div>
-                <div class="card"><div class="n" id="occKpiMontant">0 DH</div><div class="l">Montant total</div></div>
-                <div class="card"><div class="n" id="occKpiPaye">0 DH</div><div class="l">Montant payé</div></div>
-                <div class="card"><div class="n" id="occKpiSolde">0 DH</div><div class="l">Solde dû</div></div>
+                <div class="card"><div class="n" id="occKpiMontant">0.00</div><div class="l">Montant total</div></div>
+                <div class="card"><div class="n" id="occKpiPaye">0.00</div><div class="l">Montant payé</div></div>
+                <div class="card"><div class="n" id="occKpiSolde">0.00</div><div class="l">Solde dû</div></div>
                 <div class="card occ-kpi-treso">
-                    <div class="n" id="occKpiTreso">0 DH</div>
+                    <div class="n" id="occKpiTreso">0.00</div>
                     <div class="l">Trésorerie</div>
                     <select id="occKpiTresoSel" aria-label="Choisir une trésorerie">
                         <option value="">Choisir…</option>
@@ -5589,19 +5589,19 @@ window.AJ_IS_DEV=@json($isDeveloper);
         {{-- KPI fixes — Caisse --}}
         <div class="section-kpi hidden" data-for="mon-caisse" data-cols="3" aria-hidden="true">
             <div class="cards">
-                <div class="card"><div class="n">24 800 DH</div><div class="l">Solde caisse</div></div>
-                <div class="card"><div class="n">+15 200 DH</div><div class="l">Entrées (jour)</div></div>
-                <div class="card"><div class="n">-8 600 DH</div><div class="l">Sorties (jour)</div></div>
+                <div class="card"><div class="n">24 800.00</div><div class="l">Solde caisse</div></div>
+                <div class="card"><div class="n">+15 200.00</div><div class="l">Entrées (jour)</div></div>
+                <div class="card"><div class="n">-8 600.00</div><div class="l">Sorties (jour)</div></div>
             </div>
         </div>
 
         {{-- KPI fixes — Trésorerie --}}
         <div class="section-kpi hidden" data-for="mon-tresorerie" aria-hidden="true">
             <div class="cards">
-                <div class="card"><div class="n">486 000 DH</div><div class="l">Solde actuel</div></div>
-                <div class="card"><div class="n">+312 500 DH</div><div class="l">Entrées (mois)</div></div>
-                <div class="card"><div class="n">-198 700 DH</div><div class="l">Sorties (mois)</div></div>
-                <div class="card"><div class="n">+113 800 DH</div><div class="l">Résultat net</div></div>
+                <div class="card"><div class="n">486 000.00</div><div class="l">Solde actuel</div></div>
+                <div class="card"><div class="n">+312 500.00</div><div class="l">Entrées (mois)</div></div>
+                <div class="card"><div class="n">-198 700.00</div><div class="l">Sorties (mois)</div></div>
+                <div class="card"><div class="n">+113 800.00</div><div class="l">Résultat net</div></div>
             </div>
         </div>
 
@@ -5609,7 +5609,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
         <div class="section-kpi hidden" data-for="mon-salaires" aria-hidden="true">
             <div class="cards">
                 <div class="card"><div class="n">48</div><div class="l">Bulletins</div></div>
-                <div class="card"><div class="n">312 000 DH</div><div class="l">Masse salariale</div></div>
+                <div class="card"><div class="n">312 000.00</div><div class="l">Masse salariale</div></div>
                 <div class="card"><div class="n">44</div><div class="l">Payés</div></div>
                 <div class="card"><div class="n">4</div><div class="l">En attente</div></div>
             </div>
@@ -5618,7 +5618,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
         {{-- KPI fixes — Charges --}}
         <div class="section-kpi hidden" data-for="mon-charges" aria-hidden="true">
             <div class="cards">
-                <div class="card"><div class="n">198 700 DH</div><div class="l">Charges du mois</div></div>
+                <div class="card"><div class="n">198 700.00</div><div class="l">Charges du mois</div></div>
                 <div class="card"><div class="n">62%</div><div class="l">Charges fixes</div></div>
                 <div class="card"><div class="n">38%</div><div class="l">Charges variables</div></div>
                 <div class="card"><div class="n">3</div><div class="l">Échéances proches</div></div>
@@ -5684,8 +5684,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
                 <div class="bc-cards">
                     <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Nbrs BA</div><div class="bc-val" id="baCount">0</div></article>
-                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total</div><div class="bc-val" id="baTotalCard">0 <small>DH</small></div></article>
-                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Solde</div><div class="bc-val" id="baSoldeCard">0 <small>DH</small></div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total</div><div class="bc-val" id="baTotalCard">0.00</div></article>
+                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Solde</div><div class="bc-val" id="baSoldeCard">0.00</div></article>
                 </div>
                 <div class="bc-filters">
                     <label>Mois<input type="month" id="baMonth"></label>
@@ -5753,7 +5753,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <div id="ba_lines_tbody"></div>
                             <div class="ba-line ba-line-total">
                                 <span class="ba-line-total-lbl">Total bon</span>
-                                <span class="ba-total-val" id="ba_total">0.00 DH</span>
+                                <span class="ba-total-val" id="ba_total">0.00</span>
                             </div>
                         </div>
 
@@ -6046,9 +6046,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <p class="sub">Réservations validées — soldes, paiements et recherches</p>
                 </div>
                 <div class="bc-cards">
-                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Montant Total</div><div class="bc-val" id="bcTotal">0 <small>DH</small></div></article>
-                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Montant Payé</div><div class="bc-val" id="bcPaid">0 <small>DH</small></div></article>
-                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Solde</div><div class="bc-val" id="bcDue">0 <small>DH</small></div></article>
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Montant Total</div><div class="bc-val" id="bcTotal">0.00</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Montant Payé</div><div class="bc-val" id="bcPaid">0.00</div></article>
+                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Solde</div><div class="bc-val" id="bcDue">0.00</div></article>
                 </div>
                 <div class="bc-filters">
                     <label>Mois<input type="month" id="bcMonth"></label>
@@ -6083,8 +6083,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <p class="sub">Encaissements issus des réservations validées</p>
                 </div>
                 <div class="bc-cards">
-                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total Payé</div><div class="bc-val" id="bpPaid">0 <small>DH</small></div></article>
-                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Total Solde</div><div class="bc-val" id="bpDue">0 <small>DH</small></div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total Payé</div><div class="bc-val" id="bpPaid">0.00</div></article>
+                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Total Solde</div><div class="bc-val" id="bpDue">0.00</div></article>
                 </div>
                 <div class="bc-filters bp-filters">
                     <label>Mois<input type="month" id="bpMonth"></label>
@@ -6121,9 +6121,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
                 <div class="bc-cards">
                     <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Réservations</div><div class="bc-val" id="archCount">0</div></article>
-                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Montant Total</div><div class="bc-val" id="archTotal">0 <small>DH</small></div></article>
-                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total Payé</div><div class="bc-val" id="archPaid">0 <small>DH</small></div></article>
-                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Total Solde</div><div class="bc-val" id="archDue">0 <small>DH</small></div></article>
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Montant Total</div><div class="bc-val" id="archTotal">0.00</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total Payé</div><div class="bc-val" id="archPaid">0.00</div></article>
+                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Total Solde</div><div class="bc-val" id="archDue">0.00</div></article>
                 </div>
                 <div class="bc-filters arch-filters">
                     <label>Mois<input type="month" id="archMonth"></label>
@@ -6532,7 +6532,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                 <option>CDI</option><option>CDD</option><option>Vacataire</option>
                             </select>
                         </div>
-                        <div class="field"><label>Rémunération (DH)</label><input type="text" id="pe_remu" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+                        <div class="field"><label>Rémunération</label><input type="text" id="pe_remu" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
                         <div class="field"><label>Date début</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="pe_debut"></div>
                         <div class="field"><label>Date fin</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="pe_fin"></div>
                     </div>
@@ -8009,8 +8009,8 @@ const FRNS = (function(){
         const totalEl=document.getElementById('baTotalCard');
         const soldeEl=document.getElementById('baSoldeCard');
         if(countEl)countEl.textContent=String(list.length);
-        if(totalEl)totalEl.innerHTML=money(list.reduce((s,b)=>s+num(b.total),0))+' <small>DH</small>';
-        if(soldeEl)soldeEl.innerHTML=money(list.reduce((s,b)=>s+(fig[b.id]?fig[b.id].solde:0),0))+' <small>DH</small>';
+        if(totalEl)totalEl.innerHTML=money(list.reduce((s,b)=>s+num(b.total),0));
+        if(soldeEl)soldeEl.innerHTML=money(list.reduce((s,b)=>s+(fig[b.id]?fig[b.id].solde:0),0));
         const ico={
             voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
             edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>',
@@ -10631,7 +10631,7 @@ const CHDISPO=(function(){
                 <div class="field"><label for="cc_floor">Étage</label>
                     <select id="cc_floor">${floors.map(f=>`<option value="${f}"${f===floor?' selected':''}>Étage ${f}</option>`).join('')}</select>
                 </div>
-                <div class="field"><label for="cc_price">Prix / nuit (DH)</label><input type="number" id="cc_price" min="0" step="0.01" value="${Number(room.price||0).toFixed(2)}"></div>
+                <div class="field"><label for="cc_price">Prix / nuit</label><input type="number" id="cc_price" min="0" step="0.01" value="${Number(room.price||0).toFixed(2)}"></div>
             </form>
             <div class="cc-edit-actions">
                 <button type="button" class="btn gold" id="ccSave">Enregistrer</button>
@@ -11918,7 +11918,7 @@ const CHETAT=(function(){
                 <p class="rf-pay-hint" id="rfPayHint"${typeVal==='En compte'?'':' hidden'}>Aucun encaissement : le solde reste dû jusqu'au départ.</p>
                 <div class="rf-pay-summary${typeVal?' is-on':''}" id="rfPaySummary">
                     <span>Type : <b id="rfPaySumType">${esc(typeVal||'—')}</b></span>
-                    <span>Payé : <b id="rfPaySumMnt">${mntVal!==''?esc(fmtAmt(num(mntVal)))+' DH':'—'}</b></span>
+                    <span>Payé : <b id="rfPaySumMnt">${mntVal!==''?esc(fmtAmt(num(mntVal))):'—'}</b></span>
                 </div>
                 <div class="rf-pay-panel" id="rfPayPanel" aria-hidden="true">
                     <p class="rf-pay-panel-title" id="rfPayPanelTitle">Paiement</p>
@@ -11976,10 +11976,10 @@ const CHETAT=(function(){
         const duEl=document.getElementById('rf_total_du');
         const payeEl=document.getElementById('rf_mnt_paye');
         const soldeEl=document.getElementById('rf_solde');
-        if(sousEl)sousEl.value=fmtAmt(sous)+' DH';
-        if(duEl)duEl.value=fmtAmt(total)+' DH';
-        if(payeEl)payeEl.value=fmtAmt(paye)+' DH';
-        if(soldeEl)soldeEl.value=fmtAmt(solde)+' DH';
+        if(sousEl)sousEl.value=fmtAmt(sous);
+        if(duEl)duEl.value=fmtAmt(total);
+        if(payeEl)payeEl.value=fmtAmt(paye);
+        if(soldeEl)soldeEl.value=fmtAmt(solde);
         /* Compat : ht/ttc = total dû (sans TVA) */
         return{sous,ht:total,tva:0,ttc:total,total,paye,solde};
     }
@@ -11991,7 +11991,7 @@ const CHETAT=(function(){
         const tEl=document.getElementById('rfPaySumType');
         const mEl=document.getElementById('rfPaySumMnt');
         if(tEl)tEl.textContent=type||'—';
-        if(mEl)mEl.textContent=type?fmtAmt(type==='En compte'?0:mnt)+' DH':'—';
+        if(mEl)mEl.textContent=type?fmtAmt(type==='En compte'?0:mnt):'—';
         const hint=document.getElementById('rfPayHint');
         if(hint)hint.hidden=type!=='En compte';
         sum?.classList.toggle('is-on',!!type);
@@ -12005,9 +12005,9 @@ const CHETAT=(function(){
         const total=num(calcTotals().ttc);
         const paye=num(document.getElementById('pp_paye')?.value);
         const soldeEl=document.getElementById('pp_solde');
-        if(soldeEl)soldeEl.value=fmtAmt(Math.max(0,total-paye))+' DH';
+        if(soldeEl)soldeEl.value=fmtAmt(Math.max(0,total-paye));
         const totalEl=document.getElementById('pp_total');
-        if(totalEl)totalEl.value=fmtAmt(total)+' DH';
+        if(totalEl)totalEl.value=fmtAmt(total);
     }
 
     function closePayPanel(){
@@ -12043,7 +12043,7 @@ const CHETAT=(function(){
         });
         const totalEl=document.getElementById('pp_total');
         const payeEl=document.getElementById('pp_paye');
-        if(totalEl)totalEl.value=fmtAmt(totals.ttc)+' DH';
+        if(totalEl)totalEl.value=fmtAmt(totals.ttc);
         if(payeEl){
             const cur=num(document.getElementById('rf_mnt')?.value);
             payeEl.value=String(cur>0?cur:totals.ttc);
@@ -12464,7 +12464,7 @@ const CHETAT=(function(){
         if(!box)return;
         box.innerHTML=`<div class="rm-status-pick">
             <h4>Choisir le statut de la chambre</h4>
-            <p class="rm-status-sub">Chambre ${esc(room.num)} — ${esc(d.nom)} · ${d.nuits} nuit(s) · ${fmtAmt(d.total!=null?d.total:d.ttc)} DH</p>
+            <p class="rm-status-sub">Chambre ${esc(room.num)} — ${esc(d.nom)} · ${d.nuits} nuit(s) · ${fmtAmt(d.total!=null?d.total:d.ttc)}</p>
             <div class="rm-status-btns">
                 <button type="button" class="rm-st-btn st-occupee" data-st="occupee">Occupée</button>
                 <button type="button" class="rm-st-btn st-reservee" data-st="reservee">Réservée</button>
@@ -12625,7 +12625,7 @@ const CHETAT=(function(){
                 calcTotals();
                 if(document.getElementById('rfPayPanel')?.classList.contains('is-open')){
                     const totalEl=document.getElementById('pp_total');
-                    if(totalEl)totalEl.value=fmtAmt(calcTotals().ttc)+' DH';
+                    if(totalEl)totalEl.value=fmtAmt(calcTotals().ttc);
                     syncPayPanelSolde();
                 }
             }
@@ -12639,7 +12639,7 @@ const CHETAT=(function(){
             calcTotals();
             if(document.getElementById('rfPayPanel')?.classList.contains('is-open')){
                 const totalEl=document.getElementById('pp_total');
-                if(totalEl)totalEl.value=fmtAmt(calcTotals().ttc)+' DH';
+                if(totalEl)totalEl.value=fmtAmt(calcTotals().ttc);
                 syncPayPanelSolde();
             }
         }));
@@ -12914,22 +12914,22 @@ const CHETAT=(function(){
                 <div class="sec-b">
                     <table class="pay">
                         <thead>
-                            <tr><th>Désignation</th><th>Tarif / Nuité</th><th>Nuits</th><th>Montant (DH)</th></tr>
+                            <tr><th>Désignation</th><th>Tarif / Nuité</th><th>Nuits</th><th>Montant</th></tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td>Hébergement — ${esc(room.title||('Chambre '+room.num))}</td>
-                                <td>${esc(fmtAmt(d.tarif))} DH</td>
+                                <td>${esc(fmtAmt(d.tarif))}</td>
                                 <td>${esc(d.nuits||1)}</td>
-                                <td>${esc(fmtAmt(total))} DH</td>
+                                <td>${esc(fmtAmt(total))}</td>
                             </tr>
                             ${payExtraRows}
-                            <tr class="total"><td colspan="3">Montant Du</td><td>${esc(fmtAmt(total))} DH</td></tr>
+                            <tr class="total"><td colspan="3">Montant Du</td><td>${esc(fmtAmt(total))}</td></tr>
                         </tbody>
                     </table>
                     <div class="sums">
-                        <div class="sum ok"><span>Montant payé</span><b>${esc(fmtAmt(paye))} DH</b></div>
-                        <div class="sum due"><span>Reste à payer</span><b>${esc(fmtAmt(solde))} DH</b></div>
+                        <div class="sum ok"><span>Montant payé</span><b>${esc(fmtAmt(paye))}</b></div>
+                        <div class="sum due"><span>Reste à payer</span><b>${esc(fmtAmt(solde))}</b></div>
                         <div class="sum"><span>Mode de paiement</span><b>${esc(payModeLabel)}${d.type==='En compte'?' · dû au départ':''}</b></div>
                     </div>
                 </div>
@@ -13068,7 +13068,7 @@ const CHETAT=(function(){
             </div>
             <div class="field">
                 <label>Prix</label>
-                <input type="number" id="re_price" min="0" step="0.01" value="${Number(room.price||0).toFixed(2)}" placeholder="Prix / nuit (DH)">
+                <input type="number" id="re_price" min="0" step="0.01" value="${Number(room.price||0).toFixed(2)}" placeholder="Prix / nuit">
             </div>
             <div class="field">
                 <label>État</label>
@@ -13401,7 +13401,7 @@ const CHETAT=(function(){
                             ${floorOptions.map(f=>`<option value="${f}"${Number(f)===Number(preferredFloor)?' selected':''}>${floorLbl(f)}${Number(f)===Number(nextFloor)&&!floors.includes(Number(f))?' (nouveau)':''}</option>`).join('')}
                         </select>
                     </div>
-                    <div class="field"><label for="et_room_price">Prix / nuit (DH)</label><input type="number" id="et_room_price" min="0" step="0.01" value="0.00"></div>
+                    <div class="field"><label for="et_room_price">Prix / nuit</label><input type="number" id="et_room_price" min="0" step="0.01" value="0.00"></div>
                 </div>
                 <div class="et-add-pane" data-et-pane="floor">
                     <div class="field"><label for="et_floor_num">N° d'étage</label><input type="number" id="et_floor_num" min="1" step="1" value="${nextFloor}" placeholder="Ex. 4"></div>
@@ -13795,8 +13795,8 @@ const DASH=(function(){
         const bk=buckets(pFin);
         const inB=(date,b)=>keyOf(date,pFin)===b.k;
         const series=[
-            {label:'Revenus (DH)',color:'#2fa864',fmt:fmtDH,values:bk.map(b=>resaList.filter(r=>inB(r.date,b)).reduce((s,r)=>s+num(r.montant),0))},
-            {label:'Charges (DH)',color:'#d9534f',fmt:fmtDH,values:bk.map(b=>bonList.filter(x=>inB(x.date,b)).reduce((s,x)=>s+x.total,0))},
+            {label:'Revenus',color:'#2fa864',fmt:fmtDH,values:bk.map(b=>resaList.filter(r=>inB(r.date,b)).reduce((s,r)=>s+num(r.montant),0))},
+            {label:'Charges',color:'#d9534f',fmt:fmtDH,values:bk.map(b=>bonList.filter(x=>inB(x.date,b)).reduce((s,x)=>s+x.total,0))},
             {label:'Clients (axe de droite)',color:'#3b7be0',type:'line',values:bk.map(b=>resaList.filter(r=>inB(r.date,b)).length)}
         ];
         return{labels:bk.map(b=>b.label),series};
@@ -14570,7 +14570,7 @@ const BCL=(function(){
     };
     function paintMoney(id,value){
         const el=document.getElementById(id);
-        if(el)el.innerHTML=money(value)+' <small>DH</small>';
+        if(el)el.innerHTML=money(value);
     }
     function closeModal(){
         const modal=document.getElementById('bcModal');
@@ -14596,20 +14596,20 @@ const BCL=(function(){
                 <div><span>Nom Client</span><b>${esc(r.nom||'—')}</b></div>
                 <div><span>N° Chambre</span><b>${esc(r.num)}</b></div>
                 <div><span>Nbrs Jours</span><b>${r.jours}</b></div>
-                <div><span>Paie/Jr</span><b>${money(r.tarif)} DH</b></div>
-                <div><span>Total</span><b>${money(r.total)} DH</b></div>
-                <div><span>Paiement</span><b>${money(r.paye)} DH</b></div>
+                <div><span>Paie/Jr</span><b>${money(r.tarif)}</b></div>
+                <div><span>Total</span><b>${money(r.total)}</b></div>
+                <div><span>Paiement</span><b>${money(r.paye)}</b></div>
                 <div><span>Type</span><b>${esc(r.type||'—')}</b></div>
-                <div><span>Solde</span><b>${money(r.solde)} DH</b></div>
+                <div><span>Solde</span><b>${money(r.solde)}</b></div>
             </div>
             <div class="bc-dialog-actions"><button type="button" class="btn-gold" id="bcClose">Fermer</button></div>`);
         document.getElementById('bcClose')?.addEventListener('click',closeModal);
     }
     function edit(id){
         const r=find(id);if(!r)return;
-        openModal(`<h3>Modifier le paiement</h3><p class="bc-sub">${esc(r.nom||'Client')} · Chambre ${esc(r.num)} · Total ${money(r.total)} DH</p>
+        openModal(`<h3>Modifier le paiement</h3><p class="bc-sub">${esc(r.nom||'Client')} · Chambre ${esc(r.num)} · Total ${money(r.total)}</p>
             <form class="bc-form" id="bcEditForm">
-                <label>Paiement (DH)<input type="number" id="bcPaye" min="0" step="0.01" value="${esc(r.paye)}"></label>
+                <label>Paiement<input type="number" id="bcPaye" min="0" step="0.01" value="${esc(r.paye)}"></label>
                 <label>Type<select id="bcType">${TYPES.map(t=>`<option value="${esc(t)}"${t===r.type?' selected':''}>${t||'— Non précisé —'}</option>`).join('')}</select></label>
             </form>
             <div class="bc-dialog-actions">
@@ -14637,8 +14637,8 @@ const BCL=(function(){
         if(!w)return;
         const lines=[
             ['Date',showDate(r.date)],['ID Client',r.cin||'—'],['Nom Client',r.nom||'—'],
-            ['N° Chambre',r.num],['Nbrs Jours',String(r.jours)],['Paie/Jr',money(r.tarif)+' DH'],
-            ['Total',money(r.total)+' DH'],['Paiement',money(r.paye)+' DH'],['Type',r.type||'—'],['Solde',money(r.solde)+' DH']
+            ['N° Chambre',r.num],['Nbrs Jours',String(r.jours)],['Paie/Jr',money(r.tarif)],
+            ['Total',money(r.total)],['Paiement',money(r.paye)],['Type',r.type||'—'],['Solde',money(r.solde)]
         ];
         w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Balance '+esc(r.id)+'</title><style>body{font-family:Georgia,serif;padding:32px;color:#1a2332}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}table{width:100%;border-collapse:collapse;margin-top:18px}td{border:1px solid #d9d0bc;padding:10px 12px}td:first-child{width:34%;background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Balance client · '+esc(r.id)+'</p><table>'+lines.map(l=>'<tr><td>'+esc(l[0])+'</td><td>'+esc(l[1])+'</td></tr>').join('')+'</table></body></html>');
         w.document.close();
@@ -14765,7 +14765,7 @@ const BPY=(function(){
     };
     function paint(id,value){
         const el=document.getElementById(id);
-        if(el)el.innerHTML=money(value)+' <small>DH</small>';
+        if(el)el.innerHTML=money(value);
     }
     function closeModal(){
         const modal=document.getElementById('bpModal');
@@ -14785,9 +14785,9 @@ const BPY=(function(){
     function sheet(r){
         const lines=[
             ['Date',showDate(r.date)],['Réf° Rég',r.ref||'—'],['Nom Client',r.nom||'—'],
-            ['Mnt',money(r.mnt)+' DH'],['Type',r.type||'—'],['N° Rég',r.nreg||'—'],
+            ['Mnt',money(r.mnt)],['Type',r.type||'—'],['N° Rég',r.nreg||'—'],
             ['Bnq',r.bnq||'—'],['Nom Tiré',r.tire||'—'],['Date Encaissement',showDate(r.encaisse)],
-            ['Total séjour',money(r.total)+' DH'],['Solde',money(r.solde)+' DH']
+            ['Total séjour',money(r.total)],['Solde',money(r.solde)]
         ];
         return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Règlement '+esc(r.ref)+'</title><style>body{font-family:Georgia,serif;padding:32px;color:#1a2332}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}table{width:100%;border-collapse:collapse;margin-top:18px}td{border:1px solid #d9d0bc;padding:10px 12px}td:first-child{width:38%;background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Balance paiement · '+esc(r.ref)+'</p><table>'+lines.map(l=>'<tr><td>'+esc(l[0])+'</td><td>'+esc(l[1])+'</td></tr>').join('')+'</table></body></html>';
     }
@@ -14806,13 +14806,13 @@ const BPY=(function(){
                 <div><span>Date</span><b>${esc(showDate(r.date))}</b></div>
                 <div><span>Réf° Rég</span><b>${esc(r.ref||'—')}</b></div>
                 <div><span>Nom Client</span><b>${esc(r.nom||'—')}</b></div>
-                <div><span>Mnt</span><b>${money(r.mnt)} DH</b></div>
+                <div><span>Mnt</span><b>${money(r.mnt)}</b></div>
                 <div><span>Type</span><b>${esc(r.type||'—')}</b></div>
                 <div><span>N° Rég</span><b>${esc(r.nreg||'—')}</b></div>
                 <div><span>Bnq</span><b>${esc(r.bnq||'—')}</b></div>
                 <div><span>Nom Tiré</span><b>${esc(r.tire||'—')}</b></div>
                 <div><span>Date Encaissement</span><b>${esc(showDate(r.encaisse))}</b></div>
-                <div><span>Solde</span><b>${money(r.solde)} DH</b></div>
+                <div><span>Solde</span><b>${money(r.solde)}</b></div>
             </div>
             <div class="bc-dialog-actions"><button type="button" class="btn-gold" id="bpClose">Fermer</button></div>`);
         document.getElementById('bpClose')?.addEventListener('click',closeModal);
@@ -15001,8 +15001,8 @@ const ARCH=(function(){
             ['Date Rés',showDate(r.dateRes)],['Réf Rés',r.ref],['N° Chambre',r.num],['Étage',r.floor],
             ['Nom Client',r.nom],['Nationalité',r.nationalite],['Type ID',r.idType],['ID CLT',r.cin],
             ['Téléphone',r.tel],['E-mail',r.email],['Arrivée',showDate(r.date)],['Départ',showDate(r.depart)],
-            ['Nuits',r.nuits],['Personnes',r.personnes],['Tarif / nuit',money(r.tarif)+' DH'],['Montant',money(r.montant)+' DH'],
-            ['Payé',money(r.paye)+' DH'],['Solde',money(r.solde)+' DH'],['T/paie',r.tpaie],['Trésorerie',r.treso],
+            ['Nuits',r.nuits],['Personnes',r.personnes],['Tarif / nuit',money(r.tarif)],['Montant',money(r.montant)],
+            ['Payé',money(r.paye)],['Solde',money(r.solde)],['T/paie',r.tpaie],['Trésorerie',r.treso],
             ['N° Rég',r.nreg],['Nom Tiré',r.tire],['Date Encaiss.',showDate(r.encaisse)],
             ['Origine',r.origine],['Formules',r.repas],['Responsable',r.commercial],['Statut',statutLabel[r.statut]||r.statut]
         ];
@@ -15079,9 +15079,9 @@ const ARCH=(function(){
             </div>
             <div class="kpis">
                 <div class="kpi"><span>Séjours</span><b>${list.length}</b></div>
-                <div class="kpi"><span>Montant Total</span><b>${money(totMnt)} DH</b></div>
-                <div class="kpi"><span>Total Payé</span><b>${money(totPaye)} DH</b></div>
-                <div class="kpi${totSolde>0.009?' due':''}"><span>Total Solde</span><b>${money(totSolde)} DH</b></div>
+                <div class="kpi"><span>Montant Total</span><b>${money(totMnt)}</b></div>
+                <div class="kpi"><span>Total Payé</span><b>${money(totPaye)}</b></div>
+                <div class="kpi${totSolde>0.009?' due':''}"><span>Total Solde</span><b>${money(totSolde)}</b></div>
             </div>
             <table>
                 <thead><tr>
@@ -15108,9 +15108,9 @@ const ARCH=(function(){
         if(!m||!box||!r)return;
         const curType=PAY_OPTS.some(o=>o[0]===r.type)?r.type:'Esp';
         box.innerHTML=`<h3>Régler — ${esc(r.ref)} (Ch. ${esc(r.num)})</h3>
-            <p class="bc-sub">${esc(r.nom)} · Total ${money(r.montant)} DH · Payé ${money(r.paye)} DH · Solde ${money(r.solde)} DH</p>
+            <p class="bc-sub">${esc(r.nom)} · Total ${money(r.montant)} · Payé ${money(r.paye)} · Solde ${money(r.solde)}</p>
             <form class="bc-form" id="archPayForm">
-                <label>Montant encaissé (DH)<input type="number" id="archPayAmt" min="0" step="0.01" value="${esc(r.solde)}"></label>
+                <label>Montant encaissé<input type="number" id="archPayAmt" min="0" step="0.01" value="${esc(r.solde)}"></label>
                 <label>Type de paiement<select id="archPayType">${PAY_OPTS.map(([v,l])=>`<option value="${esc(v)}"${v===curType?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
                 <label data-arch-inst hidden>N° Rég<input type="text" id="archPayNreg" value="${esc(r.nreg==='—'?'':r.nreg)}"></label>
                 <label data-arch-inst hidden>Banque<input type="text" id="archPayBnq" value="${esc(r.bnq||'')}"></label>
@@ -15206,10 +15206,10 @@ const ARCH=(function(){
                 <label>Départ<input type="date" id="ae_depart" value="${esc(cleanVal(r.depart))}"></label>
                 <label>Nuités<input type="number" id="ae_nuits" min="1" step="1" value="${esc(r.nuits)}"></label>
                 <label>Personnes<input type="number" id="ae_pers" min="1" step="1" value="${esc(r.personnes)}"></label>
-                <label>Tarif / nuit (DH)<input type="number" id="ae_tarif" min="0" step="0.01" value="${esc(r.tarif)}"></label>
-                <label>Montant Total (DH)<input type="number" id="ae_montant" min="0" step="0.01" value="${esc(r.montant)}"></label>
-                <label>Montant Payé (DH)<input type="number" id="ae_paye" min="0" step="0.01" value="${esc(r.paye)}"></label>
-                <label>Solde (DH)<input type="text" id="ae_solde" value="${esc(money(r.solde))}" readonly></label>
+                <label>Tarif / nuit<input type="number" id="ae_tarif" min="0" step="0.01" value="${esc(r.tarif)}"></label>
+                <label>Montant Total<input type="number" id="ae_montant" min="0" step="0.01" value="${esc(r.montant)}"></label>
+                <label>Montant Payé<input type="number" id="ae_paye" min="0" step="0.01" value="${esc(r.paye)}"></label>
+                <label>Solde<input type="text" id="ae_solde" value="${esc(money(r.solde))}" readonly></label>
                 <label>Type de paiement<select id="ae_type">${allPayOpts.map(([v,l])=>`<option value="${esc(v)}"${v===curType?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
                 <label>Origine<select id="ae_canal">${origines.map(o=>`<option value="${esc(o.id)}"${o.id===curCanal?' selected':''}>${esc(o.label)}</option>`).join('')}</select></label>
                 <label>Responsable<select id="ae_comm">${(typeof window.ajResponsablesList==='function'?window.ajResponsablesList(cleanVal(r.commercial)):[cleanVal(r.commercial)].filter(Boolean)).map(n=>`<option value="${esc(n)}"${n.toLowerCase()===cleanVal(r.commercial).toLowerCase()?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
@@ -15349,9 +15349,9 @@ const ARCH=(function(){
         if(!body)return;
         const setHtml=(id,val)=>{const el=document.getElementById(id);if(el)el.innerHTML=val;};
         setHtml('archCount',String(list.length));
-        setHtml('archTotal',money(list.reduce((s,r)=>s+r.montant,0))+' <small>DH</small>');
-        setHtml('archPaid',money(list.reduce((s,r)=>s+r.paye,0))+' <small>DH</small>');
-        setHtml('archDue',money(list.reduce((s,r)=>s+r.solde,0))+' <small>DH</small>');
+        setHtml('archTotal',money(list.reduce((s,r)=>s+r.montant,0)));
+        setHtml('archPaid',money(list.reduce((s,r)=>s+r.paye,0)));
+        setHtml('archDue',money(list.reduce((s,r)=>s+r.solde,0)));
         body.innerHTML=list.length?list.map((r,idx)=>`<tr>
             <td>${esc(showDate(r.dateRes))}</td>
             <td><strong>${esc(r.ref)}</strong></td>
@@ -15425,7 +15425,7 @@ const CALEND=(function(){
     const frDate=s=>s&&/^\d{4}-\d{2}-\d{2}/.test(String(s))?`${String(s).slice(8,10)}/${String(s).slice(5,7)}/${String(s).slice(0,4)}`:(s||'—');
     const addDays=(s,n)=>{if(!s)return'';const d=new Date(String(s).slice(0,10)+'T00:00:00');if(Number.isNaN(d.getTime()))return'';d.setDate(d.getDate()+(num(n)||0));return iso(d);};
     const floorLbl=f=>!f&&f!==0?'—':(Number(f)===1?'1er étage':Number(f)+'e étage');
-    const money=v=>typeof ajMoneyDH==='function'?ajMoneyDH(v||0):(Number(v||0).toFixed(2)+' DH');
+    const money=v=>typeof ajMoneyDH==='function'?ajMoneyDH(v||0):(Number(v||0).toFixed(2));
     let filter='';
 
     function rooms(){

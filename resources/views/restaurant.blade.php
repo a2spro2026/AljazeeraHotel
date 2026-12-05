@@ -52,20 +52,20 @@
     <div class="menu">
         <div class="menu-col">
             <h2 class="serif">Entrées</h2>
-            @foreach([['Soupe Harira','Spécialité marocaine traditionnelle','45'],['Salade César','Poulet grillé, parmesan, croûtons','60'],['Briouates au fromage','Croustillants dorés','55']] as $d)
-            <div class="dish"><div class="info"><h4>{{ $d[0] }}</h4><p>{{ $d[1] }}</p></div><div class="price">{{ $d[2] }} DH</div></div>
+            @foreach([['Soupe Harira','Spécialité marocaine traditionnelle','45.00'],['Salade César','Poulet grillé, parmesan, croûtons','60.00'],['Briouates au fromage','Croustillants dorés','55.00']] as $d)
+            <div class="dish"><div class="info"><h4>{{ $d[0] }}</h4><p>{{ $d[1] }}</p></div><div class="price">{{ $d[2] }}</div></div>
             @endforeach
         </div>
         <div class="menu-col">
             <h2 class="serif">Plats</h2>
-            @foreach([['Tajine d\'agneau','Pruneaux et amandes','120'],['Couscous Royal','Légumes et viandes variées','140'],['Filet de bœuf','Sauce aux poivres, gratin','160'],['Poisson grillé','Du jour, légumes de saison','135']] as $d)
-            <div class="dish"><div class="info"><h4>{{ $d[0] }}</h4><p>{{ $d[1] }}</p></div><div class="price">{{ $d[2] }} DH</div></div>
+            @foreach([['Tajine d\'agneau','Pruneaux et amandes','120.00'],['Couscous Royal','Légumes et viandes variées','140.00'],['Filet de bœuf','Sauce aux poivres, gratin','160.00'],['Poisson grillé','Du jour, légumes de saison','135.00']] as $d)
+            <div class="dish"><div class="info"><h4>{{ $d[0] }}</h4><p>{{ $d[1] }}</p></div><div class="price">{{ $d[2] }}</div></div>
             @endforeach
         </div>
         <div class="menu-col">
             <h2 class="serif">Desserts</h2>
-            @foreach([['Pâtisseries marocaines','Assortiment maison','50'],['Tarte au citron','Meringuée','55'],['Salade de fruits','Fruits frais de saison','40']] as $d)
-            <div class="dish"><div class="info"><h4>{{ $d[0] }}</h4><p>{{ $d[1] }}</p></div><div class="price">{{ $d[2] }} DH</div></div>
+            @foreach([['Pâtisseries marocaines','Assortiment maison','50.00'],['Tarte au citron','Meringuée','55.00'],['Salade de fruits','Fruits frais de saison','40.00']] as $d)
+            <div class="dish"><div class="info"><h4>{{ $d[0] }}</h4><p>{{ $d[1] }}</p></div><div class="price">{{ $d[2] }}</div></div>
             @endforeach
         </div>
     </div>

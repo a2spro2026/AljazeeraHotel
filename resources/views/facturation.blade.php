@@ -28,10 +28,10 @@
 </div></header>
 <section class="page-body">
     <div class="stats">
-        <div class="stat"><div class="n">0 DH</div><div class="l">Chiffre du mois</div></div>
+        <div class="stat"><div class="n">0.00</div><div class="l">Chiffre du mois</div></div>
         <div class="stat"><div class="n">0</div><div class="l">Factures payées</div></div>
         <div class="stat"><div class="n">0</div><div class="l">Factures impayées</div></div>
-        <div class="stat"><div class="n">0 DH</div><div class="l">En attente</div></div>
+        <div class="stat"><div class="n">0.00</div><div class="l">En attente</div></div>
     </div>
     <h2 class="sec serif">Dernières factures</h2>
     <table>
