@@ -5069,8 +5069,9 @@ window.AJ_CALC=(function(){
     function kpis(){
         const catalog=window.AJ_HOTEL?.getCatalog?.()||[];
         const stays=allStays({includeCancelled:false});
-        // Actuelles + anciennes (comme C-Occupées)
         const occAndClosed=stays.filter(r=>r.statut==='occupee'||r.statut==='terminee');
+        const occupiedNow=occAndClosed.filter(r=>r.active&&r.statut==='occupee');
+        // Montants : toutes les fiches (actuelles + anciennes)
         const occTotal=round2(occAndClosed.reduce((s,r)=>s+num(r.montant),0));
         const occPaye=round2(occAndClosed.reduce((s,r)=>s+num(r.paye),0));
         const occSolde=round2(occAndClosed.reduce((s,r)=>s+num(r.solde),0));
@@ -5079,14 +5080,15 @@ window.AJ_CALC=(function(){
             .sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
         return{
             totalRooms:catalog.length,
-            occCount:occAndClosed.length,
+            // Carte Chambres Occupées : uniquement celles actuellement occupées
+            occCount:occupiedNow.length,
             occTotal,
             occPaye,
             occSolde,
             caisseEsp,
             tresoNames,
             occAndClosed,
-            occupied:occAndClosed.filter(r=>r.active&&r.statut==='occupee'),
+            occupied:occupiedNow,
             stays
         };
     }
