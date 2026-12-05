@@ -493,9 +493,10 @@
             gap:16px;margin-bottom:0;max-width:100%;
         }
         .section-kpi[data-cols="3"] .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+        .section-kpi[data-cols="5"] .cards{grid-template-columns:repeat(5,minmax(0,1fr))}
         @media(max-width:1200px){
             .dash-kpi .cards{grid-template-columns:repeat(3, minmax(0, 1fr))}
-            .section-kpi .cards,.section-kpi[data-cols="3"] .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+            .section-kpi .cards,.section-kpi[data-cols="3"] .cards,.section-kpi[data-cols="5"] .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
         }
         @media(max-width:768px){.dash-kpi .cards{grid-template-columns:repeat(2, minmax(0, 1fr));gap:14px}}
         @media(max-width:640px){.section-kpi .cards{grid-template-columns:1fr}}
@@ -4541,6 +4542,20 @@
             color:#dc2626!important;
             animation:occ-solde-blink 1.05s ease-in-out infinite;
         }
+        .section-kpi .card.occ-kpi-treso{
+            display:flex;flex-direction:column;gap:6px;
+        }
+        .section-kpi .card.occ-kpi-treso .l{margin-top:0}
+        .section-kpi .card.occ-kpi-treso select{
+            width:100%;margin-top:4px;height:30px;border-radius:8px;
+            border:1px solid rgba(255,255,255,.28);background:rgba(8,20,51,.35);
+            color:#fff;font:600 11px 'Montserrat',sans-serif;padding:0 8px;outline:none;
+            cursor:pointer;
+        }
+        .section-kpi .card.occ-kpi-treso select:focus{
+            border-color:rgba(240,198,110,.7);box-shadow:0 0 0 2px rgba(240,198,110,.2);
+        }
+        .section-kpi .card.occ-kpi-treso select option{color:#1a2332;background:#fff}
         #ch-occupees table.occ-table thead{
             display:table-header-group !important;
             visibility:visible !important;
@@ -5486,12 +5501,19 @@ window.AJ_IS_DEV=@json($isDeveloper);
         </div>
 
         {{-- KPI fixes — C-Occupées --}}
-        <div class="section-kpi hidden" data-for="ch-occupees" aria-hidden="true">
+        <div class="section-kpi hidden" data-for="ch-occupees" data-cols="5" aria-hidden="true">
             <div class="cards">
                 <div class="card"><div class="n" id="occKpiActive">0</div><div class="l">Chambres occupées</div></div>
                 <div class="card"><div class="n" id="occKpiMontant">0 DH</div><div class="l">Montant total</div></div>
                 <div class="card"><div class="n" id="occKpiPaye">0 DH</div><div class="l">Montant payé</div></div>
                 <div class="card"><div class="n" id="occKpiSolde">0 DH</div><div class="l">Solde dû</div></div>
+                <div class="card occ-kpi-treso">
+                    <div class="n" id="occKpiTreso">0 DH</div>
+                    <div class="l">Trésorerie</div>
+                    <select id="occKpiTresoSel" aria-label="Choisir une trésorerie">
+                        <option value="">Choisir…</option>
+                    </select>
+                </div>
             </div>
         </div>
 
@@ -14331,27 +14353,43 @@ const RESA=(function(){
         set('resaKpiArr',resaActive.filter(r=>r.date===today).length);
         set('resaKpiDep',resaActive.filter(r=>r.depart===today).length);
         set('resaKpiTotal',reserved.length);
-        const occActiveCount=occList.filter(r=>r.active&&r.statut==='occupee').length;
-        const mTotal=occList.reduce((s,r)=>s+Math.max(0,num(r.montant)-num(r.solde)),0);
+        // KPI : toutes les lignes affichées (actuelles + anciennes), Montant = Payé + Solde
+        const mTotal=occList.reduce((s,r)=>s+num(r.montant),0);
         const mPaye=occList.reduce((s,r)=>s+num(r.paye),0);
         const soldeDue=occList.reduce((s,r)=>s+num(r.solde),0);
-        set('occKpiActive',occActiveCount);
+        set('occKpiActive',occList.length);
         set('occKpiMontant',fmtDH(mTotal));
         set('occKpiPaye',fmtDH(mPaye));
         set('occKpiSolde',fmtDH(soldeDue));
         document.getElementById('occKpiSolde')?.classList.toggle('is-due',soldeDue>0.009);
+        fillOccTresoKpi(occupied);
+        const tresoSel=(document.getElementById('occKpiTresoSel')?.value||'').trim();
+        const tresoAmt=tresoSel
+            ?occList.reduce((s,r)=>s+(String(r.treso||tresoOf(r)||'')===tresoSel?num(r.paye):0),0)
+            :0;
+        set('occKpiTreso',fmtDH(tresoAmt));
         window.FRNS?.renderDashboard?.();
+    }
+
+    function fillOccTresoKpi(occupied){
+        const sel=document.getElementById('occKpiTresoSel');
+        if(!sel)return;
+        const cur=sel.value;
+        const names=[...new Set(occupied.map(r=>String(r.treso||tresoOf(r)||'').trim()).filter(n=>n&&n!=='—'))]
+            .sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
+        sel.innerHTML='<option value="">Choisir…</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+        if(names.includes(cur))sel.value=cur;
     }
 
     function initOccFilters(){
         ['occChambre','occNom','occCin','occOrigine','occTreso'].forEach(id=>{
             document.getElementById(id)?.addEventListener('input',render);
         });
-        ['occMonth','occResp'].forEach(id=>{
+        ['occMonth','occResp','occKpiTresoSel'].forEach(id=>{
             document.getElementById(id)?.addEventListener('change',render);
         });
         document.getElementById('occReset')?.addEventListener('click',()=>{
-            ['occMonth','occChambre','occNom','occCin','occResp','occOrigine','occTreso'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            ['occMonth','occChambre','occNom','occCin','occResp','occOrigine','occTreso','occKpiTresoSel'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
     }
