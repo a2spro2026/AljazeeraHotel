@@ -7308,6 +7308,10 @@ window.AJ_IS_DEV=@json($isDeveloper);
     window.ajCanEditOccupied=function(){
         return window.ajOccPerm('modifier');
     };
+    window.ajCanLateEntry=function(){
+        if(window.AJ_IS_DEV===true)return true;
+        return String(window.AJ_SESSION?.profil||'')==='Direction';
+    };
     window.ajLogRoomStatus=function(num,toStatus,note,fromStatus){
         if(!num||!toStatus)return;
         try{
@@ -11961,10 +11965,14 @@ const CHETAT=(function(){
             :`<div class="rf-doc-ph"><em>Importer</em><span>Photo ou PDF du document</span></div>`;
         const headTitle=lateEntryOpen?`Saisie tardive — Chambre ${esc(room.num)}`:`Réservation — Chambre ${esc(room.num)}`;
         const dateField=lateEntryOpen
-            ?`<div class="field"><label>Date d'arrivée</label><input type="text" class="js-date" id="rf_date" value="${esc(dateFr(d.date||today()))}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>`
+            ?`<div class="field"><label>Date d'arrivée</label><input type="text" class="js-date" id="rf_date" value="${esc(d.date?dateFr(d.date):'')}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>`
             :`<div class="field"><label>Date saisie</label><input type="text" id="rf_date" value="${esc(dateFr(d.date||today()))}" readonly tabindex="-1"></div>`;
+        const heureVal=lateEntryOpen?(d.heure||''):(d.heure||(d.date?'—':nowHm()));
+        const persVal=lateEntryOpen?(d.personnes!=null&&d.personnes!==''?d.personnes:''):(d.personnes||1);
+        const nuitsVal=lateEntryOpen?(d.nuits!=null&&d.nuits!==''?d.nuits:''):(d.nuits||1);
+        const tarifVal=lateEntryOpen?(d.tarif!=null&&d.tarif!==''?d.tarif:''):(d.tarif!=null?d.tarif:room.price);
         return`<div class="rm-form-head simple rf-head-row"><h3>${headTitle}</h3><div class="rf-head-resp"><label>Responsable</label>${commercialFieldHtml(commercial)}</div></div>
-        ${lateEntryOpen?'<p class="rm-late-note">Saisie rétroactive d\'une occupation oubliée. Indiquez la vraie date d\'arrivée (et le départ si connu) : le séjour sera recalculé dans Gestion Chambres.</p>':''}
+        ${lateEntryOpen?'<p class="rm-late-note">Saisie manuelle d\'une occupation oubliée. Remplissez toutes les barres : le calendrier Gestion Chambres sera recalculé après validation.</p>':''}
         <form id="rfForm" onsubmit="return false">
             <div class="rm-form-sec">
                 <h4 class="rm-form-sec-title">Info technique</h4>
@@ -11972,8 +11980,8 @@ const CHETAT=(function(){
                     <div class="field"><label>N° Chambre</label><input type="text" id="rf_num" value="${esc(room.num)}" readonly></div>
                     <div class="field"><label>N° Étage</label><input type="text" id="rf_floor" value="${esc(floorLbl(room.floor))}" readonly></div>
                     ${dateField}
-                    <div class="field"><label>Heure saisie</label><input type="text" id="rf_heure" value="${esc(d.heure||(d.date?'—':nowHm()))}" readonly tabindex="-1"></div>
-                    <div class="field"><label>Date départ</label><input type="text" class="js-date" id="rf_depart" value="${esc(!d.openStay&&d.depart?dateFr(d.depart):'')}" placeholder="Ouverte (facultatif)" maxlength="10" inputmode="numeric" autocomplete="off"></div>
+                    <div class="field"><label>Heure saisie</label><input type="text" id="rf_heure" value="${esc(heureVal)}" ${lateEntryOpen?'placeholder="hh:mm"':'readonly tabindex="-1"'}></div>
+                    <div class="field"><label>Date départ</label><input type="text" class="js-date" id="rf_depart" value="${esc(!d.openStay&&d.depart?dateFr(d.depart):'')}" placeholder="${lateEntryOpen?'jj/mm/aaaa (obligatoire)':'Ouverte (facultatif)'}" maxlength="10" inputmode="numeric" autocomplete="off"></div>
                 </div>
             </div>
             <div class="rm-pers-doc">
@@ -12030,10 +12038,10 @@ const CHETAT=(function(){
                         <label>Commercial</label>
                         <input type="text" id="rf_commercial_nom" value="${esc(d.commercialNom||'')}" placeholder="Nom">
                     </div>
-                    <div class="field"><label>Personnes</label><input type="number" id="rf_personnes" min="1" value="${esc(d.personnes||1)}"></div>
-                    <div class="field"><label>Nuités</label><input type="number" id="rf_nuits" min="1" value="${esc(d.nuits||1)}"></div>
+                    <div class="field"><label>Personnes</label><input type="number" id="rf_personnes" min="1" value="${esc(persVal)}" placeholder="${lateEntryOpen?'':'1'}"></div>
+                    <div class="field"><label>Nuités</label><input type="number" id="rf_nuits" min="1" value="${esc(nuitsVal)}" placeholder="${lateEntryOpen?'':'1'}"></div>
                     <div class="field"><label>Tarif / u</label>
-                        <input type="number" id="rf_tarif" min="0" step="0.01" value="${esc(d.tarif!=null?d.tarif:room.price)}">
+                        <input type="number" id="rf_tarif" min="0" step="0.01" value="${esc(tarifVal)}" placeholder="${lateEntryOpen?'0.00':''}">
                     </div>
                     <div class="field meals"><label>Formules</label>
                         <div class="rf-meals" id="rfMeals">${MEALS.map(m=>`<button type="button" class="rf-meal m-${m.id}${repas.includes(m.id)?' is-on':''}" data-meal="${m.id}" aria-pressed="${repas.includes(m.id)}">${esc(m.label)}</button>`).join('')}</div>
@@ -12554,10 +12562,16 @@ const CHETAT=(function(){
         return{ok:true,strippedDoc:false,code:assignedCode};
     }
 
+    function hasActiveResa(num){
+        const saved=getResas()[String(num)];
+        return !!(saved?.validated&&(saved.statusChambre==='occupee'||saved.statusChambre==='reservee'));
+    }
+
     function confirmLateEntry(room,d,finished){
         const box=document.getElementById('rmModalContent');
         box?.querySelectorAll('.rm-st-btn, #rfValider').forEach(btn=>{btn.disabled=true;});
         const payload={...d,lateEntry:true,lateEntryAt:Date.now()};
+        const keepActive=finished&&hasActiveResa(room.num);
         let result;
         try{
             if(finished)result=persistClosedLateEntry(room,payload);
@@ -12569,21 +12583,25 @@ const CHETAT=(function(){
         }
         const roomRef=roomByNum(room.num)||room;
         if(finished){
-            if(roomRef)roomRef.status='disponible';
-            saveRoomStatus(room.num,'disponible');
-        }else{
+            if(!keepActive){
+                if(roomRef)roomRef.status='disponible';
+                saveRoomStatus(room.num,'disponible');
+            }
+        }else if(roomRef){
             roomRef.status='occupee';
         }
         if(box){
             box.innerHTML=`<div class="rm-status-ok">
                 <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(69,200,120,.12);color:#2a9d5c">✓</div>
                 <h4>Saisie tardive enregistrée</h4>
-                <p>Chambre ${esc(room.num)} — ${finished?'séjour clôturé (déjà parti)':'occupation active'}${result?.code?' · '+esc(result.code):''}${result?.strippedDoc?' · document non stocké (fichier trop lourd)':''}</p>
+                <p>Chambre ${esc(room.num)} — ${finished?'séjour passé recalculé':'occupation active'}${result?.code?' · '+esc(result.code):''}${result?.strippedDoc?' · document non stocké (fichier trop lourd)':''}</p>
             </div>`;
         }
         lateEntryOpen=false;
         render();
-        syncResaLists(finished?'disponible':'occupee');
+        syncResaLists(keepActive?'occupee':(finished?'disponible':'occupee'));
+        if(typeof activatePanel==='function')activatePanel('adm-chambres','Gestion Chambres');
+        window.GESTCH?.render?.();
         setTimeout(()=>closeModal(),900);
     }
 
@@ -12896,9 +12914,13 @@ const CHETAT=(function(){
             if(d.nuits<1){alert('Le nombre de nuités doit être au moins 1.');return;}
             if(!d.type){alert('Veuillez choisir le type de paiement.');return;}
             if(lateEntryOpen){
+                if(!window.ajCanLateEntry?.()){alert('Saisie tardive réservée à la Direction.');return;}
                 const todayStr=today();
                 if(!d.date||d.date>todayStr){alert('La date d\'arrivée doit être renseignée et ne peut pas être dans le futur.');return;}
-                if(d.depart&&d.depart<d.date){alert('La date de départ doit être postérieure à l\'arrivée.');return;}
+                if(!d.depart){alert('Indiquez la date de départ du séjour oublié.');return;}
+                if(d.depart<d.date){alert('La date de départ doit être postérieure à l\'arrivée.');return;}
+                if(num(d.personnes)<1){alert('Indiquez le nombre de personnes.');return;}
+                if(d.tarif==null||d.tarif===''||Number.isNaN(Number(d.tarif))){alert('Indiquez le tarif.');return;}
                 const endIso=stayEndIso(d);
                 const conflict=findStayConflict(room.num,d.date,endIso);
                 if(conflict){
@@ -12906,9 +12928,10 @@ const CHETAT=(function(){
                     alert('Conflit de dates avec '+who+' ('+dateFr(conflict.date)+' → '+dateFr(conflict.depart||conflict.date)+').');
                     return;
                 }
-                const finished=!d.openStay&&!!d.depart&&d.depart<=todayStr;
-                if(!finished&&!d.openStay&&!d.depart){
-                    /* séjour ouvert autorisé */
+                const finished=d.depart<=todayStr;
+                if(!finished&&hasActiveResa(room.num)){
+                    alert('Cette chambre a déjà une occupation active. Pour un séjour oublié, saisissez une date de départ déjà passée.');
+                    return;
                 }
                 confirmLateEntry(room,d,finished);
                 return;
@@ -13826,15 +13849,19 @@ const CHETAT=(function(){
 
     function lateEntry(num){
         syncFromStorage();
+        if(!window.ajCanLateEntry?.()){
+            alert('Saisie tardive réservée à la Direction.');
+            return;
+        }
         const key=String(num||'');
         const r=roomByNum(key);
         if(!r)return;
-        const saved=getResas()[key];
-        if(saved?.validated&&(saved.statusChambre==='occupee'||saved.statusChambre==='reservee')){
-            alert('Cette chambre a déjà une occupation ou réservation active.');
-            return;
-        }
-        showForm(r,null,{lateEntry:true,edit:true});
+        showForm(r,{
+            date:'',heure:'',depart:'',openStay:false,
+            nom:'',nationalite:'',cin:'',tel:'',email:'',
+            personnes:'',nuits:'',tarif:'',repas:[],
+            type:'',mnt:'',commercialNom:''
+        },{lateEntry:true,edit:true});
     }
 
     function goResaPanel(status){
@@ -16129,16 +16156,19 @@ const GESTCH=(function(){
         const box=document.getElementById('gcDialog');
         if(!m||!box||!room)return;
         const cur=ctx.currentStatus(room.num);
-        if(cur==='dispo'){
+        const canLate=typeof window.ajCanLateEntry==='function'?window.ajCanLateEntry():false;
+        if(canLate){
             box.innerHTML=`<h3>Chambre ${esc(room.num)} — ${esc(room.title)}</h3>
-                <p class="bc-sub">${esc(CAT_LBL[normCat(room.type)]||room.type)} · Statut actuel : <span class="gc-badge dispo">${LBL.dispo}</span></p>
-                <div class="bc-dialog-actions" style="margin-top:22px">
+                <p class="bc-sub">${esc(CAT_LBL[normCat(room.type)]||room.type)} · Statut actuel : <span class="gc-badge ${cur}">${LBL[cur]||cur}</span></p>
+                <div class="bc-dialog-actions" style="margin-top:22px;flex-wrap:wrap">
                     <button type="button" class="btn-gold" id="gcLate">Saisie tardive</button>
+                    <button type="button" class="btn ghost" id="gcHist">Historique</button>
                     <button type="button" class="btn ghost" id="gcClose">Fermer</button>
                 </div>`;
             m.classList.add('show');
             m.setAttribute('aria-hidden','false');
             document.getElementById('gcClose')?.addEventListener('click',closeGcModal);
+            document.getElementById('gcHist')?.addEventListener('click',()=>renderHistDetail(room,ctx));
             document.getElementById('gcLate')?.addEventListener('click',()=>{
                 closeGcModal();
                 window.CHETAT?.lateEntry?.(room.num);
@@ -16231,7 +16261,7 @@ const GESTCH=(function(){
                 <div class="gc-kpi nett"><span class="gc-kpi-lbl">Nettoyage</span><b class="gc-kpi-val">${cnt.nett}</b></div>
                 <div class="gc-kpi maint"><span class="gc-kpi-lbl">Maintenance</span><b class="gc-kpi-val">${cnt.maint}</b></div>`;
         }
-        tbody.innerHTML=list.length?list.map(r=>`<tr data-gc-num="${esc(r.num)}" title="${ctx.currentStatus(r.num)==='dispo'?'Cliquer pour saisie tardive':'Cliquer pour voir l\'historique détaillé'}">
+        tbody.innerHTML=list.length?list.map(r=>`<tr data-gc-num="${esc(r.num)}" title="${(typeof window.ajCanLateEntry==='function'&&window.ajCanLateEntry())?'Cliquer pour saisie tardive ou historique':'Cliquer pour voir l\'historique détaillé'}">
             <td><span class="gc-room-num">${esc(r.num)}</span></td>
             <td class="l"><strong>${esc(r.title||'Chambre '+r.num)}</strong></td>
             <td><span class="gc-cat-tag">${esc(CAT_LBL[normCat(r.type)]||r.type)}</span></td>
