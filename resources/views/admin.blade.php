@@ -443,17 +443,24 @@
         }
         .panel{width:100%;max-width:var(--content-max);margin-left:auto;margin-right:auto}
         .panel#ch-etat{max-width:100%}
-        .content.dash-view{padding-top:132px;--kpi-bar-h:118px;--lock-top:var(--kpi-bar-h)}
+        /* 7 cartes KPI (dont Trésorerie) : laisser assez d'espace pour les pastilles « Nos chambres » */
+        .content.dash-view{padding-top:178px;--kpi-bar-h:164px;--lock-top:var(--kpi-bar-h)}
         .content.kpi-view,.content.ch-view{padding-top:150px;--kpi-bar-h:118px;--lock-top:var(--kpi-bar-h)}
         .content.ech-view{padding-top:12px;--kpi-bar-h:0px;--lock-top:0px}
+        @media(max-width:1500px){
+            .content.dash-view{padding-top:300px;--kpi-bar-h:280px}
+        }
         @media(max-width:1200px){
-            .content.dash-view{padding-top:210px;--kpi-bar-h:190px}
+            .content.dash-view{padding-top:420px;--kpi-bar-h:400px}
             .content.ch-view{padding-top:260px;--kpi-bar-h:210px}
             .content.kpi-view{padding-top:150px;--kpi-bar-h:118px}
             .content.ech-view{padding-top:12px}
         }
+        @media(max-width:768px){
+            .content.dash-view{padding-top:520px;--kpi-bar-h:500px}
+        }
         @media(max-width:640px){
-            .content.dash-view{padding-top:280px;--kpi-bar-h:250px}
+            .content.dash-view{padding-top:560px;--kpi-bar-h:540px}
             .content.ch-view{padding-top:360px;--kpi-bar-h:300px}
             .content.kpi-view{padding-top:260px;--kpi-bar-h:210px}
         }
@@ -470,13 +477,14 @@
         /* Barres KPI fixes — toutes sections */
         .dash-kpi,.ch-kpi,.section-kpi{
             position:fixed;top:var(--topbar-h);left:var(--sb-w);right:0;z-index:25;
-            padding:14px 28px 16px;
+            padding:12px 28px 12px;
             background:linear-gradient(180deg,rgba(255,255,255,.98) 0%,rgba(247,245,240,.96) 100%);
             border-bottom:1px solid var(--border-gold);
             box-shadow:0 8px 32px rgba(10,23,54,.06);
             backdrop-filter:blur(16px);
             transition:left .35s cubic-bezier(.4,0,.2,1);
         }
+        .dash-kpi .card .l{margin:0 0 6px}
         .admin-wrap.sb-collapsed .dash-kpi,
         .admin-wrap.sb-collapsed .ch-kpi,
         .admin-wrap.sb-collapsed .section-kpi{left:0}
@@ -596,12 +604,12 @@
         /* KPI — cartes lumineuses */
         .dash-kpi .card{
             position:relative;overflow:hidden;
-            padding:18px 16px 16px 18px;border-radius:14px;
+            padding:14px 12px 12px 14px;border-radius:14px;
             background:var(--white);
             border:1px solid var(--border-gold);
             box-shadow:var(--shadow-soft);
             transition:none;
-            min-height:100px;
+            min-height:0;
             animation:none;
         }
         .dash-kpi .card::before{
@@ -624,7 +632,7 @@
         .dash-kpi .card.kpi-treso .kpi-body{padding-right:8px;flex:1}
         .dash-kpi .card.kpi-treso .kpi-icon-wrap{display:none}
         .dash-kpi .card.kpi-treso select{
-            width:100%;margin-top:8px;height:30px;border-radius:8px;
+            width:100%;margin-top:6px;height:28px;border-radius:8px;
             border:1px solid rgba(255,255,255,.28);background:rgba(8,20,51,.35);
             color:#fff;font:600 11px 'Montserrat',sans-serif;padding:0 8px;outline:none;cursor:pointer;
         }
