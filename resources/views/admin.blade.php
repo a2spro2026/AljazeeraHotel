@@ -7310,9 +7310,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
     };
     window.ajCanLateEntry=function(){
         if(window.AJ_IS_DEV===true)return true;
-        if(window.ADMIN_CAN_MANAGE_ROOMS===true)return true;
-        const p=String(window.AJ_SESSION?.profil||window.AJ_SESSION?.login||'');
-        return p==='Direction'||p==='Administration';
+        const p=String(window.AJ_SESSION?.profil||'');
+        const login=String(window.AJ_SESSION?.login||'');
+        return p==='Direction'||login==='Direction';
     };
     window.ajLs={
         stripDocs(){
@@ -12990,6 +12990,7 @@ const CHETAT=(function(){
             if(!d.type){alert('Veuillez choisir le type de paiement.');return;}
             if(lateEntryOpen){
                 if(!window.ajCanLateEntry?.()){alert('Saisie tardive réservée à la Direction.');return;}
+                if(hasActiveResa(room.num)){alert('Saisie tardive uniquement sur une chambre disponible.');return;}
                 const todayStr=today();
                 if(!d.date||d.date>todayStr){alert('La date d\'arrivée doit être renseignée et ne peut pas être dans le futur.');return;}
                 if(!d.depart){alert('Indiquez la date de départ du séjour oublié.');return;}
@@ -13004,10 +13005,6 @@ const CHETAT=(function(){
                     return;
                 }
                 const finished=d.depart<=todayStr;
-                if(!finished&&hasActiveResa(room.num)){
-                    alert('Cette chambre a déjà une occupation active. Pour un séjour oublié, saisissez une date de départ déjà passée.');
-                    return;
-                }
                 confirmLateEntry(room,d,finished);
                 return;
             }
@@ -13928,10 +13925,20 @@ const CHETAT=(function(){
             alert('Saisie tardive réservée à la Direction.');
             return;
         }
-        try{window.ajLs?.stripDocs?.();}catch(e){}
         const key=String(num||'');
         const r=roomByNum(key);
         if(!r)return;
+        const saved=getResas()[key];
+        if(saved?.validated&&(saved.statusChambre==='occupee'||saved.statusChambre==='reservee')){
+            alert('Saisie tardive uniquement sur une chambre disponible.');
+            return;
+        }
+        const st=String(saved?.statusChambre||r.status||getStatuses()[key]||'disponible').toLowerCase();
+        if(st==='occupee'||st==='reservee'){
+            alert('Saisie tardive uniquement sur une chambre disponible.');
+            return;
+        }
+        try{window.ajLs?.stripDocs?.();}catch(e){}
         showForm(r,{
             date:'',heure:'',depart:'',openStay:false,
             nom:'',nationalite:'',cin:'',tel:'',email:'',
@@ -16219,20 +16226,12 @@ const GESTCH=(function(){
                 <div><strong>${esc(s.ref||'Séjour')}</strong> — ${esc(s.nom||'Client')}</div>
                 <div style="text-align:right"><span class="gc-badge occ">${esc(frDate(s.start))} → ${esc(frDate(s.end))}</span></div>
             </div>`).join('')}</div>`:'';
-        const canLate=typeof window.ajCanLateEntry==='function'?window.ajCanLateEntry():false;
         box.innerHTML=`<h3>Chambre ${esc(room.num)} — ${esc(room.title)}</h3>
             <p class="bc-sub">${esc(CAT_LBL[normCat(room.type)]||room.type)} · Statut actuel : <span class="gc-badge ${cur}">${LBL[cur]}</span></p>
             <div class="gc-hist-list">${evHtml}</div>
             ${stayHtml}
-            <div class="bc-dialog-actions" style="flex-wrap:wrap">
-                ${canLate?'<button type="button" class="btn-gold" id="gcLate">Saisie tardive</button>':''}
-                <button type="button" class="btn-gold" id="gcClose">Fermer</button>
-            </div>`;
+            <div class="bc-dialog-actions"><button type="button" class="btn-gold" id="gcClose">Fermer</button></div>`;
         document.getElementById('gcClose')?.addEventListener('click',closeGcModal);
-        document.getElementById('gcLate')?.addEventListener('click',()=>{
-            closeGcModal();
-            window.CHETAT?.lateEntry?.(room.num);
-        });
     }
 
     function openDetail(room,ctx){
@@ -16241,18 +16240,16 @@ const GESTCH=(function(){
         if(!m||!box||!room)return;
         const cur=ctx.currentStatus(room.num);
         const canLate=typeof window.ajCanLateEntry==='function'?window.ajCanLateEntry():false;
-        if(canLate){
+        if(canLate&&cur==='dispo'){
             box.innerHTML=`<h3>Chambre ${esc(room.num)} — ${esc(room.title)}</h3>
-                <p class="bc-sub">${esc(CAT_LBL[normCat(room.type)]||room.type)} · Statut actuel : <span class="gc-badge ${cur}">${LBL[cur]||cur}</span></p>
+                <p class="bc-sub">${esc(CAT_LBL[normCat(room.type)]||room.type)} · Statut actuel : <span class="gc-badge dispo">${LBL.dispo}</span></p>
                 <div class="bc-dialog-actions" style="margin-top:22px;flex-wrap:wrap">
                     <button type="button" class="btn-gold" id="gcLate">Saisie tardive</button>
-                    <button type="button" class="btn ghost" id="gcHist">Historique</button>
                     <button type="button" class="btn ghost" id="gcClose">Fermer</button>
                 </div>`;
             m.classList.add('show');
             m.setAttribute('aria-hidden','false');
             document.getElementById('gcClose')?.addEventListener('click',closeGcModal);
-            document.getElementById('gcHist')?.addEventListener('click',()=>renderHistDetail(room,ctx));
             document.getElementById('gcLate')?.addEventListener('click',()=>{
                 closeGcModal();
                 window.CHETAT?.lateEntry?.(room.num);
@@ -16345,7 +16342,7 @@ const GESTCH=(function(){
                 <div class="gc-kpi nett"><span class="gc-kpi-lbl">Nettoyage</span><b class="gc-kpi-val">${cnt.nett}</b></div>
                 <div class="gc-kpi maint"><span class="gc-kpi-lbl">Maintenance</span><b class="gc-kpi-val">${cnt.maint}</b></div>`;
         }
-        tbody.innerHTML=list.length?list.map(r=>`<tr data-gc-num="${esc(r.num)}" title="${(typeof window.ajCanLateEntry==='function'&&window.ajCanLateEntry())?'Cliquer pour saisie tardive ou historique':'Cliquer pour voir l\'historique détaillé'}">
+        tbody.innerHTML=list.length?list.map(r=>`<tr data-gc-num="${esc(r.num)}" title="${(typeof window.ajCanLateEntry==='function'&&window.ajCanLateEntry()&&ctx.currentStatus(r.num)==='dispo')?'Cliquer pour saisie tardive':'Cliquer pour voir l\'historique détaillé'}">
             <td><span class="gc-room-num">${esc(r.num)}</span></td>
             <td class="l"><strong>${esc(r.title||'Chambre '+r.num)}</strong></td>
             <td><span class="gc-cat-tag">${esc(CAT_LBL[normCat(r.type)]||r.type)}</span></td>
