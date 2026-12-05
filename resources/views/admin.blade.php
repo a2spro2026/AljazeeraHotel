@@ -7310,7 +7310,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
     };
     window.ajCanLateEntry=function(){
         if(window.AJ_IS_DEV===true)return true;
-        return String(window.AJ_SESSION?.profil||'')==='Direction';
+        if(window.ADMIN_CAN_MANAGE_ROOMS===true)return true;
+        const p=String(window.AJ_SESSION?.profil||window.AJ_SESSION?.login||'');
+        return p==='Direction'||p==='Administration';
     };
     window.ajLogRoomStatus=function(num,toStatus,note,fromStatus){
         if(!num||!toStatus)return;
@@ -16144,12 +16146,20 @@ const GESTCH=(function(){
                 <div><strong>${esc(s.ref||'Séjour')}</strong> — ${esc(s.nom||'Client')}</div>
                 <div style="text-align:right"><span class="gc-badge occ">${esc(frDate(s.start))} → ${esc(frDate(s.end))}</span></div>
             </div>`).join('')}</div>`:'';
+        const canLate=typeof window.ajCanLateEntry==='function'?window.ajCanLateEntry():false;
         box.innerHTML=`<h3>Chambre ${esc(room.num)} — ${esc(room.title)}</h3>
             <p class="bc-sub">${esc(CAT_LBL[normCat(room.type)]||room.type)} · Statut actuel : <span class="gc-badge ${cur}">${LBL[cur]}</span></p>
             <div class="gc-hist-list">${evHtml}</div>
             ${stayHtml}
-            <div class="bc-dialog-actions"><button type="button" class="btn-gold" id="gcClose">Fermer</button></div>`;
+            <div class="bc-dialog-actions" style="flex-wrap:wrap">
+                ${canLate?'<button type="button" class="btn-gold" id="gcLate">Saisie tardive</button>':''}
+                <button type="button" class="btn-gold" id="gcClose">Fermer</button>
+            </div>`;
         document.getElementById('gcClose')?.addEventListener('click',closeGcModal);
+        document.getElementById('gcLate')?.addEventListener('click',()=>{
+            closeGcModal();
+            window.CHETAT?.lateEntry?.(room.num);
+        });
     }
 
     function openDetail(room,ctx){
