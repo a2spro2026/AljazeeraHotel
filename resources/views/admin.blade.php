@@ -1308,9 +1308,16 @@
         }
         .rm-form-grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
         .rm-form-grid.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+        .rm-form-grid.cols-6{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+        @media(max-width:1100px){.rm-form-grid.cols-6{grid-template-columns:repeat(3,minmax(0,1fr))}}
         @media(max-width:900px){.rm-form-grid.cols-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
         @media(max-width:820px){.rm-form-grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media(max-width:520px){.rm-form-grid.cols-4,.rm-form-grid.cols-5{grid-template-columns:1fr}}
+        @media(max-width:520px){.rm-form-grid.cols-4,.rm-form-grid.cols-5,.rm-form-grid.cols-6{grid-template-columns:1fr}}
+        .dash-kpi .card .kpi-spark{
+            position:absolute;left:14px;right:14px;bottom:10px;height:28px;z-index:1;pointer-events:none;opacity:.9;
+        }
+        .dash-kpi .card .kpi-spark svg{width:100%;height:100%;display:block}
+        .dash-kpi .card .kpi-body{padding-bottom:34px}
         .rm-form-grid .field.span2{grid-column:span 2}
         .rm-form-grid .field.span3{grid-column:span 3}
         .rm-form-grid .field.span4,.rm-form-grid .field.span2.full{grid-column:1/-1}
@@ -5087,6 +5094,9 @@ window.AJ_CALC=(function(){
             date:dateIn,
             dateRes,
             depart,
+            heureArrivee:src.heureArrivee||src.heure||'',
+            heureDepart:src.heureDepart||'',
+            heure:src.heureArrivee||src.heure||'',
             openStay,
             nuits,
             tarif,
@@ -5510,6 +5520,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <span class="l">Total Chambres</span>
                         <div class="n" id="kpiChambres">0</div>
                     </div>
+                    <div class="kpi-spark" id="kpiSparkChambres" aria-hidden="true"></div>
                 </div>
                 <div class="card kpi-occupees">
                     <span class="kpi-accent"></span>
@@ -5521,6 +5532,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <span class="l">Chambres Occupées</span>
                         <div class="n" id="kpiOccupees">0</div>
                     </div>
+                    <div class="kpi-spark" id="kpiSparkOccupees" aria-hidden="true"></div>
                 </div>
                 <div class="card kpi-charges">
                     <span class="kpi-accent"></span>
@@ -5532,6 +5544,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <span class="l">Montant total</span>
                         <div class="n money"><span class="amt" id="kpiCharges">0.00</span></div>
                     </div>
+                    <div class="kpi-spark" id="kpiSparkCharges" aria-hidden="true"></div>
                 </div>
                 <div class="card kpi-paye">
                     <span class="kpi-accent"></span>
@@ -5543,6 +5556,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <span class="l">Montant payé</span>
                         <div class="n money"><span class="amt" id="kpiPaye">0.00</span></div>
                     </div>
+                    <div class="kpi-spark" id="kpiSparkPaye" aria-hidden="true"></div>
                 </div>
                 <div class="card kpi-soldedu">
                     <span class="kpi-accent"></span>
@@ -5554,6 +5568,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <span class="l">Solde dû</span>
                         <div class="n money"><span class="amt" id="kpiSoldeDu">0.00</span></div>
                     </div>
+                    <div class="kpi-spark" id="kpiSparkSoldeDu" aria-hidden="true"></div>
                 </div>
                 <div class="card kpi-caisse">
                     <span class="kpi-accent"></span>
@@ -5565,6 +5580,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <span class="l">Total Caisse</span>
                         <div class="n money"><span class="amt" id="kpiCaisse">0.00</span></div>
                     </div>
+                    <div class="kpi-spark" id="kpiSparkCaisse" aria-hidden="true"></div>
                 </div>
                 <div class="card kpi-treso">
                     <span class="kpi-accent"></span>
@@ -5576,6 +5592,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <option value="">Choisir…</option>
                         </select>
                     </div>
+                    <div class="kpi-spark" id="kpiSparkTreso" aria-hidden="true"></div>
                 </div>
             </div>
         </div>
@@ -6415,9 +6432,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 <div class="block">
                     <div class="row-head"><h3>Liste des réservations</h3></div>
                     <table>
-                        <thead><tr><th>N° Résa</th><th>Client</th><th>Responsable</th><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Nuits</th><th>Montant</th><th>Statut</th><th class="no-print">Actions</th></tr></thead>
+                        <thead><tr><th>N° Résa</th><th>Client</th><th>Responsable</th><th>Chambre</th><th>Arrivée</th><th>H. Arr.</th><th>Départ</th><th>H. Dép.</th><th>Nuits</th><th>Montant</th><th>Statut</th><th class="no-print">Actions</th></tr></thead>
                         <tbody id="resaTbody">
-                            <tr class="empty-row"><td colspan="10">Aucune réservation.</td></tr>
+                            <tr class="empty-row"><td colspan="12">Aucune réservation.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -6456,7 +6473,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                     <th scope="col">Nom Client</th>
                                     <th scope="col">ID CLT</th>
                                     <th scope="col">Arrivée</th>
+                                    <th scope="col">H. Arr.</th>
                                     <th scope="col">Départ</th>
+                                    <th scope="col">H. Dép.</th>
                                     <th scope="col">Nuits</th>
                                     <th scope="col">Tarifs</th>
                                     <th scope="col">Montant</th>
@@ -6470,7 +6489,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                 </tr>
                             </thead>
                             <tbody id="occTbody">
-                                <tr class="empty-row"><td colspan="17">Aucune chambre occupée.</td></tr>
+                                <tr class="empty-row"><td colspan="19">Aucune chambre occupée.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -8504,6 +8523,57 @@ const FRNS = (function(){
     }
 
     /* ---- TABLEAU DE BORD ---- */
+    function kpiSparkSvg(series,stroke){
+        const vals=(Array.isArray(series)?series:[]).map(v=>Number(v)||0);
+        const w=120,h=28,pad=2;
+        if(vals.length<2){
+            const y=h/2;
+            return`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pad} ${y} L${w-pad} ${y}" fill="none" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" opacity=".35"/></svg>`;
+        }
+        const min=Math.min(...vals),max=Math.max(...vals);
+        const span=(max-min)||1;
+        const pts=vals.map((v,i)=>{
+            const x=pad+(i/(vals.length-1))*(w-pad*2);
+            const y=h-pad-((v-min)/span)*(h-pad*2);
+            return`${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        const fillPts=`${pad},${h-pad} ${pts} ${w-pad},${h-pad}`;
+        return`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="${fillPts}" fill="${stroke}" opacity=".12"/><polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+    function pushKpiSpark(snapshot){
+        const key='aj_kpi_spark';
+        const today=window.AJ_CALC?.todayIso?window.AJ_CALC.todayIso():new Date().toISOString().slice(0,10);
+        let hist={days:[],chambres:[],occupees:[],charges:[],paye:[],soldedu:[],caisse:[],treso:[]};
+        try{hist={...hist,...(JSON.parse(localStorage.getItem(key)||'{}')||{})};}catch(e){}
+        ['days','chambres','occupees','charges','paye','soldedu','caisse','treso'].forEach(k=>{
+            if(!Array.isArray(hist[k]))hist[k]=[];
+        });
+        const last=hist.days[hist.days.length-1];
+        if(last===today){
+            hist.chambres[hist.chambres.length-1]=snapshot.chambres;
+            hist.occupees[hist.occupees.length-1]=snapshot.occupees;
+            hist.charges[hist.charges.length-1]=snapshot.charges;
+            hist.paye[hist.paye.length-1]=snapshot.paye;
+            hist.soldedu[hist.soldedu.length-1]=snapshot.soldedu;
+            hist.caisse[hist.caisse.length-1]=snapshot.caisse;
+            hist.treso[hist.treso.length-1]=snapshot.treso;
+        }else{
+            hist.days.push(today);
+            hist.chambres.push(snapshot.chambres);
+            hist.occupees.push(snapshot.occupees);
+            hist.charges.push(snapshot.charges);
+            hist.paye.push(snapshot.paye);
+            hist.soldedu.push(snapshot.soldedu);
+            hist.caisse.push(snapshot.caisse);
+            hist.treso.push(snapshot.treso);
+            while(hist.days.length>14){
+                hist.days.shift();hist.chambres.shift();hist.occupees.shift();hist.charges.shift();
+                hist.paye.shift();hist.soldedu.shift();hist.caisse.shift();hist.treso.shift();
+            }
+        }
+        try{localStorage.setItem(key,JSON.stringify(hist));}catch(e){}
+        return hist;
+    }
     function renderDashboard(){
         const k=window.AJ_CALC?window.AJ_CALC.kpis():{totalRooms:0,occCount:0,occTotal:0,occPaye:0,occSolde:0,caisseEsp:0,tresoNames:[],occAndClosed:[]};
         const setTxt=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
@@ -8513,6 +8583,7 @@ const FRNS = (function(){
         setTxt('kpiPaye',fmtKpi(k.occPaye||0));
         setTxt('kpiSoldeDu',fmtKpi(k.occSolde));
         setTxt('kpiCaisse',fmtKpi(k.caisseEsp));
+        let tresoAmt=0;
         const sel=document.getElementById('kpiTresoSel');
         if(sel){
             const cur=sel.value;
@@ -8521,13 +8592,30 @@ const FRNS = (function(){
             if(names.includes(cur))sel.value=cur;
             const chosen=(sel.value||'').trim();
             const rows=Array.isArray(k.occAndClosed)?k.occAndClosed:[];
-            const amt=chosen?(window.AJ_CALC?.tresoAmount?window.AJ_CALC.tresoAmount(rows,chosen):0):0;
-            setTxt('kpiTreso',fmtKpi(amt));
+            tresoAmt=chosen?(window.AJ_CALC?.tresoAmount?window.AJ_CALC.tresoAmount(rows,chosen):0):0;
+            setTxt('kpiTreso',fmtKpi(tresoAmt));
             if(!sel.dataset.bound){
                 sel.dataset.bound='1';
                 sel.addEventListener('change',()=>renderDashboard());
             }
         }
+        const hist=pushKpiSpark({
+            chambres:k.totalRooms||0,
+            occupees:k.occCount||0,
+            charges:k.occTotal||0,
+            paye:k.occPaye||0,
+            soldedu:k.occSolde||0,
+            caisse:k.caisseEsp||0,
+            treso:tresoAmt||0
+        });
+        const paint=(id,series,color)=>{const el=document.getElementById(id);if(el)el.innerHTML=kpiSparkSvg(series,color);};
+        paint('kpiSparkChambres',hist.chambres,'#6b9ef5');
+        paint('kpiSparkOccupees',hist.occupees,'#e07070');
+        paint('kpiSparkCharges',hist.charges,'#45c878');
+        paint('kpiSparkPaye',hist.paye,'#2fa864');
+        paint('kpiSparkSoldeDu',hist.soldedu,'#a87fe0');
+        paint('kpiSparkCaisse',hist.caisse,'#c9a227');
+        paint('kpiSparkTreso',hist.treso,'#5b9ef5');
     }
 
     /* ---- IMPRIMER / EXPORTER ---- */
@@ -12033,7 +12121,10 @@ const CHETAT=(function(){
         const dateField=lateEntryOpen
             ?`<div class="field"><label>Date d'arrivée</label><input type="text" class="js-date" id="rf_date" value="${esc(d.date?dateFr(d.date):'')}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>`
             :`<div class="field"><label>Date saisie</label><input type="text" id="rf_date" value="${esc(dateFr(d.date||today()))}" readonly tabindex="-1"></div>`;
-        const heureVal=lateEntryOpen?(d.heure||''):(d.heure||(d.date?'—':nowHm()));
+        const hArr=d.heureArrivee||d.heure||'';
+        const hDep=d.heureDepart||'';
+        const heureArrVal=lateEntryOpen?hArr:(hArr||nowHm());
+        const heureDepVal=hDep;
         const persVal=lateEntryOpen?(d.personnes!=null&&d.personnes!==''?d.personnes:''):(d.personnes||1);
         const nuitsVal=lateEntryOpen?(d.nuits!=null&&d.nuits!==''?d.nuits:''):(d.nuits||1);
         const tarifVal=lateEntryOpen?(d.tarif!=null&&d.tarif!==''?d.tarif:''):(d.tarif!=null?d.tarif:room.price);
@@ -12042,12 +12133,14 @@ const CHETAT=(function(){
         <form id="rfForm" onsubmit="return false">
             <div class="rm-form-sec">
                 <h4 class="rm-form-sec-title">Info technique</h4>
-                <div class="rm-form-grid cols-5">
+                <div class="rm-form-grid cols-6">
                     <div class="field"><label>N° Chambre</label><input type="text" id="rf_num" value="${esc(room.num)}" readonly></div>
                     <div class="field"><label>N° Étage</label><input type="text" id="rf_floor" value="${esc(floorLbl(room.floor))}" readonly></div>
                     ${dateField}
-                    <div class="field"><label>Heure saisie</label><input type="text" id="rf_heure" value="${esc(heureVal)}" ${lateEntryOpen?'placeholder="hh:mm"':'readonly tabindex="-1"'}></div>
+                    <div class="field"><label>Heure arrivée</label><input type="text" id="rf_heureArrivee" value="${esc(heureArrVal)}" placeholder="hh:mm" maxlength="5" inputmode="numeric" autocomplete="off"></div>
                     <div class="field"><label>Date départ</label><input type="text" class="js-date" id="rf_depart" value="${esc(!d.openStay&&d.depart?dateFr(d.depart):'')}" placeholder="${lateEntryOpen?'jj/mm/aaaa (obligatoire)':'Ouverte (facultatif)'}" maxlength="10" inputmode="numeric" autocomplete="off"></div>
+                    <div class="field"><label>Heure départ</label><input type="text" id="rf_heureDepart" value="${esc(heureDepVal)}" placeholder="hh:mm" maxlength="5" inputmode="numeric" autocomplete="off"></div>
+                    <input type="hidden" id="rf_heure" value="${esc(heureArrVal)}">
                 </div>
             </div>
             <div class="rm-pers-doc">
@@ -12364,7 +12457,9 @@ const CHETAT=(function(){
             num:document.getElementById('rf_num')?.value,
             floor:document.getElementById('rf_floor')?.value||'',
             date:dateIso,
-            heure:(document.getElementById('rf_heure')?.value||'').trim(),
+            heureArrivee:(document.getElementById('rf_heureArrivee')?.value||document.getElementById('rf_heure')?.value||'').trim(),
+            heureDepart:(document.getElementById('rf_heureDepart')?.value||'').trim(),
+            heure:(document.getElementById('rf_heureArrivee')?.value||document.getElementById('rf_heure')?.value||'').trim(),
             depart:departIso,
             openStay,
             commercial:canEditCommercial()
@@ -12444,7 +12539,7 @@ const CHETAT=(function(){
     }
 
     function setFormReadonly(ro){
-        ['rf_date','rf_depart','rf_nom','rf_nationalite','rf_cin','rf_tel','rf_email','rf_commercial_nom','rf_personnes','rf_nuits','rf_tarif'].forEach(id=>{
+        ['rf_date','rf_depart','rf_heureArrivee','rf_heureDepart','rf_nom','rf_nationalite','rf_cin','rf_tel','rf_email','rf_commercial_nom','rf_personnes','rf_nuits','rf_tarif'].forEach(id=>{
             const el=document.getElementById(id);if(el)el.readOnly=ro;
         });
         ['rf_idType'].forEach(id=>{
@@ -12497,6 +12592,7 @@ const CHETAT=(function(){
         const payload={
             uid:keepUid,
             date:d.date||today(),depart:d.openStay?'':(d.depart||''),openStay:!!d.openStay,
+            heureArrivee:d.heureArrivee||d.heure||'',heureDepart:d.heureDepart||'',heure:d.heureArrivee||d.heure||'',
             num:key,floor:d.floor||floorLbl(room.floor),
             commercial:d.commercial||'',canal:d.canal||'',commercialNom:d.commercialNom||'',
             nom:d.nom,nationalite:d.nationalite||'',
@@ -12609,6 +12705,7 @@ const CHETAT=(function(){
         const payload={
             uid:keepUid,id:assignedCode,ref:assignedCode,
             date:stayDate,depart:d.openStay?'':(d.depart||''),openStay:false,
+            heureArrivee:d.heureArrivee||d.heure||'',heureDepart:d.heureDepart||'',heure:d.heureArrivee||d.heure||'',
             num:key,floor:d.floor||floorLbl(room.floor),
             commercial:d.commercial||'',canal:d.canal||'',commercialNom:d.commercialNom||'',
             nom:d.nom,nationalite:d.nationalite||'',
@@ -13954,7 +14051,7 @@ const CHETAT=(function(){
         }
         try{window.ajLs?.stripDocs?.();}catch(e){}
         showForm(r,{
-            date:'',heure:'',depart:'',openStay:false,
+            date:'',heure:'',heureArrivee:'',heureDepart:'',depart:'',openStay:false,
             nom:'',nationalite:'',cin:'',tel:'',email:'',
             personnes:'',nuits:'',tarif:'',repas:[],
             type:'',mnt:'',commercialNom:'',idDoc:'',idDocName:''
@@ -14614,6 +14711,9 @@ const RESA=(function(){
             floor:cur.floor||row.floor||'',
             date:row.date||cur.date||'',
             depart:closeDate,
+            heureArrivee:cur.heureArrivee||row.heureArrivee||cur.heure||row.heure||'',
+            heureDepart:cur.heureDepart||row.heureDepart||'',
+            heure:cur.heureArrivee||row.heureArrivee||cur.heure||row.heure||'',
             openStay:false,
             nuits:finalNuits,
             tarif:row.tarif,
@@ -14688,7 +14788,8 @@ const RESA=(function(){
             </td>`:`<td class="no-print">—</td>`;
         return`<tr class="resa-row" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <td>${esc(r.id)}</td><td>${esc(r.nom||'—')}</td><td>${esc(r.commercial||'—')}</td><td>${esc(r.num)}</td>
-            <td>${frDate(r.date)}</td><td>${frDate(r.depart)}</td><td>${r.nuits}</td>
+            <td>${frDate(r.date)}</td><td>${esc(r.heureArrivee||r.heure||'—')}</td>
+            <td>${frDate(r.depart)}</td><td>${esc(r.heureDepart||'—')}</td><td>${r.nuits}</td>
             <td>${fmtDH(r.montant)}</td>
             <td><span class="resa-st st-${esc(r.statut)}">${r.active?STATUS[r.statut]||'Réservée':'Terminée'}</span></td>
             ${actions}
@@ -14712,7 +14813,9 @@ const RESA=(function(){
             <td>${esc(r.nom||'—')}</td>
             <td>${esc(r.cin||'—')}</td>
             <td>${frDate(r.date)}</td>
+            <td>${esc(r.heureArrivee||r.heure||'—')}</td>
             <td>${!closed&&r.openStay?'<span class="occ-open-tag">Ouverte</span>':frDate(r.depart)}</td>
+            <td>${esc(r.heureDepart||'—')}</td>
             <td>${r.nuits}</td>
             <td class="bc-money">${fmtDH(r.tarif)}</td>
             <td class="bc-money">${fmtDH(r.montant)}</td>
@@ -14818,11 +14921,11 @@ const RESA=(function(){
         const resaTb=document.getElementById('resaTbody');
         const occTb=document.getElementById('occTbody');
         if(resaTb){
-            resaTb.innerHTML=reserved.length?reserved.map(rowHtml).join(''):'<tr class="empty-row"><td colspan="10">Aucune réservation.</td></tr>';
+            resaTb.innerHTML=reserved.length?reserved.map(rowHtml).join(''):'<tr class="empty-row"><td colspan="12">Aucune réservation.</td></tr>';
             bindRows(resaTb);
         }
         if(occTb){
-            occTb.innerHTML=occList.length?occList.map(occRowHtml).join(''):'<tr class="empty-row"><td colspan="17">Aucune chambre occupée.</td></tr>';
+            occTb.innerHTML=occList.length?occList.map(occRowHtml).join(''):'<tr class="empty-row"><td colspan="19">Aucune chambre occupée.</td></tr>';
             bindOccRows(occTb);
         }
         const today=iso(new Date());
