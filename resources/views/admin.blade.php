@@ -4395,72 +4395,132 @@
         @media(max-width:1100px){
             #adm-chambres .gc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
         }
-        /* ===== Vue d'ensemble (#adm-vue) — Tableau de bord du parc ===== */
-        #adm-vue .ve-top-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
-        #adm-vue h2.serif{margin:0;font-size:24px;line-height:1.1;white-space:nowrap}
-        #adm-vue .ve-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:12px;padding:8px 12px;box-shadow:0 3px 10px rgba(10,23,54,.04)}
-        #adm-vue .ve-tabs{display:inline-flex;background:#f3efe6;padding:4px;border-radius:11px;gap:4px}
-        #adm-vue .ve-tab{border:none;background:transparent;padding:8px 16px;border-radius:8px;cursor:pointer;font:700 12px inherit;color:var(--tw-navy);transition:.15s}
-        #adm-vue .ve-tab.on{background:linear-gradient(135deg,#0a1736,#1a2a5e);color:#f6e7c1;box-shadow:0 3px 10px rgba(10,23,54,.18)}
-        #adm-vue .ve-picker{display:flex;gap:8px;align-items:flex-end}
-        #adm-vue .ve-f{display:flex;flex-direction:column;gap:4px}
-        #adm-vue .ve-f label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
-        #adm-vue .ve-f input,#adm-vue .ve-f select{height:36px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;font:500 12.5px inherit;color:var(--text-dark);background:#fff}
-        #adm-vue .ve-stat-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
-        #adm-vue .ve-stat{
-            position:relative;overflow:hidden;border-radius:16px;padding:16px;min-height:128px;
-            display:flex;flex-direction:column;gap:10px;color:#fff;
-            background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 10px 24px var(--sh);
+        /* ===== Activité générale (#adm-vue) ===== */
+        #adm-vue.panel.active{
+            display:flex;flex-direction:column;gap:10px;min-height:calc(100vh - var(--topbar-h) - 24px);
+            padding:10px 12px 14px;animation:none;transform:none;
         }
-        #adm-vue .ve-stat::after{content:'';position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
-        #adm-vue .ve-stat-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-        #adm-vue .ve-stat-lbl{font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
-        #adm-vue .ve-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:rgba(255,255,255,.2)}
-        #adm-vue .ve-ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-        #adm-vue .ve-stat-val{font-size:34px;font-weight:800;line-height:1}
-        #adm-vue .ve-stat-val small{font-size:12px;font-weight:700;margin-left:6px;opacity:.75}
-        #adm-vue .ve-stat-mini{height:6px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.25)}
-        #adm-vue .ve-stat-mini i{display:block;height:100%;border-radius:99px;background:#fff}
-        #adm-vue .ve-stat-sub{font-size:10.5px;font-weight:600;opacity:.85}
-        #adm-vue .ve-pill{display:inline-flex;min-width:34px;justify-content:center;padding:3px 9px;border-radius:99px;font-weight:700;font-size:12px}
-        #adm-vue .ve-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
-        #adm-vue .ve-row2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
-        #adm-vue .ve-panel{background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(10,23,54,.05);display:flex;flex-direction:column}
-        #adm-vue .ve-panel h3{margin:0;background:#0a1736;color:#fff;font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;text-align:center;padding:10px;border-bottom:2px solid var(--gold)}
-        #adm-vue .ve-body{padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:center}
+        #adm-vue .ag-head{
+            display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;flex:0 0 auto;
+            background:#fff;border:1px solid rgba(197,160,89,.22);border-radius:16px;padding:12px 16px;
+            box-shadow:0 8px 22px rgba(10,23,54,.05);
+        }
+        #adm-vue .ag-brand{display:flex;align-items:center;gap:12px}
+        #adm-vue .ag-mark{
+            width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+            background:linear-gradient(145deg,#07122c,#1a2a5e);color:#f6e7c1;
+            font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;
+        }
+        #adm-vue .ag-head h2{margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;color:#0a1736;line-height:1.05;text-align:left}
+        #adm-vue .ag-who{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px}
+        #adm-vue .ag-head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+        #adm-vue .ag-period{display:flex;align-items:flex-end;gap:8px;background:#f7f8fb;border:1px solid rgba(10,23,54,.08);border-radius:12px;padding:8px 10px}
+        #adm-vue .ag-period label{display:block;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+        #adm-vue .ag-period input{height:34px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;font:600 12px inherit;color:#0a1736;background:#fff;min-width:128px}
+        #adm-vue .ag-period button{height:34px;border:0;border-radius:9px;padding:0 14px;cursor:pointer;font:800 11.5px inherit;background:linear-gradient(135deg,#0a1736,#1a2a5e);color:#f6e7c1}
+        #adm-vue .ag-user{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border-radius:999px;background:#f7f8fb;border:1px solid rgba(10,23,54,.08)}
+        #adm-vue .ag-user .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#c5a059,#9a7a2c);color:#fff;font-weight:800;font-size:12px}
+        #adm-vue .ag-user b{display:block;font-size:12px;color:#0a1736}
+        #adm-vue .ag-user span{display:block;font-size:10px;color:var(--muted);font-weight:600}
+        #adm-vue .ag-kpis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;flex:0 0 auto}
+        #adm-vue .ag-kpi{
+            background:#fff;border:1px solid rgba(197,160,89,.18);border-radius:14px;padding:12px 10px 10px;
+            box-shadow:0 6px 16px rgba(10,23,54,.04);display:flex;flex-direction:column;gap:6px;min-height:104px;position:relative;overflow:hidden;
+        }
+        #adm-vue .ag-kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3.5px;background:linear-gradient(180deg,var(--c1),var(--c2))}
+        #adm-vue .ag-kpi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+        #adm-vue .ag-kpi-l{font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);line-height:1.25}
+        #adm-vue .ag-kpi-ico{width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;background:linear-gradient(145deg,var(--c1),var(--c2))}
+        #adm-vue .ag-kpi-ico svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+        #adm-vue .ag-kpi-v{font-size:20px;font-weight:800;color:#0a1736;line-height:1}
+        #adm-vue .ag-kpi-v.sm{font-size:14px}
+        #adm-vue .ag-kpi-v small{font-size:10px;font-weight:700;margin-left:3px;color:var(--c1)}
+        #adm-vue .ag-kpi-s{font-size:10px;font-weight:600;color:var(--muted);margin-top:auto}
+        #adm-vue .ag-rows{flex:1 1 auto;display:flex;flex-direction:column;gap:10px;min-height:0}
+        #adm-vue .ag-row{display:grid;gap:10px;flex:1 1 0;min-height:0}
+        #adm-vue .ag-row-3{grid-template-columns:1.45fr .85fr 1fr}
+        #adm-vue .ag-row-3b{grid-template-columns:1.15fr .95fr .9fr}
+        #adm-vue .ag-row-3c{grid-template-columns:1.2fr .95fr .85fr}
+        #adm-vue .ag-panel{background:#fff;border:1px solid rgba(197,160,89,.2);border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(10,23,54,.05);display:flex;flex-direction:column;min-height:0;height:100%}
+        #adm-vue .ag-panel h3{
+            margin:0;color:#fff;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;text-align:center;
+            padding:10px 12px;position:relative;background:linear-gradient(135deg,#07122c 0%,#0a1736 45%,#1a2a5e 100%);
+        }
+        #adm-vue .ag-panel h3::after{content:'';position:absolute;left:12%;right:12%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#e7c77f,var(--gold),#9a7a2c,transparent)}
+        #adm-vue .ag-body{padding:12px 14px;flex:1;display:flex;flex-direction:column;min-height:0;overflow:auto}
+        #adm-vue .ag-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:8px;align-items:center}
+        #adm-vue .ag-legend span{display:inline-flex;align-items:center;gap:5px}
+        #adm-vue .ag-legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+        #adm-vue .ag-legend .line{width:16px;height:3px;border-radius:99px;background:linear-gradient(90deg,#fb923c,#d97706)}
+        #adm-vue .ag-legend .right{margin-left:auto;font-weight:600;font-size:10.5px;color:#9a7a2c}
+        #adm-vue .ag-chart{flex:1;min-height:140px}
+        #adm-vue .ag-chart svg{width:100%;height:100%;min-height:140px;display:block}
+        #adm-vue .ag-axis{fill:var(--muted);font-size:10px;font-weight:600}
+        #adm-vue .ag-tip{margin-top:auto;padding-top:6px;font-size:10px;color:var(--muted);font-weight:600}
+        #adm-vue .ag-gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+        #adm-vue .ag-gauge{width:100%;max-width:200px}
+        #adm-vue .ag-gauge-meta{text-align:center}
+        #adm-vue .ag-gauge-meta b{display:block;font-size:14px;color:#0a1736;margin-bottom:2px}
+        #adm-vue .ag-gauge-meta span{font-size:10.5px;color:var(--muted);font-weight:600}
+        #adm-vue .ag-mini-stat{margin-top:10px;width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#f8fafc,#fff);border:1px solid rgba(10,23,54,.08)}
+        #adm-vue .ag-mini-stat span{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+        #adm-vue .ag-mini-stat b{font-size:18px;color:#0a1736}
+        #adm-vue .ag-mini-stat em{font-style:normal;font-size:10.5px;font-weight:800;color:#059669}
+        #adm-vue .ag-donut-wrap{display:flex;align-items:center;gap:12px}
+        #adm-vue .ag-donut{width:140px;height:140px;flex:0 0 auto}
+        #adm-vue .ag-svc-legend{display:flex;flex-direction:column;gap:7px;font-size:11.5px;font-weight:600;flex:1}
+        #adm-vue .ag-svc-legend div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+        #adm-vue .ag-svc-legend .left{display:flex;align-items:center;gap:7px}
+        #adm-vue .ag-svc-legend i{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+        #adm-vue .ag-svc-legend b{font-size:11.5px;color:#0a1736;white-space:nowrap}
+        #adm-vue .ag-svc-foot{margin-top:10px;padding:10px 12px;border-radius:11px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#07122c,#1a2a5e);color:#fff}
+        #adm-vue .ag-svc-foot span{font-size:10px;font-weight:700;color:rgba(246,231,193,.85);text-transform:uppercase;letter-spacing:.45px}
+        #adm-vue .ag-svc-foot b{font-size:15px;color:#f6e7c1}
+        #adm-vue .ag-soon{display:inline-flex;font-size:8.5px;font-weight:800;color:#9a7a2c;background:linear-gradient(135deg,#fff8e6,#f7e7c1);border:1px solid rgba(197,160,89,.28);border-radius:99px;padding:1px 6px;margin-left:3px}
+        #adm-vue .ag-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+        #adm-vue .ag-flow-box{border-radius:12px;padding:10px 6px;text-align:center;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2))}
+        #adm-vue .ag-flow-box span{display:block;font-size:8.5px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;color:rgba(255,255,255,.82);margin-bottom:4px}
+        #adm-vue .ag-flow-box b{font-size:12px;color:#fff}
+        #adm-vue .ag-flow-chart{margin-top:10px;flex:1;min-height:110px}
+        #adm-vue .ag-flow-chart svg{width:100%;height:100%;min-height:110px;display:block}
+        #adm-vue .ag-bars-cat{display:flex;flex-direction:column;gap:10px}
+        #adm-vue .ag-rowc{display:grid;grid-template-columns:96px 1fr 54px;gap:8px;align-items:center}
+        #adm-vue .ag-name{font-size:11.5px;font-weight:700;color:#0a1736}
+        #adm-vue .ag-track{height:11px;border-radius:99px;background:#eef0f4;overflow:hidden}
+        #adm-vue .ag-track i{display:block;height:100%;border-radius:99px}
+        #adm-vue .ag-pct{font-size:12px;font-weight:800;text-align:right;color:#0a1736}
+        #adm-vue .ag-pct small{display:block;font-size:9.5px;color:var(--muted);font-weight:600}
+        #adm-vue table.ag-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid rgba(10,23,54,.08);border-radius:11px;overflow:hidden}
+        #adm-vue table.ag-table th{background:linear-gradient(135deg,#07122c,#1a2a5e);color:#fff;font-size:10px;padding:8px 6px;text-align:center}
+        #adm-vue table.ag-table td{padding:7px 6px;font-size:11.5px;font-weight:600;text-align:center;border-top:1px solid rgba(10,23,54,.07)}
+        #adm-vue table.ag-table td:nth-child(2){text-align:left}
+        #adm-vue .ag-badge{display:inline-flex;padding:2px 8px;border-radius:99px;font-size:9.5px;font-weight:800}
+        #adm-vue .ag-badge.ok{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#047857}
+        #adm-vue .ag-badge.off{background:linear-gradient(135deg,#fee2e2,#fecaca);color:#9f1239}
+        #adm-vue .ag-badge.open{background:linear-gradient(135deg,#e0e7ff,#c7d2fe);color:#3730a3}
+        #adm-vue .ag-staff{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+        #adm-vue .ag-staff-box{border-radius:12px;padding:12px 8px;text-align:center;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2))}
+        #adm-vue .ag-staff-box span{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:rgba(255,255,255,.82);margin-bottom:3px}
+        #adm-vue .ag-staff-box b{font-size:22px;color:#fff}
+        #adm-vue .ag-ind .ag-it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid rgba(10,23,54,.08);font-size:12px;font-weight:600}
+        #adm-vue .ag-ind .ag-it:last-child{border-bottom:0}
+        #adm-vue .ag-lab{display:flex;align-items:center;gap:8px}
+        #adm-vue .ag-di{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#f8fafc,#eef2ff);border:1px solid rgba(10,23,54,.08)}
+        #adm-vue .ag-di svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+        #adm-vue .ag-it b{font-size:13.5px;color:#0a1736}
+        #adm-vue .ag-foot{margin-top:8px;font-size:10px;color:var(--muted);font-weight:600;line-height:1.4}
+        #adm-vue .ag-empty{color:var(--muted);font-size:12px;text-align:center;padding:16px 6px}
         #adm-vue svg text{font-family:inherit}
-        #adm-vue .ve-donut-wrap{display:flex;align-items:center;gap:16px}
-        #adm-vue .ve-donut{width:160px;height:160px;flex:0 0 auto}
-        #adm-vue .ve-legend{display:flex;flex-direction:column;gap:9px;font-size:12px;font-weight:600}
-        #adm-vue .ve-legend div{display:flex;align-items:center;gap:8px}
-        #adm-vue .ve-legend i{width:13px;height:13px;border-radius:50%;display:inline-block;flex:0 0 auto}
-        #adm-vue .ve-occ-foot{margin-top:12px;border-top:1px solid rgba(10,23,54,.08);padding-top:10px}
-        #adm-vue .ve-occ-foot p{margin:0 0 7px;text-align:right;font-size:12px;font-weight:600}
-        #adm-vue .ve-occ-foot p b{font-size:22px;font-weight:800;color:#0a1736}
-        #adm-vue .ve-progress{height:10px;border-radius:99px;background:#e5e7eb;overflow:hidden}
-        #adm-vue .ve-progress i{display:block;height:100%;border-radius:99px}
-        #adm-vue .ve-bars svg{width:100%;height:210px;display:block}
-        #adm-vue .ve-axis{fill:var(--muted);font-size:10.5px;font-weight:600}
-        #adm-vue table.ve-cat{width:100%;border-collapse:separate;border-spacing:0;border:1px solid rgba(10,23,54,.1);border-radius:10px;overflow:hidden}
-        #adm-vue table.ve-cat th{background:#0a1736;color:#fff;font-size:12px;font-weight:700;padding:10px;text-align:center;border-right:1px solid rgba(255,255,255,.12)}
-        #adm-vue table.ve-cat td{padding:9px 10px;font-size:13px;font-weight:600;text-align:center;border-top:1px solid rgba(10,23,54,.08);border-right:1px solid rgba(10,23,54,.08)}
-        #adm-vue table.ve-cat th:last-child,#adm-vue table.ve-cat td:last-child{border-right:none}
-        #adm-vue table.ve-cat th:first-child,#adm-vue table.ve-cat td:first-child{text-align:left}
-        #adm-vue .ve-cat-name{display:flex;align-items:center;gap:10px;font-weight:700}
-        #adm-vue .ve-cat-name svg{width:20px;height:20px;fill:#0a1736;flex:0 0 auto}
-        #adm-vue .ve-rate{display:flex;align-items:center;gap:10px}
-        #adm-vue .ve-rate .ve-track{flex:1;height:10px;border-radius:99px;background:#e5e7eb;overflow:hidden}
-        #adm-vue .ve-rate .ve-track i{display:block;height:100%;border-radius:99px}
-        #adm-vue .ve-rate b{font-size:12.5px;min-width:38px;text-align:right}
-        #adm-vue .ve-sum-row{display:flex;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid rgba(10,23,54,.08)}
-        #adm-vue .ve-sum-row:last-child{border-bottom:none}
-        #adm-vue .ve-sum-row svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-        #adm-vue .ve-sum-row span{font-size:13px;font-weight:600}
-        #adm-vue .ve-sum-row b{font-size:19px;font-weight:800;color:#0a1736;margin-left:4px}
-        #adm-vue .ve-empty{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 6px}
         @media(max-width:1200px){
-            #adm-vue .ve-stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}
-            #adm-vue .ve-row3,#adm-vue .ve-row2{grid-template-columns:1fr}
+            #adm-vue .ag-kpis{grid-template-columns:repeat(4,1fr)}
+            #adm-vue .ag-row-3,#adm-vue .ag-row-3b,#adm-vue .ag-row-3c{grid-template-columns:1fr}
+            #adm-vue .ag-rows,#adm-vue .ag-row{flex:none}
+            #adm-vue .ag-flow{grid-template-columns:repeat(3,1fr)}
+            #adm-vue .ag-chart svg,#adm-vue .ag-flow-chart svg{height:200px}
+        }
+        @media(max-width:720px){
+            #adm-vue .ag-kpis{grid-template-columns:repeat(2,1fr)}
+            #adm-vue .ag-flow{grid-template-columns:1fr 1fr}
         }
         /* ===== C-Occupées — layout page (filtres + thead verrouillés) ===== */
         #ch-occupees.panel > h2.serif{
@@ -5205,7 +5265,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <span class="caret">&#9662;</span>
                 </div>
                 <div class="sb-sub" id="admSub">
-                    <div class="sb-item" data-target="adm-vue"><span class="sb-dot"></span><span class="lbl">Vue d'ensemble</span></div>
+                    <div class="sb-item" data-target="adm-vue"><span class="sb-dot"></span><span class="lbl">Activité générale</span></div>
                     <div class="sb-item" data-target="adm-archive"><span class="sb-dot"></span><span class="lbl">Balance séjours</span></div>
                     <div class="sb-item" data-target="adm-balance-clients"><span class="sb-dot"></span><span class="lbl">Balance Clients</span></div>
                     <div class="sb-item" data-target="adm-chambres"><span class="sb-dot"></span><span class="lbl">Gestion Chambres</span></div>
@@ -6016,26 +6076,61 @@ window.AJ_IS_DEV=@json($isDeveloper);
 
             {{-- ADMINISTRATION --}}
             <section class="panel" id="adm-vue">
-                <div class="ve-top-row">
-                    <h2 class="serif">Vue d'ensemble</h2>
-                    <div class="ve-bar">
-                        <div class="ve-tabs" id="veTabs" role="tablist">
-                            <button type="button" class="ve-tab on" data-p="semaine" role="tab" aria-selected="true">Semaine</button>
-                            <button type="button" class="ve-tab" data-p="mois" role="tab" aria-selected="false">Mois</button>
-                            <button type="button" class="ve-tab" data-p="annee" role="tab" aria-selected="false">Année</button>
+                <div class="ag-head">
+                    <div class="ag-brand">
+                        <div class="ag-mark">AJ</div>
+                        <div>
+                            <h2 class="serif">Activité générale de l'hôtel</h2>
+                            <div class="ag-who">Vue Direction · accès restreint · données de la période</div>
                         </div>
-                        <div class="ve-picker" id="vePicker"></div>
+                    </div>
+                    <div class="ag-head-right">
+                        <div class="ag-period">
+                            <div><label for="agD1">Du</label><input type="date" id="agD1"></div>
+                            <div><label for="agD2">Au</label><input type="date" id="agD2"></div>
+                            <button type="button" id="agApply">Appliquer</button>
+                        </div>
+                        <div class="ag-user">
+                            <div class="av" id="agUserAv">AJ</div>
+                            <div><b id="agUserNom">Direction</b><span id="agUserProfil">Direction</span></div>
+                        </div>
                     </div>
                 </div>
-                <div class="ve-stat-row" id="veStats"></div>
-                <div class="ve-row3">
-                    <div class="ve-panel"><h3>Taux d'occupation global</h3><div class="ve-body" id="veOcc"></div></div>
-                    <div class="ve-panel"><h3>Répartition des chambres</h3><div class="ve-body ve-bars" id="veBars"></div></div>
-                    <div class="ve-panel"><h3>Statut des chambres</h3><div class="ve-body" id="veStat"></div></div>
-                </div>
-                <div class="ve-row2">
-                    <div class="ve-panel"><h3>Activité par catégorie de chambre</h3><div class="ve-body" id="veCat"></div></div>
-                    <div class="ve-panel"><h3>Résumé de la période</h3><div class="ve-body" id="veSum"></div></div>
+                <div class="ag-kpis" id="agKpis"></div>
+                <div class="ag-rows">
+                    <div class="ag-row ag-row-3">
+                        <div class="ag-panel">
+                            <h3>Évolution du chiffre d'affaires</h3>
+                            <div class="ag-body">
+                                <div class="ag-legend">
+                                    <span><i style="background:linear-gradient(180deg,#60a5fa,#1d4ed8)"></i>CA hébergement</span>
+                                    <span><i class="line"></i>Taux d'occupation</span>
+                                    <span class="right" id="agEvolMeta"></span>
+                                </div>
+                                <div class="ag-chart" id="agEvol"></div>
+                                <div class="ag-tip">Survolez une barre ou un point pour le détail du jour.</div>
+                            </div>
+                        </div>
+                        <div class="ag-panel"><h3>Taux d'occupation</h3><div class="ag-body" id="agOcc"></div></div>
+                        <div class="ag-panel"><h3>Répartition du CA par service</h3><div class="ag-body" id="agSvc"></div></div>
+                    </div>
+                    <div class="ag-row ag-row-3b">
+                        <div class="ag-panel">
+                            <h3>Achats / Charges / Salaires → Résultat</h3>
+                            <div class="ag-body">
+                                <div class="ag-flow" id="agFlow"></div>
+                                <div class="ag-flow-chart" id="agFlowChart"></div>
+                                <p class="ag-foot">Résultat net = CA hébergement − (Achats + Charges + Salaires).</p>
+                            </div>
+                        </div>
+                        <div class="ag-panel"><h3>Répartition des charges</h3><div class="ag-body" id="agCost"></div></div>
+                        <div class="ag-panel"><h3>Activité du personnel</h3><div class="ag-body" id="agStaff"></div></div>
+                    </div>
+                    <div class="ag-row ag-row-3c">
+                        <div class="ag-panel"><h3>Séjours récents</h3><div class="ag-body" id="agRecent"></div></div>
+                        <div class="ag-panel"><h3>Occupation par catégorie</h3><div class="ag-body" id="agCat"></div></div>
+                        <div class="ag-panel"><h3>Indicateurs clés</h3><div class="ag-body" id="agInds"></div></div>
+                    </div>
                 </div>
             </section>
 
@@ -9165,7 +9260,7 @@ const CFG=(function(){
         {id:'fact-clt',label:'Facture client',section:'Facturation',hint:'Factures clients'},
         {id:'regl-clt',label:'Règl Client',section:'Facturation',hint:'Encaissements clients'},
         {id:'releve-clt',label:'Relevé Compte Clt',section:'Facturation',hint:'Relevé compte client'},
-        {id:'adm-vue',label:'Vue d\'ensemble',section:'Administration',hint:'Tableau de bord du parc'},
+        {id:'adm-vue',label:'Activité générale',section:'Administration',hint:'Vue Direction — activité de l\'hôtel'},
         {id:'adm-archive',label:'Balance séjours',section:'Administration',hint:'Balance des séjours clôturés'},
         {id:'adm-balance-clients',label:'Balance Clients',section:'Administration',hint:'Soldes clients'},
         {id:'adm-chambres',label:'Gestion Chambres',section:'Administration',hint:'Administration du parc'},
@@ -15963,248 +16058,11 @@ const GESTCH=(function(){
 })();
 window.GESTCH=GESTCH;
 
-const VUEENS=(function(){
-    const G=window.GESTCH;
-    const KEYS=['occ','dispo','nett','maint'];
-    // Palette Prestige : [principale, dégradé, teinte claire]
-    const PAL={
-        total:['#0a1736','#24386e','#e8ebf3'],
-        occ:['#9f1239','#e11d48','#fde7ec'],
-        dispo:['#047857','#10b981','#dff7ee'],
-        nett:['#0e7490','#22b8cf','#def5f9'],
-        maint:['#b45309','#f59e0b','#fdf1dc']
-    };
-    const COLORS={occ:PAL.occ[0],dispo:PAL.dispo[0],nett:PAL.nett[0],maint:PAL.maint[0]};
-    const NAMES={occ:'Occupées',dispo:'Disponibles',nett:'En nettoyage',maint:'En maintenance'};
-    const CATS=[
-        {k:'single',l:'Single',c:'#15803d',ico:'single'},
-        {k:'double',l:'Double',c:'#1d4ed8',ico:'double'},
-        {k:'suite-junior',l:'Suite Junior',c:'#f59e0b',ico:'suite'},
-        {k:'suite-senior',l:'Suite Senior',c:'#8b5cf6',ico:'suite'},
-        {k:'grand-suite',l:'Grand Suite',c:'#c5a059',ico:'crown'}
-    ];
-    const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-    const ICONS={
-        total:'<path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M10 21v-3h4v3"/>',
-        occ:'<path d="M2 18v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6M2 18h20M2 21v-3M22 21v-3"/><circle cx="7" cy="7" r="2.2"/><path d="M11 10V7.5a1.5 1.5 0 0 1 1.5-1.5H19a2 2 0 0 1 2 2v2"/>',
-        dispo:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M17 6l3 3M14.5 8.5l2 2"/>',
-        nett:'<path d="M14 3l7 7M11.5 5.5l7 7"/><path d="M10 9l-6.5 6.5c-.8.8-.8 2.2 0 3l2 2c.8.8 2.2.8 3 0L15 14"/><path d="M5 3v2M4 4h2M19 17v2M18 18h2"/>',
-        maint:'<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 1 1-3-3l7.7-7.7a4 4 0 0 0-2-2z"/><path d="M14.7 6.3L17 4l3 3-2.3 2.3"/>',
-        chart:'<path d="M4 20V14M10 20V10M16 20V6M3 20h18M4 10l6-4 5 3 6-6"/>',
-        people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14.5 14.6c2.8-.3 5.5 1.6 5.5 5.4"/>',
-        moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
-        cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
-    };
-    const CAT_ICONS={
-        single:'<circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/>',
-        double:'<circle cx="8" cy="8" r="3.3"/><circle cx="16" cy="8" r="3.3"/><path d="M1.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5zM12 20c0-.6.1-1.2.2-1.8.8-2.7 3.1-4.7 5.8-4.7 3.6 0 4.5 2.9 4.5 6.5z"/>',
-        suite:'<path d="M2 19v-8h4V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3h4v8h-2v-2H4v2z"/>',
-        crown:'<path d="M3 18L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11z"/><rect x="3" y="19" width="18" height="2" rx="1"/>'
-    };
-    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const frDate=s=>s?`${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}`:'';
-    const svgIco=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-
-    let period='semaine', pMonth='', pWeek=0, pYear='', bound=false;
-
-    function ensureDefaults(){
-        const now=new Date();
-        const curMonth=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-        if(!/^\d{4}-\d{2}$/.test(pMonth))pMonth=curMonth;
-        if(!/^\d{4}$/.test(pYear))pYear=String(now.getFullYear());
-        const weeks=G.monthWeeksMeta(pMonth);
-        if(!pWeek||!weeks.some(x=>x.w===Number(pWeek)))pWeek=pMonth===curMonth?Math.ceil(now.getDate()/7):1;
-        return {curMonth,weeks,year:now.getFullYear()};
-    }
-
-    function periodDates(){
-        if(period==='semaine')return G.weekDates(pMonth,pWeek);
-        if(period==='mois')return G.monthDates(pMonth);
-        const out=[];
-        for(let m=1;m<=12;m++)out.push(...G.monthDates(`${pYear}-${String(m).padStart(2,'0')}`));
-        return out;
-    }
-
-    function periodLabel(){
-        const [y,m]=pMonth.split('-');
-        if(period==='semaine'){
-            const ds=periodDates();
-            return ds.length?`Semaine ${pWeek} · ${frDate(ds[0])} → ${frDate(ds[ds.length-1])}`:`Semaine ${pWeek}`;
-        }
-        if(period==='mois')return `${MONTHS[Number(m)-1]||''} ${y}`;
-        return `Année ${pYear}`;
-    }
-
-    function renderPicker(){
-        const w=document.getElementById('vePicker');
-        if(!w)return;
-        const {curMonth,weeks,year}=ensureDefaults();
-        if(period==='semaine'){
-            w.innerHTML=`<div class="ve-f"><label for="vePMonth">Mois</label><input type="month" id="vePMonth" value="${esc(pMonth)}"></div>
-                <div class="ve-f"><label for="vePWeek">Semaine</label><select id="vePWeek">${weeks.map(x=>`<option value="${x.w}"${x.w===Number(pWeek)?' selected':''}>${esc(x.label)}</option>`).join('')}</select></div>`;
-            document.getElementById('vePMonth')?.addEventListener('change',e=>{pMonth=e.target.value||curMonth;pWeek=1;renderPicker();render();});
-            document.getElementById('vePWeek')?.addEventListener('change',e=>{pWeek=Number(e.target.value)||1;render();});
-        }else if(period==='mois'){
-            w.innerHTML=`<div class="ve-f"><label for="vePVal">Mois</label><input type="month" id="vePVal" value="${esc(pMonth)}"></div>`;
-            document.getElementById('vePVal')?.addEventListener('change',e=>{pMonth=e.target.value||curMonth;render();});
-        }else{
-            const yrs=[year+1,year,year-1,year-2];
-            w.innerHTML=`<div class="ve-f"><label for="vePVal">Année</label><select id="vePVal">${yrs.map(yr=>`<option value="${yr}"${String(yr)===pYear?' selected':''}>${yr}</option>`).join('')}</select></div>`;
-            document.getElementById('vePVal')?.addEventListener('change',e=>{pYear=e.target.value||String(year);render();});
-        }
-    }
-
-    function compute(){
-        const ctx=G.buildContext();
-        const dates=periodDates().filter(d=>d<=ctx.todayStr);
-        const catalog=window.AJ_HOTEL?window.AJ_HOTEL.getCatalog():[];
-        const perCat={};
-        CATS.forEach(c=>{perCat[c.k]={n:0,occ:0,dispo:0,nett:0,maint:0};});
-        const tot={occ:0,dispo:0,nett:0,maint:0};
-        catalog.forEach(r=>{
-            const pc=perCat[G.normCat(r.type)]||perCat.single;
-            pc.n++;
-            dates.forEach(d=>{
-                let st=ctx.statusOnDate(r.num,d);
-                if(!KEYS.includes(st))st='dispo';
-                tot[st]++;pc[st]++;
-            });
-        });
-        return {parc:catalog.length,days:dates.length,tot,perCat};
-    }
-
-    // Arrondit des moyennes pour que leur somme fasse exactement le total
-    function roundTo(values,total){
-        const out=values.map(v=>Math.floor(v));
-        let rest=total-out.reduce((s,v)=>s+v,0);
-        values.map((v,i)=>[v-Math.floor(v),i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(rest>0){out[i]++;rest--;}});
-        return out;
-    }
-
-    function donut(segs,center,sub,opts){
-        opts=opts||{};
-        const R=56, SW=opts.sw||22, C=2*Math.PI*R;
-        const total=segs.reduce((s,x)=>s+x.v,0);
-        let acc=0, labels='';
-        const arcs=total>0?segs.map(s=>{
-            const len=s.v/total*C;
-            const el=`<circle cx="80" cy="80" r="${R}" fill="none" stroke="${s.c}" stroke-width="${SW}" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 80 80)"/>`;
-            if(opts.pctLabels&&s.v/total>=0.04){
-                const a=((acc+len/2)/C)*2*Math.PI-Math.PI/2;
-                labels+=`<text x="${(80+R*Math.cos(a)).toFixed(1)}" y="${(80+R*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${Math.round(s.v/total*100)}%</text>`;
-            }
-            acc+=len;return el;
-        }).join(''):'';
-        const mid=center!==''?`<text x="80" y="${sub?80:86}" text-anchor="middle" font-size="30" font-weight="800" fill="#0a1736">${center}</text>${sub?`<text x="80" y="98" text-anchor="middle" font-size="10" font-weight="600" fill="#6b7280">${sub}</text>`:''}`:'';
-        return `<svg class="ve-donut" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="${R}" fill="none" stroke="#e5e7eb" stroke-width="${SW}"/>${arcs}${labels}${mid}</svg>`;
-    }
-
-    function bars(vals){
-        const W=360,H=210,pl=30,pr=8,pt=22,pb=30, iw=W-pl-pr, ih=H-pt-pb;
-        const max=Math.max(5,Math.ceil(Math.max(...vals.map(v=>v.v))/5)*5);
-        const step=max>40?10:5;
-        const y=v=>pt+ih-v/max*ih;
-        let grid='';
-        for(let v=0;v<=max;v+=step)grid+=`<line x1="${pl}" y1="${y(v)}" x2="${W-pr}" y2="${y(v)}" stroke="rgba(10,23,54,.08)"/><text class="ve-axis" x="${pl-6}" y="${y(v)+3.5}" text-anchor="end">${v}</text>`;
-        const slot=iw/vals.length, bw=slot*0.56;
-        const defs=vals.map((b,i)=>`<linearGradient id="veBarG${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b.c2||b.c}"/><stop offset="1" stop-color="${b.c}"/></linearGradient>`).join('');
-        const out=vals.map((b,i)=>{
-            const x=pl+slot*i+(slot-bw)/2, h=ih*b.v/max;
-            return `<rect x="${x.toFixed(1)}" y="${(pt+ih-Math.max(h,1.5)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,1.5).toFixed(1)}" rx="5" fill="url(#veBarG${i})"/>
-                <text x="${(x+bw/2).toFixed(1)}" y="${(pt+ih-h-6).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#0a1736">${b.v}</text>
-                <text class="ve-axis" x="${(x+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle">${esc(b.l)}</text>`;
-        }).join('');
-        return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>${defs}</defs>${grid}<line x1="${pl}" y1="${y(0)}" x2="${W-pr}" y2="${y(0)}" stroke="rgba(10,23,54,.3)"/>${out}</svg>`;
-    }
-
-    function render(){
-        const root=document.getElementById('adm-vue');
-        if(!root||!root.classList.contains('active')||!G)return;
-        if(!document.getElementById('vePVal')&&!document.getElementById('vePMonth'))renderPicker();
-        ensureDefaults();
-        const d=compute();
-        const P=d.parc, days=d.days;
-        const avgArr=days?roundTo(KEYS.map(k=>d.tot[k]/days),P):[0,0,0,0];
-        const A={};KEYS.forEach((k,i)=>{A[k]=avgArr[i];});
-        const rate=days&&P?d.tot.occ/(days*P):0, ratePct=Math.round(rate*100);
-        const sub=!days?'période à venir':period==='semaine'?'moy. / jour sur la semaine':period==='mois'?'moy. / jour sur le mois':'moy. / jour sur l\'année';
-
-        const pctOf=v=>P?Math.round(v/P*100):0;
-        const cards=[
-            {k:'total',l:'Total chambres',v:P,s:'parc de l\'hôtel',p:P?100:0},
-            {k:'occ',l:'Chambres occupées',v:A.occ,s:sub,p:pctOf(A.occ)},
-            {k:'dispo',l:'Chambres disponibles',v:A.dispo,s:sub,p:pctOf(A.dispo)},
-            {k:'nett',l:'En nettoyage',v:A.nett,s:sub,p:pctOf(A.nett)},
-            {k:'maint',l:'En maintenance',v:A.maint,s:sub,p:pctOf(A.maint)}
-        ];
-        const stats=document.getElementById('veStats');
-        if(stats)stats.innerHTML=cards.map(c=>{
-            const [c1,c2]=PAL[c.k];
-            return `<div class="ve-stat" style="--c1:${c1};--c2:${c2};--sh:${c1}40">
-                <div class="ve-stat-head"><span class="ve-stat-lbl">${c.l}</span><div class="ve-ico">${svgIco(ICONS[c.k])}</div></div>
-                <div class="ve-stat-val">${c.v}${c.k!=='total'?`<small>${c.p}%</small>`:''}</div>
-                <div class="ve-stat-mini"><i style="width:${c.p}%"></i></div>
-                <div class="ve-stat-sub">${c.s}</div></div>`;
-        }).join('');
-
-        const occ=document.getElementById('veOcc');
-        if(occ)occ.innerHTML=`<div class="ve-donut-wrap">${donut([{v:rate,c:PAL.occ[0]},{v:1-rate,c:'#e5e7eb'}],ratePct+'%','Taux d\'occupation')}
-            <div class="ve-legend"><div><i style="background:${PAL.occ[0]}"></i>Occupées : ${A.occ} chambres</div><div><i style="background:#d1d5db"></i>Non occupées : ${P-A.occ} chambres</div></div></div>
-            <div class="ve-occ-foot"><p><b>${A.occ}</b> / ${P} chambres occupées</p><div class="ve-progress"><i style="width:${ratePct}%;background:linear-gradient(90deg,${PAL.occ[1]},${PAL.occ[0]})"></i></div></div>`;
-
-        const br=document.getElementById('veBars');
-        if(br)br.innerHTML=bars(KEYS.map(k=>({v:A[k],c:PAL[k][0],c2:PAL[k][1],l:NAMES[k]})));
-
-        const totAll=KEYS.reduce((s,k)=>s+d.tot[k],0);
-        const st=document.getElementById('veStat');
-        if(st)st.innerHTML=totAll?`<div class="ve-donut-wrap">${donut(KEYS.map(k=>({v:d.tot[k],c:COLORS[k]})),'','',{pctLabels:true,sw:34})}
-            <div class="ve-legend">${KEYS.map(k=>`<div><i style="background:${COLORS[k]}"></i>${NAMES[k]} : ${A[k]} (${Math.round(d.tot[k]/totAll*100)}%)</div>`).join('')}</div></div>`
-            :'<div class="ve-empty">Aucune donnée pour cette période.</div>';
-
-        const cat=document.getElementById('veCat');
-        if(cat){
-            const rows=CATS.filter(c=>d.perCat[c.k].n>0).map(c=>{
-                const p=d.perCat[c.k];
-                const t=days?p.occ/(days*p.n):0;
-                const [o,dp]=days?roundTo([p.occ/days,(p.dispo+p.nett+p.maint)/days],p.n):[0,p.n];
-                return `<tr><td><div class="ve-cat-name">${svgIco(CAT_ICONS[c.ico])}${esc(c.l)}</div></td><td>${p.n}</td>
-                    <td><span class="ve-pill" style="background:${PAL.occ[2]};color:${PAL.occ[0]}">${o}</span></td>
-                    <td><span class="ve-pill" style="background:${PAL.dispo[2]};color:${PAL.dispo[0]}">${dp}</span></td>
-                    <td><div class="ve-rate"><span class="ve-track"><i style="width:${Math.round(t*100)}%;background:linear-gradient(90deg,${PAL.occ[1]},${PAL.occ[0]})"></i></span><b>${Math.round(t*100)}%</b></div></td></tr>`;
-            }).join('');
-            cat.innerHTML=`<table class="ve-cat"><thead><tr><th>Catégorie</th><th>Total</th><th>Occupées</th><th>Disponibles</th><th style="width:34%">Taux d'occupation</th></tr></thead>
-                <tbody>${rows||'<tr><td colspan="5" class="ve-empty">Aucune chambre configurée.</td></tr>'}</tbody></table>`;
-        }
-
-        const sm=document.getElementById('veSum');
-        if(sm)sm.innerHTML=`
-            <div class="ve-sum-row">${svgIco(ICONS.chart)}<span>Taux d'occupation :</span><b>${ratePct}%</b></div>
-            <div class="ve-sum-row">${svgIco(ICONS.people)}<span>Chambres occupées :</span><b>${A.occ}</b></div>
-            <div class="ve-sum-row">${svgIco(ICONS.moon)}<span>Nuitées vendues :</span><b>${d.tot.occ}</b></div>
-            <div class="ve-sum-row">${svgIco(ICONS.cal)}<span>Période :</span><b style="font-size:14px">${esc(periodLabel())}</b></div>`;
-
-        if(!bound){
-            bound=true;
-            document.getElementById('veTabs')?.addEventListener('click',e=>{
-                const btn=e.target.closest('.ve-tab');
-                if(!btn)return;
-                period=btn.dataset.p||'semaine';
-                document.querySelectorAll('#veTabs .ve-tab').forEach(b=>{
-                    const on=b===btn;
-                    b.classList.toggle('on',on);
-                    b.setAttribute('aria-selected',on?'true':'false');
-                });
-                renderPicker();
-                render();
-            });
-        }
-    }
-
-    return{render};
-})();
-window.VUEENS=VUEENS;
+/* VUEENS: public/js/activite-generale.js */
 window.AJ_RESA_SYNC?.syncFromServer(true);
 window.AJ_RESA_SYNC?.startAutoSync?.();
 </script>
+<script src="{{ asset('js/activite-generale.js') }}?v={{ filemtime(public_path('js/activite-generale.js')) }}"></script>
+
 </body>
 </html>
