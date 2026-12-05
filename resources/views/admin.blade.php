@@ -12529,10 +12529,13 @@ const CHETAT=(function(){
         const key=String(room.num);
         let log=[];
         try{log=JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[];}catch(e){}
+        if(!Array.isArray(log))log=[];
         const keepAt=Date.now();
         const keepUid='at_'+keepAt;
         const payeVal=d.type==='En compte'?0:(d.mnt!=null&&d.mnt!==''?num(d.mnt):num(d.ttc));
         const assignedCode=d.ref||(window.ajNextResaRef?window.ajNextResaRef(log):'RG0001');
+        const docRaw=String(d.idDoc||'');
+        const docTooBig=docRaw.length>80000;
         const payload={
             uid:keepUid,id:assignedCode,ref:assignedCode,
             date:d.date||today(),depart:d.openStay?'':(d.depart||''),openStay:false,
@@ -12545,23 +12548,30 @@ const CHETAT=(function(){
             sous:num(d.sous||d.ht),montant:num(d.ttc),
             paye:payeVal,mnt:payeVal,solde:Math.max(0,num(d.ttc)-payeVal),type:d.type||'',
             nreg:d.nreg||'',bnq:d.bnq||'',tire:d.tire||'',encaisse:d.encaisse||'',
-            idDoc:d.idDoc||'',idDocName:d.idDocName||'',
+            idDoc:docTooBig?'':docRaw,idDocName:docTooBig?'':(d.idDocName||''),
             statusChambre:'terminee',statut:'terminee',
             closed:true,closedAt:Date.now(),
             lateEntry:true,lateEntryAt:d.lateEntryAt||Date.now(),
             at:keepAt
         };
+        const write=entry=>{
+            const next=log.concat([entry]);
+            localStorage.setItem('aj_resa_log',JSON.stringify(next));
+            return next;
+        };
+        let strippedDoc=docTooBig;
         try{
-            log.push(payload);
-            localStorage.setItem('aj_resa_log',JSON.stringify(log));
+            log=write(payload);
         }catch(e){
-            const light={...payload,idDoc:'',idDocName:''};
-            log.push(light);
-            localStorage.setItem('aj_resa_log',JSON.stringify(log));
-            return{ok:true,strippedDoc:true,code:assignedCode};
+            strippedDoc=true;
+            try{
+                log=write({...payload,idDoc:'',idDocName:''});
+            }catch(e2){
+                throw e2;
+            }
         }
-        window.AJ_RESA_SYNC?.touchLocal?.();
-        return{ok:true,strippedDoc:false,code:assignedCode};
+        try{window.AJ_RESA_SYNC?.touchLocal?.();}catch(e){}
+        return{ok:true,strippedDoc,code:assignedCode};
     }
 
     function hasActiveResa(num){
@@ -12580,30 +12590,36 @@ const CHETAT=(function(){
             else result=persistReservation(room,payload,'occupee');
         }catch(err){
             box?.querySelectorAll('#rfValider').forEach(btn=>{btn.disabled=false;});
-            alert('Impossible d\'enregistrer la saisie tardive (stockage plein ou erreur locale).');
+            const msg=String(err&&err.name==='QuotaExceededError'?'Stockage navigateur plein. Retirez la photo du document puis réessayez.':(err&&err.message)||'erreur locale');
+            alert('Impossible d\'enregistrer la saisie tardive : '+msg);
             return;
         }
-        const roomRef=roomByNum(room.num)||room;
-        if(finished){
-            if(!keepActive){
-                if(roomRef)roomRef.status='disponible';
-                saveRoomStatus(room.num,'disponible');
+        try{
+            const roomRef=roomByNum(room.num)||room;
+            if(finished){
+                if(!keepActive){
+                    if(roomRef)roomRef.status='disponible';
+                    saveRoomStatus(room.num,'disponible');
+                }
+            }else if(roomRef){
+                roomRef.status='occupee';
             }
-        }else if(roomRef){
-            roomRef.status='occupee';
+            if(box){
+                box.innerHTML=`<div class="rm-status-ok">
+                    <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(69,200,120,.12);color:#2a9d5c">✓</div>
+                    <h4>Saisie tardive enregistrée</h4>
+                    <p>Chambre ${esc(room.num)} — ${finished?'séjour passé recalculé':'occupation active'}${result?.code?' · '+esc(result.code):''}${result?.strippedDoc?' · document non stocké (fichier trop lourd)':''}</p>
+                </div>`;
+            }
+            lateEntryOpen=false;
+            render();
+            syncResaLists(keepActive?'occupee':(finished?'disponible':'occupee'));
+            if(typeof activatePanel==='function')activatePanel('adm-chambres','Gestion Chambres');
+            window.GESTCH?.render?.();
+        }catch(e){
+            console.warn('saisie tardive UI',e);
+            window.GESTCH?.render?.();
         }
-        if(box){
-            box.innerHTML=`<div class="rm-status-ok">
-                <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(69,200,120,.12);color:#2a9d5c">✓</div>
-                <h4>Saisie tardive enregistrée</h4>
-                <p>Chambre ${esc(room.num)} — ${finished?'séjour passé recalculé':'occupation active'}${result?.code?' · '+esc(result.code):''}${result?.strippedDoc?' · document non stocké (fichier trop lourd)':''}</p>
-            </div>`;
-        }
-        lateEntryOpen=false;
-        render();
-        syncResaLists(keepActive?'occupee':(finished?'disponible':'occupee'));
-        if(typeof activatePanel==='function')activatePanel('adm-chambres','Gestion Chambres');
-        window.GESTCH?.render?.();
         setTimeout(()=>closeModal(),900);
     }
 
