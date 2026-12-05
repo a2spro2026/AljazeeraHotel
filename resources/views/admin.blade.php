@@ -5074,7 +5074,10 @@ window.AJ_CALC=(function(){
         else if(isPaidMode(type))paye=montant; /* Carte/Mobile/Chq/Eff/Vers/Vir/TPE/Esp : considéré payé */
         else paye=0;
         const solde=Math.max(0,round2(montant-paye));
-        const dateRes=src.at?localIso(new Date(num(src.at))):dateIn;
+        /* Saisie tardive : Date Rés = date d'arrivée saisie, pas la date technique d'enregistrement */
+        const dateRes=(src.lateEntry&&dateIn)
+            ?dateIn
+            :(src.at?localIso(new Date(num(src.at))):dateIn);
         return{
             ...src,
             uid,
@@ -12584,18 +12587,28 @@ const CHETAT=(function(){
         return null;
     }
 
+    function lateEntryStamp(isoDate){
+        const iso=String(isoDate||'').slice(0,10);
+        if(/^\d{4}-\d{2}-\d{2}$/.test(iso)){
+            const t=new Date(iso+'T12:00:00').getTime();
+            if(Number.isFinite(t))return t;
+        }
+        return Date.now();
+    }
+
     function persistClosedLateEntry(room,d){
         const key=String(room.num);
         let log=[];
         try{log=JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[];}catch(e){}
         if(!Array.isArray(log))log=[];
-        const keepAt=Date.now();
-        const keepUid='at_'+keepAt;
+        const stayDate=d.date||today();
+        const keepAt=lateEntryStamp(stayDate);
+        const keepUid='at_'+keepAt+'_'+Date.now();
         const payeVal=d.type==='En compte'?0:(d.mnt!=null&&d.mnt!==''?num(d.mnt):num(d.ttc));
         const assignedCode=d.ref||(window.ajNextResaRef?window.ajNextResaRef(log):'RG0001');
         const payload={
             uid:keepUid,id:assignedCode,ref:assignedCode,
-            date:d.date||today(),depart:d.openStay?'':(d.depart||''),openStay:false,
+            date:stayDate,depart:d.openStay?'':(d.depart||''),openStay:false,
             num:key,floor:d.floor||floorLbl(room.floor),
             commercial:d.commercial||'',canal:d.canal||'',commercialNom:d.commercialNom||'',
             nom:d.nom,nationalite:d.nationalite||'',
@@ -12633,7 +12646,8 @@ const CHETAT=(function(){
     function confirmLateEntry(room,d,finished){
         const box=document.getElementById('rmModalContent');
         box?.querySelectorAll('.rm-st-btn, #rfValider').forEach(btn=>{btn.disabled=true;});
-        const payload={...d,lateEntry:true,lateEntryAt:Date.now()};
+        const stayAt=lateEntryStamp(d.date);
+        const payload={...d,lateEntry:true,lateEntryAt:Date.now(),at:stayAt,uid:'at_'+stayAt+'_'+Date.now()};
         const keepActive=finished&&hasActiveResa(room.num);
         let result;
         try{
@@ -14692,7 +14706,7 @@ const RESA=(function(){
                 ${window.ajOccPerm?.('cloturer')?`<button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer le séjour">${OCC_ICO.close}</button>`:''}
             </div>`;
         return`<tr class="resa-row${closed?' is-closed':''}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
-            <td>${frDate(r.dateRes||r.date)}</td>
+            <td>${frDate(r.lateEntry?(r.date||r.dateRes):(r.dateRes||r.date))}</td>
             <td>${esc(r.ref||r.id)}</td>
             <td>${esc(r.num||'—')}</td>
             <td>${esc(r.nom||'—')}</td>
