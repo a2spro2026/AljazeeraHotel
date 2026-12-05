@@ -7314,6 +7314,57 @@ window.AJ_IS_DEV=@json($isDeveloper);
         const p=String(window.AJ_SESSION?.profil||window.AJ_SESSION?.login||'');
         return p==='Direction'||p==='Administration';
     };
+    window.ajLs={
+        stripDocs(){
+            const scrub=o=>{
+                if(!o||typeof o!=='object')return o;
+                if(!o.idDoc&&!o.idDocName)return o;
+                return{...o,idDoc:'',idDocName:''};
+            };
+            try{
+                let log=JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[];
+                if(Array.isArray(log))localStorage.setItem('aj_resa_log',JSON.stringify(log.map(scrub)));
+            }catch(e){}
+            try{
+                const resas=JSON.parse(localStorage.getItem('aj_ch_resa')||'{}')||{};
+                Object.keys(resas).forEach(k=>{resas[k]=scrub(resas[k]);});
+                localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
+            }catch(e){}
+        },
+        setJson(key,value){
+            const scrubValue=v=>{
+                if(Array.isArray(v))return v.map(x=>x&&typeof x==='object'?{...x,idDoc:'',idDocName:''}:x);
+                if(v&&typeof v==='object'){
+                    const out={...v};
+                    Object.keys(out).forEach(k=>{
+                        if(out[k]&&typeof out[k]==='object'&&!Array.isArray(out[k]))out[k]={...out[k],idDoc:'',idDocName:''};
+                    });
+                    return out;
+                }
+                return v;
+            };
+            const write=v=>{
+                localStorage.setItem(key,typeof v==='string'?v:JSON.stringify(v));
+            };
+            try{
+                write(value);
+                return{ok:true};
+            }catch(e1){
+                try{this.stripDocs();}catch(e){}
+                try{
+                    write(value);
+                    return{ok:true,purged:true};
+                }catch(e2){
+                    try{
+                        write(scrubValue(typeof value==='string'?JSON.parse(value):value));
+                        return{ok:true,purged:true,stripped:true};
+                    }catch(e3){
+                        return{ok:false,error:e3};
+                    }
+                }
+            }
+        }
+    };
     window.ajLogRoomStatus=function(num,toStatus,note,fromStatus){
         if(!num||!toStatus)return;
         try{
@@ -11396,12 +11447,22 @@ const CHETAT=(function(){
     }
     const getResas=()=>{try{return JSON.parse(localStorage.getItem(K_RESA)||'{}')||{};}catch(e){return{};}};
     const setResas=o=>{
-        localStorage.setItem(K_RESA,JSON.stringify(o));
+        const r=window.ajLs?.setJson?window.ajLs.setJson(K_RESA,o):null;
+        if(r&&!r.ok){
+            try{localStorage.setItem(K_RESA,JSON.stringify(o));}catch(e){throw e;}
+        }else if(!r){
+            localStorage.setItem(K_RESA,JSON.stringify(o));
+        }
         window.AJ_RESA_SYNC?.touchLocal?.();
     };
     const getStatuses=()=>{try{return JSON.parse(localStorage.getItem(K_STATUS)||'{}')||{};}catch(e){return{};}};
     const setStatuses=o=>{
-        localStorage.setItem(K_STATUS,JSON.stringify(o));
+        const r=window.ajLs?.setJson?window.ajLs.setJson(K_STATUS,o):null;
+        if(r&&!r.ok){
+            try{localStorage.setItem(K_STATUS,JSON.stringify(o));}catch(e){throw e;}
+        }else if(!r){
+            localStorage.setItem(K_STATUS,JSON.stringify(o));
+        }
         window.AJ_RESA_SYNC?.touchLocal?.();
     };
     const saveRoomStatus=(n,st)=>{
@@ -12000,7 +12061,7 @@ const CHETAT=(function(){
                         <div class="field"><label>Email</label><input type="email" id="rf_email" value="${esc(d.email||'')}" placeholder="client@email.com"></div>
                     </div>
                 </div>
-                <div class="rm-form-sec">
+                ${lateEntryOpen?'':`<div class="rm-form-sec">
                     <h4 class="rm-form-sec-title">Cadre photo</h4>
                     <div class="rf-doc${d.idDoc?' has-file':''}" id="rfDocBox">
                         <div class="rf-doc-head">CIN / Passport / Carte séjour</div>
@@ -12015,7 +12076,8 @@ const CHETAT=(function(){
                             </div>
                         </div>
                     </div>
-                </div>
+                </div>`}
+                ${lateEntryOpen?'<input type="hidden" id="rf_idDoc" value=""><input type="hidden" id="rf_idDocName" value="">':''}
             </div>
             <div class="rm-form-sec">
                 <h4 class="rm-form-sec-title">Hébergement</h4>
@@ -12449,31 +12511,28 @@ const CHETAT=(function(){
             at:keepAt
         };
         const commit=list=>{
-            localStorage.setItem('aj_resa_log',JSON.stringify(list));
+            const r=window.ajLs?.setJson?window.ajLs.setJson('aj_resa_log',list):null;
+            if(r&&!r.ok)throw (r.error||new Error('stockage'));
+            if(!r)localStorage.setItem('aj_resa_log',JSON.stringify(list));
             window.AJ_RESA_SYNC?.touchLocal?.();
         };
         let assignedCode=d.ref||'';
+        const next=log.slice();
+        const lightPayload={...payload,idDoc:'',idDocName:''};
+        const usePayload=d.lateEntry?lightPayload:payload;
+        if(idx>=0){
+            assignedCode=next[idx].ref||next[idx].id||d.ref||(window.ajNextResaRef?window.ajNextResaRef(next):'RG0001');
+            next[idx]={...next[idx],...usePayload,id:assignedCode,ref:assignedCode};
+        }else{
+            assignedCode=d.ref||(window.ajNextResaRef?window.ajNextResaRef(next):'RG0001');
+            next.push({...usePayload,id:assignedCode,ref:assignedCode});
+        }
         try{
-            const next=log.slice();
-            if(idx>=0){
-                assignedCode=next[idx].ref||next[idx].id||d.ref||(window.ajNextResaRef?window.ajNextResaRef(next):'RG0001');
-                next[idx]={...next[idx],...payload,id:assignedCode,ref:assignedCode};
-            }else{
-                assignedCode=d.ref||(window.ajNextResaRef?window.ajNextResaRef(next):'RG0001');
-                next.push({...payload,id:assignedCode,ref:assignedCode});
-            }
             commit(next);
         }catch(e){
-            const next=log.slice();
-            const light={...payload,idDoc:'',idDocName:''};
-            if(idx>=0){
-                assignedCode=next[idx].ref||next[idx].id||d.ref||(window.ajNextResaRef?window.ajNextResaRef(next):'RG0001');
-                next[idx]={...next[idx],...light,id:assignedCode,ref:assignedCode};
-            }else{
-                assignedCode=d.ref||(window.ajNextResaRef?window.ajNextResaRef(next):'RG0001');
-                next.push({...light,id:assignedCode,ref:assignedCode});
-            }
-            commit(next);
+            if(idx>=0)next[idx]={...next[idx],...lightPayload,id:assignedCode,ref:assignedCode};
+            else next[next.length-1]={...lightPayload,id:assignedCode,ref:assignedCode};
+            commit(next.map(x=>x&&typeof x==='object'?{...x,idDoc:'',idDocName:''}:x));
         }
         return {code:assignedCode,at:keepAt,uid:keepUid};
     }
@@ -12534,8 +12593,6 @@ const CHETAT=(function(){
         const keepUid='at_'+keepAt;
         const payeVal=d.type==='En compte'?0:(d.mnt!=null&&d.mnt!==''?num(d.mnt):num(d.ttc));
         const assignedCode=d.ref||(window.ajNextResaRef?window.ajNextResaRef(log):'RG0001');
-        const docRaw=String(d.idDoc||'');
-        const docTooBig=docRaw.length>80000;
         const payload={
             uid:keepUid,id:assignedCode,ref:assignedCode,
             date:d.date||today(),depart:d.openStay?'':(d.depart||''),openStay:false,
@@ -12548,30 +12605,24 @@ const CHETAT=(function(){
             sous:num(d.sous||d.ht),montant:num(d.ttc),
             paye:payeVal,mnt:payeVal,solde:Math.max(0,num(d.ttc)-payeVal),type:d.type||'',
             nreg:d.nreg||'',bnq:d.bnq||'',tire:d.tire||'',encaisse:d.encaisse||'',
-            idDoc:docTooBig?'':docRaw,idDocName:docTooBig?'':(d.idDocName||''),
+            idDoc:'',idDocName:'',
             statusChambre:'terminee',statut:'terminee',
             closed:true,closedAt:Date.now(),
             lateEntry:true,lateEntryAt:d.lateEntryAt||Date.now(),
             at:keepAt
         };
-        const write=entry=>{
-            const next=log.concat([entry]);
+        const next=log.concat([payload]);
+        const saved=window.ajLs?.setJson?window.ajLs.setJson('aj_resa_log',next):null;
+        if(saved&&!saved.ok){
+            window.ajLs?.stripDocs?.();
+            const lightLog=(JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[]).map(x=>x&&typeof x==='object'?{...x,idDoc:'',idDocName:''}:x);
+            const retry=window.ajLs.setJson('aj_resa_log',lightLog.concat([{...payload,idDoc:'',idDocName:''}]));
+            if(!retry.ok)throw (retry.error||new Error('stockage'));
+        }else if(!saved){
             localStorage.setItem('aj_resa_log',JSON.stringify(next));
-            return next;
-        };
-        let strippedDoc=docTooBig;
-        try{
-            log=write(payload);
-        }catch(e){
-            strippedDoc=true;
-            try{
-                log=write({...payload,idDoc:'',idDocName:''});
-            }catch(e2){
-                throw e2;
-            }
         }
         try{window.AJ_RESA_SYNC?.touchLocal?.();}catch(e){}
-        return{ok:true,strippedDoc,code:assignedCode};
+        return{ok:true,strippedDoc:false,code:assignedCode};
     }
 
     function hasActiveResa(num){
@@ -12589,10 +12640,15 @@ const CHETAT=(function(){
             if(finished)result=persistClosedLateEntry(room,payload);
             else result=persistReservation(room,payload,'occupee');
         }catch(err){
-            box?.querySelectorAll('#rfValider').forEach(btn=>{btn.disabled=false;});
-            const msg=String(err&&err.name==='QuotaExceededError'?'Stockage navigateur plein. Retirez la photo du document puis réessayez.':(err&&err.message)||'erreur locale');
-            alert('Impossible d\'enregistrer la saisie tardive : '+msg);
-            return;
+            try{window.ajLs?.stripDocs?.();}catch(e){}
+            try{
+                if(finished)result=persistClosedLateEntry(room,{...payload,idDoc:'',idDocName:''});
+                else result=persistReservation(room,{...payload,idDoc:'',idDocName:''},'occupee');
+            }catch(err2){
+                box?.querySelectorAll('#rfValider').forEach(btn=>{btn.disabled=false;});
+                alert('Impossible d\'enregistrer la saisie tardive. Réessayez dans un instant.');
+                return;
+            }
         }
         try{
             const roomRef=roomByNum(room.num)||room;
@@ -13872,6 +13928,7 @@ const CHETAT=(function(){
             alert('Saisie tardive réservée à la Direction.');
             return;
         }
+        try{window.ajLs?.stripDocs?.();}catch(e){}
         const key=String(num||'');
         const r=roomByNum(key);
         if(!r)return;
@@ -13879,7 +13936,7 @@ const CHETAT=(function(){
             date:'',heure:'',depart:'',openStay:false,
             nom:'',nationalite:'',cin:'',tel:'',email:'',
             personnes:'',nuits:'',tarif:'',repas:[],
-            type:'',mnt:'',commercialNom:''
+            type:'',mnt:'',commercialNom:'',idDoc:'',idDocName:''
         },{lateEntry:true,edit:true});
     }
 
