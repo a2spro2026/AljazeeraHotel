@@ -6518,9 +6518,6 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </table>
                     </div>
                 </div>
-                <div class="bc-modal" id="occResilModal" aria-hidden="true">
-                    <div class="bc-dialog" id="occResilDialog" role="dialog" aria-modal="true" aria-labelledby="occResilTitle"></div>
-                </div>
             </section>
 
             <section class="panel" id="ch-calendrier">
@@ -7280,6 +7277,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
         <button type="button" class="rm-modal-close" id="rmModalClose" aria-label="Fermer">&times;</button>
         <div id="rmModalContent"></div>
     </div>
+</div>
+<div class="bc-modal" id="occResilModal" aria-hidden="true">
+    <div class="bc-dialog" id="occResilDialog" role="dialog" aria-modal="true" aria-labelledby="occResilTitle"></div>
 </div>
 
 <div class="ch-inv-overlay" id="chInvOverlay">
