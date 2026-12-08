@@ -4707,10 +4707,24 @@
         #ch-occupees table.occ-table tbody tr:last-child td{border-bottom:none}
         #ch-occupees table.occ-table tbody tr:hover td{background:rgba(197,160,89,.05)}
         .bc-ico.occ-close-btn:hover{background:#1f7a45;border-color:#1f7a45;color:#fff}
+        .bc-ico.occ-pay-btn{
+            color:#1d4ed8;border-color:rgba(29,78,216,.4);background:#eff6ff;
+        }
+        .bc-ico.occ-pay-btn:hover{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
         .bc-ico.occ-resil-btn{
             color:#b45309;border-color:rgba(180,83,9,.45);background:#fff7ed;
         }
         .bc-ico.occ-resil-btn:hover{background:#9b2c2c;border-color:#9b2c2c;color:#fff}
+        #occResilModal .occ-pay-form{display:grid;gap:12px;margin-top:8px;text-align:left}
+        #occResilModal .occ-pay-form label{
+            display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;
+            letter-spacing:.6px;text-transform:uppercase;color:var(--muted);
+        }
+        #occResilModal .occ-pay-form input,
+        #occResilModal .occ-pay-form select{
+            height:42px;border-radius:10px;border:1px solid rgba(10,23,54,.14);
+            padding:0 12px;font:600 14px 'Montserrat',sans-serif;color:var(--navy-mid);background:#fff;
+        }
         #occResilModal .occ-resil-form{display:grid;gap:14px;margin-top:8px;text-align:left}
         #occResilModal .occ-resil-form .occ-resil-dates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
         #occResilModal .occ-resil-form .field{display:flex;flex-direction:column;gap:6px}
@@ -7372,6 +7386,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(perm==='imprimer')return !!(row.imprimer||row.voir||row.modifier);
         if(perm==='modifier')return !!row.modifier;
         if(perm==='cloturer')return !!(row.modifier||row.saisir||row.supprimer||row.voir);
+        if(perm==='payer')return !!(row.modifier||row.saisir||row.supprimer||row.voir);
         return !!row[perm];
     };
     window.ajCanEditOccupied=function(){
@@ -15053,33 +15068,35 @@ const RESA=(function(){
         setTimeout(()=>document.getElementById('occResilA')?.focus(),40);
     }
 
-    function closeStay(num){
-        if(!num)return;
-        const row=list().find(x=>x.active&&String(x.num)===String(num));
-        if(!row)return;
+    function closeStay(roomNum){
+        if(!roomNum)return;
+        roomNum=String(roomNum);
+        const row=list().find(x=>x.active&&String(x.num)===roomNum);
+        if(!row){alert('Aucune occupation active pour la chambre '+roomNum+'.');return;}
         // Date de clôture = aujourd'hui — nuités = arrivée → clôture (même jour = 0)
         const closeDate=iso(new Date());
         const finalNuits=nightsFromTo(row.date,closeDate);
         const finalMontant=row.tarif>0?(window.AJ_CALC?window.AJ_CALC.round2(row.tarif*finalNuits):Math.round(row.tarif*finalNuits*100)/100):(finalNuits===0?0:row.montant);
         const finalSolde=Math.max(0,window.AJ_CALC?window.AJ_CALC.round2(finalMontant-row.paye):Math.round((finalMontant-row.paye)*100)/100);
         const prevNuits=Math.max(0,num(row.nuits)||0);
-        const msg='Clôturer le séjour de '+(row.nom||'Client')+' (Chambre '+num+') ?\n'
+        const msg='Clôturer le séjour de '+(row.nom||'Client')+' (Chambre '+roomNum+') ?\n'
             +'Arrivée : '+frDate(row.date)+' → Clôture : '+frDate(closeDate)+'\n'
             +'Nuités : '+(prevNuits!==finalNuits?prevNuits+' prévues → '+finalNuits+' réelles':finalNuits+' nuit(s)')
             +(finalNuits===0?' (même jour)':'')
             +' · Total : '+fmtDH(finalMontant)
-            +(finalSolde>0.009?'\nSolde dû : '+fmtDH(finalSolde)+' (restera visible dans Balance séjours)':'')
-            +'\n\nPour un changement de chambre le même jour, préférez Résilier (Balance séjours) avec la date exacte.'
+            +(finalSolde>0.009
+                ?'\nSolde dû : '+fmtDH(finalSolde)+' — vous pouvez clôturer sans solder (reste en Balance séjours).\nOu utilisez l\'icône Payer avant de clôturer.'
+                :'')
             +'\n\nLa fiche sera enregistrée dans Balance séjours et la chambre redeviendra Disponible.';
         if(!confirm(msg))return;
 
         const resas=load('aj_ch_resa',{});
-        const cur=resas[num]||{};
-        delete resas[num];
+        const cur=resas[roomNum]||{};
+        delete resas[roomNum];
         localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
 
         const statuses=load('aj_ch_status',{});
-        statuses[num]='disponible';
+        statuses[roomNum]='disponible';
         localStorage.setItem('aj_ch_status',JSON.stringify(statuses));
 
         let log=load('aj_resa_log',[]);
@@ -15091,7 +15108,7 @@ const RESA=(function(){
             uid:keepUid,
             id:row.ref||row.id||cur.ref||('RG'+Date.now()),
             ref:row.ref||row.id||cur.ref||('RG'+Date.now()),
-            num:String(num),
+            num:roomNum,
             floor:cur.floor||row.floor||'',
             date:row.date||cur.date||'',
             depart:closeDate,
@@ -15137,7 +15154,7 @@ const RESA=(function(){
             if(!isActive(x))continue;
             const sameUid=keepUid&&x.uid&&String(keepUid)===String(x.uid);
             const sameAt=keepAt&&x.at&&String(keepAt)===String(x.at);
-            const sameRoomClient=String(x.num)===String(num)&&String(x.date||'')===String(finalized.date||'')&&String(x.nom||'')===String(finalized.nom||'');
+            const sameRoomClient=String(x.num)===roomNum&&String(x.date||'')===String(finalized.date||'')&&String(x.nom||'')===String(finalized.nom||'');
             if(sameUid||sameAt||sameRoomClient){matchedIdx=i;break;}
         }
         if(matchedIdx>=0)log[matchedIdx]={...log[matchedIdx],...finalized};
@@ -15145,23 +15162,166 @@ const RESA=(function(){
         localStorage.setItem('aj_resa_log',JSON.stringify(log));
 
         window.AJ_RESA_SYNC?.touchLocal?.();
-        render();
-        window.DASH?.render();
-        window.CALEND?.render();
-        window.CHETAT?.render();
-        window.CHDISPO?.render();
-        window.BCL?.render();
-        window.BPY?.render();
-        window.ARCH?.render();
-        window.FRNS?.renderDashboard?.();
-        window.AJ_RESA_SYNC?.syncToServer();
-        window.AJ_BELL?.ping?.();
+        try{
+            render();
+            window.DASH?.render();
+            window.CALEND?.render();
+            window.CHETAT?.render();
+            window.CHDISPO?.render();
+            window.GESTCH?.render?.();
+            window.BCL?.render();
+            window.BPY?.render();
+            window.ARCH?.render();
+            window.FRNS?.renderDashboard?.();
+            window.AJ_RESA_SYNC?.syncToServer();
+            window.AJ_BELL?.ping?.();
+        }catch(e){console.error('closeStay refresh',e);}
+    }
+
+    const OCC_PAY_OPTS=[
+        ['Esp','Espèces'],
+        ['Carte Visa','Carte'],
+        ['Vir mobile','Mobile'],
+        ['Chq','Chèque'],
+        ['Eff','Effet'],
+        ['Vers','Versement'],
+        ['Vir','Vir'],
+        ['TPE','TPE']
+    ];
+
+    function openOccPayModal(roomNum){
+        if(!roomNum)return;
+        roomNum=String(roomNum);
+        if(!window.ajOccPerm?.('payer')&&!window.ajCanViewOccupiedForm?.()){
+            alert('Paiement non autorisé.');
+            return;
+        }
+        const row=list().find(x=>x.active&&String(x.num)===roomNum&&x.statut==='occupee');
+        if(!row){alert('Aucune occupation active pour la chambre '+roomNum+'.');return;}
+        if(!(num(row.solde)>0.009)){alert('Aucun solde à régler pour cette chambre.');return;}
+        const m=document.getElementById('occResilModal');
+        const box=document.getElementById('occResilDialog');
+        if(!m||!box){
+            const add=prompt('Montant à encaisser (solde '+fmtDH(row.solde)+') :',String(row.solde));
+            if(add==null)return;
+            applyOccPayment(roomNum,num(add),'Esp','','','','');
+            return;
+        }
+        const curType=OCC_PAY_OPTS.some(o=>o[0]===row.type)?row.type:'Esp';
+        box.innerHTML=`<h3 id="occResilTitle">Régler — Ch. ${esc(row.num)}</h3>
+            <p class="bc-sub">${esc(row.nom||'Client')} · Total ${esc(fmtDH(row.montant))} · Payé ${esc(fmtDH(row.paye))} · Solde ${esc(fmtDH(row.solde))}</p>
+            <div class="occ-pay-form">
+                <label for="occPayAmt">Montant encaissé
+                    <input type="number" id="occPayAmt" min="0" step="0.01" value="${esc(row.solde)}">
+                </label>
+                <label for="occPayType">Type de paiement
+                    <select id="occPayType">${OCC_PAY_OPTS.map(([v,l])=>`<option value="${esc(v)}"${v===curType?' selected':''}>${esc(l)}</option>`).join('')}</select>
+                </label>
+                <label data-occ-inst hidden for="occPayNreg">N° Rég<input type="text" id="occPayNreg" value="${esc(row.nreg||'')}"></label>
+                <label data-occ-inst hidden for="occPayBnq">Banque<input type="text" id="occPayBnq" value="${esc(row.bnq||'')}"></label>
+                <label data-occ-inst hidden for="occPayTire">Nom Tiré<input type="text" id="occPayTire" value="${esc(row.tire||'')}"></label>
+                <label data-occ-inst hidden for="occPayEnc">Date Encaiss.<input type="text" class="js-date" id="occPayEnc" value="${esc(row.encaisse&&String(row.encaisse).includes('-')?frDate(row.encaisse):(row.encaisse||''))}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></label>
+            </div>
+            <div class="bc-dialog-actions">
+                <button type="button" class="btn ghost" id="occResilCancel">Annuler</button>
+                <button type="button" class="btn-gold" id="occResilOk">Valider le paiement</button>
+            </div>`;
+        const syncInst=()=>{
+            const t=document.getElementById('occPayType')?.value||'';
+            const inst=t==='Chq'||t==='Eff'||t==='Vers';
+            box.querySelectorAll('[data-occ-inst]').forEach(el=>{el.hidden=!inst;});
+        };
+        syncInst();
+        document.getElementById('occPayType')?.addEventListener('change',syncInst);
+        document.getElementById('occResilCancel')?.addEventListener('click',closeOccResilModal);
+        document.getElementById('occResilOk')?.addEventListener('click',()=>{
+            try{
+                const addAmt=num(document.getElementById('occPayAmt')?.value);
+                if(!(addAmt>0)){alert('Veuillez saisir un montant supérieur à 0.');return;}
+                const type=document.getElementById('occPayType')?.value||'Esp';
+                const inst=type==='Chq'||type==='Eff'||type==='Vers';
+                const nreg=inst?(document.getElementById('occPayNreg')?.value||'').trim():'';
+                const bnq=inst?(document.getElementById('occPayBnq')?.value||'').trim():'';
+                const tire=inst?(document.getElementById('occPayTire')?.value||'').trim():'';
+                const encRaw=inst?(document.getElementById('occPayEnc')?.value||'').trim():'';
+                const encaisse=inst?(typeof ajIso==='function'?ajIso(encRaw):encRaw):'';
+                const ok=applyOccPayment(roomNum,addAmt,type,nreg,bnq,tire,encaisse);
+                if(ok!==false)closeOccResilModal();
+            }catch(err){
+                console.error('occPayOk',err);
+                alert('Erreur lors du paiement. Réessayez (Ctrl+F5).');
+            }
+        });
+        m.classList.add('show');
+        m.setAttribute('aria-hidden','false');
+        setTimeout(()=>document.getElementById('occPayAmt')?.focus(),40);
+    }
+
+    function applyOccPayment(roomNum,addAmt,type,nreg,bnq,tire,encaisse){
+        roomNum=String(roomNum||'');
+        addAmt=num(addAmt);
+        if(!roomNum||!(addAmt>0))return false;
+        const row=list().find(x=>x.active&&String(x.num)===roomNum);
+        if(!row){alert('Séjour introuvable.');return false;}
+        const round2=v=>window.AJ_CALC?window.AJ_CALC.round2(v):Math.round(num(v)*100)/100;
+        const newPaye=round2(num(row.paye)+addAmt);
+        const newSolde=Math.max(0,round2(num(row.montant)-newPaye));
+        const payType=type||'Esp';
+
+        const resas=load('aj_ch_resa',{});
+        if(resas[roomNum]){
+            resas[roomNum]={
+                ...resas[roomNum],
+                paye:newPaye,mnt:newPaye,solde:newSolde,
+                type:payType,nreg:nreg||'',bnq:bnq||'',tire:tire||'',encaisse:encaisse||''
+            };
+            localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
+        }
+
+        let log=load('aj_resa_log',[]);
+        if(!Array.isArray(log))log=[];
+        let hit=-1;
+        for(let i=log.length-1;i>=0;i--){
+            const x=log[i];
+            if(!x||typeof x!=='object')continue;
+            if(row.uid&&x.uid&&String(x.uid)===String(row.uid)){hit=i;break;}
+            if(row.at&&x.at&&String(x.at)===String(row.at)){hit=i;break;}
+            if(row.ref&&String(x.ref||x.id||'')===String(row.ref)&&String(x.num||'')===roomNum){hit=i;break;}
+            if(String(x.num)===roomNum&&String(x.date||'').slice(0,10)===String(row.date||'').slice(0,10)&&String(x.nom||'')===String(row.nom||'')){hit=i;break;}
+        }
+        if(hit>=0){
+            log[hit]={...log[hit],paye:newPaye,mnt:newPaye,solde:newSolde,type:payType,nreg:nreg||'',bnq:bnq||'',tire:tire||'',encaisse:encaisse||''};
+            localStorage.setItem('aj_resa_log',JSON.stringify(log));
+        }
+
+        try{
+            const meta=load('aj_bc_meta',{});
+            let changed=false;
+            [row.uid,row.ref,row.id].filter(Boolean).forEach(k=>{
+                if(meta[String(k)]){delete meta[String(k)];changed=true;}
+            });
+            if(changed)localStorage.setItem('aj_bc_meta',JSON.stringify(meta));
+        }catch(e){}
+
+        window.AJ_RESA_SYNC?.touchLocal?.();
+        try{
+            render();
+            window.DASH?.render();
+            window.BCL?.render();
+            window.BPY?.render();
+            window.ARCH?.render();
+            window.FRNS?.renderDashboard?.();
+            window.AJ_RESA_SYNC?.syncToServer();
+            window.AJ_BELL?.ping?.();
+        }catch(e){console.error('applyOccPayment refresh',e);}
+        return true;
     }
 
     const OCC_ICO={
         voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
         edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>',
         print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
+        pay:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>',
         close:'<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
         resil:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/><path d="M9 8h6"/><path d="M9 16h6"/></svg>'
     };
@@ -15189,8 +15349,9 @@ const RESA=(function(){
                 ${window.ajOccPerm?.('voir')||window.ajCanViewOccupiedForm?.()?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>`:''}
                 ${window.ajOccPerm?.('modifier')?`<button type="button" class="bc-ico" data-occ="edit" data-num="${esc(r.num)}" title="Modifier">${OCC_ICO.edit}</button>`:''}
                 ${window.ajOccPerm?.('imprimer')?`<button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" title="Imprimer">${OCC_ICO.print}</button>`:''}
+                ${window.ajOccPerm?.('payer')&&num(r.solde)>0.009?`<button type="button" class="bc-ico occ-pay-btn" data-occ="pay" data-num="${esc(r.num)}" title="Régler le solde">${OCC_ICO.pay}</button>`:''}
                 ${window.ajCanResilierOcc?.()?`<button type="button" class="bc-ico occ-resil-btn" data-occ="resil" data-num="${esc(r.num)}" title="Changer de chambre / départ">${OCC_ICO.resil}</button>`:''}
-                ${window.ajOccPerm?.('cloturer')?`<button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer le séjour">${OCC_ICO.close}</button>`:''}
+                ${window.ajOccPerm?.('cloturer')?`<button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer (avec ou sans solde)">${OCC_ICO.close}</button>`:''}
             </div>`;
         return`<tr class="resa-row${closed?' is-closed':''}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <td>${frDate(r.lateEntry?(r.date||r.dateRes):(r.dateRes||r.date))}</td>
@@ -15291,6 +15452,7 @@ const RESA=(function(){
                 else editRow(n);
             }
             if(btn.dataset.occ==='print')printRow(n);
+            if(btn.dataset.occ==='pay')openOccPayModal(n);
             if(btn.dataset.occ==='resil')resilierStay(n);
             if(btn.dataset.occ==='close')closeStay(n);
         });
@@ -15397,7 +15559,7 @@ const RESA=(function(){
     overlay?.addEventListener('click',e=>{if(e.target===overlay)closeAnyModal();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay?.classList.contains('show'))closeAnyModal();});
     render();
-    return{render,openPicker,resilierStay,nightsFromTo,liberateRoom};
+    return{render,openPicker,resilierStay,nightsFromTo,liberateRoom,closeStay,openOccPayModal,applyOccPayment};
 })();
 window.RESA=RESA;
 </script>
