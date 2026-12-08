@@ -6304,6 +6304,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <label>Statut
                         <select id="archStatut">
                             <option value="">Tous</option>
+                            <option value="occupee">Occupée</option>
                             <option value="terminee">Terminée</option>
                             <option value="annulee">Annulée</option>
                         </select>
@@ -14693,14 +14694,14 @@ const RESA=(function(){
         liberateRoom(num,{confirmDone:false});
     }
 
-    /** Nuités réelles = arrivée → date de fin (min. 1). */
+    /** Nuités réelles = arrivée → date de fin. Même jour (changement de chambre) = 0. */
     function nightsFromTo(arriveIso,endIso){
         const a=String(arriveIso||'').slice(0,10);
         const b=String(endIso||'').slice(0,10);
-        if(!/^\d{4}-\d{2}-\d{2}$/.test(a)||!/^\d{4}-\d{2}-\d{2}$/.test(b))return 1;
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(a)||!/^\d{4}-\d{2}-\d{2}$/.test(b))return 0;
         const d1=new Date(a+'T00:00:00'),d2=new Date(b+'T00:00:00');
-        if(Number.isNaN(d1.getTime())||Number.isNaN(d2.getTime())||d2<d1)return 1;
-        return Math.max(1,Math.round((d2-d1)/86400000));
+        if(Number.isNaN(d1.getTime())||Number.isNaN(d2.getTime())||d2<d1)return 0;
+        return Math.max(0,Math.round((d2-d1)/86400000));
     }
 
     function closeOccResilModal(){
@@ -14710,38 +14711,62 @@ const RESA=(function(){
         m.setAttribute('aria-hidden','true');
     }
 
-    /** Libère la chambre (annule l'occupation active) sans clôturer le séjour en Balance. */
+    /** Libère la chambre / corrige le séjour (nuités = arrivée → date). Même jour = 0 nuit. */
     function liberateRoom(num,opts){
-        if(!num)return false;
-        const endIso=opts&&opts.endDate?String(opts.endDate).slice(0,10):iso(new Date());
+        opts=opts||{};
+        const endIso=opts.endDate?String(opts.endDate).slice(0,10):iso(new Date());
         const resas=load('aj_ch_resa',{});
-        const cur=resas[num];
-        delete resas[num];
-        localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
-        const statuses=load('aj_ch_status',{});
-        statuses[num]='disponible';
-        localStorage.setItem('aj_ch_status',JSON.stringify(statuses));
+        const cur=resas[num]||null;
+        if(cur){
+            delete resas[num];
+            localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
+            const statuses=load('aj_ch_status',{});
+            statuses[num]='disponible';
+            localStorage.setItem('aj_ch_status',JSON.stringify(statuses));
+        }else{
+            const statuses=load('aj_ch_status',{});
+            if(statuses[num]&&statuses[num]!=='disponible'){
+                statuses[num]='disponible';
+                localStorage.setItem('aj_ch_status',JSON.stringify(statuses));
+            }
+        }
         let log=load('aj_resa_log',[]);
+        if(!Array.isArray(log))log=[];
         const isActive=x=>window.AJ_CALC?window.AJ_CALC.isActiveLog(x):(x&&!x.cancelled&&!x.closed&&x.statusChambre!=='terminee');
         let hitIdx=-1;
         for(let i=log.length-1;i>=0;i--){
             const x=log[i];
-            if(!isActive(x))continue;
-            const sameUid=cur?.uid&&x.uid&&String(cur.uid)===String(x.uid);
-            const sameAt=cur?.at&&x.at&&String(cur.at)===String(x.at);
-            if(sameUid||sameAt||String(x.num)===String(num)){hitIdx=i;break;}
+            if(!x||typeof x!=='object')continue;
+            const sameUid=(opts.uid||cur?.uid)&&x.uid&&String(opts.uid||cur.uid)===String(x.uid);
+            const sameAt=(opts.at||cur?.at)&&x.at&&String(opts.at||cur.at)===String(x.at);
+            const sameRef=(opts.ref)&&String(x.ref||x.id||'')===String(opts.ref)&&String(x.num||'')===String(num);
+            const sameRoomActive=isActive(x)&&String(x.num)===String(num);
+            if(sameUid||sameAt||sameRef||sameRoomActive){hitIdx=i;break;}
+        }
+        // Si séjour déjà clôturé (Balance), reprendre la dernière fiche de cette chambre/client
+        if(hitIdx<0&&(opts.uid||opts.at||opts.ref||opts.date)){
+            for(let i=log.length-1;i>=0;i--){
+                const x=log[i];
+                if(!x||typeof x!=='object')continue;
+                if(opts.uid&&x.uid&&String(x.uid)===String(opts.uid)){hitIdx=i;break;}
+                if(opts.at&&x.at&&String(x.at)===String(opts.at)){hitIdx=i;break;}
+                if(opts.ref&&String(x.ref||x.id||'')===String(opts.ref)&&String(x.num||'')===String(num)){hitIdx=i;break;}
+                if(opts.date&&String(x.num)===String(num)&&String(x.date||'').slice(0,10)===String(opts.date).slice(0,10)&&String(x.nom||'')===String(opts.nom||x.nom||'')){hitIdx=i;break;}
+            }
         }
         if(hitIdx>=0){
             const prev=log[hitIdx];
-            const arrive=String(prev.date||cur?.date||'').slice(0,10);
+            const arrive=String(opts.date||prev.date||cur?.date||'').slice(0,10);
             const nuits=nightsFromTo(arrive,endIso);
             const tarif=num(prev.tarif!=null?prev.tarif:cur?.tarif);
-            const montant=tarif>0?(window.AJ_CALC?window.AJ_CALC.round2(tarif*nuits):tarif*nuits):num(prev.montant||cur?.montant);
+            const montant=tarif>0?(window.AJ_CALC?window.AJ_CALC.round2(tarif*nuits):Math.round(tarif*nuits*100)/100):0;
             const paye=num(prev.paye!=null?prev.paye:(prev.mnt!=null?prev.mnt:cur?.paye));
+            const soldeRaw=window.AJ_CALC?window.AJ_CALC.round2(montant-paye):Math.round((montant-paye)*100)/100;
             log[hitIdx]={
                 ...prev,
                 cancelled:true,
                 cancelledAt:Date.now(),
+                closed:false,
                 statusChambre:'annulee',
                 statut:'annulee',
                 depart:endIso,
@@ -14754,7 +14779,7 @@ const RESA=(function(){
                 total:montant,
                 paye,
                 mnt:paye,
-                solde:Math.max(0,window.AJ_CALC?window.AJ_CALC.round2(montant-paye):(montant-paye)),
+                solde:Math.max(0,soldeRaw),
                 resilDate:endIso
             };
         }
@@ -14775,39 +14800,61 @@ const RESA=(function(){
         return true;
     }
 
-    function resilierStay(num){
-        if(!num)return;
+    function resilierStay(num,archMeta){
+        if(!num&&!(archMeta&&archMeta.num))return;
+        num=String(num||archMeta.num);
         if(!window.ajCanResilierOcc?.()){
             alert('Résiliation réservée au responsable.');
             return;
         }
-        const row=list().find(x=>x.active&&String(x.num)===String(num)&&x.statut==='occupee');
-        if(!row){
-            alert('Aucune occupation active pour la chambre '+num+'.');
+        const active=list().find(x=>x.active&&String(x.num)===num&&x.statut==='occupee');
+        const row=active||{
+            num,
+            nom:archMeta?.nom||'',
+            date:archMeta?.date||'',
+            depart:archMeta?.depart||'',
+            openStay:!!archMeta?.openStay,
+            nuits:archMeta?.nuits,
+            active:false,
+            statut:archMeta?.statut||'terminee'
+        };
+        if(!row.date&&!active){
+            alert('Impossible de trouver la date d\'arrivée de ce séjour.');
             return;
         }
+        const meta={
+            uid:archMeta?.uid||archMeta?.key||active?.uid||'',
+            at:archMeta?.at||active?.at||'',
+            ref:archMeta?.ref||active?.ref||active?.id||'',
+            date:row.date,
+            nom:row.nom||''
+        };
         const m=document.getElementById('occResilModal');
         const box=document.getElementById('occResilDialog');
-        if(!m||!box){
-            const fallback=prompt('Date exacte de résiliation (jj/mm/aaaa) :',frDate(iso(new Date())).replace('—',''));
-            const endIso=typeof ajIso==='function'?ajIso(fallback||''):'';
+        const openAndApply=endIso=>{
             if(!endIso){alert('Date invalide.');return;}
             if(row.date&&endIso<String(row.date).slice(0,10)){alert('La date de résiliation ne peut pas être avant l\'arrivée.');return;}
-            if(!confirm('Résilier au '+frDate(endIso)+' · '+nightsFromTo(row.date,endIso)+' nuit(s) ?'))return;
-            liberateRoom(num,{endDate:endIso});
+            liberateRoom(num,{endDate:endIso,...meta});
+        };
+        if(!m||!box){
+            const fallback=prompt('Date exacte de résiliation (jj/mm/aaaa) :',frDate(row.date||iso(new Date())).replace('—',''));
+            const endIso=typeof ajIso==='function'?ajIso(fallback||''):'';
+            const n=nightsFromTo(row.date,endIso);
+            if(!confirm('Résilier au '+frDate(endIso)+' · '+n+' nuit(s)'+(n===0?' (même jour — changement de chambre)':'')+' ?'))return;
+            openAndApply(endIso);
             return;
         }
-        const todayFr=frDate(iso(new Date()));
+        const defaultFr=frDate(row.date||iso(new Date()));
         const arriveFr=frDate(row.date);
         const planned=row.openStay?'Séjour ouvert':frDate(row.depart);
         box.innerHTML=`<h3 id="occResilTitle">Résilier — Chambre ${esc(row.num)}</h3>
-            <p class="bc-sub">${esc(row.nom||'Client')} · Arrivée ${esc(arriveFr)} · Prévu : ${esc(planned)} · ${esc(String(row.nuits||'—'))} nuit(s) initiales</p>
+            <p class="bc-sub">${esc(row.nom||'Client')} · Arrivée ${esc(arriveFr)} · Prévu : ${esc(planned)} · ${esc(String(row.nuits??'—'))} nuit(s) initiales</p>
             <div class="occ-resil-form">
                 <div class="field">
                     <label for="occResilDate">Date exacte de résiliation</label>
-                    <input type="text" class="js-date" id="occResilDate" value="${esc(todayFr==='—'?'':todayFr)}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off">
+                    <input type="text" class="js-date" id="occResilDate" value="${esc(defaultFr==='—'?'':defaultFr)}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off">
                 </div>
-                <p class="occ-resil-meta" id="occResilMeta">Nuités recalculées : arrivée → date saisie.</p>
+                <p class="occ-resil-meta" id="occResilMeta">Nuités = arrivée → date saisie. Même jour = 0 nuit.</p>
             </div>
             <div class="bc-dialog-actions">
                 <button type="button" class="btn ghost" id="occResilCancel">Annuler</button>
@@ -14815,12 +14862,14 @@ const RESA=(function(){
             </div>`;
         const syncMeta=()=>{
             const endIso=typeof ajIso==='function'?ajIso(document.getElementById('occResilDate')?.value||''):'';
-            const meta=document.getElementById('occResilMeta');
-            if(!meta)return;
-            if(!endIso){meta.textContent='Saisissez une date valide (jj/mm/aaaa).';return;}
-            if(row.date&&endIso<String(row.date).slice(0,10)){meta.textContent='La date ne peut pas être avant l\'arrivée ('+arriveFr+').';return;}
+            const el=document.getElementById('occResilMeta');
+            if(!el)return;
+            if(!endIso){el.textContent='Saisissez une date valide (jj/mm/aaaa).';return;}
+            if(row.date&&endIso<String(row.date).slice(0,10)){el.textContent='La date ne peut pas être avant l\'arrivée ('+arriveFr+').';return;}
             const n=nightsFromTo(row.date,endIso);
-            meta.textContent='Nuités recalculées : '+arriveFr+' → '+frDate(endIso)+' = '+n+' nuit(s). La chambre redevient Disponible.';
+            el.textContent=n===0
+                ?('Même jour : 0 nuit — utile pour changement de chambre. Chambre libérée.')
+                :('Nuités recalculées : '+arriveFr+' → '+frDate(endIso)+' = '+n+' nuit(s). Chambre libérée.');
         };
         document.getElementById('occResilDate')?.addEventListener('input',syncMeta);
         document.getElementById('occResilDate')?.addEventListener('blur',syncMeta);
@@ -14828,9 +14877,8 @@ const RESA=(function(){
         document.getElementById('occResilOk')?.addEventListener('click',()=>{
             const endIso=typeof ajIso==='function'?ajIso(document.getElementById('occResilDate')?.value||''):'';
             if(!endIso){alert('Indiquez la date exacte de résiliation (jj/mm/aaaa).');return;}
-            if(row.date&&endIso<String(row.date).slice(0,10)){alert('La date de résiliation ne peut pas être avant l\'arrivée.');return;}
             closeOccResilModal();
-            liberateRoom(num,{endDate:endIso});
+            openAndApply(endIso);
         });
         m.classList.add('show');
         m.setAttribute('aria-hidden','false');
@@ -14842,17 +14890,19 @@ const RESA=(function(){
         if(!num)return;
         const row=list().find(x=>x.active&&String(x.num)===String(num));
         if(!row)return;
-        // Date de clôture = aujourd'hui (départ anticipé inclus) — nuités = arrivée → clôture
+        // Date de clôture = aujourd'hui — nuités = arrivée → clôture (même jour = 0)
         const closeDate=iso(new Date());
         const finalNuits=nightsFromTo(row.date,closeDate);
-        const finalMontant=row.tarif>0?(window.AJ_CALC?window.AJ_CALC.round2(row.tarif*finalNuits):row.tarif*finalNuits):row.montant;
-        const finalSolde=Math.max(0,window.AJ_CALC?window.AJ_CALC.round2(finalMontant-row.paye):(finalMontant-row.paye));
-        const prevNuits=Math.max(1,num(row.nuits)||1);
+        const finalMontant=row.tarif>0?(window.AJ_CALC?window.AJ_CALC.round2(row.tarif*finalNuits):Math.round(row.tarif*finalNuits*100)/100):(finalNuits===0?0:row.montant);
+        const finalSolde=Math.max(0,window.AJ_CALC?window.AJ_CALC.round2(finalMontant-row.paye):Math.round((finalMontant-row.paye)*100)/100);
+        const prevNuits=Math.max(0,num(row.nuits)||0);
         const msg='Clôturer le séjour de '+(row.nom||'Client')+' (Chambre '+num+') ?\n'
             +'Arrivée : '+frDate(row.date)+' → Clôture : '+frDate(closeDate)+'\n'
             +'Nuités : '+(prevNuits!==finalNuits?prevNuits+' prévues → '+finalNuits+' réelles':finalNuits+' nuit(s)')
+            +(finalNuits===0?' (même jour)':'')
             +' · Total : '+fmtDH(finalMontant)
             +(finalSolde>0.009?'\nSolde dû : '+fmtDH(finalSolde)+' (restera visible dans Balance séjours)':'')
+            +'\n\nPour un changement de chambre le même jour, préférez Résilier (Balance séjours) avec la date exacte.'
             +'\n\nLa fiche sera enregistrée dans Balance séjours et la chambre redeviendra Disponible.';
         if(!confirm(msg))return;
 
@@ -15180,7 +15230,7 @@ const RESA=(function(){
     overlay?.addEventListener('click',e=>{if(e.target===overlay)closeAnyModal();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay?.classList.contains('show'))closeAnyModal();});
     render();
-    return{render,openPicker};
+    return{render,openPicker,resilierStay,nightsFromTo,liberateRoom};
 })();
 window.RESA=RESA;
 </script>
@@ -15592,7 +15642,8 @@ const ARCH=(function(){
         voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
         edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>',
         print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
-        pay:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>'
+        pay:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>',
+        resil:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/><path d="M9 8h6"/><path d="M9 16h6"/></svg>'
     };
     const PAY_OPTS=[
         ['Esp','Espèces'],
@@ -15605,12 +15656,15 @@ const ARCH=(function(){
         ['TPE','TPE']
     ];
     function allRows(){
-        const stays=(window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:true}):[]).filter(src=>!src.active);
+        // Inclut les séjours actifs (occupés) pour permettre la résiliation depuis Balance séjours
+        const stays=(window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:true}):[])
+            .filter(src=>!src.active||src.statut==='occupee');
         return stays.map(src=>{
             const origine=window.ajOrigineLabel?window.ajOrigineLabel(src.canal||'comptoir'):(src.canal||'Comptoir');
             const origineFull=src.canal==='commercial'&&src.commercialNom?`${origine} (${src.commercialNom})`:origine;
             return{
                 key:src.uid||src.ref||src.id,
+                uid:src.uid||'',
                 dateRes:src.dateRes||src.date||'',
                 ref:src.ref||src.id||'—',
                 num:String(src.num||'—'),
@@ -15640,7 +15694,8 @@ const ARCH=(function(){
                 origine:origineFull||'—',
                 repas:repasText(src),
                 commercial:src.commercial||'—',
-                statut:src.statut||'terminee',
+                statut:src.statut||(src.active?'occupee':'terminee'),
+                active:!!src.active,
                 at:num(src.at)||0
             };
         });
@@ -15881,7 +15936,7 @@ const ARCH=(function(){
                 <label>Étage<input type="text" id="ae_floor" value="${esc(cleanVal(r.floor))}"></label>
                 <label>Arrivée<input type="date" id="ae_date" value="${esc(cleanVal(r.date))}"></label>
                 <label>Départ<input type="date" id="ae_depart" value="${esc(cleanVal(r.depart))}"></label>
-                <label>Nuités<input type="number" id="ae_nuits" min="1" step="1" value="${esc(r.nuits)}"></label>
+                <label>Nuités<input type="number" id="ae_nuits" min="0" step="1" value="${esc(r.nuits)}"></label>
                 <label>Personnes<input type="number" id="ae_pers" min="1" step="1" value="${esc(r.personnes)}"></label>
                 <label>Tarif / nuit<input type="number" id="ae_tarif" min="0" step="0.01" value="${esc(r.tarif)}"></label>
                 <label>Montant Total<input type="number" id="ae_montant" min="0" step="0.01" value="${esc(r.montant)}"></label>
@@ -15910,7 +15965,7 @@ const ARCH=(function(){
             if(soldeEl)soldeEl.value=money(Math.max(0,round2(mnt-pay)));
         };
         const recalcMontant=()=>{
-            const n=Math.max(1,num(document.getElementById('ae_nuits')?.value)||1);
+            const n=Math.max(0,num(document.getElementById('ae_nuits')?.value)||0);
             const t=num(document.getElementById('ae_tarif')?.value);
             const mEl=document.getElementById('ae_montant');
             if(mEl)mEl.value=String(round2(n*t));
@@ -15920,12 +15975,10 @@ const ARCH=(function(){
             const dIn=document.getElementById('ae_date')?.value||'';
             const dOut=document.getElementById('ae_depart')?.value||'';
             if(dIn&&dOut&&window.AJ_CALC){
-                const d=window.AJ_CALC.diffDays(dIn,dOut);
-                if(d>=1){
-                    const nEl=document.getElementById('ae_nuits');
-                    if(nEl)nEl.value=String(d);
-                    recalcMontant();
-                }
+                const d=Math.max(0,window.AJ_CALC.diffDays(dIn,dOut));
+                const nEl=document.getElementById('ae_nuits');
+                if(nEl)nEl.value=String(d);
+                recalcMontant();
             }
         };
         const syncInst=()=>{
@@ -15939,10 +15992,13 @@ const ARCH=(function(){
         document.getElementById('ae_depart')?.addEventListener('change',syncDates);
         document.getElementById('ae_nuits')?.addEventListener('input',()=>{
             const dIn=document.getElementById('ae_date')?.value||'';
-            const n=Math.max(1,num(document.getElementById('ae_nuits')?.value)||1);
-            if(dIn&&window.AJ_CALC){
+            const n=Math.max(0,num(document.getElementById('ae_nuits')?.value)||0);
+            if(dIn&&window.AJ_CALC&&n>=1){
                 const depEl=document.getElementById('ae_depart');
                 if(depEl)depEl.value=window.AJ_CALC.addDays(dIn,n);
+            }else if(dIn&&n===0){
+                const depEl=document.getElementById('ae_depart');
+                if(depEl)depEl.value=dIn;
             }
             recalcMontant();
         });
@@ -15954,7 +16010,7 @@ const ARCH=(function(){
         document.getElementById('aeSave')?.addEventListener('click',()=>{
             const nom=(document.getElementById('ae_nom')?.value||'').trim();
             if(!nom){alert('Le nom du client est obligatoire.');return;}
-            const nuits=Math.max(1,Math.round(num(document.getElementById('ae_nuits')?.value)||1));
+            const nuits=Math.max(0,Math.round(num(document.getElementById('ae_nuits')?.value)||0));
             const tarif=round2(num(document.getElementById('ae_tarif')?.value));
             const montant=round2(num(document.getElementById('ae_montant')?.value));
             const type=document.getElementById('ae_type')?.value||'Esp';
@@ -16060,6 +16116,7 @@ const ARCH=(function(){
             <td class="no-print"><div class="bc-actions">
                 <button type="button" class="bc-ico" data-arch="voir" data-idx="${idx}" title="Voir">${ico.voir}</button>
                 <button type="button" class="bc-ico" data-arch="edit" data-idx="${idx}" title="Modifier">${ico.edit}</button>
+                ${window.ajCanResilierOcc?.()&&(r.statut==='occupee'||r.statut==='terminee')?`<button type="button" class="bc-ico occ-resil-btn" data-arch="resil" data-idx="${idx}" title="Résilier (date exacte)">${ico.resil}</button>`:''}
                 ${r.statut==='terminee'&&r.solde>0.009?`<button type="button" class="bc-ico occ-close-btn" data-arch="pay" data-idx="${idx}" title="Payer le solde">${ico.pay}</button>`:''}
             </div></td>
         </tr>`).join(''):'<tr class="empty-row"><td colspan="28">Aucun séjour trouvé.</td></tr>';
@@ -16080,6 +16137,13 @@ const ARCH=(function(){
             if(btn.dataset.arch==='voir')openView(r);
             if(btn.dataset.arch==='edit')openEditModal(r);
             if(btn.dataset.arch==='pay')openPayModal(r);
+            if(btn.dataset.arch==='resil'){
+                if(window.RESA?.resilierStay)window.RESA.resilierStay(r.num,{
+                    num:r.num,nom:r.nom,date:r.date,depart:r.depart,openStay:r.openStay,
+                    nuits:r.nuits,statut:r.statut,uid:r.uid||r.key,key:r.key,at:r.at,ref:r.ref
+                });
+                else alert('Résiliation indisponible.');
+            }
         });
         document.getElementById('archModal')?.addEventListener('click',e=>{if(e.target.id==='archModal')closeModal();});
         document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
