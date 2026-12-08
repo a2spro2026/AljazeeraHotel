@@ -344,6 +344,7 @@
                 delete i.dataset.touched;
             });
         };
+        let submitting=false;
         if(form){
             const u=form.querySelector('.js-nomem-user'),p=form.querySelector('.js-nomem-pass');
             [u,p].forEach(i=>{
@@ -353,15 +354,17 @@
             });
             form.addEventListener('submit',e=>{
                 syncAction();
+                if(submitting)return;
                 if(!u.value.trim()||!p.value){e.preventDefault();const t=u.value.trim()?p:u;t.removeAttribute('readonly');t.focus();return;}
-                form.querySelector('input[name="login"]').value=u.value;
+                form.querySelector('input[name="login"]').value=u.value.trim();
                 form.querySelector('input[name="password"]').value=p.value;
-                u.value='';p.value='';
+                submitting=true;
+                // Ne pas vider les champs visibles avant l'envoi (évite soumission vide / CSRF bizarre).
             });
         }
         wipe(true);
-        window.addEventListener('pageshow',()=>wipe(true));
-        window.addEventListener('load',()=>[0,300,1000,2500].forEach(ms=>setTimeout(()=>wipe(false),ms)));
+        window.addEventListener('pageshow',()=>{if(!submitting)wipe(true);});
+        window.addEventListener('load',()=>[0,300,1000,2500].forEach(ms=>setTimeout(()=>{if(!submitting)wipe(false);},ms)));
     })();
     </script>
 

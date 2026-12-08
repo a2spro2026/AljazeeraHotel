@@ -61,8 +61,10 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         return redirect()->route($config['route']);
     }
 
-    $user = HotelUser::where('login', trim($credentials['login']))->first();
-    if ($user && Hash::check(trim($credentials['password']), $user->password)) {
+    $login = trim($credentials['login']);
+    $password = trim($credentials['password']);
+    $user = HotelUser::whereRaw('LOWER(login) = ?', [mb_strtolower($login)])->first();
+    if ($user && Hash::check($password, $user->password)) {
         if (! $user->canOpen($space)) {
             return redirect()->route('home')
                 ->with('login_space', $space)
@@ -70,17 +72,21 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         }
 
         $request->session()->regenerate();
+        // Les comptes Hôtel (HotelUser) ouvrent toujours l'espace admin technique.
         $request->session()->put('space_admin', true);
         $request->session()->put('space_admin_login', $user->login);
         $request->session()->put('space_admin_profil', $user->profil);
         $request->session()->put('space_admin_nom', $user->nom);
+        if ($gate !== 'admin') {
+            $request->session()->put("space_$gate", true);
+        }
         // Direction voit tout ; les autres profils suivent le tableau d'autorisations.
         $request->session()->put(
             'space_admin_auth',
             $user->profil === 'Direction' ? null : ($user->autorisations ?? [])
         );
 
-        return redirect()->route('admin');
+        return redirect()->route($config['route'] ?? 'admin');
     }
 
     return redirect()->route('home')

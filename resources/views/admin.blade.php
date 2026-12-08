@@ -4606,43 +4606,51 @@
             border:none;border-radius:0;background:transparent;box-shadow:none;
         }
         #ch-occupees table.occ-table{
-            width:100%;min-width:1760px;height:auto;
+            width:100%;min-width:1680px;height:auto;
             table-layout:fixed;border-collapse:separate !important;border-spacing:0;
         }
+        /* 1 Date rés · 2 Réf · 3 N° · 4 Nom · 5 ID · 6 Arrivée · 7 H.arr · 8 Départ · 9 H.dép
+           10 Nuits · 11 Tarif · 12 Montant · 13 Payé · 14 Solde · 15 Mode · 16 Tréso · 17 Origine · 18 Resp · 19 Action */
         #ch-occupees table.occ-table th:nth-child(1),
-        #ch-occupees table.occ-table td:nth-child(1){width:96px;text-align:center}
+        #ch-occupees table.occ-table td:nth-child(1){width:92px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(2),
-        #ch-occupees table.occ-table td:nth-child(2){width:86px;text-align:center;font-weight:600}
+        #ch-occupees table.occ-table td:nth-child(2){width:78px;text-align:center;font-weight:600}
         #ch-occupees table.occ-table th:nth-child(3),
-        #ch-occupees table.occ-table td:nth-child(3){width:82px;text-align:center;font-weight:700}
+        #ch-occupees table.occ-table td:nth-child(3){width:64px;text-align:center;font-weight:700}
         #ch-occupees table.occ-table th:nth-child(4),
-        #ch-occupees table.occ-table td:nth-child(4){width:auto;min-width:220px;white-space:normal;text-align:left}
+        #ch-occupees table.occ-table td:nth-child(4){width:148px;white-space:normal;text-align:left;overflow:hidden;text-overflow:ellipsis}
         #ch-occupees table.occ-table th:nth-child(5),
-        #ch-occupees table.occ-table td:nth-child(5){width:104px;text-align:center}
+        #ch-occupees table.occ-table td:nth-child(5){width:96px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(6),
-        #ch-occupees table.occ-table td:nth-child(6),
+        #ch-occupees table.occ-table td:nth-child(6){width:92px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(7),
-        #ch-occupees table.occ-table td:nth-child(7){width:96px;text-align:center}
+        #ch-occupees table.occ-table td:nth-child(7){width:64px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(8),
-        #ch-occupees table.occ-table td:nth-child(8){width:62px;text-align:center;font-weight:600}
+        #ch-occupees table.occ-table td:nth-child(8){width:92px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(9),
-        #ch-occupees table.occ-table td:nth-child(9),
+        #ch-occupees table.occ-table td:nth-child(9){width:64px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(10),
-        #ch-occupees table.occ-table td:nth-child(10),
+        #ch-occupees table.occ-table td:nth-child(10){width:52px;text-align:center;font-weight:600}
         #ch-occupees table.occ-table th:nth-child(11),
         #ch-occupees table.occ-table td:nth-child(11),
         #ch-occupees table.occ-table th:nth-child(12),
-        #ch-occupees table.occ-table td:nth-child(12){width:94px;text-align:right}
+        #ch-occupees table.occ-table td:nth-child(12),
         #ch-occupees table.occ-table th:nth-child(13),
-        #ch-occupees table.occ-table td:nth-child(13){width:90px;text-align:center}
+        #ch-occupees table.occ-table td:nth-child(13),
         #ch-occupees table.occ-table th:nth-child(14),
-        #ch-occupees table.occ-table td:nth-child(14){width:86px;text-align:center}
+        #ch-occupees table.occ-table td:nth-child(14){width:88px;text-align:right}
         #ch-occupees table.occ-table th:nth-child(15),
-        #ch-occupees table.occ-table td:nth-child(15){width:116px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table td:nth-child(15){width:88px;text-align:center;overflow:hidden;text-overflow:ellipsis}
         #ch-occupees table.occ-table th:nth-child(16),
-        #ch-occupees table.occ-table td:nth-child(16){width:132px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table td:nth-child(16){width:72px;text-align:center;overflow:hidden;text-overflow:ellipsis}
         #ch-occupees table.occ-table th:nth-child(17),
-        #ch-occupees table.occ-table td:nth-child(17){width:156px;text-align:center}
+        #ch-occupees table.occ-table td:nth-child(17){width:88px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table th:nth-child(18),
+        #ch-occupees table.occ-table td:nth-child(18){width:110px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table th:nth-child(19),
+        #ch-occupees table.occ-table td:nth-child(19){width:148px;text-align:center}
+        #ch-occupees table.occ-table td:nth-child(19) .bc-actions{justify-content:center;flex-wrap:nowrap;gap:4px}
+        #ch-occupees table.occ-table td:nth-child(19) .bc-ico{width:28px;height:28px;flex:0 0 28px}
         @keyframes occ-solde-blink{
             0%,100%{color:#dc2626;opacity:1}
             50%{color:#b91c1c;opacity:.28}
@@ -4699,6 +4707,10 @@
         #ch-occupees table.occ-table tbody tr:last-child td{border-bottom:none}
         #ch-occupees table.occ-table tbody tr:hover td{background:rgba(197,160,89,.05)}
         .bc-ico.occ-close-btn:hover{background:#1f7a45;border-color:#1f7a45;color:#fff}
+        .bc-ico.occ-resil-btn{
+            color:#b45309;border-color:rgba(180,83,9,.45);background:#fff7ed;
+        }
+        .bc-ico.occ-resil-btn:hover{background:#9b2c2c;border-color:#9b2c2c;color:#fff}
         .occ-open-tag{
             display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;
             background:rgba(197,160,89,.16);color:#8a6420;letter-spacing:.3px;
@@ -7335,6 +7347,19 @@ window.AJ_IS_DEV=@json($isDeveloper);
         const p=String(window.AJ_SESSION?.profil||'');
         const login=String(window.AJ_SESSION?.login||'');
         return p==='Direction'||login==='Direction';
+    };
+    /** Direction / développeur : voir le formulaire client d'une chambre occupée (photo / Gestion Chambres). */
+    window.ajCanViewOccupiedForm=function(){
+        if(window.AJ_IS_DEV===true)return true;
+        const p=String(window.AJ_SESSION?.profil||'');
+        const login=String(window.AJ_SESSION?.login||'');
+        return p==='Direction'||login==='Direction';
+    };
+    /** Responsable : résilier une occupation (libérer la chambre sans clôturer le séjour). */
+    window.ajCanResilierOcc=function(){
+        if(window.ajCanViewOccupiedForm?.())return true;
+        if(window.ADMIN_CAN_MANAGE_ROOMS===true)return true;
+        return !!(window.ajOccPerm?.('supprimer')||window.ajOccPerm?.('cloturer'));
     };
     window.ajLs={
         stripDocs(){
@@ -13002,8 +13027,8 @@ const CHETAT=(function(){
         const canOpenOcc=!!(opts&&opts.fromOcc&&(
             (opts.occEdit&&window.ajOccPerm?.('modifier'))||
             (opts.print&&window.ajOccPerm?.('imprimer'))||
-            (opts.view&&window.ajOccPerm?.('voir'))
-        ));
+            (opts.view&&(window.ajOccPerm?.('voir')||window.ajCanViewOccupiedForm?.()))
+        ))||!!(opts&&opts.view&&occupied&&window.ajCanViewOccupiedForm?.());
         if(occupied&&!canOpenOcc&&!isLate)return;
         const box=document.getElementById('rmModalContent');
         if(!box)return;
@@ -13498,7 +13523,10 @@ const CHETAT=(function(){
     }
 
     function onRoomClick(room){
-        if(room.status==='occupee')return;
+        if(room.status==='occupee'){
+            if(window.ajCanViewOccupiedForm?.())viewRoom(room.num);
+            return;
+        }
         if(room.status==='disponible')showForm(room);
         else if((room.status==='nettoyage'||room.status==='maintenance')&&CAN_MANAGE)showAdminStatusPanel(room);
         else if(MSG[room.status])showMessage(room,room.status);
@@ -13611,7 +13639,11 @@ const CHETAT=(function(){
             const room=roomByNum(card.dataset.num);
             if(!room)return;
             if(e.target.closest('.ch-rc-file')){e.preventDefault();e.stopPropagation();openContenu(room);return;}
-            if(room.status==='occupee'){e.preventDefault();e.stopPropagation();return;}
+            if(room.status==='occupee'){
+                e.preventDefault();e.stopPropagation();
+                if(window.ajCanViewOccupiedForm?.())viewRoom(room.num);
+                return;
+            }
             if(e.target.closest('.ch-rc-img')){e.preventDefault();e.stopPropagation();openAdd(room);return;}
             showDetail(room);
         });
@@ -14075,7 +14107,10 @@ const CHETAT=(function(){
             showForm(r);
             return;
         }
-        if(r.status==='occupee'||(saved?.validated&&saved.statusChambre==='occupee'))return;
+        if(r.status==='occupee'||(saved?.validated&&saved.statusChambre==='occupee')){
+            if(window.ajCanViewOccupiedForm?.())viewRoom(r.num);
+            return;
+        }
         if(saved?.validated){
             const st=saved.statusChambre||r.status||'reservee';
             goResaPanel(st);
@@ -14112,7 +14147,7 @@ const CHETAT=(function(){
         const saved=getResas()[key];
         const r=roomOrFallback(key,saved);
         if(!r)return;
-        if(stayOccupied(r,saved)&&!window.ajOccPerm?.('voir'))return;
+        if(stayOccupied(r,saved)&&!(window.ajOccPerm?.('voir')||window.ajCanViewOccupiedForm?.()))return;
         showForm(r,saved||null,stayOccupied(r,saved)?{view:true,fromOcc:true}:{view:true});
     }
 
@@ -14419,7 +14454,7 @@ const DASH=(function(){
             let contenuN=0;
             try{const c=JSON.parse(localStorage.getItem('aj_ch_contenu')||'{}');contenuN=Array.isArray(c[r.num])?c[r.num].length:0;}catch(e){}
             cards+=`
-            <article class="dr-card st-${r.status}" data-num="${esc(r.num)}" data-status="${esc(r.status)}" role="button" tabindex="${r.status==='occupee'?'-1':'0'}">
+            <article class="dr-card st-${r.status}" data-num="${esc(r.num)}" data-status="${esc(r.status)}" role="button" tabindex="${r.status==='occupee'&&!window.ajCanViewOccupiedForm?.()?'-1':'0'}">
                 <div class="dr-img">
                     <img src="${esc(r.img)}" alt="${esc(r.title)}" loading="lazy">
                     <span class="dr-band">${ST_ICO[r.status]||''}${STATUS[r.status]}</span>
@@ -14482,8 +14517,14 @@ const DASH=(function(){
         });
         box.querySelectorAll('.dr-card').forEach(c=>{
             const open=()=>{
-                if(c.dataset.status==='occupee')return;
                 const num=c.dataset.num;
+                if(c.dataset.status==='occupee'){
+                    if(window.ajCanViewOccupiedForm?.()){
+                        if(window.CHETAT?.viewRoom)window.CHETAT.viewRoom(num);
+                        else if(window.CHETAT?.openDashRoom)window.CHETAT.openDashRoom(num);
+                    }
+                    return;
+                }
                 if(window.CHETAT?.openDashRoom)window.CHETAT.openDashRoom(num);
                 else if(window.CHETAT?.reserve)window.CHETAT.reserve(num);
             };
@@ -14635,6 +14676,12 @@ const RESA=(function(){
     function cancelRow(num){
         if(!num)return;
         if(!confirm('Annuler cette réservation / occupation et libérer la chambre '+num+' ?'))return;
+        liberateRoom(num,{confirmDone:false});
+    }
+
+    /** Libère la chambre (annule l'occupation active) sans clôturer le séjour en Balance. */
+    function liberateRoom(num,opts){
+        if(!num)return false;
         const resas=load('aj_ch_resa',{});
         const cur=resas[num];
         delete resas[num];
@@ -14653,7 +14700,7 @@ const RESA=(function(){
             if(sameUid||sameAt||String(x.num)===String(num)){hitIdx=i;break;}
         }
         if(hitIdx>=0){
-            log[hitIdx]={...log[hitIdx],cancelled:true,cancelledAt:Date.now()};
+            log[hitIdx]={...log[hitIdx],cancelled:true,cancelledAt:Date.now(),statusChambre:'annulee',statut:'annulee'};
         }
         localStorage.setItem('aj_resa_log',JSON.stringify(log));
         window.AJ_RESA_SYNC?.touchLocal?.();
@@ -14662,12 +14709,33 @@ const RESA=(function(){
         window.CALEND?.render();
         window.CHETAT?.render();
         window.CHDISPO?.render();
+        window.GESTCH?.render?.();
         window.BCL?.render();
         window.BPY?.render();
         window.ARCH?.render();
         window.FRNS?.renderDashboard?.();
         window.AJ_RESA_SYNC?.syncToServer();
         window.AJ_BELL?.ping?.();
+        if(opts&&opts.confirmDone!==false){/* no-op hook */}
+        return true;
+    }
+
+    function resilierStay(num){
+        if(!num)return;
+        if(!window.ajCanResilierOcc?.()){
+            alert('Résiliation réservée au responsable.');
+            return;
+        }
+        const row=list().find(x=>x.active&&String(x.num)===String(num)&&x.statut==='occupee');
+        if(!row){
+            alert('Aucune occupation active pour la chambre '+num+'.');
+            return;
+        }
+        const msg='Résilier l\'occupation de '+(row.nom||'Client')+' (Chambre '+num+') ?\n\n'
+            +'La chambre redevient Disponible.\n'
+            +'Le séjour n\'est pas clôturé (pas d\'ajout Balance) — utile pour changer de chambre.';
+        if(!confirm(msg))return;
+        liberateRoom(num);
     }
 
     function closeStay(num){
@@ -14778,7 +14846,8 @@ const RESA=(function(){
         voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
         edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>',
         print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
-        close:'<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>'
+        close:'<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+        resil:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/><path d="M9 8h6"/><path d="M9 16h6"/></svg>'
     };
 
     function rowHtml(r){
@@ -14801,9 +14870,10 @@ const RESA=(function(){
         const actionsHtml=closed
             ?`<span class="occ-closed-tag">Clôturée</span>`
             :`<div class="bc-actions">
-                ${window.ajOccPerm?.('voir')?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>`:''}
+                ${window.ajOccPerm?.('voir')||window.ajCanViewOccupiedForm?.()?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>`:''}
                 ${window.ajOccPerm?.('modifier')?`<button type="button" class="bc-ico" data-occ="edit" data-num="${esc(r.num)}" title="Modifier">${OCC_ICO.edit}</button>`:''}
                 ${window.ajOccPerm?.('imprimer')?`<button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" title="Imprimer">${OCC_ICO.print}</button>`:''}
+                ${window.ajCanResilierOcc?.()?`<button type="button" class="bc-ico occ-resil-btn" data-occ="resil" data-num="${esc(r.num)}" title="Résilier (libérer la chambre)">${OCC_ICO.resil}</button>`:''}
                 ${window.ajOccPerm?.('cloturer')?`<button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer le séjour">${OCC_ICO.close}</button>`:''}
             </div>`;
         return`<tr class="resa-row${closed?' is-closed':''}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
@@ -14905,6 +14975,7 @@ const RESA=(function(){
                 else editRow(n);
             }
             if(btn.dataset.occ==='print')printRow(n);
+            if(btn.dataset.occ==='resil')resilierStay(n);
             if(btn.dataset.occ==='close')closeStay(n);
         });
     }
@@ -16357,6 +16428,16 @@ const GESTCH=(function(){
         if(!m||!box||!room)return;
         const cur=ctx.currentStatus(room.num);
         const canLate=typeof window.ajCanLateEntry==='function'?window.ajCanLateEntry():false;
+        const canViewOcc=typeof window.ajCanViewOccupiedForm==='function'?window.ajCanViewOccupiedForm():false;
+        if(canViewOcc){
+            const resa=load('aj_ch_resa',{})[String(room.num)];
+            const st=String(resa?.statusChambre||load('aj_ch_status',{})[String(room.num)]||'').toLowerCase();
+            if(resa?.validated&&st==='occupee'){
+                closeGcModal();
+                if(window.CHETAT?.viewRoom)window.CHETAT.viewRoom(room.num);
+                return;
+            }
+        }
         if(canLate&&cur==='dispo'){
             box.innerHTML=`<h3>Chambre ${esc(room.num)} — ${esc(room.title)}</h3>
                 <p class="bc-sub">${esc(CAT_LBL[normCat(room.type)]||room.type)} · Statut actuel : <span class="gc-badge dispo">${LBL.dispo}</span></p>
@@ -16459,12 +16540,19 @@ const GESTCH=(function(){
                 <div class="gc-kpi nett"><span class="gc-kpi-lbl">Nettoyage</span><b class="gc-kpi-val">${cnt.nett}</b></div>
                 <div class="gc-kpi maint"><span class="gc-kpi-lbl">Maintenance</span><b class="gc-kpi-val">${cnt.maint}</b></div>`;
         }
-        tbody.innerHTML=list.length?list.map(r=>`<tr data-gc-num="${esc(r.num)}" title="${(typeof window.ajCanLateEntry==='function'&&window.ajCanLateEntry()&&ctx.currentStatus(r.num)==='dispo')?'Cliquer pour saisie tardive':'Cliquer pour voir l\'historique détaillé'}">
+        tbody.innerHTML=list.length?list.map(r=>{
+            const st=ctx.currentStatus(r.num);
+            const tip=(typeof window.ajCanViewOccupiedForm==='function'&&window.ajCanViewOccupiedForm()&&st==='occ')
+                ?'Cliquer pour voir la fiche client'
+                :(typeof window.ajCanLateEntry==='function'&&window.ajCanLateEntry()&&st==='dispo')
+                    ?'Cliquer pour saisie tardive'
+                    :'Cliquer pour voir l\'historique détaillé';
+            return`<tr data-gc-num="${esc(r.num)}" title="${tip}">
             <td><span class="gc-room-num">${esc(r.num)}</span></td>
             <td class="l"><strong>${esc(r.title||'Chambre '+r.num)}</strong></td>
             <td><span class="gc-cat-tag">${esc(CAT_LBL[normCat(r.type)]||r.type)}</span></td>
             <td class="l">${renderStatutCell(r,ctx)}</td>
-        </tr>`).join(''):'<tr class="empty-row"><td colspan="4">Aucune chambre trouvée.</td></tr>';
+        </tr>`;}).join(''):'<tr class="empty-row"><td colspan="4">Aucune chambre trouvée.</td></tr>';
 
         if(!bound){
             bound=true;
