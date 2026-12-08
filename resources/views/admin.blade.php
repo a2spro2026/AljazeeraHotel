@@ -14736,13 +14736,14 @@ const RESA=(function(){
     }
 
     /** Libère / annule un séjour. wipeFinance (Balance) : montant/payé/solde/tarif → 0. */
-    function liberateRoom(num,opts){
+    function liberateRoom(roomNum,opts){
         opts=opts||{};
+        roomNum=String(roomNum||'');
         const wipe=!!opts.wipeFinance;
         const startIso=opts.startDate?String(opts.startDate).slice(0,10):(opts.date?String(opts.date).slice(0,10):'');
         const endIso=opts.endDate?String(opts.endDate).slice(0,10):iso(new Date());
         const resas=load('aj_ch_resa',{});
-        const cur=resas[num]||null;
+        const cur=resas[roomNum]||null;
         const sameCurStay=!!(cur&&(
             (opts.uid&&cur.uid&&String(opts.uid)===String(cur.uid))||
             (opts.at&&cur.at&&String(opts.at)===String(cur.at))||
@@ -14752,15 +14753,15 @@ const RESA=(function(){
         ));
         /* Ne libérer la chambre que si c'est bien CE séjour (évite d'effacer l'occupant actuel depuis Balance). */
         if(cur&&sameCurStay){
-            delete resas[num];
+            delete resas[roomNum];
             localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
             const statuses=load('aj_ch_status',{});
-            statuses[num]='disponible';
+            statuses[roomNum]='disponible';
             localStorage.setItem('aj_ch_status',JSON.stringify(statuses));
         }else if(!cur&&!wipe){
             const statuses=load('aj_ch_status',{});
-            if(statuses[num]&&statuses[num]!=='disponible'){
-                statuses[num]='disponible';
+            if(statuses[roomNum]&&statuses[roomNum]!=='disponible'){
+                statuses[roomNum]='disponible';
                 localStorage.setItem('aj_ch_status',JSON.stringify(statuses));
             }
         }
@@ -14774,8 +14775,8 @@ const RESA=(function(){
             if(!x||typeof x!=='object')continue;
             if(opts.uid&&x.uid&&String(x.uid)===String(opts.uid)){hitIdx=i;break;}
             if(opts.key&&x.uid&&String(x.uid)===String(opts.key)){hitIdx=i;break;}
-            if(opts.at&&x.at&&String(x.at)===String(opts.at)){hitIdx=i;break;}
-            if(opts.ref&&String(x.ref||x.id||'')===String(opts.ref)&&String(x.num||'')===String(num)){hitIdx=i;break;}
+            if(opts.at!=null&&opts.at!==''&&opts.at!==0&&x.at!=null&&String(x.at)===String(opts.at)){hitIdx=i;break;}
+            if(opts.ref&&String(x.ref||x.id||'')===String(opts.ref)&&String(x.num||'')===roomNum){hitIdx=i;break;}
         }
         /* 2) Séjour actif de la chambre (C-Occupées) — jamais en mode Balance fausse résa sans id */
         if(hitIdx<0&&!wipe){
@@ -14784,7 +14785,7 @@ const RESA=(function(){
                 if(!x||typeof x!=='object')continue;
                 const sameUid=(opts.uid||cur?.uid)&&x.uid&&String(opts.uid||cur.uid)===String(x.uid);
                 const sameAt=(opts.at||cur?.at)&&x.at&&String(opts.at||cur.at)===String(x.at);
-                const sameRoomActive=isActive(x)&&String(x.num)===String(num);
+                const sameRoomActive=isActive(x)&&String(x.num)===roomNum;
                 if(sameUid||sameAt||sameRoomActive){hitIdx=i;break;}
             }
         }
@@ -14795,10 +14796,18 @@ const RESA=(function(){
             for(let i=log.length-1;i>=0;i--){
                 const x=log[i];
                 if(!x||typeof x!=='object')continue;
-                if(String(x.num)!==String(num))continue;
+                if(String(x.num)!==roomNum)continue;
                 if(arr&&String(x.date||'').slice(0,10)!==arr)continue;
                 if(nom&&String(x.nom||'').trim().toLowerCase()!==nom)continue;
                 hitIdx=i;break;
+            }
+        }
+        /* 4) uid synthétique at_XXX (normalizeStay) → matcher sur at */
+        if(hitIdx<0&&opts.uid&&String(opts.uid).startsWith('at_')){
+            const atFromUid=String(opts.uid).slice(3);
+            for(let i=log.length-1;i>=0;i--){
+                const x=log[i];
+                if(x&&x.at!=null&&String(x.at)===atFromUid&&String(x.num||'')===roomNum){hitIdx=i;break;}
             }
         }
         let clearedKey='';
@@ -14867,18 +14876,20 @@ const RESA=(function(){
             if(changed)localStorage.setItem('aj_bc_meta',JSON.stringify(metaBc));
         }catch(e){}
         window.AJ_RESA_SYNC?.touchLocal?.();
-        render();
-        window.DASH?.render();
-        window.CALEND?.render();
-        window.CHETAT?.render();
-        window.CHDISPO?.render();
-        window.GESTCH?.render?.();
-        window.BCL?.render();
-        window.BPY?.render();
-        window.ARCH?.render();
-        window.FRNS?.renderDashboard?.();
-        window.AJ_RESA_SYNC?.syncToServer();
-        window.AJ_BELL?.ping?.();
+        try{
+            render();
+            window.DASH?.render();
+            window.CALEND?.render();
+            window.CHETAT?.render();
+            window.CHDISPO?.render();
+            window.GESTCH?.render?.();
+            window.BCL?.render();
+            window.BPY?.render();
+            window.ARCH?.render();
+            window.FRNS?.renderDashboard?.();
+            window.AJ_RESA_SYNC?.syncToServer();
+            window.AJ_BELL?.ping?.();
+        }catch(e){console.error('liberateRoom refresh',e);}
         return true;
     }
 
@@ -15015,20 +15026,25 @@ const RESA=(function(){
         document.getElementById('occResilA')?.addEventListener('blur',syncMeta);
         document.getElementById('occResilCancel')?.addEventListener('click',closeOccResilModal);
         document.getElementById('occResilOk')?.addEventListener('click',()=>{
-            if(fromBalance){
-                const startIso=typeof ajIso==='function'?ajIso(document.getElementById('occResilDe')?.value||''):'';
-                const endIso=typeof ajIso==='function'?ajIso(document.getElementById('occResilA')?.value||''):'';
-                if(!startIso||!endIso){alert('Indiquez les dates De et À.');return;}
-                if(endIso<startIso){alert('« À » ne peut pas être avant « De ».');return;}
-                const ok=liberateRoom(num,{startDate:startIso,endDate:endIso,...meta,date:startIso,wipeFinance:true});
-                if(ok!==false)closeOccResilModal();
-            }else{
-                const endIso=typeof ajIso==='function'?ajIso(document.getElementById('occResilA')?.value||''):'';
-                const startIso=String(row.date).slice(0,10);
-                if(!endIso){alert('Indiquez la date de libération.');return;}
-                if(endIso<startIso){alert('La date ne peut pas être avant l\'arrivée.');return;}
-                closeOccResilModal();
-                openAndApply(startIso,endIso);
+            try{
+                if(fromBalance){
+                    const startIso=typeof ajIso==='function'?ajIso(document.getElementById('occResilDe')?.value||''):'';
+                    const endIso=typeof ajIso==='function'?ajIso(document.getElementById('occResilA')?.value||''):'';
+                    if(!startIso||!endIso){alert('Indiquez les dates De et À.');return;}
+                    if(endIso<startIso){alert('« À » ne peut pas être avant « De ».');return;}
+                    const ok=liberateRoom(num,{startDate:startIso,endDate:endIso,...meta,date:startIso,wipeFinance:true});
+                    if(ok!==false)closeOccResilModal();
+                }else{
+                    const endIso=typeof ajIso==='function'?ajIso(document.getElementById('occResilA')?.value||''):'';
+                    const startIso=String(row.date).slice(0,10);
+                    if(!endIso){alert('Indiquez la date de libération.');return;}
+                    if(endIso<startIso){alert('La date ne peut pas être avant l\'arrivée.');return;}
+                    closeOccResilModal();
+                    openAndApply(startIso,endIso);
+                }
+            }catch(err){
+                console.error('occResilOk',err);
+                alert('Erreur lors de l\'annulation. Réessayez (Ctrl+F5).');
             }
         });
         m.classList.add('show');
