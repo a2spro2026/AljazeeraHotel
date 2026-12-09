@@ -4778,15 +4778,20 @@
             font:700 11px 'Montserrat',sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#6b7280;
         }
         #pers-suivi .suivi-period button.on{background:linear-gradient(135deg,var(--navy-mid),#0a1736);color:#f6efdd}
+        #pers-suivi .suivi-actions{display:inline-flex;gap:6px;align-items:center}
+        #pers-suivi .suivi-day-detail{max-height:min(55vh,420px);overflow:auto;margin:10px 0 4px;border:1px solid #e7ebf0;border-radius:12px}
+        #pers-suivi .suivi-day-detail .suivi-table{min-width:0}
+        #occResilModal .suivi-day-detail{max-height:min(55vh,420px);overflow:auto;margin:10px 0 4px;border:1px solid #e7ebf0;border-radius:12px}
+        #occResilModal .suivi-day-detail .suivi-table{min-width:480px;width:100%}
         #pers-suivi .suivi-kpis{
-            display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 16px;
+            display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 16px;
             background:#f5f7fa;border-bottom:1px solid #e7ebf0;
         }
         #pers-suivi .suivi-kpi{background:#fff;border:1px solid #e7ebf0;border-radius:12px;padding:10px 12px}
         #pers-suivi .suivi-kpi span{display:block;font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#667085}
         #pers-suivi .suivi-kpi b{display:block;margin-top:4px;font:700 18px/1.1 'Montserrat',sans-serif;color:var(--navy-mid)}
         #pers-suivi .suivi-kpi-src{font-size:13px!important}
-        #pers-suivi .suivi-table{width:100%;border-collapse:collapse;min-width:760px}
+        #pers-suivi .suivi-table{width:100%;border-collapse:collapse;min-width:520px}
         #pers-suivi .suivi-table th,#pers-suivi .suivi-table td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(10,23,54,.07);font-size:13px;white-space:nowrap}
         #pers-suivi .suivi-table thead th{
             background:#0b1b3a;color:#f6efdd;font:700 10px 'Montserrat',sans-serif;
@@ -4855,21 +4860,16 @@
             #pers-pointage .pointage-form{grid-template-columns:repeat(3,minmax(0,1fr))}
         }
         @media(max-width:900px){
-            #pers-suivi .suivi-kpis{grid-template-columns:1fr 1fr}
-            #pers-suivi .suivi-kpi:nth-child(4){grid-column:1/-1}
+            #pers-suivi .suivi-kpis{grid-template-columns:1fr}
             #pers-suivi .suivi-desktop{display:none}
             #pers-suivi .suivi-cards{display:grid}
             #pers-suivi .suivi-toolbar{flex-direction:column;align-items:stretch}
             #pers-suivi .suivi-filters{width:100%}
             #pers-suivi .suivi-field{flex:1;min-width:0}
             #pers-suivi .suivi-field input,#pers-suivi .suivi-field select{min-width:0;width:100%}
-            #pers-suivi .suivi-period{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
             #pers-pointage .pointage-form{grid-template-columns:1fr}
             #pers-pointage .pointage-actions{display:grid;grid-template-columns:1.2fr .8fr}
             #pers-pointage .pointage-actions .btn{min-height:46px;width:100%}
-        }
-        @media(min-width:901px) and (max-width:1100px){
-            #pers-suivi .suivi-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
         }
 
         .bc-type{
@@ -7005,46 +7005,36 @@ window.AJ_IS_DEV=@json($isDeveloper);
 
             <section class="panel" id="pers-suivi">
                 <h2 class="serif">Suivi Journalier</h2>
-                <p class="sub">Heures saisies via Pointage (fiche personnel)</p>
+                <p class="sub">Récapitulatif journalier des pointages — détail personnel via Voir</p>
                 <div class="block suivi-block">
                     <div class="suivi-toolbar">
-                        <h3>Présences personnel</h3>
+                        <h3>Présences journalières</h3>
                         <div class="suivi-filters">
                             <label class="suivi-field">Mois
                                 <input type="month" id="suiviMonth">
                             </label>
-                            <label class="suivi-field">Responsable
+                            <label class="suivi-field">Chargé(e) de saisie
                                 <select id="suiviResp"><option value="">Tous</option></select>
                             </label>
-                            <div class="suivi-period" id="suiviPeriod" role="group" aria-label="Période">
-                                <button type="button" class="on" data-p="jour">Jour</button>
-                                <button type="button" data-p="semaine">Semaine</button>
-                                <button type="button" data-p="mois">Mois</button>
-                            </div>
                         </div>
                     </div>
                     <div class="suivi-kpis">
-                        <div class="suivi-kpi"><span>Lignes</span><b id="suiviKpiLines">0</b></div>
-                        <div class="suivi-kpi"><span>Heures période</span><b id="suiviKpiHours">0h00</b></div>
-                        <div class="suivi-kpi"><span>Présents</span><b id="suiviKpiPresent">0</b></div>
+                        <div class="suivi-kpi"><span>Jours</span><b id="suiviKpiLines">0</b></div>
+                        <div class="suivi-kpi"><span>Effectif total</span><b id="suiviKpiHours">0</b></div>
                         <div class="suivi-kpi"><span>Source</span><b class="suivi-kpi-src">Pointage</b></div>
                     </div>
                     <div class="table-scroll suivi-desktop">
                         <table class="suivi-table">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Nom responsable</th>
                                     <th>Date</th>
-                                    <th id="suiviThHrs">Heures (jour)</th>
-                                    <th id="suiviThArr">Arrivée (jour)</th>
-                                    <th id="suiviThDep">Départ (jour)</th>
-                                    <th>Statut</th>
-                                    <th class="no-print" id="suiviThAct">Actions</th>
+                                    <th>Chargé(e) de saisie</th>
+                                    <th>Nbrs effectif</th>
+                                    <th class="no-print">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="suiviBody">
-                                <tr class="empty-row"><td colspan="8">Aucune présence enregistrée.</td></tr>
+                                <tr class="empty-row"><td colspan="4">Aucune présence enregistrée.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -9734,10 +9724,10 @@ const SUIVI=(function(){
     const API=window.AJ_PRESENCE_API;
     const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
     const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    const canEdit=()=>!!(window.AJ_IS_DEV===true||window.ajCanViewOccupiedForm?.());
-    const EDIT_ICO='<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>';
+    const VIEW_ICO='<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const PRINT_ICO='<svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+    const PDF_ICO='<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M10 13h4M10 17h4"/></svg>';
     let entries=Array.isArray(window.AJ_SERVER_PRESENCE?.entries)?window.AJ_SERVER_PRESENCE.entries:[];
-    let period='jour';
 
     const pad=n=>String(n).padStart(2,'0');
     const todayMonth=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1);};
@@ -9756,11 +9746,6 @@ const SUIVI=(function(){
         if(!d)return '—';
         return pad(d.getHours())+':'+pad(d.getMinutes());
     };
-    const timeInputValue=iso=>{
-        const d=toDate(iso);
-        if(!d)return '';
-        return pad(d.getHours())+':'+pad(d.getMinutes());
-    };
     const fmtHours=mins=>{
         if(mins==null||!Number.isFinite(mins)||mins<0)return '—';
         const h=Math.floor(mins/60),m=Math.round(mins%60);
@@ -9771,285 +9756,235 @@ const SUIVI=(function(){
         if(!d1||!d2||d2<d1)return 0;
         return Math.round((d2-d1)/60000);
     };
-    const weekKey=dateStr=>{
-        const d=new Date(String(dateStr).slice(0,10)+'T00:00:00');
-        if(Number.isNaN(d.getTime()))return '';
-        const tmp=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
-        const day=tmp.getUTCDay()||7;
-        tmp.setUTCDate(tmp.getUTCDate()+4-day);
-        const yearStart=new Date(Date.UTC(tmp.getUTCFullYear(),0,1));
-        const week=Math.ceil((((tmp-yearStart)/86400000)+1)/7);
-        return tmp.getUTCFullYear()+'-W'+pad(week);
-    };
-    const weekLabel=dateStr=>{
-        const d=new Date(String(dateStr).slice(0,10)+'T00:00:00');
-        if(Number.isNaN(d.getTime()))return dateStr;
-        const day=d.getDay()||7;
-        const mon=new Date(d);mon.setDate(d.getDate()-(day-1));
-        const sun=new Date(mon);sun.setDate(mon.getDate()+6);
-        const f=x=>pad(x.getDate())+'/'+pad(x.getMonth()+1);
-        return 'Sem. '+weekKey(dateStr).slice(6)+' · '+f(mon)+'→'+f(sun);
-    };
-    const monthLabel=ym=>{
-        const mois=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-        const m=parseInt(String(ym).slice(5,7),10);
-        return (mois[m-1]||ym)+' '+String(ym).slice(0,4);
-    };
-
     function rowMinutes(r){
         if(!r?.arrivee)return 0;
         if(r.depart)return minutesBetween(r.arrivee,r.depart);
-        // En cours : jusqu'à maintenant (plus de lastSeen login)
         return minutesBetween(r.arrivee,new Date().toISOString());
     }
-
-    /** ID fiche personnel (Pe0001…) : peId stocké, sinon nom / login. */
     function persIdOf(presence){
         if(presence?.peId)return String(presence.peId).trim();
         const list=typeof window.PERS?.list==='function'?window.PERS.list():[];
         if(!Array.isArray(list)||!list.length)return '';
-        const login=String(presence?.login||'').trim().toLowerCase();
         const nom=String(presence?.nom||'').trim().toLowerCase();
-        let hit=list.find(p=>nom&&String(p.nom||'').trim().toLowerCase()===nom);
-        if(hit?.id)return String(hit.id);
-        const users=typeof window.CFG?.users==='function'?window.CFG.users():[];
-        const u=users.find(x=>login&&String(x.login||'').trim().toLowerCase()===login);
-        if(u?.nom){
-            hit=list.find(p=>String(p.nom||'').trim().toLowerCase()===String(u.nom).trim().toLowerCase());
-            if(hit?.id)return String(hit.id);
-        }
-        if(login){
-            hit=list.find(p=>String(p.id||'').trim().toLowerCase()===login||String(p.cin||'').trim().toLowerCase()===login);
-            if(hit?.id)return String(hit.id);
-        }
-        return '';
+        const hit=list.find(p=>nom&&String(p.nom||'').trim().toLowerCase()===nom);
+        return hit?.id?String(hit.id):'';
+    }
+    function saisiOf(r){
+        return String(r?.saisiParNom||r?.saisiParLogin||r?.modifieParNom||r?.modifieParLogin||'').trim()||'—';
     }
 
-    function filteredDays(){
+    function filteredEntries(){
         const month=document.getElementById('suiviMonth')?.value||'';
         const resp=(document.getElementById('suiviResp')?.value||'').trim().toLowerCase();
         return (entries||[]).filter(r=>{
             if(!r||!r.date)return false;
             if(month&&String(r.date).slice(0,7)!==month)return false;
             if(resp){
-                const nom=String(r.nom||r.login||'').trim().toLowerCase();
-                const login=String(r.login||'').trim().toLowerCase();
-                const peId=persIdOf(r).toLowerCase();
-                if(nom!==resp&&login!==resp&&peId!==resp)return false;
+                const s=saisiOf(r).toLowerCase();
+                if(s!==resp)return false;
             }
             return true;
         });
     }
 
-    function aggregate(list){
-        if(period==='jour'){
-            return list.map(r=>{
-                const open=!r.depart;
-                const mins=rowMinutes(r);
-                return{
-                    id:r.id||'',
-                    peId:persIdOf(r)||'—',
-                    raw:r,
-                    dateLbl:frDate(r.date),
-                    nom:r.nom||r.login||'—',
-                    arr:frTime(r.arrivee),
-                    dep:open?'—':frTime(r.depart),
-                    hrs:open?(fmtHours(mins)+' · en cours'):fmtHours(mins),
-                    mins,
-                    st:open?'Connecté':'Clôturé',
-                    open
-                };
-            }).sort((a,b)=>String(a.peId).localeCompare(String(b.peId),'fr',{numeric:true})||String(b.dateLbl).localeCompare(String(a.dateLbl))||String(a.nom).localeCompare(String(b.nom),'fr'));
-        }
+    function daySummaries(list){
         const map=new Map();
         list.forEach(r=>{
-            const keyPart=period==='semaine'?weekKey(r.date):String(r.date).slice(0,7);
-            const nom=r.nom||r.login||'—';
-            const peId=persIdOf(r)||'—';
-            const k=keyPart+'|'+String(nom).toLowerCase();
-            if(!map.has(k)){
-                map.set(k,{
-                    peId,
-                    dateLbl:period==='semaine'?weekLabel(r.date):monthLabel(String(r.date).slice(0,7)),
-                    nom,
-                    arrSum:0,arrN:0,depSum:0,depN:0,mins:0,days:0,open:false
-                });
+            const date=String(r.date||'').slice(0,10);
+            if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+            if(!map.has(date)){
+                map.set(date,{date,items:[],saisi:'—',saisiAt:''});
             }
-            const ag=map.get(k);
-            if((!ag.peId||ag.peId==='—')&&peId&&peId!=='—')ag.peId=peId;
-            ag.days+=1;
-            ag.mins+=rowMinutes(r);
-            const a=toDate(r.arrivee); if(a){ag.arrSum+=a.getHours()*60+a.getMinutes();ag.arrN++;}
-            const d=toDate(r.depart); if(d){ag.depSum+=d.getHours()*60+d.getMinutes();ag.depN++;}
-            if(!r.depart)ag.open=true;
+            const ag=map.get(date);
+            ag.items.push(r);
+            const edited=String(r.editedAt||r.arrivee||'');
+            const who=saisiOf(r);
+            if(who&&who!=='—'&&(!ag.saisiAt||edited>=ag.saisiAt)){
+                ag.saisi=who;
+                ag.saisiAt=edited;
+            }
         });
-        const avg=mins=>{
-            if(!mins&&mins!==0)return '—';
-            return pad(Math.floor(mins/60))+':'+pad(Math.round(mins%60))+' (moy.)';
-        };
         return Array.from(map.values()).map(ag=>({
-            id:'',
-            peId:ag.peId||'—',
-            dateLbl:ag.dateLbl,
-            nom:ag.nom,
-            arr:ag.arrN?avg(ag.arrSum/ag.arrN):'—',
-            dep:ag.depN?avg(ag.depSum/ag.depN):(ag.open?'—':'—'),
-            hrs:fmtHours(ag.mins),
-            mins:ag.mins,
-            st:ag.days+' jour'+(ag.days>1?'s':''),
-            open:ag.open
-        })).sort((a,b)=>String(a.peId).localeCompare(String(b.peId),'fr',{numeric:true})||String(a.nom).localeCompare(String(b.nom),'fr'));
+            date:ag.date,
+            dateLbl:frDate(ag.date),
+            saisi:ag.saisi||'—',
+            effectif:ag.items.length,
+            items:ag.items.slice().sort((a,b)=>{
+                const pa=persIdOf(a)||'',pb=persIdOf(b)||'';
+                return pa.localeCompare(pb,'fr',{numeric:true})||String(a.nom||'').localeCompare(String(b.nom||''),'fr');
+            })
+        })).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
     }
 
     function fillResp(){
         const sel=document.getElementById('suiviResp');
         if(!sel)return;
         const cur=sel.value;
-        const byNom=new Map();
-        (entries||[]).forEach(r=>{
-            const nom=String(r.nom||r.login||'').trim();
-            if(!nom)return;
-            if(!byNom.has(nom))byNom.set(nom,persIdOf(r)||'');
-        });
-        const names=[...byNom.keys()].sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
-        sel.innerHTML='<option value="">Tous</option>'+names.map(n=>{
-            const id=byNom.get(n);
-            const label=id?`${id} — ${n}`:n;
-            return`<option value="${esc(n)}">${esc(label)}</option>`;
-        }).join('');
+        const names=[...new Set((entries||[]).map(saisiOf).filter(n=>n&&n!=='—'))]
+            .sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
+        sel.innerHTML='<option value="">Tous</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
         if(names.includes(cur))sel.value=cur;
     }
 
-    function closeEditModal(){
+    function detailRowsHtml(items){
+        return items.map(r=>{
+            const open=!r.depart;
+            const mins=rowMinutes(r);
+            return`<tr>
+                <td><strong>${esc(persIdOf(r)||'—')}</strong></td>
+                <td class="suivi-name">${esc(r.nom||r.login||'—')}</td>
+                <td>${esc(frTime(r.arrivee))}</td>
+                <td>${esc(open?'—':frTime(r.depart))}</td>
+                <td class="suivi-hrs">${esc(open?(fmtHours(mins)+' · en cours'):fmtHours(mins))}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    function daySheetHtml(day){
+        return`<div class="sheet suivi-print-sheet">
+            <h2>Suivi journalier — ${esc(day.dateLbl)}</h2>
+            <p>Chargé(e) de saisie : <b>${esc(day.saisi)}</b> · Effectif : <b>${day.effectif}</b></p>
+            <table>
+                <thead><tr><th>ID</th><th>Nom</th><th>Arrivée</th><th>Départ</th><th>Heures</th></tr></thead>
+                <tbody>${detailRowsHtml(day.items)}</tbody>
+            </table>
+        </div>`;
+    }
+
+    function closeDayModal(){
         const m=document.getElementById('occResilModal');
         if(!m)return;
         m.classList.remove('show');
         m.setAttribute('aria-hidden','true');
     }
 
-    function openEditModal(row){
-        if(!canEdit()){alert('Modification réservée à la Direction.');return;}
-        const src=row?.raw||entries.find(x=>x&&x.id===row?.id);
-        if(!src){alert('Présence introuvable.');return;}
+    function openDayView(dateIso){
+        const day=daySummaries(filteredEntries()).find(d=>d.date===dateIso)
+            ||daySummaries((entries||[]).filter(r=>String(r.date||'').slice(0,10)===dateIso))[0];
+        if(!day){alert('Journée introuvable.');return;}
         const m=document.getElementById('occResilModal');
         const box=document.getElementById('occResilDialog');
         if(!m||!box)return;
-        const date=String(src.date||'').slice(0,10);
-        box.innerHTML=`<h3 id="occResilTitle">Modifier l'heure — ${esc(src.nom||src.login||'')}</h3>
-            <p class="bc-sub">${esc(frDate(date))} · Direction / développeur</p>
-            <div class="suivi-edit-form">
-                <label for="suiviEditArr">Heure d'entrée
-                    <input type="time" id="suiviEditArr" value="${esc(timeInputValue(src.arrivee))}" required>
-                </label>
-                <label for="suiviEditDep">Heure de départ <small style="text-transform:none;letter-spacing:0;font-weight:600;color:#6b7280">(facultatif)</small>
-                    <input type="time" id="suiviEditDep" value="${esc(src.depart?timeInputValue(src.depart):'')}">
-                </label>
+        box.innerHTML=`<h3 id="occResilTitle">Détail pointages — ${esc(day.dateLbl)}</h3>
+            <p class="bc-sub">Chargé(e) de saisie : ${esc(day.saisi)} · ${day.effectif} personne${day.effectif>1?'s':''}</p>
+            <div class="table-scroll suivi-day-detail">
+                <table class="suivi-table">
+                    <thead><tr><th>ID</th><th>Nom</th><th>Arrivée</th><th>Départ</th><th>Heures</th></tr></thead>
+                    <tbody>${detailRowsHtml(day.items)||'<tr class="empty-row"><td colspan="5">Aucun personnel.</td></tr>'}</tbody>
+                </table>
             </div>
             <div class="bc-dialog-actions">
-                <button type="button" class="btn ghost" id="occResilCancel">Annuler</button>
-                <button type="button" class="btn-gold" id="occResilOk">Enregistrer</button>
+                <button type="button" class="btn ghost" id="occResilCancel">Fermer</button>
+                <button type="button" class="btn ghost" id="suiviDayPrint">Imprimer</button>
+                <button type="button" class="btn-gold" id="suiviDayPdf">PDF</button>
             </div>`;
-        document.getElementById('occResilCancel')?.addEventListener('click',closeEditModal);
-        document.getElementById('occResilOk')?.addEventListener('click',async()=>{
-            const arr=document.getElementById('suiviEditArr')?.value||'';
-            const dep=document.getElementById('suiviEditDep')?.value||'';
-            if(!arr){alert('Indiquez l\'heure d\'entrée.');return;}
-            if(dep&&dep<arr){alert('Le départ ne peut pas être avant l\'entrée.');return;}
-            try{
-                const res=await fetch(API+'/update',{
-                    method:'POST',credentials:'same-origin',
-                    headers:{
-                        Accept:'application/json',
-                        'Content-Type':'application/json',
-                        'X-CSRF-TOKEN':csrf()
-                    },
-                    body:JSON.stringify({
-                        id:src.id,
-                        arrivee:date+' '+arr,
-                        depart:dep?date+' '+dep:'',
-                        clear_depart:!dep
-                    })
-                });
-                if(!res.ok){
-                    const err=await res.json().catch(()=>({}));
-                    alert(err.message||'Modification refusée.');
-                    return;
-                }
-                const data=await res.json();
-                if(Array.isArray(data.entries))entries=data.entries;
-                closeEditModal();
-                render();
-            }catch(e){
-                alert('Erreur réseau. Réessayez.');
-            }
-        });
+        document.getElementById('occResilCancel')?.addEventListener('click',closeDayModal);
+        document.getElementById('suiviDayPrint')?.addEventListener('click',()=>printDay(dateIso));
+        document.getElementById('suiviDayPdf')?.addEventListener('click',()=>pdfDay(dateIso));
         m.classList.add('show');
         m.setAttribute('aria-hidden','false');
-        setTimeout(()=>document.getElementById('suiviEditArr')?.focus(),40);
+    }
+
+    function printDay(dateIso){
+        const day=daySummaries((entries||[]).filter(r=>String(r.date||'').slice(0,10)===dateIso))[0];
+        if(!day)return;
+        const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Suivi ${esc(day.dateLbl)}</title>
+            <style>
+                body{font-family:Montserrat,Arial,sans-serif;color:#0a1736;padding:24px}
+                h2{font-family:Georgia,serif;margin:0 0 8px}
+                p{margin:0 0 16px;color:#667085}
+                table{width:100%;border-collapse:collapse}
+                th,td{border-bottom:1px solid #e7ebf0;padding:10px 8px;text-align:left;font-size:13px}
+                th{background:#0b1b3a;color:#fff;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+            </style></head><body>${daySheetHtml(day)}</body></html>`;
+        const w=window.open('','_blank','noopener,noreferrer,width=900,height=700');
+        if(!w){alert('Autorisez les pop-ups pour imprimer.');return;}
+        w.document.open();w.document.write(html);w.document.close();
+        setTimeout(()=>{try{w.focus();w.print();}catch(e){}},350);
+    }
+
+    async function pdfDay(dateIso){
+        const day=daySummaries((entries||[]).filter(r=>String(r.date||'').slice(0,10)===dateIso))[0];
+        if(!day)return;
+        const html=`<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+            <style>
+                .sheet{font-family:Montserrat,Arial,sans-serif;color:#0a1736;padding:8px}
+                .sheet h2{font-family:Georgia,serif;margin:0 0 8px;font-size:22px}
+                .sheet p{margin:0 0 14px;color:#667085;font-size:13px}
+                .sheet table{width:100%;border-collapse:collapse}
+                .sheet th,.sheet td{border-bottom:1px solid #e7ebf0;padding:9px 7px;text-align:left;font-size:12px}
+                .sheet th{background:#0b1b3a;color:#fff;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+            </style>${daySheetHtml(day)}</body></html>`;
+        if(typeof window.RESA?.exportReceiptPdf==='function'){
+            await window.RESA.exportReceiptPdf(html,'Suivi_'+day.date);
+            return;
+        }
+        // Fallback local html2pdf
+        let host=document.getElementById('suiviPdfHost');
+        if(host)host.remove();
+        host=document.createElement('div');
+        host.id='suiviPdfHost';
+        host.style.cssText='position:fixed;left:0;top:0;width:794px;background:#fff;z-index:2147483646;padding:12px;';
+        host.innerHTML=html;
+        document.body.appendChild(host);
+        try{
+            if(!window.html2pdf){
+                await new Promise((resolve,reject)=>{
+                    const s=document.createElement('script');
+                    s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+                    s.onload=()=>resolve();s.onerror=reject;document.head.appendChild(s);
+                });
+            }
+            await window.html2pdf().set({
+                margin:[8,8,8,8],filename:'Suivi_'+day.date+'.pdf',
+                image:{type:'jpeg',quality:.98},
+                html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},
+                jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
+            }).from(host.querySelector('.sheet')||host).save();
+        }catch(e){
+            printDay(dateIso);
+            alert('PDF indisponible : impression ouverte.');
+        }finally{
+            setTimeout(()=>host?.remove(),600);
+        }
+    }
+
+    function actionBtns(date){
+        return`<div class="suivi-actions no-print">
+            <button type="button" class="bc-ico" data-suivi-view="${esc(date)}" title="Voir">${VIEW_ICO}</button>
+            <button type="button" class="bc-ico" data-suivi-print="${esc(date)}" title="Imprimer">${PRINT_ICO}</button>
+            <button type="button" class="bc-ico" data-suivi-pdf="${esc(date)}" title="Télécharger PDF">${PDF_ICO}</button>
+        </div>`;
     }
 
     function render(){
-        const label={jour:'jour',semaine:'semaine',mois:'mois'}[period]||'jour';
-        const thA=document.getElementById('suiviThArr');
-        const thD=document.getElementById('suiviThDep');
-        const thH=document.getElementById('suiviThHrs');
-        const thAct=document.getElementById('suiviThAct');
-        if(thA)thA.textContent='Arrivée ('+label+')';
-        if(thD)thD.textContent='Départ ('+label+')';
-        if(thH)thH.textContent='Heures ('+label+')';
-        if(thAct)thAct.style.display=canEdit()&&period==='jour'?'':'none';
-        const days=filteredDays();
         fillResp();
-        const rows=aggregate(days);
+        const rows=daySummaries(filteredEntries());
         const body=document.getElementById('suiviBody');
         if(body){
-            body.innerHTML=rows.length?rows.map(r=>{
-                const act=canEdit()&&period==='jour'&&r.id
-                    ?`<td class="no-print"><button type="button" class="bc-ico suivi-edit-btn" data-suivi-edit="${esc(r.id)}" title="Modifier l'heure d'entrée">${EDIT_ICO}</button></td>`
-                    :(canEdit()&&period==='jour'?`<td class="no-print">—</td>`:'');
-                const tip=r.raw?.remarque?` title="${esc(r.raw.remarque)}"`:'';
-                return`<tr${tip}>
-                <td><strong>${esc(r.peId||'—')}</strong></td>
-                <td class="suivi-name">${esc(r.nom)}</td>
+            body.innerHTML=rows.length?rows.map(r=>`<tr>
                 <td>${esc(r.dateLbl)}</td>
-                <td class="suivi-hrs">${esc(r.hrs)}</td>
-                <td>${esc(r.arr)}</td>
-                <td>${esc(r.dep)}</td>
-                <td><span class="suivi-tag${r.open?'':' out'}">${esc(r.st)}</span></td>
-                ${act}
-            </tr>`;
-            }).join(''):`<tr class="empty-row"><td colspan="${canEdit()&&period==='jour'?8:7}">Aucune présence pour ce filtre.</td></tr>`;
+                <td class="suivi-name">${esc(r.saisi)}</td>
+                <td class="suivi-hrs">${r.effectif}</td>
+                <td class="no-print">${actionBtns(r.date)}</td>
+            </tr>`).join(''):`<tr class="empty-row"><td colspan="4">Aucune présence pour ce filtre.</td></tr>`;
         }
         const cards=document.getElementById('suiviCards');
         if(cards){
-            cards.innerHTML=rows.length?rows.map(r=>{
-                const act=canEdit()&&period==='jour'&&r.id
-                    ?`<div class="suivi-card-act no-print"><button type="button" class="bc-ico suivi-edit-btn" data-suivi-edit="${esc(r.id)}" title="Modifier l'heure d'entrée">${EDIT_ICO}</button></div>`
-                    :'';
-                const tip=r.raw?.remarque?` title="${esc(r.raw.remarque)}"`:'';
-                return`<article class="suivi-card"${tip}>
-                    <div class="suivi-card-head">
-                        <div>
-                            <div class="suivi-card-id">${esc(r.peId||'—')}</div>
-                            <div class="suivi-card-name">${esc(r.nom)}</div>
-                        </div>
-                        <span class="suivi-tag${r.open?'':' out'}">${esc(r.st)}</span>
+            cards.innerHTML=rows.length?rows.map(r=>`<article class="suivi-card">
+                <div class="suivi-card-head">
+                    <div>
+                        <div class="suivi-card-id">${esc(r.dateLbl)}</div>
+                        <div class="suivi-card-name">${esc(r.saisi)}</div>
                     </div>
-                    <div class="suivi-card-grid">
-                        <div class="suivi-card-cell"><span>Date</span><b>${esc(r.dateLbl)}</b></div>
-                        <div class="suivi-card-cell"><span>Heures</span><b class="suivi-hrs">${esc(r.hrs)}</b></div>
-                        <div class="suivi-card-cell"><span>Arrivée</span><b>${esc(r.arr)}</b></div>
-                        <div class="suivi-card-cell"><span>Départ</span><b>${esc(r.dep)}</b></div>
-                    </div>
-                    ${act}
-                </article>`;
-            }).join(''):`<div class="suivi-card"><div class="suivi-card-name" style="color:#667085;font-size:13px">Aucune présence pour ce filtre.</div></div>`;
+                    <span class="suivi-tag">${r.effectif} eff.</span>
+                </div>
+                <div class="suivi-card-act">${actionBtns(r.date)}</div>
+            </article>`).join(''):`<div class="suivi-card"><div class="suivi-card-name" style="color:#667085;font-size:13px">Aucune présence pour ce filtre.</div></div>`;
         }
-        const totalMins=rows.reduce((s,r)=>s+(Number(r.mins)||0),0);
         const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
         set('suiviKpiLines',String(rows.length));
-        set('suiviKpiHours',fmtHours(totalMins));
-        set('suiviKpiPresent',String(rows.filter(r=>r.open).length));
+        set('suiviKpiHours',String(rows.reduce((s,r)=>s+r.effectif,0)));
     }
 
     async function refreshFromServer(){
@@ -10057,19 +9992,17 @@ const SUIVI=(function(){
         try{
             const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'}});
             if(!res.ok)return;
-            const data=await res.json();
-            ingest(data);
+            ingest(await res.json());
         }catch(e){}
     }
 
-    async function heartbeat(){
-        if(!API)return;
-        try{
-            await fetch(API+'/heartbeat',{
-                method:'POST',credentials:'same-origin',
-                headers:{Accept:'application/json','X-CSRF-TOKEN':csrf()}
-            });
-        }catch(e){}
+    function onActions(e){
+        const view=e.target.closest('[data-suivi-view]');
+        if(view){openDayView(view.dataset.suiviView);return;}
+        const pr=e.target.closest('[data-suivi-print]');
+        if(pr){printDay(pr.dataset.suiviPrint);return;}
+        const pdf=e.target.closest('[data-suivi-pdf]');
+        if(pdf){pdfDay(pdf.dataset.suiviPdf);}
     }
 
     function init(){
@@ -10077,22 +10010,8 @@ const SUIVI=(function(){
         if(monthEl&&!monthEl.value)monthEl.value=todayMonth();
         document.getElementById('suiviMonth')?.addEventListener('change',render);
         document.getElementById('suiviResp')?.addEventListener('change',render);
-        document.getElementById('suiviPeriod')?.addEventListener('click',e=>{
-            const btn=e.target.closest('button[data-p]');
-            if(!btn)return;
-            period=btn.dataset.p||'jour';
-            document.querySelectorAll('#suiviPeriod button').forEach(b=>b.classList.toggle('on',b===btn));
-            render();
-        });
-        const openEdit=e=>{
-            const btn=e.target.closest('[data-suivi-edit]');
-            if(!btn)return;
-            const id=btn.dataset.suiviEdit;
-            const row=entries.find(x=>x&&String(x.id)===String(id));
-            if(row)openEditModal({id,raw:row});
-        };
-        document.getElementById('suiviBody')?.addEventListener('click',openEdit);
-        document.getElementById('suiviCards')?.addEventListener('click',openEdit);
+        document.getElementById('suiviBody')?.addEventListener('click',onActions);
+        document.getElementById('suiviCards')?.addEventListener('click',onActions);
         render();
         refreshFromServer();
         setInterval(refreshFromServer,30*1000);

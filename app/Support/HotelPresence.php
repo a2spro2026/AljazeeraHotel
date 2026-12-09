@@ -207,6 +207,12 @@ class HotelPresence
         if (empty($out['remarque']) && ! empty($a['remarque'])) {
             $out['remarque'] = $a['remarque'];
         }
+        if (empty($out['saisiParNom']) && ! empty($a['saisiParNom'])) {
+            $out['saisiParNom'] = $a['saisiParNom'];
+        }
+        if (empty($out['saisiParLogin']) && ! empty($a['saisiParLogin'])) {
+            $out['saisiParLogin'] = $a['saisiParLogin'];
+        }
 
         return $out;
     }
@@ -221,7 +227,9 @@ class HotelPresence
         string $date,
         string $arriveeIso,
         ?string $departIso = null,
-        ?string $remarque = null
+        ?string $remarque = null,
+        ?string $saisiParLogin = null,
+        ?string $saisiParNom = null
     ): array {
         $peId = trim($peId);
         $nom = trim($nom);
@@ -269,6 +277,16 @@ class HotelPresence
             $row['remarque'] = $remarque !== null ? trim($remarque) : ($row['remarque'] ?? '');
             $row['source'] = 'pointage';
             $row['editedAt'] = now()->toIso8601String();
+            $saisiLogin = trim((string) $saisiParLogin);
+            $saisiNom = trim((string) $saisiParNom);
+            if ($saisiLogin !== '' || $saisiNom !== '') {
+                if (empty($row['saisiParLogin']) && empty($row['saisiParNom'])) {
+                    $row['saisiParLogin'] = $saisiLogin !== '' ? $saisiLogin : ($saisiNom ?: null);
+                    $row['saisiParNom'] = $saisiNom !== '' ? $saisiNom : ($saisiLogin ?: null);
+                }
+                $row['modifieParLogin'] = $saisiLogin !== '' ? $saisiLogin : ($row['modifieParLogin'] ?? null);
+                $row['modifieParNom'] = $saisiNom !== '' ? $saisiNom : ($row['modifieParNom'] ?? null);
+            }
             if (! empty($row['depart']) && strcmp((string) $row['depart'], (string) $row['arrivee']) < 0) {
                 $row['depart'] = $row['arrivee'];
             }

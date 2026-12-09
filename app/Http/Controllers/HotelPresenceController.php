@@ -54,13 +54,18 @@ class HotelPresenceController extends Controller
             abort_unless($departIso !== null, 422, 'Heure de départ invalide.');
         }
 
+        $saisiLogin = (string) $request->session()->get('space_admin_login', '');
+        $saisiNom = (string) $request->session()->get('space_admin_nom', $saisiLogin);
+
         return response()->json(HotelPresence::upsertPointage(
             (string) $data['peId'],
             (string) $data['nom'],
             $date,
             $arriveeIso,
             $departIso,
-            isset($data['remarque']) ? (string) $data['remarque'] : null
+            isset($data['remarque']) ? (string) $data['remarque'] : null,
+            $saisiLogin !== '' ? $saisiLogin : null,
+            $saisiNom !== '' ? $saisiNom : null
         ));
     }
 
