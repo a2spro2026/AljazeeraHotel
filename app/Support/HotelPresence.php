@@ -60,15 +60,8 @@ class HotelPresence
         }
         $data = json_decode(File::get($path), true) ?: [];
         $entries = is_array($data['entries'] ?? null) ? array_values($data['entries']) : [];
-        // Heures = Pointage uniquement (plus de login / heartbeat / logout)
-        $entries = array_values(array_filter($entries, static function ($row) {
-            if (! is_array($row)) {
-                return false;
-            }
-            $src = (string) ($row['source'] ?? '');
-
-            return $src === '' || ! in_array($src, ['login', 'logout', 'heartbeat'], true);
-        }));
+        // Heures = Pointage (fiche personnel) uniquement
+        $entries = array_values(array_filter($entries, [self::class, 'isPointageRow']));
 
         return [
             'entries' => $entries,
@@ -76,7 +69,22 @@ class HotelPresence
         ];
     }
 
-    /** Purge définitive des lignes issues du panneau de connexion. */
+    /** Ligne issue du Pointage (ID Pe…) — exclut les restes login / édition sans fiche. */
+    private static function isPointageRow(mixed $row): bool
+    {
+        if (! is_array($row)) {
+            return false;
+        }
+        $peId = trim((string) ($row['peId'] ?? ''));
+        if ($peId !== '') {
+            return true;
+        }
+        $src = (string) ($row['source'] ?? '');
+
+        return $src === 'pointage';
+    }
+
+    /** Purge définitive des lignes hors Pointage (login / heartbeat / sans peId). */
     public static function purgeLoginSources(): array
     {
         $lock = @fopen(self::path().'.lock', 'c');
@@ -90,17 +98,7 @@ class HotelPresence
             }
             $data = json_decode(File::get($path), true) ?: [];
             $entries = is_array($data['entries'] ?? null) ? array_values($data['entries']) : [];
-            $kept = [];
-            foreach ($entries as $row) {
-                if (! is_array($row)) {
-                    continue;
-                }
-                $src = (string) ($row['source'] ?? '');
-                if (in_array($src, ['login', 'logout', 'heartbeat'], true)) {
-                    continue;
-                }
-                $kept[] = $row;
-            }
+            $kept = array_values(array_filter($entries, [self::class, 'isPointageRow']));
 
             return self::writeEntries(self::indexById($kept));
         } finally {
@@ -412,7 +410,12 @@ class HotelPresence
             if (! empty($row['depart']) && ! empty($row['arrivee']) && strcmp((string) $row['depart'], (string) $row['arrivee']) < 0) {
                 $row['depart'] = $row['arrivee'];
             }
-            $row['source'] = 'manual';
+            // Garder la provenance Pointage si la ligne a un peId
+            if (empty($row['peId'])) {
+                $row['source'] = 'manual';
+            } elseif (($row['source'] ?? '') !== 'pointage') {
+                $row['source'] = 'pointage';
+            }
             $row['editedAt'] = now()->toIso8601String();
             $byId[$id] = $row;
 
