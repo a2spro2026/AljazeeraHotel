@@ -7,7 +7,6 @@ use App\Http\Controllers\HotelStateController;
 use App\Http\Controllers\HotelUserController;
 use App\Http\Controllers\HotelWebReservationController;
 use App\Models\HotelUser;
-use App\Support\HotelPresence;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
