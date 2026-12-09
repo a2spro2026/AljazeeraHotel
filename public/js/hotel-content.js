@@ -120,21 +120,33 @@
             }
         } catch (e) {}
 
-        const baseNums = new Set((base.rooms || []).map((r) => String(r.num)));
-        const fromBase = (base.rooms || [])
-            .filter((room) => !(stored[String(room.num)] && stored[String(room.num)]._deleted))
-            .map((room) => {
-                const override = { ...(stored[room.num] || {}) };
-                if (!override.img || override.img === PLACEHOLDER) delete override.img;
-                return normalizeRoom(room.num, { ...room, ...override, type: override.type || room.type }, room);
-            });
-
-        const extras = Object.keys(stored)
-            .filter((num) => !baseNums.has(String(num)))
+        const storedActive = Object.keys(stored)
             .filter((num) => stored[num] && typeof stored[num] === 'object' && !stored[num]._deleted)
-            .map((num) => normalizeRoom(num, { ...stored[num], custom: true }));
+            .filter((num) => /^[A-Za-z0-9_-]+$/.test(String(num)));
 
-        return fromBase.concat(extras).sort((a, b) => {
+        /* Si le catalogue serveur existe : lui seul (pas de chambres fantômes du config). */
+        if (storedActive.length) {
+            const byNum = {};
+            (base.rooms || []).forEach((room) => {
+                byNum[String(room.num)] = room;
+            });
+            return storedActive
+                .map((num) => {
+                    const row = stored[num] || {};
+                    const fallback = byNum[String(num)] || null;
+                    const override = { ...row };
+                    if (!override.img || override.img === PLACEHOLDER) delete override.img;
+                    return normalizeRoom(num, { ...(fallback || {}), ...override, custom: true }, fallback || undefined);
+                })
+                .sort((a, b) => {
+                    const fa = Number(a.floor) || 0;
+                    const fb = Number(b.floor) || 0;
+                    if (fa !== fb) return fa - fb;
+                    return String(a.num).localeCompare(String(b.num), undefined, { numeric: true });
+                });
+        }
+
+        return (base.rooms || []).map((room) => normalizeRoom(room.num, room, room)).sort((a, b) => {
             const fa = Number(a.floor) || 0;
             const fb = Number(b.floor) || 0;
             if (fa !== fb) return fa - fb;
