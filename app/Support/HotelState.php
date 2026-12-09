@@ -138,6 +138,50 @@ class HotelState
         return count($list) > 2000 ? array_slice($list, -2000) : $list;
     }
 
+    /** Fusionne des listes d'objets par id (frns, bons, regls, pers, hist…). */
+    private static function mergeById(array $existing, array $incoming): array
+    {
+        $byId = [];
+        foreach ($existing as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            $id = (string) ($row['id'] ?? $row['uid'] ?? '');
+            if ($id === '') {
+                $id = 'x:'.md5(json_encode($row));
+            }
+            $byId[$id] = $row;
+        }
+        foreach ($incoming as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            $id = (string) ($row['id'] ?? $row['uid'] ?? '');
+            if ($id === '') {
+                $id = 'x:'.md5(json_encode($row));
+            }
+            $byId[$id] = isset($byId[$id]) ? array_merge($byId[$id], $row) : $row;
+        }
+
+        return array_values($byId);
+    }
+
+    /** Fusionne des maps {clé: objet} sans perdre les clés absentes du patch. */
+    private static function mergeAssocMaps(array $existing, array $incoming): array
+    {
+        $out = $existing;
+        foreach ($incoming as $k => $v) {
+            $key = (string) $k;
+            if (is_array($v) && isset($out[$key]) && is_array($out[$key])) {
+                $out[$key] = array_merge($out[$key], $v);
+            } else {
+                $out[$key] = $v;
+            }
+        }
+
+        return $out;
+    }
+
     public static function savePatch(array $patch): array
     {
         File::ensureDirectoryExists(dirname(self::path()));
@@ -156,6 +200,8 @@ class HotelState
 
             $changed = false;
             $nowMs = (int) round(microtime(true) * 1000);
+            $listKeys = ['aj_frns', 'aj_bons', 'aj_regls', 'aj_pers', 'aj_ch_hist', 'aj_stock_mv'];
+            $mapKeys = ['aj_bc_meta', 'aj_bp_meta', 'aj_stock_etat'];
 
             foreach (self::ALLOWED_KEYS as $k) {
                 if (! array_key_exists($k, $patch)) {
@@ -172,6 +218,15 @@ class HotelState
                 } elseif (in_array($k, ['aj_ch_catalog', 'aj_ch_floors', 'aj_cfg_carousel'], true)
                     && is_array($val) && $val === [] && ! empty($keys[$k])) {
                     continue;
+                } elseif (is_array($val) && $val === [] && ! empty($keys[$k])) {
+                    // Jamais remplacer une liste/map existante par un tableau vide
+                    continue;
+                } elseif (in_array($k, $listKeys, true) && is_array($val)) {
+                    $prev = is_array($keys[$k] ?? null) ? $keys[$k] : [];
+                    $val = self::mergeById($prev, $val);
+                } elseif (in_array($k, $mapKeys, true) && is_array($val)) {
+                    $prev = is_array($keys[$k] ?? null) ? $keys[$k] : [];
+                    $val = self::mergeAssocMaps($prev, $val);
                 }
                 $keys[$k] = $val;
                 $timestamps[$k] = $nowMs;

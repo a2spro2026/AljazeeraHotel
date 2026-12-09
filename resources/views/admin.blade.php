@@ -4881,21 +4881,87 @@ window.AJ_STATE_SYNC=(function(){
         return out;
     }
 
-    /* Hydratation immédiate depuis le serveur avant l'initialisation des modules */
+    /* Hydratation immédiate : serveur + conservation des saisies locales non encore poussées */
     (function hydrateInitial(){
         const st=window.AJ_SERVER_STATE;
         if(st&&st.keys&&typeof st.keys==='object'){
             Object.keys(st.keys).forEach(k=>{
                 if(!SHARED_KEYS.has(k)||st.keys[k]==null)return;
-                try{rawSet(k,JSON.stringify(st.keys[k]));}catch(e){}
+                try{
+                    /* Listes/maps : ne pas écraser une version locale plus longue / plus riche */
+                    let next=st.keys[k];
+                    try{
+                        const prev=JSON.parse(localStorage.getItem(k)||'null');
+                        if(Array.isArray(prev)&&Array.isArray(next)&&prev.length>next.length){
+                            const byId=new Map();
+                            next.forEach(r=>{if(r&&typeof r==='object')byId.set(String(r.id||r.uid||JSON.stringify(r)),r);});
+                            prev.forEach(r=>{
+                                if(!r||typeof r!=='object')return;
+                                const id=String(r.id||r.uid||JSON.stringify(r));
+                                byId.set(id,byId.has(id)?{...byId.get(id),...r}:r);
+                            });
+                            next=Array.from(byId.values());
+                        }else if(prev&&typeof prev==='object'&&!Array.isArray(prev)&&next&&typeof next==='object'&&!Array.isArray(next)){
+                            next={...next,...prev};
+                        }
+                    }catch(e){}
+                    rawSet(k,JSON.stringify(next));
+                }catch(e){}
             });
         }
         const rs=window.AJ_SERVER_RESAS;
         if(rs&&typeof rs==='object'){
             try{
-                if(rs.resas&&typeof rs.resas==='object')rawSet('aj_ch_resa',JSON.stringify(cleanMap(rs.resas)));
-                if(Array.isArray(rs.log))rawSet('aj_resa_log',JSON.stringify(rs.log));
-                if(rs.statuses&&typeof rs.statuses==='object')rawSet('aj_ch_status',JSON.stringify(cleanMap(rs.statuses)));
+                let localLog=[];
+                try{localLog=JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[];}catch(e){}
+                let localResas={};
+                try{localResas=JSON.parse(localStorage.getItem('aj_ch_resa')||'{}')||{};}catch(e){}
+                let localStatuses={};
+                try{localStatuses=JSON.parse(localStorage.getItem('aj_ch_status')||'{}')||{};}catch(e){}
+
+                const stamp=r=>Math.max(Number(r?.at)||0,Number(r?.closedAt)||0,Number(r?.cancelledAt)||0,Number(r?.updatedAt)||0);
+                const keyOf=r=>{
+                    if(!r||typeof r!=='object')return 'empty';
+                    if(r.uid)return 'uid:'+String(r.uid);
+                    const nom=String(r.nom||'').trim().toLowerCase();
+                    if(r.at)return 'at:'+String(r.at)+'|'+nom;
+                    return 'k:'+String(r.date||'')+'|'+nom+'|'+String(r.num||'');
+                };
+                const pick=(a,b)=>{
+                    if(!a)return b; if(!b)return a;
+                    const newer=stamp(b)>=stamp(a)?b:a;
+                    const older=stamp(b)>=stamp(a)?a:b;
+                    const m={...older,...newer};
+                    Object.keys(older).forEach(k=>{
+                        if(!(k in newer))return;
+                        if((newer[k]==null||newer[k]==='')&&older[k]!=null&&older[k]!=='')m[k]=older[k];
+                    });
+                    return m;
+                };
+                const map=new Map();
+                (Array.isArray(rs.log)?rs.log:[]).forEach(r=>{if(r&&typeof r==='object')map.set(keyOf(r),r);});
+                (Array.isArray(localLog)?localLog:[]).forEach(r=>{
+                    if(!r||typeof r!=='object')return;
+                    const k=keyOf(r);
+                    map.set(k,map.has(k)?pick(map.get(k),r):r);
+                });
+                rawSet('aj_resa_log',JSON.stringify(Array.from(map.values())));
+
+                const serverResas=cleanMap(rs.resas&&typeof rs.resas==='object'?rs.resas:{});
+                const mergedResas={};
+                new Set([...Object.keys(serverResas),...Object.keys(localResas||{})]).forEach(num=>{
+                    if(serverResas[num]&&localResas[num])mergedResas[num]=pick(serverResas[num],localResas[num]);
+                    else mergedResas[num]=localResas[num]||serverResas[num];
+                });
+                rawSet('aj_ch_resa',JSON.stringify(cleanMap(mergedResas)));
+
+                const serverStatuses=cleanMap(rs.statuses&&typeof rs.statuses==='object'?rs.statuses:{});
+                const mergedStatuses={...serverStatuses,...cleanMap(localStatuses||{})};
+                Object.keys(mergedResas).forEach(n=>{
+                    const st=mergedResas[n]?.statusChambre;
+                    if(st==='occupee'||st==='reservee')mergedStatuses[n]=st;
+                });
+                rawSet('aj_ch_status',JSON.stringify(cleanMap(mergedStatuses)));
             }catch(e){}
         }
     })();
@@ -11474,6 +11540,78 @@ window.AJ_RESA_SYNC=(function(){
         Object.keys(o).forEach(k=>{if(o[k]!=null&&o[k]!=='')out[k]=o[k];});
         return out;
     };
+    const rowStamp=r=>{
+        if(!r||typeof r!=='object')return 0;
+        return Math.max(Number(r.at)||0,Number(r.closedAt)||0,Number(r.cancelledAt)||0,Number(r.updatedAt)||0);
+    };
+    const logKey=r=>{
+        if(!r||typeof r!=='object')return 'empty';
+        if(r.uid)return 'uid:'+String(r.uid);
+        const nom=String(r.nom||'').trim().toLowerCase();
+        if(r.at)return 'at:'+String(r.at)+'|'+nom;
+        return 'k:'+String(r.date||'')+'|'+nom+'|'+String(r.num||'');
+    };
+    const pickRicher=(a,b)=>{
+        if(!a)return b;
+        if(!b)return a;
+        const newer=rowStamp(b)>=rowStamp(a)?b:a;
+        const older=rowStamp(b)>=rowStamp(a)?a:b;
+        const m={...older,...newer};
+        Object.keys(older).forEach(k=>{
+            if(!(k in newer))return;
+            const nv=newer[k];
+            if((nv==null||nv==='')&&older[k]!=null&&older[k]!=='')m[k]=older[k];
+        });
+        return m;
+    };
+    /** Fusion locale : ne perd aucune fiche locale ni serveur. */
+    const mergeLogsLocal=(serverLog,localLog)=>{
+        const map=new Map();
+        (Array.isArray(serverLog)?serverLog:[]).forEach(r=>{if(r&&typeof r==='object')map.set(logKey(r),r);});
+        (Array.isArray(localLog)?localLog:[]).forEach(r=>{
+            if(!r||typeof r!=='object')return;
+            const k=logKey(r);
+            map.set(k,map.has(k)?pickRicher(map.get(k),r):r);
+        });
+        return Array.from(map.values());
+    };
+    const mergeResasLocal=(serverResas,localResas)=>{
+        const out={};
+        const s=cleanObj(serverResas||{});
+        const l=cleanObj(localResas||{});
+        new Set([...Object.keys(s),...Object.keys(l)]).forEach(num=>{
+            if(s[num]&&l[num])out[num]=pickRicher(s[num],l[num]);
+            else out[num]=l[num]||s[num];
+        });
+        return out;
+    };
+    const applyServerBundle=(data,opts)=>{
+        opts=opts||{};
+        if(!data||typeof data!=='object')return false;
+        const localLog=read('aj_resa_log',[]);
+        const localResas=read('aj_ch_resa',{});
+        const localStatuses=read('aj_ch_status',{});
+        let nextLog=Array.isArray(data.log)?data.log:localLog;
+        let nextResas=data.resas&&typeof data.resas==='object'?cleanObj(data.resas):localResas;
+        let nextStatuses=data.statuses&&typeof data.statuses==='object'?cleanObj(data.statuses):localStatuses;
+        /* Pendant une saisie locale récente : fusionner au lieu d'écraser */
+        if(opts.mergeLocal){
+            nextLog=mergeLogsLocal(nextLog,localLog);
+            nextResas=mergeResasLocal(nextResas,localResas);
+            nextStatuses={...nextStatuses,...cleanObj(localStatuses)};
+            Object.keys(nextResas).forEach(n=>{
+                const st=nextResas[n]?.statusChambre;
+                if(st==='occupee'||st==='reservee')nextStatuses[n]=st;
+            });
+        }
+        try{
+            localStorage.setItem('aj_resa_log',JSON.stringify(nextLog));
+            localStorage.setItem('aj_ch_resa',JSON.stringify(nextResas));
+            localStorage.setItem('aj_ch_status',JSON.stringify(nextStatuses));
+        }catch(e){return false;}
+        if(data.updated_at)lastUpdatedAt=data.updated_at;
+        return true;
+    };
     let localWriteAt=0;
     let pulledOnce=!!window.AJ_SERVER_RESAS;
     let lastUpdatedAt=window.AJ_SERVER_RESAS?.updated_at||null;
@@ -11488,13 +11626,15 @@ window.AJ_RESA_SYNC=(function(){
             const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'}});
             if(!res.ok)return{ok:false,changed:false};
             const data=await res.json();
-            /* Ne pas écraser une saisie locale faite pendant le fetch */
-            if(localWriteAt>startedAt){pulledOnce=true;return{ok:true,changed:false};}
+            const localDirty=localWriteAt>startedAt||(Date.now()-localWriteAt)<4000;
+            /* Saisie en cours / récente : fusionner, ne jamais écraser */
+            if(localDirty){
+                applyServerBundle(data,{mergeLocal:true});
+                pulledOnce=true;
+                return{ok:true,changed:true};
+            }
             const changed=!!force||!lastUpdatedAt||(data.updated_at&&data.updated_at!==lastUpdatedAt);
-            if(data.resas&&typeof data.resas==='object')localStorage.setItem('aj_ch_resa',JSON.stringify(cleanObj(data.resas)));
-            if(Array.isArray(data.log))localStorage.setItem('aj_resa_log',JSON.stringify(data.log));
-            if(data.statuses&&typeof data.statuses==='object')localStorage.setItem('aj_ch_status',JSON.stringify(cleanObj(data.statuses)));
-            if(data.updated_at)lastUpdatedAt=data.updated_at;
+            applyServerBundle(data,{mergeLocal:!!force});
             pulledOnce=true;
             return{ok:true,changed};
         }catch(e){return{ok:false,changed:false};}
@@ -11520,7 +11660,8 @@ window.AJ_RESA_SYNC=(function(){
             });
             if(res.ok){
                 const saved=await res.json().catch(()=>null);
-                if(saved&&saved.updated_at)lastUpdatedAt=saved.updated_at;
+                /* Réinjecte le résultat fusionné serveur (= vérité complète multi-PC) */
+                if(saved)applyServerBundle(saved,{mergeLocal:false});
             }
             return res.ok;
         }catch(e){return false;}
@@ -17085,8 +17226,14 @@ const GESTCH=(function(){
 window.GESTCH=GESTCH;
 
 /* VUEENS: public/js/activite-generale.js */
-window.AJ_RESA_SYNC?.syncFromServer(true);
-window.AJ_RESA_SYNC?.startAutoSync?.();
+(async()=>{
+    try{
+        await window.AJ_RESA_SYNC?.syncFromServer?.(true);
+        /* Pousse immédiatement les saisies locales conservées à l'hydratation */
+        await window.AJ_RESA_SYNC?.syncToServer?.();
+    }catch(e){}
+    window.AJ_RESA_SYNC?.startAutoSync?.();
+})();
 </script>
 <script src="{{ asset('js/activite-generale.js') }}?v={{ filemtime(public_path('js/activite-generale.js')) }}"></script>
 

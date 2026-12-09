@@ -58,19 +58,99 @@ class HotelReservations
         return 'k:'.($row['date'] ?? '').'|'.$nom.'|'.($row['num'] ?? '');
     }
 
+    private static function rowStamp(array $row): int
+    {
+        $candidates = [
+            (int) ($row['at'] ?? 0),
+            (int) ($row['closedAt'] ?? 0),
+            (int) ($row['cancelledAt'] ?? 0),
+            (int) ($row['updatedAt'] ?? 0),
+            (int) ($row['resilAt'] ?? 0),
+        ];
+
+        return max($candidates);
+    }
+
+    private static function isClosedRow(array $row): bool
+    {
+        return ! empty($row['closed'])
+            || (($row['statusChambre'] ?? '') === 'terminee')
+            || (($row['statut'] ?? '') === 'terminee');
+    }
+
+    private static function isCancelledRow(array $row): bool
+    {
+        return ! empty($row['cancelled'])
+            || (($row['statusChambre'] ?? '') === 'annulee')
+            || (($row['statut'] ?? '') === 'annulee');
+    }
+
+    /**
+     * Fusionne 2 versions d'une même fiche : ne laisse jamais un champ vide
+     * écraser une valeur déjà saisie, sauf wipe volontaire (fausse résa).
+     */
+    private static function pickRicherRow(array $a, array $b): array
+    {
+        $sa = self::rowStamp($a);
+        $sb = self::rowStamp($b);
+        $newer = $sb >= $sa ? $b : $a;
+        $older = $sb >= $sa ? $a : $b;
+
+        $merged = array_merge($older, $newer);
+
+        foreach ($older as $k => $v) {
+            if (! array_key_exists($k, $newer)) {
+                continue;
+            }
+            $nv = $newer[$k];
+            if (($nv === null || $nv === '') && $v !== null && $v !== '') {
+                $merged[$k] = $v;
+            }
+        }
+
+        $wipe = (($newer['resilMode'] ?? '') === 'fausse')
+            || (self::isCancelledRow($newer) && (float) ($newer['montant'] ?? 1) === 0.0 && (float) ($newer['paye'] ?? 1) === 0.0);
+
+        if ($wipe) {
+            foreach (['montant', 'paye', 'solde', 'tarif', 'mnt', 'sous', 'ht', 'ttc', 'total', 'type', 'nreg', 'bnq', 'tire', 'encaisse'] as $fk) {
+                if (array_key_exists($fk, $newer)) {
+                    $merged[$fk] = $newer[$fk];
+                }
+            }
+            $merged['cancelled'] = true;
+            $merged['statusChambre'] = 'annulee';
+            $merged['statut'] = 'annulee';
+            if (! empty($newer['resilMode'])) {
+                $merged['resilMode'] = $newer['resilMode'];
+            }
+        } else {
+            if (self::isCancelledRow($a) || self::isCancelledRow($b)) {
+                $src = self::isCancelledRow($newer) ? $newer : $older;
+                $merged['cancelled'] = true;
+                $merged['statusChambre'] = $src['statusChambre'] ?? 'annulee';
+                $merged['statut'] = $src['statut'] ?? 'annulee';
+                if (! empty($src['cancelledAt'])) {
+                    $merged['cancelledAt'] = $src['cancelledAt'];
+                }
+            } elseif (self::isClosedRow($a) || self::isClosedRow($b)) {
+                $src = self::isClosedRow($newer) ? $newer : (self::isClosedRow($older) ? $older : $newer);
+                $merged['closed'] = true;
+                $merged['statusChambre'] = $src['statusChambre'] ?? 'terminee';
+                $merged['statut'] = $src['statut'] ?? 'terminee';
+                if (! empty($src['closedAt'])) {
+                    $merged['closedAt'] = $src['closedAt'];
+                }
+                if (! empty($src['depart'])) {
+                    $merged['depart'] = $src['depart'];
+                }
+            }
+        }
+
+        return $merged;
+    }
+
     private static function mergeLogs(array $existing, array $incoming): array
     {
-        if ($existing === []) {
-            $byKey = [];
-            foreach ($incoming as $row) {
-                if (! is_array($row)) {
-                    continue;
-                }
-                $byKey[self::logKey($row)] = $row;
-            }
-
-            return array_values($byKey);
-        }
         $byKey = [];
         foreach ($existing as $row) {
             if (! is_array($row)) {
@@ -83,13 +163,13 @@ class HotelReservations
                 continue;
             }
             $k = self::logKey($row);
-            $byKey[$k] = isset($byKey[$k]) ? array_merge($byKey[$k], $row) : $row;
+            $byKey[$k] = isset($byKey[$k]) ? self::pickRicherRow($byKey[$k], $row) : $row;
         }
 
         // 2e passe anti-doublon métier : même date + même chambre + même client (non annulé)
         $byStay = [];
         foreach ($byKey as $row) {
-            if (! empty($row['cancelled'])) {
+            if (self::isCancelledRow($row)) {
                 $byStay['c:'.self::logKey($row)] = $row;
                 continue;
             }
@@ -99,12 +179,7 @@ class HotelReservations
             if ($date !== '' && $num !== '' && $nom !== '') {
                 $sk = "s:{$date}|{$num}|{$nom}";
                 if (isset($byStay[$sk])) {
-                    $prev = $byStay[$sk];
-                    $prevClosed = ! empty($prev['closed']) || (($prev['statusChambre'] ?? '') === 'terminee');
-                    $rowClosed = ! empty($row['closed']) || (($row['statusChambre'] ?? '') === 'terminee');
-                    $byStay[$sk] = ($prevClosed && ! $rowClosed)
-                        ? array_merge($row, $prev)
-                        : array_merge($prev, $row);
+                    $byStay[$sk] = self::pickRicherRow($byStay[$sk], $row);
                     continue;
                 }
                 $byStay[$sk] = $row;
@@ -114,6 +189,108 @@ class HotelReservations
         }
 
         return array_values($byStay);
+    }
+
+    private static function findLogForResa(array $resa, string $num, array $log): ?array
+    {
+        $uid = (string) ($resa['uid'] ?? '');
+        $at = (string) ($resa['at'] ?? '');
+        $nom = mb_strtolower(trim((string) ($resa['nom'] ?? '')));
+        $date = substr((string) ($resa['date'] ?? ''), 0, 10);
+
+        foreach (array_reverse($log) as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            if ($uid !== '' && ! empty($row['uid']) && (string) $row['uid'] === $uid) {
+                return $row;
+            }
+            if ($at !== '' && ! empty($row['at']) && (string) $row['at'] === $at) {
+                return $row;
+            }
+            if ((string) ($row['num'] ?? '') === $num
+                && $date !== ''
+                && substr((string) ($row['date'] ?? ''), 0, 10) === $date
+                && $nom !== ''
+                && mb_strtolower(trim((string) ($row['nom'] ?? ''))) === $nom) {
+                return $row;
+            }
+        }
+
+        return null;
+    }
+
+    private static function resaStillActive(array $resa, string $num, array $mergedLog): bool
+    {
+        $hit = self::findLogForResa($resa, $num, $mergedLog);
+        if ($hit === null) {
+            // Pas de trace log : conserver (sécurité anti-perte)
+            return ! empty($resa['validated']);
+        }
+        if (self::isCancelledRow($hit) || self::isClosedRow($hit)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Fusion des occupations courantes : un PC obsolète ne peut plus
+     * supprimer les chambres actives saisies ailleurs.
+     */
+    private static function mergeResas(array $existing, array $incoming, array $mergedLog): array
+    {
+        $keys = array_unique(array_merge(array_keys($existing), array_keys($incoming)));
+        $out = [];
+        foreach ($keys as $num) {
+            $ex = $existing[$num] ?? null;
+            $in = $incoming[$num] ?? null;
+            if (is_array($ex) && is_array($in)) {
+                $picked = self::pickRicherRow($ex, $in);
+                if (self::resaStillActive($picked, (string) $num, $mergedLog)) {
+                    $out[$num] = $picked;
+                }
+                continue;
+            }
+            if (is_array($in)) {
+                if (self::resaStillActive($in, (string) $num, $mergedLog)) {
+                    $out[$num] = $in;
+                }
+                continue;
+            }
+            if (is_array($ex)) {
+                // Présente seulement côté serveur : garder si toujours active
+                if (self::resaStillActive($ex, (string) $num, $mergedLog)) {
+                    $out[$num] = $ex;
+                }
+            }
+        }
+
+        return self::cleanResas($out);
+    }
+
+    private static function mergeStatuses(array $existing, array $incoming, array $mergedResas): array
+    {
+        $keys = array_unique(array_merge(array_keys($existing), array_keys($incoming), array_keys($mergedResas)));
+        $out = [];
+        foreach ($keys as $num) {
+            if (isset($mergedResas[$num]) && is_array($mergedResas[$num])) {
+                $st = (string) ($mergedResas[$num]['statusChambre'] ?? 'occupee');
+                $out[$num] = in_array($st, ['occupee', 'reservee'], true) ? $st : 'occupee';
+                continue;
+            }
+            $in = $incoming[$num] ?? null;
+            $ex = $existing[$num] ?? null;
+            if ($in !== null && $in !== '') {
+                $out[$num] = $in;
+            } elseif ($ex !== null && $ex !== '' && ! in_array($ex, ['occupee', 'reservee'], true)) {
+                $out[$num] = $ex;
+            } else {
+                $out[$num] = 'disponible';
+            }
+        }
+
+        return self::cleanMap($out);
     }
 
     private static function snapshotCurrent(): void
@@ -183,21 +360,26 @@ class HotelReservations
 
             self::snapshotCurrent();
 
-            $resasArr = self::cleanResas($payload['resas'] ?? []);
-            $statusesArr = self::cleanMap($payload['statuses'] ?? []);
+            $incomingResas = self::cleanResas($payload['resas'] ?? []);
+            $incomingStatuses = self::cleanMap($payload['statuses'] ?? []);
             $incomingLog = is_array($payload['log'] ?? null) ? array_values($payload['log']) : [];
             $existingLog = is_array($existing['log'] ?? null) ? array_values($existing['log']) : [];
+            $existingResas = self::cleanResas($existing['resas'] ?? []);
+            $existingStatuses = self::cleanMap($existing['statuses'] ?? []);
 
-            // Protège l'historique : fusionne sans doublons (même en cas de renommage de chambre)
+            // 1) Historique : union protégée (aucune fiche perdue)
             $mergedLog = self::mergeLogs($existingLog, $incomingLog);
 
-            $resas = $resasArr === [] ? new \stdClass : (object) $resasArr;
-            $statuses = $statusesArr === [] ? new \stdClass : (object) $statusesArr;
+            // 2) Occupations : fusion anti-écrasement multi-PC
+            $mergedResas = self::mergeResas($existingResas, $incomingResas, $mergedLog);
+
+            // 3) Statuts alignés sur les occupations fusionnées
+            $mergedStatuses = self::mergeStatuses($existingStatuses, $incomingStatuses, $mergedResas);
 
             $data = [
-                'resas' => $resas,
+                'resas' => $mergedResas === [] ? new \stdClass : (object) $mergedResas,
                 'log' => $mergedLog,
-                'statuses' => $statuses,
+                'statuses' => $mergedStatuses === [] ? new \stdClass : (object) $mergedStatuses,
                 'updated_at' => now()->toIso8601String(),
             ];
 
