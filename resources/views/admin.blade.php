@@ -362,6 +362,8 @@
         .topbar .who b{font-size:14px;color:var(--text-dark);display:block}
         .topbar .who > div > span{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
         .aj-bell-wrap{position:relative}
+        .aj-refresh.is-spin svg{animation:ajRefreshSpin .7s linear infinite}
+        @keyframes ajRefreshSpin{to{transform:rotate(360deg)}}
         .aj-bell{
             position:relative;width:42px;height:42px;border-radius:12px;cursor:pointer;
             border:1px solid rgba(197,160,89,.35);background:rgba(255,255,255,.9);
@@ -441,6 +443,17 @@
             display:flex;flex-direction:column;align-items:center;
             background:var(--surface);overflow-x:hidden;overflow-y:auto;
             overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+            padding-bottom:max(40px, env(safe-area-inset-bottom, 0px));
+        }
+        @media(max-width:900px){
+            .content{
+                padding:16px 14px max(72px, calc(24px + env(safe-area-inset-bottom, 0px)));
+                align-items:stretch;
+            }
+            .panel{max-width:100%}
+            .panel h2{font-size:24px}
+            .topbar .who>div[style],.topbar .who>img,.topbar .who .sb-profile-av{display:none}
+            .topbar .who{gap:8px}
         }
         .panel{width:100%;max-width:var(--content-max);margin-left:auto;margin-right:auto}
         .panel#ch-etat{max-width:100%}
@@ -3062,8 +3075,8 @@
         }
         .topbar .who b{color:#fff}
         .topbar .who > div > span{color:var(--gold-light)}
-        .aj-bell{background:rgba(255,255,255,.08);border-color:rgba(212,176,106,.35);color:#f3d38a}
-        .aj-bell:hover{background:rgba(212,176,106,.16);border-color:rgba(240,207,133,.55)}
+        .aj-bell,.aj-refresh{background:rgba(255,255,255,.08);border-color:rgba(212,176,106,.35);color:#f3d38a}
+        .aj-bell:hover,.aj-refresh:hover{background:rgba(212,176,106,.16);border-color:rgba(240,207,133,.55)}
         .aj-bell.is-alert{background:rgba(196,84,84,.18);border-color:#e07070;color:#ffb4a8}
         .aj-bell-panel{background:#122a58;border-color:rgba(212,176,106,.3)}
         .aj-bell-head{background:linear-gradient(180deg,#16305f,#0f234c);border-bottom-color:rgba(212,176,106,.25)}
@@ -4758,7 +4771,7 @@
         .bc-money{font-variant-numeric:tabular-nums;font-weight:600}
         .bc-solde.ok{color:#1f8a4c}
         .bc-solde.due{color:#b45309}
-        #pers-suivi .suivi-block{padding:0;overflow:hidden}
+        #pers-suivi .suivi-block{padding:0;overflow:visible}
         #pers-suivi .suivi-toolbar{
             display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;
             padding:14px 16px 12px;border-bottom:1px solid rgba(10,23,54,.08);
@@ -4860,16 +4873,20 @@
             #pers-pointage .pointage-form{grid-template-columns:repeat(3,minmax(0,1fr))}
         }
         @media(max-width:900px){
-            #pers-suivi .suivi-kpis{grid-template-columns:1fr}
+            #pers-suivi .suivi-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
+            #pers-suivi .suivi-kpi{padding:8px}
+            #pers-suivi .suivi-kpi b{font-size:16px}
             #pers-suivi .suivi-desktop{display:none}
-            #pers-suivi .suivi-cards{display:grid}
+            #pers-suivi .suivi-cards{display:grid;padding-bottom:8px}
             #pers-suivi .suivi-toolbar{flex-direction:column;align-items:stretch}
             #pers-suivi .suivi-filters{width:100%}
             #pers-suivi .suivi-field{flex:1;min-width:0}
             #pers-suivi .suivi-field input,#pers-suivi .suivi-field select{min-width:0;width:100%}
+            #pers-suivi,#pers-pointage{padding-bottom:8px}
             #pers-pointage .pointage-form{grid-template-columns:1fr}
             #pers-pointage .pointage-actions{display:grid;grid-template-columns:1.2fr .8fr}
             #pers-pointage .pointage-actions .btn{min-height:46px;width:100%}
+            #pers-pointage .pointage-block{overflow:visible}
         }
 
         .bc-type{
@@ -5720,6 +5737,12 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </div>
             <div class="who">
+                <button type="button" class="aj-bell aj-refresh" id="ajRefreshBtn" aria-label="Actualiser" title="Actualiser la page opérationnelle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12a9 9 0 11-2.6-6.2"/>
+                        <path d="M21 3v6h-6"/>
+                    </svg>
+                </button>
                 <div class="aj-bell-wrap" id="ajBellWrap">
                     <button type="button" class="aj-bell" id="ajBellBtn" aria-label="Notifications" aria-expanded="false" title="Notifications">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -7019,9 +7042,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </div>
                     </div>
                     <div class="suivi-kpis">
-                        <div class="suivi-kpi"><span>Jours</span><b id="suiviKpiLines">0</b></div>
-                        <div class="suivi-kpi"><span>Effectif total</span><b id="suiviKpiHours">0</b></div>
-                        <div class="suivi-kpi"><span>Source</span><b class="suivi-kpi-src">Pointage</b></div>
+                        <div class="suivi-kpi"><span>Jours</span><b id="suiviKpiDays">0</b></div>
+                        <div class="suivi-kpi"><span>Effectif total</span><b id="suiviKpiEffectif">0</b></div>
+                        <div class="suivi-kpi"><span>Source</span><b class="suivi-kpi-src" id="suiviKpiSrc">Pointage</b></div>
                     </div>
                     <div class="table-scroll suivi-desktop">
                         <table class="suivi-table">
@@ -7952,6 +7975,15 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(targetId==='adm-archive'&&window.ARCH)window.ARCH.render();
         if(targetId==='adm-chambres'&&window.GESTCH)window.GESTCH.render();
         if(targetId==='adm-vue'&&window.VUEENS)window.VUEENS.render();
+        if(targetId==='pers-suivi'){
+            window.SUIVI?.render?.();
+            window.SUIVI?.refreshFromServer?.();
+        }
+        if(targetId==='pers-pointage'){
+            window.POINTAGE?.fillLists?.();
+            window.SUIVI?.refreshFromServer?.();
+        }
+        if(targetId==='pers-fiche')window.PERS?.render?.();
         if(targetId==='configuration'&&typeof CFG!=='undefined'){
             CFG.render();
             CFG.switchTab(cfgTab||'hotel');
@@ -7959,10 +7991,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
             document.body.classList.remove('hb-lock');
         }
         sidebar.classList.remove('open');overlay.classList.remove('show');
-        if(targetId!=='configuration' || cfgTab!=='habillage'){
-            window.scrollTo({top:0,behavior:'smooth'});
-        }else{
-            window.scrollTo(0,0);
+        if(contentEl){
+            try{contentEl.scrollTo({top:0,behavior:targetId==='configuration'&&cfgTab==='habillage'?'auto':'smooth'});}
+            catch(e){contentEl.scrollTop=0;}
         }
     }
     items.forEach(it=>it.addEventListener('click',()=>{
@@ -9983,8 +10014,13 @@ const SUIVI=(function(){
             </article>`).join(''):`<div class="suivi-card"><div class="suivi-card-name" style="color:#667085;font-size:13px">Aucune présence pour ce filtre.</div></div>`;
         }
         const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+        const effectif=rows.reduce((s,r)=>s+(Number(r.effectif)||0),0);
+        set('suiviKpiDays',String(rows.length));
+        set('suiviKpiEffectif',String(effectif));
+        set('suiviKpiSrc','Pointage');
+        // Compat anciennes balises si cache navigateur
         set('suiviKpiLines',String(rows.length));
-        set('suiviKpiHours',String(rows.reduce((s,r)=>s+r.effectif,0)));
+        set('suiviKpiHours',String(effectif));
     }
 
     async function refreshFromServer(){
@@ -12194,6 +12230,40 @@ window.AJ_BELL=(function(){
     refresh();
     schedulePoll();
     return{refresh,toggle,ping};
+})();
+window.AJ_OPS_REFRESH=(function(){
+    const btn=document.getElementById('ajRefreshBtn');
+    let busy=false;
+    async function run(){
+        if(busy)return;
+        busy=true;
+        btn?.classList.add('is-spin');
+        try{
+            await Promise.all([
+                window.AJ_RESA_SYNC?.syncFromServer?.(true),
+                window.AJ_BELL?.refresh?.(),
+                window.SUIVI?.refreshFromServer?.()
+            ]);
+            window.AJ_RESA_SYNC?.refreshUi?.();
+            window.POINTAGE?.fillLists?.();
+            const active=document.querySelector('.panel.active')?.id||'';
+            if(active==='pers-suivi')window.SUIVI?.render?.();
+            if(active==='pers-pointage')window.POINTAGE?.fillLists?.();
+            if(active==='pers-fiche')window.PERS?.render?.();
+            if(active==='fiche'||active==='bon'||active==='regl'||active==='balance'){
+                window.FRNS?.renderFiche?.();
+                window.FRNS?.renderSelects?.();
+                window.FRNS?.renderBalance?.();
+                window.FRNS?.renderDashboard?.();
+            }
+        }catch(e){}
+        finally{
+            busy=false;
+            btn?.classList.remove('is-spin');
+        }
+    }
+    btn?.addEventListener('click',e=>{e.preventDefault();run();});
+    return{run};
 })();
 window.AJ_RESA_SYNC=(function(){
     const API=window.AJ_RESA_API;
