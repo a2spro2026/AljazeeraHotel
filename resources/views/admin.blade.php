@@ -4803,8 +4803,12 @@
         #pers-suivi .suivi-actions{display:inline-flex;gap:6px;align-items:center}
         #pers-suivi .suivi-day-detail{max-height:min(55vh,420px);overflow:auto;margin:10px 0 4px;border:1px solid #e7ebf0;border-radius:12px}
         #pers-suivi .suivi-day-detail .suivi-table{min-width:0}
-        #occResilModal .suivi-day-detail{max-height:min(55vh,420px);overflow:auto;margin:10px 0 4px;border:1px solid #e7ebf0;border-radius:12px}
-        #occResilModal .suivi-day-detail .suivi-table{min-width:480px;width:100%}
+        #occResilModal .bc-dialog.suivi-detail-dlg{
+            width:min(980px,96vw);max-height:92vh;overflow:auto;padding:26px 26px 20px;
+        }
+        #occResilModal .suivi-day-detail{max-height:min(72vh,640px);overflow:auto;margin:10px 0 4px;border:1px solid #e7ebf0;border-radius:12px}
+        #occResilModal .suivi-day-detail .suivi-table{min-width:640px;width:100%}
+        #occResilModal .suivi-day-detail .suivi-table .suivi-hrs{color:#1769aa;font-weight:700;font-variant-numeric:tabular-nums}
         #pers-suivi .suivi-kpis{
             display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 16px;
             background:#f5f7fa;border-bottom:1px solid #e7ebf0;
@@ -4842,6 +4846,7 @@
         .suivi-time-arr{background:#ecfdf3;color:#15803d;border:1px solid #bbf7d0}
         .suivi-time-open{background:#fffbeb;color:#a16207;border:1px solid #fde68a}
         .suivi-time-dep{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}
+        .suivi-time-hrs{background:#eef6fc;color:#1769aa;border:1px solid #d7e8f5}
         #occResilModal .suivi-person-card .suivi-card-cell.arr b,
         #pers-suivi .suivi-card-cell.arr b{color:#15803d}
         #occResilModal .suivi-person-card .suivi-card-cell.open b,
@@ -4972,16 +4977,12 @@
             flex:0 0 auto;min-width:76px;text-align:right;background:#eef6fc;border:1px solid #d7e8f5;
             border-radius:10px;padding:8px 10px
         }
-        #occResilModal .suivi-person-card .suivi-card-hrs.open{
-            background:#fffbeb;border-color:#fde68a
-        }
         #occResilModal .suivi-person-card .suivi-card-hrs span{
             display:block;font:700 9px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#667085
         }
         #occResilModal .suivi-person-card .suivi-card-hrs b{
             display:block;margin-top:4px;font:700 14px/1.15 'Montserrat',sans-serif;color:#1769aa;font-variant-numeric:tabular-nums
         }
-        #occResilModal .suivi-person-card .suivi-card-hrs.open b{color:#a16207}
         #occResilModal .suivi-person-card .suivi-card-grid{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
         #occResilModal .suivi-person-card .suivi-card-cell{background:#fff;border-radius:10px;padding:10px;border:1px solid #eef1f5}
         #occResilModal .suivi-person-card .suivi-card-cell span{display:block;font:700 9px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#667085}
@@ -10006,7 +10007,7 @@ const SUIVI=(function(){
                         <div class="suivi-card-id">${esc(persIdOf(r)||'—')}</div>
                         <div class="suivi-card-name">${esc(fullNameOf(r))}</div>
                     </div>
-                    <div class="suivi-card-hrs${open?' open':''}" title="${open?'Heures en cours':'Nbrs heures'}">
+                    <div class="suivi-card-hrs" title="${open?'Heures en cours':'Nbrs heures'}">
                         <span>Nbrs heures</span>
                         <b>${esc(hrsLbl)}</b>
                     </div>
@@ -10081,7 +10082,7 @@ const SUIVI=(function(){
                 <td class="suivi-name">${esc(fullNameOf(r))}</td>
                 <td><span class="suivi-time-arr">${esc(frTime(r.arrivee))}</span></td>
                 <td>${open?'<span class="suivi-time-open">En cours</span>':`<span class="suivi-time-dep">${esc(frTime(r.depart))}</span>`}</td>
-                <td class="suivi-hrs">${open?`<span class="suivi-time-open">${esc(fmtHours(mins)+' · en cours')}</span>`:esc(fmtHours(mins))}</td>
+                <td class="suivi-hrs"><span class="suivi-time-hrs">${esc(open?fmtHours(mins)+' · en cours':fmtHours(mins))}</span></td>
             </tr>`;
         }).join('');
     }
@@ -10099,9 +10100,11 @@ const SUIVI=(function(){
 
     function closeDayModal(){
         const m=document.getElementById('occResilModal');
+        const box=document.getElementById('occResilDialog');
         if(!m)return;
         m.classList.remove('show');
         m.setAttribute('aria-hidden','true');
+        box?.classList.remove('suivi-detail-dlg');
     }
 
     function openDayView(dateIso){
@@ -10111,6 +10114,7 @@ const SUIVI=(function(){
         const m=document.getElementById('occResilModal');
         const box=document.getElementById('occResilDialog');
         if(!m||!box)return;
+        box.classList.add('suivi-detail-dlg');
         box.innerHTML=`<h3 id="occResilTitle">Détail pointages — ${esc(day.dateLbl)}</h3>
             <p class="bc-sub">Chargé(e) de saisie : ${esc(day.saisi)} · ${day.effectif} personne${day.effectif>1?'s':''}</p>
             <div class="table-scroll suivi-day-detail">
