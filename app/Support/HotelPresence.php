@@ -99,8 +99,65 @@ class HotelPresence
             $data = json_decode(File::get($path), true) ?: [];
             $entries = is_array($data['entries'] ?? null) ? array_values($data['entries']) : [];
             $kept = array_values(array_filter($entries, [self::class, 'isPointageRow']));
+            // Ne réécrire le fichier que si des lignes hors pointage ont été retirées
+            // (évite d'écraser saisiParNom lors des GET /presence toutes les 30s)
+            if (count($kept) === count($entries)) {
+                return [
+                    'entries' => $kept,
+                    'updated_at' => $data['updated_at'] ?? null,
+                ];
+            }
 
             return self::writeEntries(self::indexById($kept));
+        } finally {
+            if ($lock) {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+            }
+        }
+    }
+
+    /** Backfill chargé(e) de saisie manquant sur une date (ex. journée déjà pointée). */
+    public static function backfillSaisiPar(string $date, string $login, string $nom): array
+    {
+        $date = substr(trim($date), 0, 10);
+        $login = trim($login);
+        $nom = trim($nom);
+        if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || ($login === '' && $nom === '')) {
+            return self::load();
+        }
+        $lock = @fopen(self::path().'.lock', 'c');
+        if ($lock) {
+            @flock($lock, LOCK_EX);
+        }
+        try {
+            $loaded = self::load();
+            $byId = self::indexById($loaded['entries']);
+            $changed = false;
+            foreach ($byId as $id => $row) {
+                if (! is_array($row)) {
+                    continue;
+                }
+                if (substr((string) ($row['date'] ?? ''), 0, 10) !== $date) {
+                    continue;
+                }
+                $empty = empty($row['saisiParNom']) && empty($row['saisiParLogin'])
+                    && empty($row['modifieParNom']) && empty($row['modifieParLogin']);
+                if (! $empty) {
+                    continue;
+                }
+                $row['saisiParLogin'] = $login !== '' ? $login : $nom;
+                $row['saisiParNom'] = $nom !== '' ? $nom : $login;
+                $row['modifieParLogin'] = $row['saisiParLogin'];
+                $row['modifieParNom'] = $row['saisiParNom'];
+                $byId[$id] = $row;
+                $changed = true;
+            }
+            if (! $changed) {
+                return $loaded;
+            }
+
+            return self::writeEntries($byId);
         } finally {
             if ($lock) {
                 @flock($lock, LOCK_UN);
@@ -212,6 +269,12 @@ class HotelPresence
         }
         if (empty($out['saisiParLogin']) && ! empty($a['saisiParLogin'])) {
             $out['saisiParLogin'] = $a['saisiParLogin'];
+        }
+        if (empty($out['modifieParNom']) && ! empty($a['modifieParNom'])) {
+            $out['modifieParNom'] = $a['modifieParNom'];
+        }
+        if (empty($out['modifieParLogin']) && ! empty($a['modifieParLogin'])) {
+            $out['modifieParLogin'] = $a['modifieParLogin'];
         }
 
         return $out;

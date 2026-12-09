@@ -4823,9 +4823,10 @@
         #pers-suivi .suivi-name{font-weight:700;color:var(--navy-mid)}
         #pers-suivi .suivi-charge{
             display:inline-flex;align-items:center;max-width:100%;
-            padding:5px 10px;border-radius:8px;border:1px solid #e5e7eb;
-            background:#f3f4f6;color:#6b7280;font:600 12px/1.2 'Montserrat',sans-serif;
-            letter-spacing:.02em;text-transform:uppercase;pointer-events:none;user-select:none;
+            padding:6px 12px;border-radius:8px;border:1px solid #d1d5db;
+            background:#eef0f3;color:#4b5563;font:700 12px/1.25 'Montserrat',sans-serif;
+            letter-spacing:.03em;text-transform:uppercase;pointer-events:none;user-select:none;
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
         }
         #pers-suivi .suivi-charge.is-empty{color:#9ca3af;font-style:italic;text-transform:none;font-weight:600}
         #pers-suivi .suivi-card-charge{
