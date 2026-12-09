@@ -5084,16 +5084,23 @@ window.AJ_STATE_SYNC=(function(){
                 const serverResas=cleanMap(rs.resas&&typeof rs.resas==='object'?rs.resas:{});
                 const mergedResas={};
                 new Set([...Object.keys(serverResas),...Object.keys(localResas||{})]).forEach(num=>{
-                    if(serverResas[num]&&localResas[num])mergedResas[num]=pick(serverResas[num],localResas[num]);
-                    else mergedResas[num]=localResas[num]||serverResas[num];
+                    if(serverResas[num]&&localResas[num]){
+                        // Serveur = base ; local complète les champs vides (anti-perte saisie)
+                        mergedResas[num]=pick(localResas[num],serverResas[num]);
+                    }else{
+                        mergedResas[num]=serverResas[num]||localResas[num];
+                    }
                 });
                 rawSet('aj_ch_resa',JSON.stringify(cleanMap(mergedResas)));
 
+                // Statuts : vérité serveur (évite un vieux cache mobile qui écrase les KPI)
                 const serverStatuses=cleanMap(rs.statuses&&typeof rs.statuses==='object'?rs.statuses:{});
-                const mergedStatuses={...serverStatuses,...cleanMap(localStatuses||{})};
+                const mergedStatuses={...cleanMap(localStatuses||{}),...serverStatuses};
                 Object.keys(mergedResas).forEach(n=>{
                     const st=mergedResas[n]?.statusChambre;
-                    if(st==='occupee'||st==='reservee')mergedStatuses[n]=st;
+                    if(st==='occupee'||st==='reservee'||st==='disponible'||st==='nettoyage'||st==='maintenance'){
+                        mergedStatuses[n]=st;
+                    }
                 });
                 rawSet('aj_ch_status',JSON.stringify(cleanMap(mergedStatuses)));
             }catch(e){}
@@ -12239,17 +12246,21 @@ window.AJ_OPS_REFRESH=(function(){
         busy=true;
         btn?.classList.add('is-spin');
         try{
+            /* Force = écrase le cache local obsolète (surtout mobile) par le serveur */
+            await window.AJ_RESA_SYNC?.syncFromServer?.(true);
             await Promise.all([
-                window.AJ_RESA_SYNC?.syncFromServer?.(true),
+                window.AJ_STATE_SYNC?.pull?.(true),
                 window.AJ_BELL?.refresh?.(),
                 window.SUIVI?.refreshFromServer?.()
             ]);
             window.AJ_RESA_SYNC?.refreshUi?.();
+            window.DASH?.render?.();
             window.POINTAGE?.fillLists?.();
             const active=document.querySelector('.panel.active')?.id||'';
             if(active==='pers-suivi')window.SUIVI?.render?.();
             if(active==='pers-pointage')window.POINTAGE?.fillLists?.();
             if(active==='pers-fiche')window.PERS?.render?.();
+            if(active==='dashboard')window.DASH?.render?.();
             if(active==='fiche'||active==='bon'||active==='regl'||active==='balance'){
                 window.FRNS?.renderFiche?.();
                 window.FRNS?.renderSelects?.();
@@ -12340,10 +12351,13 @@ window.AJ_RESA_SYNC=(function(){
         if(opts.mergeLocal){
             nextLog=mergeLogsLocal(nextLog,localLog);
             nextResas=mergeResasLocal(nextResas,localResas);
-            nextStatuses={...nextStatuses,...cleanObj(localStatuses)};
+            // Statuts : serveur d'abord, local seulement pour les chambres absentes du serveur
+            nextStatuses={...cleanObj(localStatuses),...nextStatuses};
             Object.keys(nextResas).forEach(n=>{
                 const st=nextResas[n]?.statusChambre;
-                if(st==='occupee'||st==='reservee')nextStatuses[n]=st;
+                if(st==='occupee'||st==='reservee'||st==='disponible'||st==='nettoyage'||st==='maintenance'){
+                    nextStatuses[n]=st;
+                }
             });
         }
         try{
@@ -12365,20 +12379,20 @@ window.AJ_RESA_SYNC=(function(){
     async function pull(force){
         const startedAt=Date.now();
         try{
-            const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'}});
+            const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
             if(!res.ok)return{ok:false,changed:false};
             const data=await res.json();
-            const localDirty=localWriteAt>startedAt||(Date.now()-localWriteAt)<4000;
-            /* Saisie en cours / récente : fusionner, ne jamais écraser */
+            /* Actualiser forcé = vérité serveur (alignement mobile/PC). Sinon fusion si saisie récente. */
+            const localDirty=!force&&(localWriteAt>startedAt||(Date.now()-localWriteAt)<4000);
             if(localDirty){
                 applyServerBundle(data,{mergeLocal:true});
                 pulledOnce=true;
                 return{ok:true,changed:true};
             }
             const changed=!!force||!lastUpdatedAt||(data.updated_at&&data.updated_at!==lastUpdatedAt);
-            applyServerBundle(data,{mergeLocal:!!force});
+            applyServerBundle(data,{mergeLocal:false});
             pulledOnce=true;
-            return{ok:true,changed};
+            return{ok:true,changed:!!changed||!!force};
         }catch(e){return{ok:false,changed:false};}
     }
     async function push(){
