@@ -505,6 +505,13 @@
         .admin-wrap.sb-collapsed .ch-kpi,
         .admin-wrap.sb-collapsed .section-kpi{left:0}
         .dash-kpi.hidden,.ch-kpi.hidden,.section-kpi.hidden{display:none!important}
+        .dash-kpi.is-syncing{opacity:.55;pointer-events:none}
+        .dash-kpi.is-syncing::after{
+            content:'Synchro…';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+            z-index:5;padding:8px 14px;border-radius:999px;font:700 11px/1 'Montserrat',sans-serif;
+            letter-spacing:.06em;text-transform:uppercase;color:#0a1736;background:rgba(255,255,255,.92);
+            border:1px solid rgba(197,160,89,.45);box-shadow:0 6px 18px rgba(10,23,54,.12);
+        }
         @media(max-width:900px){
             .dash-kpi,.ch-kpi,.section-kpi{left:0;padding:18px 20px}
         }
@@ -5067,8 +5074,8 @@
 <body>
 <script>
 (function(){
-    /* v6 : purge cache mobile figé (données bloquées au 06/12) puis vérité serveur */
-    var V='aj_reset_v6';
+    /* v7 : après purge, les KPI se chargent via API (plus d'embed 6Mo dans la page) */
+    var V='aj_reset_v7';
     if(localStorage.getItem('aj_data_version')!==V){
         for(var i=localStorage.length-1;i>=0;i--){
             var k=localStorage.key(i);
@@ -5080,9 +5087,10 @@
 </script>
 <script>
 window.AJ_STATE_API=@json(url('admin/api/state'));
-window.AJ_SERVER_STATE=@json(\App\Support\HotelState::load());
+/* Pas d'embed massif (state/resas ~6Mo) : casse le mobile. Bootstrap = pull API. */
+window.AJ_SERVER_STATE={keys:{},timestamps:{},updated_at:null,bootstrap:true};
 window.AJ_SERVER_CATALOG=@json(\App\Support\HotelState::publicCatalog());
-window.AJ_SERVER_RESAS=@json(\App\Support\HotelReservations::load());
+window.AJ_SERVER_RESAS={resas:{},log:[],statuses:{},updated_at:null,bootstrap:true};
 window.AJ_PRESENCE_API=@json(url('admin/api/presence'));
 window.AJ_SERVER_PRESENCE=@json(\App\Support\HotelPresence::load());
 
@@ -5115,17 +5123,23 @@ window.AJ_STATE_SYNC=(function(){
         return out;
     }
 
-    /* Hydratation : vérité serveur uniquement (le cache local mobile ne doit plus écraser) */
+    /* Hydratation légère : catalogue public seulement. Resas/state viennent du pull API. */
     (function hydrateInitial(){
         const st=window.AJ_SERVER_STATE;
-        if(st&&st.keys&&typeof st.keys==='object'){
+        if(st&&!st.bootstrap&&st.keys&&typeof st.keys==='object'){
             Object.keys(st.keys).forEach(k=>{
                 if(!SHARED_KEYS.has(k)||st.keys[k]==null)return;
                 try{rawSet(k,JSON.stringify(st.keys[k]));}catch(e){}
             });
         }
+        try{
+            const cat=window.AJ_SERVER_CATALOG;
+            if(Array.isArray(cat)&&cat.length){
+                rawSet('aj_ch_catalog',JSON.stringify(cat));
+            }
+        }catch(e){}
         const rs=window.AJ_SERVER_RESAS;
-        if(rs&&typeof rs==='object'){
+        if(rs&&!rs.bootstrap&&typeof rs==='object'){
             try{
                 rawSet('aj_resa_log',JSON.stringify(Array.isArray(rs.log)?rs.log:[]));
                 const serverResas=cleanMap(rs.resas&&typeof rs.resas==='object'?rs.resas:{});
@@ -12463,7 +12477,7 @@ window.AJ_RESA_SYNC=(function(){
         return true;
     };
     let localWriteAt=0;
-    let pulledOnce=!!window.AJ_SERVER_RESAS;
+    let pulledOnce=!(window.AJ_SERVER_RESAS&&window.AJ_SERVER_RESAS.bootstrap);
     let lastUpdatedAt=window.AJ_SERVER_RESAS?.updated_at||null;
     const touchLocal=()=>{localWriteAt=Date.now();};
     const isReady=()=>pulledOnce;
@@ -18138,13 +18152,22 @@ window.GESTCH=GESTCH;
 
 /* VUEENS: public/js/activite-generale.js */
 (async()=>{
+    const boot=document.getElementById('dashKpiBar');
+    if(boot)boot.classList.add('is-syncing');
     try{
-        /* Au démarrage : tirer le serveur (sans fusion locale), puis rafraîchir l'UI */
+        /* Au démarrage : pull API (state+resas) puis peindre les KPI */
         await window.AJ_RESA_SYNC?.syncFromServer?.(true);
+        window.AJ_STATE_SYNC?.refreshAllUi?.();
         window.AJ_RESA_SYNC?.refreshUi?.();
         window.DASH?.render?.();
+        window.FRNS?.renderDashboard?.();
         window.SUIVI?.render?.();
+        window.RESA?.render?.();
+        window.PERS?.render?.();
     }catch(e){}
+    finally{
+        if(boot)boot.classList.remove('is-syncing');
+    }
     window.AJ_RESA_SYNC?.startAutoSync?.();
 })();
 </script>

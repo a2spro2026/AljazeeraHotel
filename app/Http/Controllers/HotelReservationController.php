@@ -12,7 +12,8 @@ class HotelReservationController extends Controller
     {
         $this->authorizeSpace($request);
 
-        return response()->json(HotelReservations::load());
+        return response()->json(HotelReservations::load())
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate');
     }
 
     public function store(Request $request): JsonResponse

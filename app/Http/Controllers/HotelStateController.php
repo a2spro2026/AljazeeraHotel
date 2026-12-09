@@ -12,7 +12,8 @@ class HotelStateController extends Controller
     {
         $this->authorizeSpace($request);
 
-        return response()->json(HotelState::load());
+        return response()->json(HotelState::load())
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate');
     }
 
     public function store(Request $request): JsonResponse
