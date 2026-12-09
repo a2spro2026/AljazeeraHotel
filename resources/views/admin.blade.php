@@ -6967,7 +6967,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
 
             <section class="panel" id="pers-suivi">
                 <h2 class="serif">Suivi Journalier</h2>
-                <p class="sub">Heures saisies via Pointage (fiche personnel) et connexion système</p>
+                <p class="sub">Heures saisies via Pointage (fiche personnel)</p>
                 <div class="block suivi-block">
                     <div class="suivi-toolbar">
                         <h3>Présences personnel</h3>
@@ -6989,7 +6989,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="suivi-kpi"><span>Lignes</span><b id="suiviKpiLines">0</b></div>
                         <div class="suivi-kpi"><span>Heures période</span><b id="suiviKpiHours">0h00</b></div>
                         <div class="suivi-kpi"><span>Présents</span><b id="suiviKpiPresent">0</b></div>
-                        <div class="suivi-kpi"><span>Source</span><b class="suivi-kpi-src">Pointage / Login</b></div>
+                        <div class="suivi-kpi"><span>Source</span><b class="suivi-kpi-src">Pointage</b></div>
                     </div>
                     <div class="table-scroll">
                         <table class="suivi-table">
@@ -9760,7 +9760,8 @@ const SUIVI=(function(){
     function rowMinutes(r){
         if(!r?.arrivee)return 0;
         if(r.depart)return minutesBetween(r.arrivee,r.depart);
-        return minutesBetween(r.arrivee,r.lastSeen||new Date().toISOString());
+        // En cours : jusqu'à maintenant (plus de lastSeen login)
+        return minutesBetween(r.arrivee,new Date().toISOString());
     }
 
     /** ID fiche personnel (Pe0001…) : peId stocké, sinon nom / login. */
@@ -10028,8 +10029,6 @@ const SUIVI=(function(){
         });
         render();
         refreshFromServer();
-        heartbeat();
-        setInterval(heartbeat,5*60*1000);
         setInterval(refreshFromServer,30*1000);
     }
 

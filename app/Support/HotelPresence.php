@@ -60,11 +60,55 @@ class HotelPresence
         }
         $data = json_decode(File::get($path), true) ?: [];
         $entries = is_array($data['entries'] ?? null) ? array_values($data['entries']) : [];
+        // Heures = Pointage uniquement (plus de login / heartbeat / logout)
+        $entries = array_values(array_filter($entries, static function ($row) {
+            if (! is_array($row)) {
+                return false;
+            }
+            $src = (string) ($row['source'] ?? '');
+
+            return $src === '' || ! in_array($src, ['login', 'logout', 'heartbeat'], true);
+        }));
 
         return [
             'entries' => $entries,
             'updated_at' => $data['updated_at'] ?? null,
         ];
+    }
+
+    /** Purge définitive des lignes issues du panneau de connexion. */
+    public static function purgeLoginSources(): array
+    {
+        $lock = @fopen(self::path().'.lock', 'c');
+        if ($lock) {
+            @flock($lock, LOCK_EX);
+        }
+        try {
+            $path = self::path();
+            if (! File::exists($path)) {
+                return ['entries' => [], 'updated_at' => null];
+            }
+            $data = json_decode(File::get($path), true) ?: [];
+            $entries = is_array($data['entries'] ?? null) ? array_values($data['entries']) : [];
+            $kept = [];
+            foreach ($entries as $row) {
+                if (! is_array($row)) {
+                    continue;
+                }
+                $src = (string) ($row['source'] ?? '');
+                if (in_array($src, ['login', 'logout', 'heartbeat'], true)) {
+                    continue;
+                }
+                $kept[] = $row;
+            }
+
+            return self::writeEntries(self::indexById($kept));
+        } finally {
+            if ($lock) {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+            }
+        }
     }
 
     private static function writeEntries(array $byId): array

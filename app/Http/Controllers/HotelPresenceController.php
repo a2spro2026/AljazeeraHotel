@@ -13,16 +13,14 @@ class HotelPresenceController extends Controller
     {
         $this->authorizeSpace($request);
 
-        return response()->json(HotelPresence::load());
+        return response()->json(HotelPresence::purgeLoginSources());
     }
 
     public function heartbeat(Request $request): JsonResponse
     {
         $this->authorizeSpace($request);
-        $login = (string) $request->session()->get('space_admin_login', '');
-        $nom = (string) $request->session()->get('space_admin_nom', $login);
-
-        return response()->json(HotelPresence::heartbeat($login, $nom ?: null));
+        // Plus de pointage automatique via connexion / activité admin
+        return response()->json(HotelPresence::load());
     }
 
     public function pointage(Request $request): JsonResponse

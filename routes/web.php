@@ -59,10 +59,6 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         $request->session()->put("space_$gate", true);
         $request->session()->put("space_{$gate}_login", $config['login']);
         $request->session()->forget(["space_{$gate}_profil", "space_{$gate}_nom", "space_{$gate}_auth"]);
-        try {
-            HotelPresence::punchIn((string) $config['login'], (string) ($config['login'] ?? 'Direction'));
-        } catch (\Throwable $e) {
-        }
 
         return redirect()->route($config['route']);
     }
@@ -91,10 +87,6 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
             'space_admin_auth',
             $user->profil === 'Direction' ? null : ($user->autorisations ?? [])
         );
-        try {
-            HotelPresence::punchIn((string) $user->login, (string) ($user->nom ?: $user->login));
-        } catch (\Throwable $e) {
-        }
 
         return redirect()->route($config['route'] ?? 'admin');
     }
@@ -106,17 +98,6 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
 
 // Déconnexion d'un espace
 Route::post('/espace/{space}/logout', function (Request $request, string $space) {
-    $login = (string) (
-        $request->session()->get('space_admin_login')
-        ?: $request->session()->get("space_{$space}_login")
-        ?: ''
-    );
-    if ($login !== '') {
-        try {
-            HotelPresence::punchOut($login);
-        } catch (\Throwable $e) {
-        }
-    }
     $request->session()->forget([
         "space_$space",
         "space_{$space}_login",
