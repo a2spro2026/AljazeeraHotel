@@ -258,6 +258,51 @@ class HotelPresence
         }
     }
 
+    /**
+     * Correction manuelle (Direction / développeur) : heure d'entrée / départ.
+     * $departMode: keep | set | clear
+     */
+    public static function updateEntry(string $id, ?string $arriveeIso, ?string $departIso = null, string $departMode = 'keep'): array
+    {
+        $id = trim($id);
+        if ($id === '') {
+            return self::load();
+        }
+        $lock = @fopen(self::path().'.lock', 'c');
+        if ($lock) {
+            @flock($lock, LOCK_EX);
+        }
+        try {
+            $loaded = self::load();
+            $byId = self::indexById($loaded['entries']);
+            if (! isset($byId[$id])) {
+                return $loaded;
+            }
+            $row = $byId[$id];
+            if ($arriveeIso) {
+                $row['arrivee'] = $arriveeIso;
+            }
+            if ($departMode === 'clear') {
+                $row['depart'] = null;
+            } elseif ($departMode === 'set') {
+                $row['depart'] = $departIso ?: null;
+            }
+            if (! empty($row['depart']) && ! empty($row['arrivee']) && strcmp((string) $row['depart'], (string) $row['arrivee']) < 0) {
+                $row['depart'] = $row['arrivee'];
+            }
+            $row['source'] = 'manual';
+            $row['editedAt'] = now()->toIso8601String();
+            $byId[$id] = $row;
+
+            return self::writeEntries($byId);
+        } finally {
+            if ($lock) {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+            }
+        }
+    }
+
     /** Ping activité (admin ouvert) : met à jour lastSeen sans changer l'arrivée. */
     public static function heartbeat(string $login, ?string $nom = null): array
     {

@@ -151,6 +151,7 @@ Route::prefix('admin/api/users')->controller(HotelUserController::class)->group(
 Route::prefix('admin/api/presence')->controller(HotelPresenceController::class)->group(function () {
     Route::get('/', 'index');
     Route::post('/heartbeat', 'heartbeat');
+    Route::post('/update', 'update');
 });
 
 Route::prefix('admin/api/reservations')->controller(HotelReservationController::class)->group(function () {

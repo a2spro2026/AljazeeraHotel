@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\HotelPresence;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -24,8 +25,75 @@ class HotelPresenceController extends Controller
         return response()->json(HotelPresence::heartbeat($login, $nom ?: null));
     }
 
+    public function update(Request $request): JsonResponse
+    {
+        $this->authorizeDirection($request);
+
+        $data = $request->validate([
+            'id' => ['required', 'string', 'max:120'],
+            'arrivee' => ['required', 'string', 'max:40'],
+            'depart' => ['nullable', 'string', 'max:40'],
+            'clear_depart' => ['nullable', 'boolean'],
+        ]);
+
+        $arriveeIso = $this->parseLocalDateTime($data['arrivee']);
+        abort_unless($arriveeIso !== null, 422, 'Heure d\'arrivée invalide.');
+
+        $departMode = 'keep';
+        $departIso = null;
+        if ((bool) ($data['clear_depart'] ?? false)) {
+            $departMode = 'clear';
+        } elseif (array_key_exists('depart', $data)) {
+            $rawDep = trim((string) ($data['depart'] ?? ''));
+            if ($rawDep === '') {
+                $departMode = 'clear';
+            } else {
+                $departIso = $this->parseLocalDateTime($rawDep);
+                abort_unless($departIso !== null, 422, 'Heure de départ invalide.');
+                $departMode = 'set';
+            }
+        }
+
+        return response()->json(HotelPresence::updateEntry(
+            (string) $data['id'],
+            $arriveeIso,
+            $departIso,
+            $departMode
+        ));
+    }
+
+    private function parseLocalDateTime(string $raw): ?string
+    {
+        $raw = trim($raw);
+        if ($raw === '') {
+            return null;
+        }
+        try {
+            // Accepte "Y-m-d H:i", "Y-m-d\TH:i", ISO complet
+            if (preg_match('/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}$/', $raw)) {
+                $raw = str_replace('T', ' ', $raw).':00';
+            }
+
+            return Carbon::parse($raw, config('app.timezone'))->toIso8601String();
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
     private function authorizeSpace(Request $request): void
     {
         abort_unless($request->session()->get('space_admin'), 403, 'Connexion admin requise.');
+    }
+
+    private function authorizeDirection(Request $request): void
+    {
+        $this->authorizeSpace($request);
+        $profil = (string) $request->session()->get('space_admin_profil', '');
+        $login = (string) $request->session()->get('space_admin_login', '');
+        $devLogin = (string) config('admin_spaces.developer_login', '');
+        $ok = $profil === 'Direction'
+            || strcasecmp($login, 'Direction') === 0
+            || ($devLogin !== '' && strcasecmp($login, $devLogin) === 0);
+        abort_unless($ok, 403, 'Réservé à la Direction.');
     }
 }

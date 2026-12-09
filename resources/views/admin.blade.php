@@ -4799,6 +4799,17 @@
             background:#eef6ff;color:#1d4ed8;border:1px solid rgba(29,78,216,.2);
         }
         #pers-suivi .suivi-tag.out{background:#f3f4f6;color:#6b7280;border-color:#e5e7eb}
+        #pers-suivi .suivi-edit-btn{color:#1d4ed8;border-color:rgba(29,78,216,.35);background:#eff6ff}
+        #pers-suivi .suivi-edit-btn:hover{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+        #occResilModal .suivi-edit-form{display:grid;gap:12px;margin-top:8px;text-align:left}
+        #occResilModal .suivi-edit-form label{
+            display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;
+            letter-spacing:.6px;text-transform:uppercase;color:var(--muted);
+        }
+        #occResilModal .suivi-edit-form input{
+            height:42px;border-radius:10px;border:1px solid rgba(10,23,54,.14);
+            padding:0 12px;font:600 14px 'Montserrat',sans-serif;color:var(--navy-mid);background:#fff;
+        }
         @media(max-width:900px){#pers-suivi .suivi-kpis{grid-template-columns:1fr 1fr}}
 
         .bc-type{
@@ -6942,10 +6953,11 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                     <th id="suiviThDep">Heure départ (jour)</th>
                                     <th id="suiviThHrs">Nbr heures (jour)</th>
                                     <th>Statut</th>
+                                    <th class="no-print" id="suiviThAct">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="suiviBody">
-                                <tr class="empty-row"><td colspan="6">Aucune présence enregistrée.</td></tr>
+                                <tr class="empty-row"><td colspan="7">Aucune présence enregistrée.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -9633,6 +9645,8 @@ const SUIVI=(function(){
     const API=window.AJ_PRESENCE_API;
     const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
     const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const canEdit=()=>!!(window.AJ_IS_DEV===true||window.ajCanViewOccupiedForm?.());
+    const EDIT_ICO='<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>';
     let entries=Array.isArray(window.AJ_SERVER_PRESENCE?.entries)?window.AJ_SERVER_PRESENCE.entries:[];
     let period='jour';
 
@@ -9651,6 +9665,11 @@ const SUIVI=(function(){
     const frTime=iso=>{
         const d=toDate(iso);
         if(!d)return '—';
+        return pad(d.getHours())+':'+pad(d.getMinutes());
+    };
+    const timeInputValue=iso=>{
+        const d=toDate(iso);
+        if(!d)return '';
         return pad(d.getHours())+':'+pad(d.getMinutes());
     };
     const fmtHours=mins=>{
@@ -9691,7 +9710,6 @@ const SUIVI=(function(){
     function rowMinutes(r){
         if(!r?.arrivee)return 0;
         if(r.depart)return minutesBetween(r.arrivee,r.depart);
-        // En cours : jusqu'à lastSeen ou maintenant
         return minutesBetween(r.arrivee,r.lastSeen||new Date().toISOString());
     }
 
@@ -9716,6 +9734,8 @@ const SUIVI=(function(){
                 const open=!r.depart;
                 const mins=rowMinutes(r);
                 return{
+                    id:r.id||'',
+                    raw:r,
                     dateLbl:frDate(r.date),
                     nom:r.nom||r.login||'—',
                     arr:frTime(r.arrivee),
@@ -9751,6 +9771,7 @@ const SUIVI=(function(){
             return pad(Math.floor(mins/60))+':'+pad(Math.round(mins%60))+' (moy.)';
         };
         return Array.from(map.values()).map(ag=>({
+            id:'',
             dateLbl:ag.dateLbl,
             nom:ag.nom,
             arr:ag.arrN?avg(ag.arrSum/ag.arrN):'—',
@@ -9762,7 +9783,7 @@ const SUIVI=(function(){
         })).sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr'));
     }
 
-    function fillResp(list){
+    function fillResp(){
         const sel=document.getElementById('suiviResp');
         if(!sel)return;
         const cur=sel.value;
@@ -9772,27 +9793,103 @@ const SUIVI=(function(){
         if(names.includes(cur))sel.value=cur;
     }
 
+    function closeEditModal(){
+        const m=document.getElementById('occResilModal');
+        if(!m)return;
+        m.classList.remove('show');
+        m.setAttribute('aria-hidden','true');
+    }
+
+    function openEditModal(row){
+        if(!canEdit()){alert('Modification réservée à la Direction.');return;}
+        const src=row?.raw||entries.find(x=>x&&x.id===row?.id);
+        if(!src){alert('Présence introuvable.');return;}
+        const m=document.getElementById('occResilModal');
+        const box=document.getElementById('occResilDialog');
+        if(!m||!box)return;
+        const date=String(src.date||'').slice(0,10);
+        box.innerHTML=`<h3 id="occResilTitle">Modifier l'heure — ${esc(src.nom||src.login||'')}</h3>
+            <p class="bc-sub">${esc(frDate(date))} · Direction / développeur</p>
+            <div class="suivi-edit-form">
+                <label for="suiviEditArr">Heure d'entrée
+                    <input type="time" id="suiviEditArr" value="${esc(timeInputValue(src.arrivee))}" required>
+                </label>
+                <label for="suiviEditDep">Heure de départ <small style="text-transform:none;letter-spacing:0;font-weight:600;color:#6b7280">(facultatif)</small>
+                    <input type="time" id="suiviEditDep" value="${esc(src.depart?timeInputValue(src.depart):'')}">
+                </label>
+            </div>
+            <div class="bc-dialog-actions">
+                <button type="button" class="btn ghost" id="occResilCancel">Annuler</button>
+                <button type="button" class="btn-gold" id="occResilOk">Enregistrer</button>
+            </div>`;
+        document.getElementById('occResilCancel')?.addEventListener('click',closeEditModal);
+        document.getElementById('occResilOk')?.addEventListener('click',async()=>{
+            const arr=document.getElementById('suiviEditArr')?.value||'';
+            const dep=document.getElementById('suiviEditDep')?.value||'';
+            if(!arr){alert('Indiquez l\'heure d\'entrée.');return;}
+            if(dep&&dep<arr){alert('Le départ ne peut pas être avant l\'entrée.');return;}
+            try{
+                const res=await fetch(API+'/update',{
+                    method:'POST',credentials:'same-origin',
+                    headers:{
+                        Accept:'application/json',
+                        'Content-Type':'application/json',
+                        'X-CSRF-TOKEN':csrf()
+                    },
+                    body:JSON.stringify({
+                        id:src.id,
+                        arrivee:date+' '+arr,
+                        depart:dep?date+' '+dep:'',
+                        clear_depart:!dep
+                    })
+                });
+                if(!res.ok){
+                    const err=await res.json().catch(()=>({}));
+                    alert(err.message||'Modification refusée.');
+                    return;
+                }
+                const data=await res.json();
+                if(Array.isArray(data.entries))entries=data.entries;
+                closeEditModal();
+                render();
+            }catch(e){
+                alert('Erreur réseau. Réessayez.');
+            }
+        });
+        m.classList.add('show');
+        m.setAttribute('aria-hidden','false');
+        setTimeout(()=>document.getElementById('suiviEditArr')?.focus(),40);
+    }
+
     function render(){
         const label={jour:'jour',semaine:'semaine',mois:'mois'}[period]||'jour';
         const thA=document.getElementById('suiviThArr');
         const thD=document.getElementById('suiviThDep');
         const thH=document.getElementById('suiviThHrs');
+        const thAct=document.getElementById('suiviThAct');
         if(thA)thA.textContent='Heure arrivée ('+label+')';
         if(thD)thD.textContent='Heure départ ('+label+')';
         if(thH)thH.textContent='Nbr heures ('+label+')';
+        if(thAct)thAct.style.display=canEdit()&&period==='jour'?'':'none';
         const days=filteredDays();
-        fillResp(days);
+        fillResp();
         const rows=aggregate(days);
         const body=document.getElementById('suiviBody');
         if(body){
-            body.innerHTML=rows.length?rows.map(r=>`<tr>
+            body.innerHTML=rows.length?rows.map(r=>{
+                const act=canEdit()&&period==='jour'&&r.id
+                    ?`<td class="no-print"><button type="button" class="bc-ico suivi-edit-btn" data-suivi-edit="${esc(r.id)}" title="Modifier l'heure d'entrée">${EDIT_ICO}</button></td>`
+                    :(canEdit()&&period==='jour'?`<td class="no-print">—</td>`:'');
+                return`<tr>
                 <td>${esc(r.dateLbl)}</td>
                 <td class="suivi-name">${esc(r.nom)}</td>
                 <td>${esc(r.arr)}</td>
                 <td>${esc(r.dep)}</td>
                 <td class="suivi-hrs">${esc(r.hrs)}</td>
                 <td><span class="suivi-tag${r.open?'':' out'}">${esc(r.st)}</span></td>
-            </tr>`).join(''):'<tr class="empty-row"><td colspan="6">Aucune présence pour ce filtre.</td></tr>';
+                ${act}
+            </tr>`;
+            }).join(''):`<tr class="empty-row"><td colspan="${canEdit()&&period==='jour'?7:6}">Aucune présence pour ce filtre.</td></tr>`;
         }
         const totalMins=rows.reduce((s,r)=>s+(Number(r.mins)||0),0);
         const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
@@ -9833,6 +9930,13 @@ const SUIVI=(function(){
             period=btn.dataset.p||'jour';
             document.querySelectorAll('#suiviPeriod button').forEach(b=>b.classList.toggle('on',b===btn));
             render();
+        });
+        document.getElementById('suiviBody')?.addEventListener('click',e=>{
+            const btn=e.target.closest('[data-suivi-edit]');
+            if(!btn)return;
+            const id=btn.dataset.suiviEdit;
+            const row=entries.find(x=>x&&String(x.id)===String(id));
+            if(row)openEditModal({id,raw:row});
         });
         render();
         refreshFromServer();
