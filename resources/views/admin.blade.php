@@ -4821,6 +4821,18 @@
         }
         #pers-suivi .suivi-table tbody tr:nth-child(even) td{background:#fafbfc}
         #pers-suivi .suivi-name{font-weight:700;color:var(--navy-mid)}
+        #pers-suivi .suivi-charge{
+            display:inline-flex;align-items:center;max-width:100%;
+            padding:5px 10px;border-radius:8px;border:1px solid #e5e7eb;
+            background:#f3f4f6;color:#6b7280;font:600 12px/1.2 'Montserrat',sans-serif;
+            letter-spacing:.02em;text-transform:uppercase;pointer-events:none;user-select:none;
+        }
+        #pers-suivi .suivi-charge.is-empty{color:#9ca3af;font-style:italic;text-transform:none;font-weight:600}
+        #pers-suivi .suivi-card-charge{
+            margin-top:6px;display:inline-flex;align-items:center;padding:4px 9px;border-radius:8px;
+            background:#f3f4f6;border:1px solid #e5e7eb;color:#6b7280;
+            font:600 11px/1.2 'Montserrat',sans-serif;letter-spacing:.03em;text-transform:uppercase;
+        }
         #pers-suivi .suivi-hrs{font-variant-numeric:tabular-nums;font-weight:700;color:#1769aa}
         .suivi-time-arr,.suivi-time-open,.suivi-time-dep{
             display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
@@ -9947,7 +9959,13 @@ const SUIVI=(function(){
         return hit?.id?String(hit.id):'';
     }
     function saisiOf(r){
-        return String(r?.saisiParNom||r?.saisiParLogin||r?.modifieParNom||r?.modifieParLogin||'').trim()||'—';
+        /* Priorité : dernier modificateur (qui a rempli), sinon premier auteur */
+        return String(r?.modifieParNom||r?.saisiParNom||r?.modifieParLogin||r?.saisiParLogin||'').trim()||'—';
+    }
+    function chargeHtml(name){
+        const n=String(name||'').trim();
+        if(!n||n==='—')return`<span class="suivi-charge is-empty">—</span>`;
+        return`<span class="suivi-charge" title="Chargé(e) de saisie">${esc(n)}</span>`;
     }
     function fullNameOf(r){
         const pe=String(persIdOf(r)||'').trim().toLowerCase();
@@ -10166,7 +10184,7 @@ const SUIVI=(function(){
         if(body){
             body.innerHTML=rows.length?rows.map(r=>`<tr>
                 <td>${esc(r.dateLbl)}</td>
-                <td class="suivi-name">${esc(r.saisi)}</td>
+                <td>${chargeHtml(r.saisi)}</td>
                 <td class="suivi-hrs">${r.effectif}</td>
                 <td class="no-print">${actionBtns(r.date)}</td>
             </tr>`).join(''):`<tr class="empty-row"><td colspan="4">Aucune présence pour ce filtre.</td></tr>`;
@@ -10177,7 +10195,7 @@ const SUIVI=(function(){
                 <div class="suivi-card-head">
                     <div>
                         <div class="suivi-card-id">${esc(r.dateLbl)}</div>
-                        <div class="suivi-card-name">${esc(r.saisi)}</div>
+                        <div class="suivi-card-charge">${esc(r.saisi&&r.saisi!=='—'?'Chargé(e) : '+r.saisi:'Chargé(e) : —')}</div>
                     </div>
                     <span class="suivi-tag">${r.effectif} eff.</span>
                 </div>
@@ -10390,7 +10408,16 @@ const POINTAGE=(function(){
                     'Content-Type':'application/json',
                     'X-CSRF-TOKEN':csrf()
                 },
-                body:JSON.stringify({peId:hit.id,nom:hit.nom||nom,date,arrivee:arr,depart:dep||null,remarque:remarque||null})
+                body:JSON.stringify({
+                    peId:hit.id,
+                    nom:hit.nom||nom,
+                    date,
+                    arrivee:arr,
+                    depart:dep||null,
+                    remarque:remarque||null,
+                    saisiParLogin:String(window.AJ_SESSION?.login||'').trim()||null,
+                    saisiParNom:String(window.AJ_SESSION?.nom||window.AJ_SESSION?.login||'').trim()||null
+                })
             });
             const data=await res.json().catch(()=>({}));
             if(!res.ok){

@@ -34,6 +34,8 @@ class HotelPresenceController extends Controller
             'arrivee' => ['required', 'string', 'max:40'],
             'depart' => ['nullable', 'string', 'max:40'],
             'remarque' => ['nullable', 'string', 'max:500'],
+            'saisiParLogin' => ['nullable', 'string', 'max:80'],
+            'saisiParNom' => ['nullable', 'string', 'max:120'],
         ]);
 
         $date = (string) $data['date'];
@@ -54,8 +56,7 @@ class HotelPresenceController extends Controller
             abort_unless($departIso !== null, 422, 'Heure de départ invalide.');
         }
 
-        $saisiLogin = (string) $request->session()->get('space_admin_login', '');
-        $saisiNom = (string) $request->session()->get('space_admin_nom', $saisiLogin);
+        [$saisiLogin, $saisiNom] = $this->resolveSaisiPar($request, $data);
 
         return response()->json(HotelPresence::upsertPointage(
             (string) $data['peId'],
@@ -104,6 +105,32 @@ class HotelPresenceController extends Controller
             $departIso,
             $departMode
         ));
+    }
+
+    /** Qui a rempli le pointage : session admin, sinon payload client, sinon fiche utilisateur. */
+    private function resolveSaisiPar(Request $request, array $data): array
+    {
+        $login = trim((string) $request->session()->get('space_admin_login', ''));
+        $nom = trim((string) $request->session()->get('space_admin_nom', ''));
+        if ($login === '') {
+            $login = trim((string) ($data['saisiParLogin'] ?? ''));
+        }
+        if ($nom === '') {
+            $nom = trim((string) ($data['saisiParNom'] ?? ''));
+        }
+        if (($login !== '' && $nom === '') || ($login !== '' && strcasecmp($nom, $login) === 0)) {
+            $user = \App\Models\HotelUser::query()
+                ->whereRaw('LOWER(login) = ?', [mb_strtolower($login)])
+                ->first();
+            if ($user && trim((string) $user->nom) !== '') {
+                $nom = trim((string) $user->nom);
+            }
+        }
+        if ($nom === '') {
+            $nom = $login;
+        }
+
+        return [$login, $nom];
     }
 
     private function parseLocalDateTime(string $raw): ?string

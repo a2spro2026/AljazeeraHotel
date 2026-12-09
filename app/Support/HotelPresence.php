@@ -280,12 +280,15 @@ class HotelPresence
             $saisiLogin = trim((string) $saisiParLogin);
             $saisiNom = trim((string) $saisiParNom);
             if ($saisiLogin !== '' || $saisiNom !== '') {
+                $loginVal = $saisiLogin !== '' ? $saisiLogin : ($saisiNom ?: null);
+                $nomVal = $saisiNom !== '' ? $saisiNom : ($saisiLogin ?: null);
+                // Premier auteur : figé ; chaque saisie met à jour le modificateur
                 if (empty($row['saisiParLogin']) && empty($row['saisiParNom'])) {
-                    $row['saisiParLogin'] = $saisiLogin !== '' ? $saisiLogin : ($saisiNom ?: null);
-                    $row['saisiParNom'] = $saisiNom !== '' ? $saisiNom : ($saisiLogin ?: null);
+                    $row['saisiParLogin'] = $loginVal;
+                    $row['saisiParNom'] = $nomVal;
                 }
-                $row['modifieParLogin'] = $saisiLogin !== '' ? $saisiLogin : ($row['modifieParLogin'] ?? null);
-                $row['modifieParNom'] = $saisiNom !== '' ? $saisiNom : ($row['modifieParNom'] ?? null);
+                $row['modifieParLogin'] = $loginVal;
+                $row['modifieParNom'] = $nomVal;
             }
             if (! empty($row['depart']) && strcmp((string) $row['depart'], (string) $row['arrivee']) < 0) {
                 $row['depart'] = $row['arrivee'];
