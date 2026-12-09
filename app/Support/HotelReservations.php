@@ -274,6 +274,7 @@ class HotelReservations
         $keys = array_unique(array_merge(array_keys($existing), array_keys($incoming), array_keys($mergedResas)));
         $out = [];
         foreach ($keys as $num) {
+            // Vérité métier : occupation = présence d'une résa active uniquement
             if (isset($mergedResas[$num]) && is_array($mergedResas[$num])) {
                 $st = (string) ($mergedResas[$num]['statusChambre'] ?? 'occupee');
                 $out[$num] = in_array($st, ['occupee', 'reservee'], true) ? $st : 'occupee';
@@ -281,20 +282,41 @@ class HotelReservations
             }
             $in = $incoming[$num] ?? null;
             $ex = $existing[$num] ?? null;
-            $exBusy = in_array((string) $ex, ['occupee', 'reservee'], true);
-            $inFree = $in === 'disponible' || $in === null || $in === '';
-            // Un client « tout disponible » ne doit jamais écraser une occupation serveur
-            if ($exBusy && $inFree) {
-                $out[$num] = $ex;
+            // Sans résa active : occupee/reservee = fantôme → disponible
+            // (on conserve nettoyage / maintenance si explicitement posés)
+            $candidate = ($in !== null && $in !== '') ? $in : $ex;
+            if (in_array((string) $candidate, ['occupee', 'reservee'], true)) {
+                $out[$num] = 'disponible';
                 continue;
             }
-            if ($in !== null && $in !== '') {
-                $out[$num] = $in;
-            } elseif ($ex !== null && $ex !== '') {
-                $out[$num] = $ex;
+            if ($candidate !== null && $candidate !== '') {
+                $out[$num] = $candidate;
             } else {
                 $out[$num] = 'disponible';
             }
+        }
+
+        return self::cleanMap($out);
+    }
+
+    /** Aligne les statuts sur les réservations actives (anti 13 occupées pour 6 résas). */
+    public static function realignStatuses(array $resas, array $statuses): array
+    {
+        $out = self::cleanMap($statuses);
+        foreach ($out as $num => $st) {
+            if (! in_array((string) $st, ['occupee', 'reservee'], true)) {
+                continue;
+            }
+            if (! isset($resas[$num]) || ! is_array($resas[$num])) {
+                $out[$num] = 'disponible';
+            }
+        }
+        foreach ($resas as $num => $resa) {
+            if (! is_array($resa)) {
+                continue;
+            }
+            $st = (string) ($resa['statusChambre'] ?? 'occupee');
+            $out[(string) $num] = in_array($st, ['occupee', 'reservee'], true) ? $st : 'occupee';
         }
 
         return self::cleanMap($out);
@@ -329,7 +351,7 @@ class HotelReservations
 
         $data = json_decode(File::get($path), true) ?: [];
         $resas = self::cleanResas($data['resas'] ?? []);
-        $statuses = self::cleanMap($data['statuses'] ?? []);
+        $statuses = self::realignStatuses($resas, self::cleanMap($data['statuses'] ?? []));
         $rawLog = is_array($data['log'] ?? null) ? array_values($data['log']) : [];
         $dedupLog = self::mergeLogs([], $rawLog);
 
@@ -412,7 +434,10 @@ class HotelReservations
             $mergedResas = self::mergeResas($existingResas, $incomingResas, $mergedLog);
 
             // 3) Statuts alignés sur les occupations fusionnées
-            $mergedStatuses = self::mergeStatuses($existingStatuses, $incomingStatuses, $mergedResas);
+            $mergedStatuses = self::realignStatuses(
+                $mergedResas,
+                self::mergeStatuses($existingStatuses, $incomingStatuses, $mergedResas)
+            );
 
             $data = [
                 'resas' => $mergedResas === [] ? new \stdClass : (object) $mergedResas,

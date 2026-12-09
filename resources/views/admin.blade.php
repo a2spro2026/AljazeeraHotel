@@ -5074,8 +5074,8 @@
 <body>
 <script>
 (function(){
-    /* v10 : corrige catalogue liste→map + photos fichiers */
-    var V='aj_reset_v10';
+    /* v11 : statuts fantômes (occupee sans résa) → alignés sur les 6 résas actives */
+    var V='aj_reset_v11';
     if(localStorage.getItem('aj_data_version')!==V){
         for(var i=localStorage.length-1;i>=0;i--){
             var k=localStorage.key(i);
@@ -5164,6 +5164,10 @@ window.AJ_STATE_SYNC=(function(){
                         if(stCh==='occupee'||stCh==='reservee'||stCh==='disponible'||stCh==='nettoyage'||stCh==='maintenance'){
                             serverStatuses[n]=stCh;
                         }
+                    });
+                    Object.keys(serverStatuses).forEach(n=>{
+                        const st=serverStatuses[n];
+                        if((st==='occupee'||st==='reservee')&&!serverResas[n])serverStatuses[n]='disponible';
                     });
                     /* Ordre critique : statuts puis occupations puis journal */
                     safeSet('aj_ch_status',serverStatuses);
@@ -11782,8 +11786,14 @@ const CHDISPO=(function(){
     function statusOf(r){
         const resa=load(K_RESA)[r.num];
         let st=r.status||'disponible';
-        if(resa?.validated)st=resa.statusChambre||'reservee';
-        else{const s=load(K_STATUS)[r.num];if(s)st=s;}
+        if(resa?.validated){
+            st=resa.statusChambre||'reservee';
+        }else{
+            const s=load(K_STATUS)[r.num];
+            /* Sans résa active, occupee/reservee = fantôme */
+            if(s==='occupee'||s==='reservee')st='disponible';
+            else if(s)st=s;
+        }
         return STATUS[st]?st:'disponible';
     }
 
@@ -12522,27 +12532,18 @@ window.AJ_RESA_SYNC=(function(){
             nextResas=mergeResasLocal(nextResas,localResas);
             // Statuts : serveur d'abord, local seulement pour les chambres absentes du serveur
             nextStatuses={...cleanObj(localStatuses),...nextStatuses};
-            Object.keys(nextResas).forEach(n=>{
-                const st=nextResas[n]?.statusChambre;
-                if(st==='occupee'||st==='reservee'||st==='disponible'||st==='nettoyage'||st==='maintenance'){
-                    nextStatuses[n]=st;
-                }
-            });
-        }else{
-            Object.keys(nextResas).forEach(n=>{
-                const st=nextResas[n]?.statusChambre;
-                if(st==='occupee'||st==='reservee'||st==='disponible'||st==='nettoyage'||st==='maintenance'){
-                    nextStatuses[n]=st;
-                }
-            });
-            /* Conserver occupée/réservée locales si le serveur renvoie disponible sans resa */
-            Object.keys(localStatuses||{}).forEach(n=>{
-                const ls=localStatuses[n];
-                if((ls==='occupee'||ls==='reservee')&&(!nextStatuses[n]||nextStatuses[n]==='disponible')&&!nextResas[n]){
-                    nextStatuses[n]=ls;
-                }
-            });
         }
+        Object.keys(nextResas).forEach(n=>{
+            const st=nextResas[n]?.statusChambre;
+            if(st==='occupee'||st==='reservee'||st==='disponible'||st==='nettoyage'||st==='maintenance'){
+                nextStatuses[n]=st;
+            }
+        });
+        /* Sans résa active : occupee/reservee = fantôme → disponible */
+        Object.keys(nextStatuses).forEach(n=>{
+            const st=nextStatuses[n];
+            if((st==='occupee'||st==='reservee')&&!nextResas[n])nextStatuses[n]='disponible';
+        });
         try{
             const slimLog=list=>Array.isArray(list)?list.map(r=>{
                 if(!r||typeof r!=='object')return r;
@@ -12766,7 +12767,9 @@ const CHETAT=(function(){
             const resa=resas[key]||resas[r.num];
             const st=statuses[key]||statuses[r.num];
             if(resa?.validated)r.status=resa.statusChambre||'reservee';
+            else if(st==='occupee'||st==='reservee')r.status='disponible';
             else if(st)r.status=st;
+            else if(statusMap[key]==='occupee'||statusMap[key]==='reservee')r.status='disponible';
             else if(statusMap[key])r.status=statusMap[key];
         });
     }
@@ -15517,6 +15520,7 @@ const DASH=(function(){
             let st=r.status||'disponible';
             const resa=resas[r.num]?.validated?resas[r.num]:null;
             if(resa)st=resa.statusChambre||'reservee';
+            else if(statuses[r.num]==='occupee'||statuses[r.num]==='reservee')st='disponible';
             else if(statuses[r.num])st=statuses[r.num];
             return{...r,status:STATUS[st]?st:'disponible',resa};
         });
@@ -15698,6 +15702,7 @@ const RESA=(function(){
         return base.map(r=>{
             let st=r.status||'disponible';
             if(resas[r.num]?.validated)st=resas[r.num].statusChambre||'reservee';
+            else if(statuses[r.num]==='occupee'||statuses[r.num]==='reservee')st='disponible';
             else if(statuses[r.num])st=statuses[r.num];
             return{...r,status:STATUS[st]?st:'disponible'};
         });
@@ -17658,6 +17663,7 @@ const CALEND=(function(){
             const resa=resas[r.num];
             let st=r.status||'disponible';
             if(resa?.validated)st=resa.statusChambre||'reservee';
+            else if(statuses[r.num]==='occupee'||statuses[r.num]==='reservee')st='disponible';
             else if(statuses[r.num])st=statuses[r.num];
             if(st!=='occupee'&&st!=='reservee')return null;
             const norm=resa&&window.AJ_CALC?window.AJ_CALC.normalizeStay({...resa,num:r.num},{active:true,statut:st}):null;
