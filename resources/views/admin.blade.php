@@ -5093,14 +5093,15 @@ window.AJ_STATE_API=@json(url('admin/api/state'));
     $ajCatalogSlim = \App\Support\HotelState::slimCatalog($ajStateKeys['aj_ch_catalog'] ?? []);
     $ajStateKeys['aj_ch_catalog'] = $ajCatalogSlim;
     $ajStateClient['keys'] = $ajStateKeys === [] ? new \stdClass : (object) $ajStateKeys;
+    $ajCatalogPack = [
+        'aj_ch_catalog' => $ajCatalogSlim,
+        'aj_ch_floors' => $ajStateKeys['aj_ch_floors'] ?? [],
+        'aj_cfg_carousel' => $ajStateKeys['aj_cfg_carousel'] ?? new \stdClass,
+    ];
 @endphp
 /* Embed allégé : catalogue = map {num:room} avec URLs fichiers (pas de base64). */
 window.AJ_SERVER_STATE=@json($ajStateClient);
-window.AJ_SERVER_CATALOG=@json([
-    'aj_ch_catalog' => $ajCatalogSlim,
-    'aj_ch_floors' => $ajStateKeys['aj_ch_floors'] ?? [],
-    'aj_cfg_carousel' => $ajStateKeys['aj_cfg_carousel'] ?? new \stdClass,
-]);
+window.AJ_SERVER_CATALOG=@json($ajCatalogPack);
 window.AJ_SERVER_RESAS=@json(\App\Support\HotelReservations::loadForClient());
 window.AJ_PRESENCE_API=@json(url('admin/api/presence'));
 window.AJ_SERVER_PRESENCE=@json(\App\Support\HotelPresence::load());
