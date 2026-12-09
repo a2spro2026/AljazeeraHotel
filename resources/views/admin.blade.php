@@ -3075,8 +3075,8 @@
         }
         .topbar .who b{color:#fff}
         .topbar .who > div > span{color:var(--gold-light)}
-        .aj-bell,.aj-refresh{background:rgba(255,255,255,.08);border-color:rgba(212,176,106,.35);color:#f3d38a}
-        .aj-bell:hover,.aj-refresh:hover{background:rgba(212,176,106,.16);border-color:rgba(240,207,133,.55)}
+        .aj-bell,.aj-refresh,.aj-kpi-toggle{background:rgba(255,255,255,.08);border-color:rgba(212,176,106,.35);color:#f3d38a}
+        .aj-bell:hover,.aj-refresh:hover,.aj-kpi-toggle:hover{background:rgba(212,176,106,.16);border-color:rgba(240,207,133,.55)}
         .aj-bell.is-alert{background:rgba(196,84,84,.18);border-color:#e07070;color:#ffb4a8}
         .aj-bell-panel{background:#122a58;border-color:rgba(212,176,106,.3)}
         .aj-bell-head{background:linear-gradient(180deg,#16305f,#0f234c);border-bottom-color:rgba(212,176,106,.25)}
@@ -4889,6 +4889,84 @@
             #pers-pointage .pointage-block{overflow:visible}
         }
 
+        /* ===== Mobile: KPI masqués + cartes séjours / suivi détail ===== */
+        .aj-kpi-toggle{
+            display:none;align-items:center;justify-content:center;gap:6px;
+            height:42px;padding:0 12px;border-radius:12px;cursor:pointer;
+            border:1px solid rgba(197,160,89,.35);background:rgba(255,255,255,.9);
+            color:var(--navy-mid);font:700 11px/1 'Montserrat',sans-serif;
+            letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
+        }
+        .aj-kpi-toggle svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+        .occ-cards,.resa-cards{display:none}
+        .m-stay-card{
+            background:#fff;border:1px solid #e7ebf0;border-radius:14px;padding:14px;
+            box-shadow:0 4px 14px rgba(10,23,54,.05);
+        }
+        .m-stay-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+        .m-stay-room{font:800 12px/1 'Montserrat',sans-serif;letter-spacing:.06em;color:#b8923c;text-transform:uppercase}
+        .m-stay-tag{
+            height:24px;padding:0 10px;border-radius:999px;font:800 10px/24px 'Montserrat',sans-serif;
+            background:#fef2f2;color:#b91c1c;border:1px solid #fecaca
+        }
+        .m-stay-tag.is-resa{background:#eef6fc;color:#1769aa;border-color:#d7e8f5}
+        .m-stay-tag.is-closed{background:#f3f4f6;color:#6b7280;border-color:#e5e7eb}
+        .m-stay-name{margin-top:8px;font:700 15px/1.25 'Montserrat',sans-serif;color:var(--navy-mid);text-transform:uppercase}
+        .m-stay-grid{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .m-stay-cell{background:#f5f7fa;border-radius:10px;padding:10px}
+        .m-stay-cell span{display:block;font:700 9px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#667085}
+        .m-stay-cell b{display:block;margin-top:6px;font:700 13px/1.25 'Montserrat',sans-serif;color:var(--navy-mid)}
+        .m-stay-meta{margin-top:10px;font:600 12px/1.4 'Montserrat',sans-serif;color:#667085}
+        .m-stay-act{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+        #occResilModal .suivi-person-cards{display:none;gap:10px}
+        #occResilModal .suivi-person-card{
+            background:#f8fafc;border:1px solid #e7ebf0;border-radius:12px;padding:12px
+        }
+        #occResilModal .suivi-person-card .suivi-card-id{font:700 11px 'Montserrat',sans-serif;letter-spacing:.04em;color:#b8923c}
+        #occResilModal .suivi-person-card .suivi-card-name{margin-top:4px;font:700 14px/1.25 'Montserrat',sans-serif;color:var(--navy-mid);text-transform:uppercase}
+        #occResilModal .suivi-person-card .suivi-card-grid{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        #occResilModal .suivi-person-card .suivi-card-cell{background:#fff;border-radius:10px;padding:10px;border:1px solid #eef1f5}
+        #occResilModal .suivi-person-card .suivi-card-cell span{display:block;font:700 9px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#667085}
+        #occResilModal .suivi-person-card .suivi-card-cell b{display:block;margin-top:6px;font:700 13px/1.2 'Montserrat',sans-serif;color:var(--navy-mid)}
+        @media(max-width:900px){
+            .aj-kpi-toggle{display:inline-flex}
+            .admin-wrap.kpi-mobile-off .dash-kpi,
+            .admin-wrap.kpi-mobile-off .ch-kpi,
+            .admin-wrap.kpi-mobile-off .section-kpi{display:none!important}
+            .admin-wrap.kpi-mobile-off .content.dash-view,
+            .admin-wrap.kpi-mobile-off .content.kpi-view,
+            .admin-wrap.kpi-mobile-off .content.ch-view{
+                padding-top:16px!important;--kpi-bar-h:0px;--lock-top:0px
+            }
+            .content:has(#ch-occupees.active){overflow:auto;-webkit-overflow-scrolling:touch}
+            #ch-occupees.panel.active{height:auto;min-height:0}
+            #ch-occupees .occ-table-panel{display:none}
+            #ch-occupees .occ-cards{
+                display:grid;gap:10px;margin-top:4px;padding-bottom:8px;
+                flex:1 1 auto;min-height:0
+            }
+            #ch-occupees .occ-filters-wrap{margin-bottom:10px}
+            #ch-reservations .block > table{display:none}
+            #ch-reservations .resa-cards{display:grid;gap:10px;margin-top:4px}
+            #occResilModal{
+                z-index:220;align-items:flex-end;justify-content:center;padding:0;
+            }
+            #occResilModal .bc-dialog{
+                width:100%;max-width:100%;max-height:92vh;overflow:auto;
+                border-radius:18px 18px 0 0;padding:18px 16px 20px;
+            }
+            #occResilModal .suivi-day-detail{
+                max-height:none;overflow:visible;border:none;margin:8px 0 12px;padding:0
+            }
+            #occResilModal .suivi-day-detail .suivi-table{display:none}
+            #occResilModal .suivi-person-cards{display:grid}
+            #occResilModal .bc-dialog-actions{
+                position:sticky;bottom:0;background:#fff;padding-top:10px;gap:8px;flex-wrap:wrap
+            }
+            #occResilModal .bc-dialog-actions .btn,
+            #occResilModal .bc-dialog-actions .btn-gold{flex:1 1 100px;min-height:42px}
+        }
+
         .bc-type{
             display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;
             background:rgba(197,160,89,.12);color:#8a6a2f;
@@ -5744,6 +5822,10 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </div>
             <div class="who">
+                <button type="button" class="aj-kpi-toggle" id="ajKpiToggle" aria-pressed="false" title="Afficher / masquer les KPI">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19V8"/></svg>
+                    <span id="ajKpiToggleLbl">KPI</span>
+                </button>
                 <button type="button" class="aj-bell aj-refresh" id="ajRefreshBtn" aria-label="Actualiser" title="Actualiser la page opérationnelle">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M21 12a9 9 0 11-2.6-6.2"/>
@@ -6709,6 +6791,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <tr class="empty-row"><td colspan="12">Aucune réservation.</td></tr>
                         </tbody>
                     </table>
+                    <div class="resa-cards" id="resaCards" aria-live="polite"></div>
                 </div>
             </section>
 
@@ -6766,6 +6849,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </table>
                     </div>
                 </div>
+                <div class="occ-cards" id="occCards" aria-live="polite"></div>
             </section>
 
             <section class="panel" id="ch-calendrier">
@@ -7891,6 +7975,32 @@ window.AJ_IS_DEV=@json($isDeveloper);
     const chKpiBar=document.getElementById('chKpiBar');
     const echStickyBar=document.getElementById('echStickyBar');
     const contentEl=document.querySelector('.content');
+    /* Mobile : KPI masqués par défaut, bouton KPI pour les afficher */
+    (function initMobileKpiToggle(){
+        const wrap=adminWrap||document.querySelector('.admin-wrap');
+        const btn=document.getElementById('ajKpiToggle');
+        const lbl=document.getElementById('ajKpiToggleLbl');
+        if(!wrap||!btn)return;
+        const isMobile=()=>window.matchMedia('(max-width:900px)').matches;
+        const apply=on=>{
+            wrap.classList.toggle('kpi-mobile-off',isMobile()&&!on);
+            btn.setAttribute('aria-pressed',on?'true':'false');
+            if(lbl)lbl.textContent=on?'Masquer':'KPI';
+            try{sessionStorage.setItem('aj_kpi_mobile_on',on?'1':'0');}catch(e){}
+        };
+        let prefer=false;
+        try{prefer=sessionStorage.getItem('aj_kpi_mobile_on')==='1';}catch(e){}
+        apply(prefer);
+        btn.addEventListener('click',()=>{
+            if(!isMobile())return;
+            apply(wrap.classList.contains('kpi-mobile-off'));
+        });
+        window.addEventListener('resize',()=>{
+            let saved=false;
+            try{saved=sessionStorage.getItem('aj_kpi_mobile_on')==='1';}catch(e){}
+            apply(saved);
+        });
+    })();
     function expandSubForItem(item){
         if(!item)return;
         const sub=item.parentElement;
@@ -9810,6 +9920,29 @@ const SUIVI=(function(){
     function saisiOf(r){
         return String(r?.saisiParNom||r?.saisiParLogin||r?.modifieParNom||r?.modifieParLogin||'').trim()||'—';
     }
+    function fullNameOf(r){
+        const pe=String(persIdOf(r)||'').trim().toLowerCase();
+        const list=typeof window.PERS?.list==='function'?window.PERS.list():[];
+        if(pe&&Array.isArray(list)){
+            const hit=list.find(p=>String(p.id||'').trim().toLowerCase()===pe);
+            if(hit?.nom)return String(hit.nom).trim();
+        }
+        return String(r?.nom||r?.login||'—').trim()||'—';
+    }
+    function personCardsHtml(items){
+        if(!items||!items.length)return`<div class="suivi-person-card"><div class="suivi-card-name" style="color:#667085;font-size:13px;text-transform:none">Aucun personnel.</div></div>`;
+        return items.map(r=>{
+            const open=!r.depart;
+            return`<article class="suivi-person-card">
+                <div class="suivi-card-id">${esc(persIdOf(r)||'—')}</div>
+                <div class="suivi-card-name">${esc(fullNameOf(r))}</div>
+                <div class="suivi-card-grid">
+                    <div class="suivi-card-cell"><span>Arrivée</span><b>${esc(frTime(r.arrivee))}</b></div>
+                    <div class="suivi-card-cell"><span>Départ</span><b>${esc(open?'En cours':frTime(r.depart))}</b></div>
+                </div>
+            </article>`;
+        }).join('');
+    }
 
     function filteredEntries(){
         const month=document.getElementById('suiviMonth')?.value||'';
@@ -9870,7 +10003,7 @@ const SUIVI=(function(){
             const mins=rowMinutes(r);
             return`<tr>
                 <td><strong>${esc(persIdOf(r)||'—')}</strong></td>
-                <td class="suivi-name">${esc(r.nom||r.login||'—')}</td>
+                <td class="suivi-name">${esc(fullNameOf(r))}</td>
                 <td>${esc(frTime(r.arrivee))}</td>
                 <td>${esc(open?'—':frTime(r.depart))}</td>
                 <td class="suivi-hrs">${esc(open?(fmtHours(mins)+' · en cours'):fmtHours(mins))}</td>
@@ -9910,6 +10043,7 @@ const SUIVI=(function(){
                     <thead><tr><th>ID</th><th>Nom</th><th>Arrivée</th><th>Départ</th><th>Heures</th></tr></thead>
                     <tbody>${detailRowsHtml(day.items)||'<tr class="empty-row"><td colspan="5">Aucun personnel.</td></tr>'}</tbody>
                 </table>
+                <div class="suivi-person-cards">${personCardsHtml(day.items)}</div>
             </div>
             <div class="bc-dialog-actions">
                 <button type="button" class="btn ghost" id="occResilCancel">Fermer</button>
@@ -9921,6 +10055,7 @@ const SUIVI=(function(){
         document.getElementById('suiviDayPdf')?.addEventListener('click',()=>pdfDay(dateIso));
         m.classList.add('show');
         m.setAttribute('aria-hidden','false');
+        try{box.scrollTop=0;}catch(e){}
     }
 
     function printDay(dateIso){
@@ -16238,18 +16373,43 @@ const RESA=(function(){
         </tr>`;
     }
 
+    function resaCardHtml(r){
+        const st=r.active?(STATUS[r.statut]||'Réservée'):'Terminée';
+        const actions=r.active?`<div class="m-stay-act no-print">
+                <button type="button" class="ibtn" data-resa-edit="${esc(r.num)}" title="Modifier" aria-label="Modifier">&#9998;</button>
+                <button type="button" class="ibtn del" data-resa-cancel="${esc(r.num)}" title="Annuler" aria-label="Annuler">&#10005;</button>
+            </div>`:'';
+        return`<article class="m-stay-card" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
+            <div class="m-stay-head">
+                <div class="m-stay-room">Ch. ${esc(r.num||'—')} · ${esc(r.id||'—')}</div>
+                <span class="m-stay-tag is-resa">${esc(st)}</span>
+            </div>
+            <div class="m-stay-name">${esc(r.nom||'—')}</div>
+            <div class="m-stay-grid">
+                <div class="m-stay-cell"><span>Arrivée</span><b>${esc(frDate(r.date))} · ${esc(r.heureArrivee||r.heure||'—')}</b></div>
+                <div class="m-stay-cell"><span>Départ</span><b>${esc(frDate(r.depart))} · ${esc(r.heureDepart||'—')}</b></div>
+                <div class="m-stay-cell"><span>Nuits</span><b>${esc(r.nuits)}</b></div>
+                <div class="m-stay-cell"><span>Montant</span><b>${fmtDH(r.montant)}</b></div>
+            </div>
+            <div class="m-stay-meta">Resp. ${esc(r.commercial||'—')}</div>
+            ${actions}
+        </article>`;
+    }
+
+    function occActionsHtml(r,closed){
+        if(closed)return`<span class="occ-closed-tag">Clôturée</span>`;
+        return`<div class="bc-actions m-stay-act">
+            ${window.ajOccPerm?.('voir')||window.ajCanViewOccupiedForm?.()?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>`:''}
+            ${window.ajOccPerm?.('modifier')?`<button type="button" class="bc-ico" data-occ="edit" data-num="${esc(r.num)}" title="Modifier">${OCC_ICO.edit}</button>`:''}
+            ${window.ajOccPerm?.('imprimer')?`<button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" title="Imprimer">${OCC_ICO.print}</button>`:''}
+            ${window.ajOccPerm?.('payer')&&num(r.solde)>0.009?`<button type="button" class="bc-ico occ-pay-btn" data-occ="pay" data-num="${esc(r.num)}" title="Régler le solde">${OCC_ICO.pay}</button>`:''}
+            ${window.ajCanResilierOcc?.()?`<button type="button" class="bc-ico occ-resil-btn" data-occ="resil" data-num="${esc(r.num)}" title="Changer de chambre / départ">${OCC_ICO.resil}</button>`:''}
+            ${window.ajOccPerm?.('cloturer')?`<button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer (avec ou sans solde)">${OCC_ICO.close}</button>`:''}
+        </div>`;
+    }
+
     function occRowHtml(r){
         const closed=!r.active||r.statut==='terminee';
-        const actionsHtml=closed
-            ?`<span class="occ-closed-tag">Clôturée</span>`
-            :`<div class="bc-actions">
-                ${window.ajOccPerm?.('voir')||window.ajCanViewOccupiedForm?.()?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>`:''}
-                ${window.ajOccPerm?.('modifier')?`<button type="button" class="bc-ico" data-occ="edit" data-num="${esc(r.num)}" title="Modifier">${OCC_ICO.edit}</button>`:''}
-                ${window.ajOccPerm?.('imprimer')?`<button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" title="Imprimer">${OCC_ICO.print}</button>`:''}
-                ${window.ajOccPerm?.('payer')&&num(r.solde)>0.009?`<button type="button" class="bc-ico occ-pay-btn" data-occ="pay" data-num="${esc(r.num)}" title="Régler le solde">${OCC_ICO.pay}</button>`:''}
-                ${window.ajCanResilierOcc?.()?`<button type="button" class="bc-ico occ-resil-btn" data-occ="resil" data-num="${esc(r.num)}" title="Changer de chambre / départ">${OCC_ICO.resil}</button>`:''}
-                ${window.ajOccPerm?.('cloturer')?`<button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer (avec ou sans solde)">${OCC_ICO.close}</button>`:''}
-            </div>`;
         return`<tr class="resa-row${closed?' is-closed':''}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <td>${frDate(r.lateEntry?(r.date||r.dateRes):(r.dateRes||r.date))}</td>
             <td>${esc(r.ref||r.id)}</td>
@@ -16269,8 +16429,31 @@ const RESA=(function(){
             <td>${esc(r.treso||tresoOf(r)||'—')}</td>
             <td>${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')}</td>
             <td>${esc(r.commercial||'—')}</td>
-            <td class="no-print">${actionsHtml}</td>
+            <td class="no-print">${occActionsHtml(r,closed)}</td>
         </tr>`;
+    }
+
+    function occCardHtml(r){
+        const closed=!r.active||r.statut==='terminee';
+        const dep=!closed&&r.openStay?'Ouverte':frDate(r.depart);
+        const tag=closed?'Clôturée':'Occupée';
+        return`<article class="m-stay-card${closed?' is-closed':''}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
+            <div class="m-stay-head">
+                <div class="m-stay-room">Ch. ${esc(r.num||'—')} · ${esc(r.ref||r.id||'—')}</div>
+                <span class="m-stay-tag${closed?' is-closed':''}">${esc(tag)}</span>
+            </div>
+            <div class="m-stay-name">${esc(r.nom||'—')}</div>
+            <div class="m-stay-grid">
+                <div class="m-stay-cell"><span>Arrivée</span><b>${esc(frDate(r.date))} · ${esc(r.heureArrivee||r.heure||'—')}</b></div>
+                <div class="m-stay-cell"><span>Départ</span><b>${esc(dep)} · ${esc(r.heureDepart||'—')}</b></div>
+                <div class="m-stay-cell"><span>Nuits</span><b>${esc(r.nuits)}</b></div>
+                <div class="m-stay-cell"><span>Solde</span><b>${fmtDH(r.solde)}</b></div>
+                <div class="m-stay-cell"><span>Montant</span><b>${fmtDH(r.montant)}</b></div>
+                <div class="m-stay-cell"><span>Payé</span><b>${fmtDH(r.paye)}</b></div>
+            </div>
+            <div class="m-stay-meta">ID ${esc(r.cin||'—')} · ${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')} · Resp. ${esc(r.commercial||'—')}</div>
+            ${occActionsHtml(r,closed)}
+        </article>`;
     }
 
     const OCC_MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
@@ -16325,20 +16508,24 @@ const RESA=(function(){
         });
     }
 
-    function bindRows(tb){
-        if(!tb)return;
-        tb.querySelectorAll('[data-resa-edit]').forEach(btn=>{
+    function bindRows(root){
+        if(!root)return;
+        root.querySelectorAll('[data-resa-edit]').forEach(btn=>{
+            if(btn.dataset.bound)return;
+            btn.dataset.bound='1';
             btn.addEventListener('click',e=>{e.stopPropagation();editRow(btn.dataset.resaEdit);});
         });
-        tb.querySelectorAll('[data-resa-cancel]').forEach(btn=>{
+        root.querySelectorAll('[data-resa-cancel]').forEach(btn=>{
+            if(btn.dataset.bound)return;
+            btn.dataset.bound='1';
             btn.addEventListener('click',e=>{e.stopPropagation();cancelRow(btn.dataset.resaCancel);});
         });
     }
 
-    function bindOccRows(tb){
-        if(!tb||tb.dataset.occBound)return;
-        tb.dataset.occBound='1';
-        tb.addEventListener('click',e=>{
+    function bindOccRows(root){
+        if(!root||root.dataset.occBound)return;
+        root.dataset.occBound='1';
+        root.addEventListener('click',e=>{
             const btn=e.target.closest('[data-occ]');
             if(!btn)return;
             e.stopPropagation();
@@ -16365,15 +16552,24 @@ const RESA=(function(){
         fillOccSelects(occupied);
         const occList=occFiltered(occupied);
         const resaTb=document.getElementById('resaTbody');
+        const resaCards=document.getElementById('resaCards');
         const occTb=document.getElementById('occTbody');
+        const occCards=document.getElementById('occCards');
         if(resaTb){
             resaTb.innerHTML=reserved.length?reserved.map(rowHtml).join(''):'<tr class="empty-row"><td colspan="12">Aucune réservation.</td></tr>';
             bindRows(resaTb);
         }
+        if(resaCards){
+            resaCards.innerHTML=reserved.length?reserved.map(resaCardHtml).join(''):`<div class="m-stay-card"><div class="m-stay-name" style="color:#667085;font-size:13px;text-transform:none">Aucune réservation.</div></div>`;
+            bindRows(resaCards);
+        }
         if(occTb){
             occTb.innerHTML=occList.length?occList.map(occRowHtml).join(''):'<tr class="empty-row"><td colspan="19">Aucune chambre occupée.</td></tr>';
-            bindOccRows(occTb);
         }
+        if(occCards){
+            occCards.innerHTML=occList.length?occList.map(occCardHtml).join(''):`<div class="m-stay-card"><div class="m-stay-name" style="color:#667085;font-size:13px;text-transform:none">Aucune chambre occupée.</div></div>`;
+        }
+        bindOccRows(document.getElementById('ch-occupees'));
         const today=iso(new Date());
         const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
         const resaActive=reserved.filter(r=>r.active);
