@@ -111,6 +111,49 @@ class HotelState
         return $out;
     }
 
+    /** Retire les photos base64 du catalogue (4Mo+) pour le navigateur. */
+    public static function slimCatalog(mixed $catalog): array
+    {
+        if (! is_array($catalog)) {
+            return [];
+        }
+        $out = [];
+        foreach ($catalog as $room) {
+            if (! is_array($room)) {
+                continue;
+            }
+            if (! empty($room['img']) && is_string($room['img']) && str_starts_with($room['img'], 'data:')) {
+                $room['img'] = '/images/rooms/default.svg';
+            }
+            if (! empty($room['imgs']) && is_array($room['imgs'])) {
+                $room['imgs'] = array_values(array_filter(
+                    $room['imgs'],
+                    static fn ($u) => is_string($u) && $u !== '' && ! str_starts_with($u, 'data:')
+                ));
+                if ($room['imgs'] === [] && empty($room['img'])) {
+                    $room['img'] = '/images/rooms/default.svg';
+                }
+            }
+            $out[] = $room;
+        }
+
+        return $out;
+    }
+
+    public static function loadForClient(): array
+    {
+        $loaded = self::load();
+        $keys = (array) ($loaded['keys'] ?? []);
+        if (isset($keys['aj_ch_catalog'])) {
+            $keys['aj_ch_catalog'] = self::slimCatalog($keys['aj_ch_catalog']);
+        }
+        // Ne pas pousser bons/stock lourds dans le HTML initial
+        unset($keys['aj_bons'], $keys['aj_regls'], $keys['aj_stock_mv'], $keys['aj_stock_etat']);
+        $loaded['keys'] = $keys === [] ? new \stdClass : (object) $keys;
+
+        return $loaded;
+    }
+
     private static function atomicWrite(string $path, string $json): void
     {
         File::ensureDirectoryExists(dirname($path));
@@ -218,6 +261,33 @@ class HotelState
                 } elseif (in_array($k, ['aj_ch_catalog', 'aj_ch_floors', 'aj_cfg_carousel'], true)
                     && is_array($val) && $val === [] && ! empty($keys[$k])) {
                     continue;
+                } elseif ($k === 'aj_ch_catalog' && is_array($val) && ! empty($keys[$k]) && is_array($keys[$k])) {
+                    // Préserver les photos serveur si le client envoie un catalogue allégé
+                    $prevByNum = [];
+                    foreach ($keys[$k] as $room) {
+                        if (is_array($room) && isset($room['num'])) {
+                            $prevByNum[(string) $room['num']] = $room;
+                        }
+                    }
+                    foreach ($val as $i => $room) {
+                        if (! is_array($room) || ! isset($room['num'])) {
+                            continue;
+                        }
+                        $num = (string) $room['num'];
+                        $prev = $prevByNum[$num] ?? null;
+                        if (! $prev) {
+                            continue;
+                        }
+                        $inImg = (string) ($room['img'] ?? '');
+                        $prevImg = (string) ($prev['img'] ?? '');
+                        if (($inImg === '' || str_starts_with($inImg, 'data:') || str_contains($inImg, 'default.svg'))
+                            && $prevImg !== '' && ! str_contains($prevImg, 'default.svg')) {
+                            $val[$i]['img'] = $prevImg;
+                        }
+                        if (empty($room['imgs']) && ! empty($prev['imgs'])) {
+                            $val[$i]['imgs'] = $prev['imgs'];
+                        }
+                    }
                 } elseif (is_array($val) && $val === [] && ! empty($keys[$k])) {
                     // Jamais remplacer une liste/map existante par un tableau vide
                     continue;

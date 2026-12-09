@@ -341,6 +341,30 @@ class HotelReservations
         ];
     }
 
+    /** Payload navigateur : retire les pièces jointes base64 (sinon localStorage saturation → KPI vides). */
+    public static function slimForClient(array $payload): array
+    {
+        $log = [];
+        foreach (is_array($payload['log'] ?? null) ? $payload['log'] : [] as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            if (isset($row['idDoc']) && is_string($row['idDoc']) && strlen($row['idDoc']) > 400) {
+                $row['idDoc'] = '';
+                $row['idDocStored'] = true;
+            }
+            $log[] = $row;
+        }
+        $payload['log'] = $log;
+
+        return $payload;
+    }
+
+    public static function loadForClient(): array
+    {
+        return self::slimForClient(self::load());
+    }
+
     private static function atomicWrite(string $path, string $json): void
     {
         File::ensureDirectoryExists(dirname($path));

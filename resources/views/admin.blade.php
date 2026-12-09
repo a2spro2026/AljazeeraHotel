@@ -5074,16 +5074,12 @@
 <body>
 <script>
 (function(){
-    /* v8 : ne plus purger resas/statuts/log (anti panne KPI / chambres dispo) */
-    var V='aj_reset_v8';
+    /* v9 : purge locale saturée (photos base64) puis réhydrate statuts/resas en premier */
+    var V='aj_reset_v9';
     if(localStorage.getItem('aj_data_version')!==V){
-        var keep={
-            aj_ch_resa:1,aj_resa_log:1,aj_ch_status:1,aj_bc_meta:1,aj_bp_meta:1,
-            aj_ch_catalog:1,aj_ch_floors:1,aj_pers:1,aj_data_version:1
-        };
         for(var i=localStorage.length-1;i>=0;i--){
             var k=localStorage.key(i);
-            if(k&&k.indexOf('aj_')===0&&!keep[k])localStorage.removeItem(k);
+            if(k&&k.indexOf('aj_')===0)localStorage.removeItem(k);
         }
         localStorage.setItem('aj_data_version',V);
     }
@@ -5091,10 +5087,15 @@
 </script>
 <script>
 window.AJ_STATE_API=@json(url('admin/api/state'));
-/* Embed serveur obligatoire : sans ça, KPI vides + toutes chambres « disponibles ». */
-window.AJ_SERVER_STATE=@json(\App\Support\HotelState::load());
-window.AJ_SERVER_CATALOG=@json(\App\Support\HotelState::publicCatalog());
-window.AJ_SERVER_RESAS=@json(\App\Support\HotelReservations::load());
+@php
+    $ajStateClient = \App\Support\HotelState::loadForClient();
+    $ajStateKeys = (array) ($ajStateClient['keys'] ?? []);
+    $ajCatalogSlim = \App\Support\HotelState::slimCatalog($ajStateKeys['aj_ch_catalog'] ?? []);
+@endphp
+/* Embed allégé (sans photos/pièces base64) — sinon localStorage plein = projet « vide ». */
+window.AJ_SERVER_STATE=@json($ajStateClient);
+window.AJ_SERVER_CATALOG=@json($ajCatalogSlim);
+window.AJ_SERVER_RESAS=@json(\App\Support\HotelReservations::loadForClient());
 window.AJ_PRESENCE_API=@json(url('admin/api/presence'));
 window.AJ_SERVER_PRESENCE=@json(\App\Support\HotelPresence::load());
 
@@ -5127,43 +5128,54 @@ window.AJ_STATE_SYNC=(function(){
         return out;
     }
 
-    /* Hydratation : vérité serveur (jamais démarrer à vide) */
+    /* Hydratation : statuts/resas D'ABORD (critique), catalogue allégé ensuite */
     (function hydrateInitial(){
+        const safeSet=(k,v)=>{try{rawSet(k,typeof v==='string'?v:JSON.stringify(v));return true;}catch(e){return false;}};
+        const slimLog=list=>{
+            if(!Array.isArray(list))return[];
+            return list.map(r=>{
+                if(!r||typeof r!=='object')return r;
+                if(typeof r.idDoc==='string'&&r.idDoc.length>400){
+                    return{...r,idDoc:'',idDocStored:true};
+                }
+                return r;
+            });
+        };
+        const rs=window.AJ_SERVER_RESAS;
+        if(rs&&typeof rs==='object'){
+            try{
+                const serverLog=slimLog(Array.isArray(rs.log)?rs.log:[]);
+                const serverResas=cleanMap(rs.resas&&typeof rs.resas==='object'?rs.resas:{});
+                const serverStatuses=cleanMap(rs.statuses&&typeof rs.statuses==='object'?rs.statuses:{});
+                let localLog=[]; try{localLog=JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[];}catch(e){}
+                let localResas={}; try{localResas=JSON.parse(localStorage.getItem('aj_ch_resa')||'{}')||{};}catch(e){}
+                const serverEmpty=!serverLog.length&&!Object.keys(serverResas).length&&!Object.keys(serverStatuses).length;
+                const localRich=(Array.isArray(localLog)&&localLog.length>0)||Object.keys(localResas||{}).length>0;
+                if(!(serverEmpty&&localRich)){
+                    Object.keys(serverResas).forEach(n=>{
+                        const stCh=serverResas[n]?.statusChambre;
+                        if(stCh==='occupee'||stCh==='reservee'||stCh==='disponible'||stCh==='nettoyage'||stCh==='maintenance'){
+                            serverStatuses[n]=stCh;
+                        }
+                    });
+                    /* Ordre critique : statuts puis occupations puis journal */
+                    safeSet('aj_ch_status',serverStatuses);
+                    safeSet('aj_ch_resa',serverResas);
+                    safeSet('aj_resa_log',serverLog);
+                }
+            }catch(e){}
+        }
+        try{
+            const cat=window.AJ_SERVER_CATALOG;
+            if(Array.isArray(cat)&&cat.length)safeSet('aj_ch_catalog',cat);
+        }catch(e){}
         const st=window.AJ_SERVER_STATE;
         if(st&&st.keys&&typeof st.keys==='object'){
             Object.keys(st.keys).forEach(k=>{
                 if(!SHARED_KEYS.has(k)||st.keys[k]==null)return;
-                try{rawSet(k,JSON.stringify(st.keys[k]));}catch(e){}
+                if(k==='aj_ch_catalog'&&Array.isArray(window.AJ_SERVER_CATALOG)&&window.AJ_SERVER_CATALOG.length)return;
+                safeSet(k,st.keys[k]);
             });
-        }
-        try{
-            const cat=window.AJ_SERVER_CATALOG;
-            if(Array.isArray(cat)&&cat.length){
-                rawSet('aj_ch_catalog',JSON.stringify(cat));
-            }
-        }catch(e){}
-        const rs=window.AJ_SERVER_RESAS;
-        if(rs&&typeof rs==='object'){
-            try{
-                const serverLog=Array.isArray(rs.log)?rs.log:[];
-                const serverResas=cleanMap(rs.resas&&typeof rs.resas==='object'?rs.resas:{});
-                const serverStatuses=cleanMap(rs.statuses&&typeof rs.statuses==='object'?rs.statuses:{});
-                /* Garde : ne pas écraser un cache local riche par un payload serveur vide */
-                let localLog=[]; try{localLog=JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[];}catch(e){}
-                let localResas={}; try{localResas=JSON.parse(localStorage.getItem('aj_ch_resa')||'{}')||{};}catch(e){}
-                const serverEmpty=!serverLog.length&&!Object.keys(serverResas).length;
-                const localRich=(Array.isArray(localLog)&&localLog.length>0)||Object.keys(localResas||{}).length>0;
-                if(serverEmpty&&localRich)return;
-                Object.keys(serverResas).forEach(n=>{
-                    const stCh=serverResas[n]?.statusChambre;
-                    if(stCh==='occupee'||stCh==='reservee'||stCh==='disponible'||stCh==='nettoyage'||stCh==='maintenance'){
-                        serverStatuses[n]=stCh;
-                    }
-                });
-                rawSet('aj_resa_log',JSON.stringify(serverLog));
-                rawSet('aj_ch_resa',JSON.stringify(serverResas));
-                rawSet('aj_ch_status',JSON.stringify(serverStatuses));
-            }catch(e){}
         }
     })();
 
@@ -12503,9 +12515,15 @@ window.AJ_RESA_SYNC=(function(){
             });
         }
         try{
-            localStorage.setItem('aj_resa_log',JSON.stringify(nextLog));
-            localStorage.setItem('aj_ch_resa',JSON.stringify(nextResas));
+            const slimLog=list=>Array.isArray(list)?list.map(r=>{
+                if(!r||typeof r!=='object')return r;
+                if(typeof r.idDoc==='string'&&r.idDoc.length>400)return{...r,idDoc:'',idDocStored:true};
+                return r;
+            }):[];
+            /* Statuts/occupations d'abord — ne jamais échouer à cause du journal lourd */
             localStorage.setItem('aj_ch_status',JSON.stringify(nextStatuses));
+            localStorage.setItem('aj_ch_resa',JSON.stringify(nextResas));
+            try{localStorage.setItem('aj_resa_log',JSON.stringify(slimLog(nextLog)));}catch(eLog){}
         }catch(e){return false;}
         if(data.updated_at)lastUpdatedAt=data.updated_at;
         return true;
