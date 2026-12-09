@@ -5074,12 +5074,16 @@
 <body>
 <script>
 (function(){
-    /* v7 : après purge, les KPI se chargent via API (plus d'embed 6Mo dans la page) */
-    var V='aj_reset_v7';
+    /* v8 : ne plus purger resas/statuts/log (anti panne KPI / chambres dispo) */
+    var V='aj_reset_v8';
     if(localStorage.getItem('aj_data_version')!==V){
+        var keep={
+            aj_ch_resa:1,aj_resa_log:1,aj_ch_status:1,aj_bc_meta:1,aj_bp_meta:1,
+            aj_ch_catalog:1,aj_ch_floors:1,aj_pers:1,aj_data_version:1
+        };
         for(var i=localStorage.length-1;i>=0;i--){
             var k=localStorage.key(i);
-            if(k&&k.indexOf('aj_')===0)localStorage.removeItem(k);
+            if(k&&k.indexOf('aj_')===0&&!keep[k])localStorage.removeItem(k);
         }
         localStorage.setItem('aj_data_version',V);
     }
@@ -5087,10 +5091,10 @@
 </script>
 <script>
 window.AJ_STATE_API=@json(url('admin/api/state'));
-/* Pas d'embed massif (state/resas ~6Mo) : casse le mobile. Bootstrap = pull API. */
-window.AJ_SERVER_STATE={keys:{},timestamps:{},updated_at:null,bootstrap:true};
+/* Embed serveur obligatoire : sans ça, KPI vides + toutes chambres « disponibles ». */
+window.AJ_SERVER_STATE=@json(\App\Support\HotelState::load());
 window.AJ_SERVER_CATALOG=@json(\App\Support\HotelState::publicCatalog());
-window.AJ_SERVER_RESAS={resas:{},log:[],statuses:{},updated_at:null,bootstrap:true};
+window.AJ_SERVER_RESAS=@json(\App\Support\HotelReservations::load());
 window.AJ_PRESENCE_API=@json(url('admin/api/presence'));
 window.AJ_SERVER_PRESENCE=@json(\App\Support\HotelPresence::load());
 
@@ -5123,10 +5127,10 @@ window.AJ_STATE_SYNC=(function(){
         return out;
     }
 
-    /* Hydratation légère : catalogue public seulement. Resas/state viennent du pull API. */
+    /* Hydratation : vérité serveur (jamais démarrer à vide) */
     (function hydrateInitial(){
         const st=window.AJ_SERVER_STATE;
-        if(st&&!st.bootstrap&&st.keys&&typeof st.keys==='object'){
+        if(st&&st.keys&&typeof st.keys==='object'){
             Object.keys(st.keys).forEach(k=>{
                 if(!SHARED_KEYS.has(k)||st.keys[k]==null)return;
                 try{rawSet(k,JSON.stringify(st.keys[k]));}catch(e){}
@@ -5139,17 +5143,24 @@ window.AJ_STATE_SYNC=(function(){
             }
         }catch(e){}
         const rs=window.AJ_SERVER_RESAS;
-        if(rs&&!rs.bootstrap&&typeof rs==='object'){
+        if(rs&&typeof rs==='object'){
             try{
-                rawSet('aj_resa_log',JSON.stringify(Array.isArray(rs.log)?rs.log:[]));
+                const serverLog=Array.isArray(rs.log)?rs.log:[];
                 const serverResas=cleanMap(rs.resas&&typeof rs.resas==='object'?rs.resas:{});
                 const serverStatuses=cleanMap(rs.statuses&&typeof rs.statuses==='object'?rs.statuses:{});
+                /* Garde : ne pas écraser un cache local riche par un payload serveur vide */
+                let localLog=[]; try{localLog=JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[];}catch(e){}
+                let localResas={}; try{localResas=JSON.parse(localStorage.getItem('aj_ch_resa')||'{}')||{};}catch(e){}
+                const serverEmpty=!serverLog.length&&!Object.keys(serverResas).length;
+                const localRich=(Array.isArray(localLog)&&localLog.length>0)||Object.keys(localResas||{}).length>0;
+                if(serverEmpty&&localRich)return;
                 Object.keys(serverResas).forEach(n=>{
                     const stCh=serverResas[n]?.statusChambre;
                     if(stCh==='occupee'||stCh==='reservee'||stCh==='disponible'||stCh==='nettoyage'||stCh==='maintenance'){
                         serverStatuses[n]=stCh;
                     }
                 });
+                rawSet('aj_resa_log',JSON.stringify(serverLog));
                 rawSet('aj_ch_resa',JSON.stringify(serverResas));
                 rawSet('aj_ch_status',JSON.stringify(serverStatuses));
             }catch(e){}
@@ -12446,12 +12457,21 @@ window.AJ_RESA_SYNC=(function(){
         });
         return out;
     };
+    const isEmptyBundle=(data)=>{
+        if(!data||typeof data!=='object')return true;
+        const logN=Array.isArray(data.log)?data.log.length:0;
+        const resaN=data.resas&&typeof data.resas==='object'?Object.keys(data.resas).length:0;
+        return logN===0&&resaN===0;
+    };
     const applyServerBundle=(data,opts)=>{
         opts=opts||{};
         if(!data||typeof data!=='object')return false;
         const localLog=read('aj_resa_log',[]);
         const localResas=read('aj_ch_resa',{});
         const localStatuses=read('aj_ch_status',{});
+        const localRich=(Array.isArray(localLog)&&localLog.length>0)||Object.keys(localResas||{}).length>0;
+        /* Garde anti-panne : ne jamais remplacer des données locales par un paquet vide */
+        if(isEmptyBundle(data)&&localRich)return false;
         let nextLog=Array.isArray(data.log)?data.log:localLog;
         let nextResas=data.resas&&typeof data.resas==='object'?cleanObj(data.resas):localResas;
         let nextStatuses=data.statuses&&typeof data.statuses==='object'?cleanObj(data.statuses):localStatuses;
@@ -12467,6 +12487,20 @@ window.AJ_RESA_SYNC=(function(){
                     nextStatuses[n]=st;
                 }
             });
+        }else{
+            Object.keys(nextResas).forEach(n=>{
+                const st=nextResas[n]?.statusChambre;
+                if(st==='occupee'||st==='reservee'||st==='disponible'||st==='nettoyage'||st==='maintenance'){
+                    nextStatuses[n]=st;
+                }
+            });
+            /* Conserver occupée/réservée locales si le serveur renvoie disponible sans resa */
+            Object.keys(localStatuses||{}).forEach(n=>{
+                const ls=localStatuses[n];
+                if((ls==='occupee'||ls==='reservee')&&(!nextStatuses[n]||nextStatuses[n]==='disponible')&&!nextResas[n]){
+                    nextStatuses[n]=ls;
+                }
+            });
         }
         try{
             localStorage.setItem('aj_resa_log',JSON.stringify(nextLog));
@@ -12477,7 +12511,7 @@ window.AJ_RESA_SYNC=(function(){
         return true;
     };
     let localWriteAt=0;
-    let pulledOnce=!(window.AJ_SERVER_RESAS&&window.AJ_SERVER_RESAS.bootstrap);
+    let pulledOnce=!!(window.AJ_SERVER_RESAS&&!window.AJ_SERVER_RESAS.bootstrap);
     let lastUpdatedAt=window.AJ_SERVER_RESAS?.updated_at||null;
     const touchLocal=()=>{localWriteAt=Date.now();};
     const isReady=()=>pulledOnce;
@@ -12513,6 +12547,8 @@ window.AJ_RESA_SYNC=(function(){
                 log:read('aj_resa_log',[]),
                 statuses:cleanObj(read('aj_ch_status',{}))
             };
+            /* Garde critique : ne jamais pousser un état vide (effacerait occupations) */
+            if(isEmptyBundle(body))return false;
             const res=await fetch(API,{
                 method:'POST',credentials:'same-origin',
                 headers:{
@@ -12525,7 +12561,7 @@ window.AJ_RESA_SYNC=(function(){
             if(res.ok){
                 const saved=await res.json().catch(()=>null);
                 /* Réinjecte le résultat fusionné serveur (= vérité complète multi-PC) */
-                if(saved)applyServerBundle(saved,{mergeLocal:false});
+                if(saved&&!isEmptyBundle(saved))applyServerBundle(saved,{mergeLocal:false});
             }
             return res.ok;
         }catch(e){return false;}
@@ -18152,10 +18188,12 @@ window.GESTCH=GESTCH;
 
 /* VUEENS: public/js/activite-generale.js */
 (async()=>{
-    const boot=document.getElementById('dashKpiBar');
-    if(boot)boot.classList.add('is-syncing');
     try{
-        /* Au démarrage : pull API (state+resas) puis peindre les KPI */
+        /* Peindre d'abord depuis l'embed/hydratation, puis rafraîchir via API */
+        window.DASH?.render?.();
+        window.RESA?.render?.();
+        window.CHETAT?.render?.();
+        window.CHDISPO?.render?.();
         await window.AJ_RESA_SYNC?.syncFromServer?.(true);
         window.AJ_STATE_SYNC?.refreshAllUi?.();
         window.AJ_RESA_SYNC?.refreshUi?.();
@@ -18163,11 +18201,7 @@ window.GESTCH=GESTCH;
         window.FRNS?.renderDashboard?.();
         window.SUIVI?.render?.();
         window.RESA?.render?.();
-        window.PERS?.render?.();
     }catch(e){}
-    finally{
-        if(boot)boot.classList.remove('is-syncing');
-    }
     window.AJ_RESA_SYNC?.startAutoSync?.();
 })();
 </script>

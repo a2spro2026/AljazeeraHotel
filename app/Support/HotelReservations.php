@@ -281,9 +281,16 @@ class HotelReservations
             }
             $in = $incoming[$num] ?? null;
             $ex = $existing[$num] ?? null;
+            $exBusy = in_array((string) $ex, ['occupee', 'reservee'], true);
+            $inFree = $in === 'disponible' || $in === null || $in === '';
+            // Un client « tout disponible » ne doit jamais écraser une occupation serveur
+            if ($exBusy && $inFree) {
+                $out[$num] = $ex;
+                continue;
+            }
             if ($in !== null && $in !== '') {
                 $out[$num] = $in;
-            } elseif ($ex !== null && $ex !== '' && ! in_array($ex, ['occupee', 'reservee'], true)) {
+            } elseif ($ex !== null && $ex !== '') {
                 $out[$num] = $ex;
             } else {
                 $out[$num] = 'disponible';
@@ -366,6 +373,13 @@ class HotelReservations
             $existingLog = is_array($existing['log'] ?? null) ? array_values($existing['log']) : [];
             $existingResas = self::cleanResas($existing['resas'] ?? []);
             $existingStatuses = self::cleanMap($existing['statuses'] ?? []);
+
+            // Garde critique : un payload vide ne doit jamais écraser un fichier métier existant
+            $incomingEmpty = $incomingResas === [] && $incomingLog === [];
+            $existingRich = $existingResas !== [] || $existingLog !== [];
+            if ($incomingEmpty && $existingRich) {
+                return self::load();
+            }
 
             // 1) Historique : union protégée (aucune fiche perdue)
             $mergedLog = self::mergeLogs($existingLog, $incomingLog);
