@@ -4780,28 +4780,40 @@
         #pers-suivi .suivi-period button.on{background:linear-gradient(135deg,var(--navy-mid),#0a1736);color:#f6efdd}
         #pers-suivi .suivi-kpis{
             display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 16px;
-            background:linear-gradient(180deg,#fffaf0,#f7f1e4);border-bottom:1px solid rgba(197,160,89,.2);
+            background:#f5f7fa;border-bottom:1px solid #e7ebf0;
         }
-        #pers-suivi .suivi-kpi{background:#fff;border:1px solid rgba(197,160,89,.22);border-radius:12px;padding:10px 12px}
-        #pers-suivi .suivi-kpi span{display:block;font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#8a6a2c}
+        #pers-suivi .suivi-kpi{background:#fff;border:1px solid #e7ebf0;border-radius:12px;padding:10px 12px}
+        #pers-suivi .suivi-kpi span{display:block;font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#667085}
         #pers-suivi .suivi-kpi b{display:block;margin-top:4px;font:700 18px/1.1 'Montserrat',sans-serif;color:var(--navy-mid)}
         #pers-suivi .suivi-kpi-src{font-size:13px!important}
         #pers-suivi .suivi-table{width:100%;border-collapse:collapse;min-width:760px}
         #pers-suivi .suivi-table th,#pers-suivi .suivi-table td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(10,23,54,.07);font-size:13px;white-space:nowrap}
         #pers-suivi .suivi-table thead th{
-            background:linear-gradient(180deg,#122a58,#0a1736);color:#f6efdd;font:700 10px 'Montserrat',sans-serif;
+            background:#0b1b3a;color:#f6efdd;font:700 10px 'Montserrat',sans-serif;
             letter-spacing:.6px;text-transform:uppercase;
         }
-        #pers-suivi .suivi-table tbody tr:nth-child(even) td{background:#fcfaf6}
+        #pers-suivi .suivi-table tbody tr:nth-child(even) td{background:#fafbfc}
         #pers-suivi .suivi-name{font-weight:700;color:var(--navy-mid)}
-        #pers-suivi .suivi-hrs{font-variant-numeric:tabular-nums;font-weight:700;color:#1f7a45}
+        #pers-suivi .suivi-hrs{font-variant-numeric:tabular-nums;font-weight:700;color:#1769aa}
         #pers-suivi .suivi-tag{
             display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font:700 10px 'Montserrat',sans-serif;
-            background:#eef6ff;color:#1d4ed8;border:1px solid rgba(29,78,216,.2);
+            background:#eef6fc;color:#1769aa;border:1px solid #d7e8f5;
         }
         #pers-suivi .suivi-tag.out{background:#f3f4f6;color:#6b7280;border-color:#e5e7eb}
-        #pers-suivi .suivi-edit-btn{color:#1d4ed8;border-color:rgba(29,78,216,.35);background:#eff6ff}
-        #pers-suivi .suivi-edit-btn:hover{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+        #pers-suivi .suivi-edit-btn{color:#1769aa;border-color:#d7e8f5;background:#eef6fc}
+        #pers-suivi .suivi-edit-btn:hover{background:#1769aa;border-color:#1769aa;color:#fff}
+        #pers-suivi .suivi-cards{display:none;padding:12px;gap:10px;background:#f5f7fa}
+        #pers-suivi .suivi-card{
+            background:#fff;border:1px solid #e7ebf0;border-radius:14px;padding:14px;
+        }
+        #pers-suivi .suivi-card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+        #pers-suivi .suivi-card-id{font:700 11px 'Montserrat',sans-serif;letter-spacing:.04em;color:#b8923c}
+        #pers-suivi .suivi-card-name{margin-top:4px;font:700 14px/1.25 'Montserrat',sans-serif;color:var(--navy-mid);text-transform:uppercase}
+        #pers-suivi .suivi-card-grid{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        #pers-suivi .suivi-card-cell{background:#f5f7fa;border-radius:10px;padding:10px}
+        #pers-suivi .suivi-card-cell span{display:block;font:700 9px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#667085}
+        #pers-suivi .suivi-card-cell b{display:block;margin-top:6px;font:700 13px/1.2 'Montserrat',sans-serif;color:var(--navy-mid)}
+        #pers-suivi .suivi-card-act{margin-top:10px}
         #occResilModal .suivi-edit-form{display:grid;gap:12px;margin-top:8px;text-align:left}
         #occResilModal .suivi-edit-form label{
             display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;
@@ -4817,20 +4829,45 @@
         }
         #pers-pointage .pointage-form .field{display:flex;flex-direction:column;gap:5px;min-width:0}
         #pers-pointage .pointage-form .field label{
-            font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#8a6a2c;
+            font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#667085;
         }
-        #pers-pointage .pointage-form .field input{
-            width:100%;min-height:42px;border:1px solid rgba(197,160,89,.35);border-radius:10px;
+        #pers-pointage .pointage-form .field input,
+        #pers-pointage .pointage-form .field select{
+            width:100%;min-height:44px;border:1px solid #e7ebf0;border-radius:10px;
             padding:8px 12px;background:#fff;font:600 13px/1.2 'Montserrat',sans-serif;color:var(--navy-mid);
         }
+        #pers-pointage .pointage-form .field select{
+            appearance:none;-webkit-appearance:none;cursor:pointer;
+            background-image:linear-gradient(45deg,transparent 50%,#667085 50%),linear-gradient(135deg,#667085 50%,transparent 50%);
+            background-position:calc(100% - 16px) 18px,calc(100% - 10px) 18px;
+            background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:32px;
+        }
+        #pers-pointage #pt_id{background:#f5f7fa;color:#667085}
         #pers-pointage .pointage-f-rem{grid-column:1/-1}
         #pers-pointage .pointage-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
         #pers-pointage #ptMsg{margin:12px 0 0;font-size:13px}
         #pers-pointage #ptMsg.ok{color:#1f7a45}
         #pers-pointage #ptMsg.err{color:#b91c1c}
-        @media(max-width:1100px){#pers-pointage .pointage-form{grid-template-columns:repeat(3,minmax(0,1fr))}}
-        @media(max-width:700px){#pers-pointage .pointage-form{grid-template-columns:1fr 1fr}}
-        @media(max-width:900px){#pers-suivi .suivi-kpis{grid-template-columns:1fr 1fr}}
+        @media(max-width:1100px){
+            #pers-pointage .pointage-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+        }
+        @media(max-width:900px){
+            #pers-suivi .suivi-kpis{grid-template-columns:1fr 1fr}
+            #pers-suivi .suivi-kpi:nth-child(4){grid-column:1/-1}
+            #pers-suivi .suivi-desktop{display:none}
+            #pers-suivi .suivi-cards{display:grid}
+            #pers-suivi .suivi-toolbar{flex-direction:column;align-items:stretch}
+            #pers-suivi .suivi-filters{width:100%}
+            #pers-suivi .suivi-field{flex:1;min-width:0}
+            #pers-suivi .suivi-field input,#pers-suivi .suivi-field select{min-width:0;width:100%}
+            #pers-suivi .suivi-period{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+            #pers-pointage .pointage-form{grid-template-columns:1fr}
+            #pers-pointage .pointage-actions{display:grid;grid-template-columns:1.2fr .8fr}
+            #pers-pointage .pointage-actions .btn{min-height:46px;width:100%}
+        }
+        @media(min-width:901px) and (max-width:1100px){
+            #pers-suivi .suivi-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+        }
 
         .bc-type{
             display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;
@@ -6932,12 +6969,10 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <div class="pointage-form" id="pointageForm">
                         <div class="field"><label>Date</label><input type="text" class="js-date" id="pt_date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>
                         <div class="field"><label>ID</label>
-                            <input type="text" id="pt_id" list="pt_id_list" placeholder="Pe0001" autocomplete="off">
-                            <datalist id="pt_id_list"></datalist>
+                            <input type="text" id="pt_id" placeholder="Pe0001" readonly autocomplete="off">
                         </div>
                         <div class="field"><label>Nom responsable</label>
-                            <input type="text" id="pt_nom" list="pt_nom_list" placeholder="Nom complet" autocomplete="off">
-                            <datalist id="pt_nom_list"></datalist>
+                            <select id="pt_nom"><option value="">— Sélectionner —</option></select>
                         </div>
                         <div class="field"><label>Heure arrivée</label><input type="time" id="pt_arr" required></div>
                         <div class="field"><label>Heure départ</label><input type="time" id="pt_dep"></div>
@@ -6991,16 +7026,16 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="suivi-kpi"><span>Présents</span><b id="suiviKpiPresent">0</b></div>
                         <div class="suivi-kpi"><span>Source</span><b class="suivi-kpi-src">Pointage</b></div>
                     </div>
-                    <div class="table-scroll">
+                    <div class="table-scroll suivi-desktop">
                         <table class="suivi-table">
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Date</th>
                                     <th>Nom responsable</th>
-                                    <th id="suiviThArr">Heure arrivée (jour)</th>
-                                    <th id="suiviThDep">Heure départ (jour)</th>
-                                    <th id="suiviThHrs">Nbr heures (jour)</th>
+                                    <th>Date</th>
+                                    <th id="suiviThHrs">Heures (jour)</th>
+                                    <th id="suiviThArr">Arrivée (jour)</th>
+                                    <th id="suiviThDep">Départ (jour)</th>
                                     <th>Statut</th>
                                     <th class="no-print" id="suiviThAct">Actions</th>
                                 </tr>
@@ -7010,6 +7045,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             </tbody>
                         </table>
                     </div>
+                    <div class="suivi-cards" id="suiviCards" aria-live="polite"></div>
                 </div>
             </section>
 
@@ -9955,9 +9991,9 @@ const SUIVI=(function(){
         const thD=document.getElementById('suiviThDep');
         const thH=document.getElementById('suiviThHrs');
         const thAct=document.getElementById('suiviThAct');
-        if(thA)thA.textContent='Heure arrivée ('+label+')';
-        if(thD)thD.textContent='Heure départ ('+label+')';
-        if(thH)thH.textContent='Nbr heures ('+label+')';
+        if(thA)thA.textContent='Arrivée ('+label+')';
+        if(thD)thD.textContent='Départ ('+label+')';
+        if(thH)thH.textContent='Heures ('+label+')';
         if(thAct)thAct.style.display=canEdit()&&period==='jour'?'':'none';
         const days=filteredDays();
         fillResp();
@@ -9971,15 +10007,40 @@ const SUIVI=(function(){
                 const tip=r.raw?.remarque?` title="${esc(r.raw.remarque)}"`:'';
                 return`<tr${tip}>
                 <td><strong>${esc(r.peId||'—')}</strong></td>
-                <td>${esc(r.dateLbl)}</td>
                 <td class="suivi-name">${esc(r.nom)}</td>
+                <td>${esc(r.dateLbl)}</td>
+                <td class="suivi-hrs">${esc(r.hrs)}</td>
                 <td>${esc(r.arr)}</td>
                 <td>${esc(r.dep)}</td>
-                <td class="suivi-hrs">${esc(r.hrs)}</td>
                 <td><span class="suivi-tag${r.open?'':' out'}">${esc(r.st)}</span></td>
                 ${act}
             </tr>`;
             }).join(''):`<tr class="empty-row"><td colspan="${canEdit()&&period==='jour'?8:7}">Aucune présence pour ce filtre.</td></tr>`;
+        }
+        const cards=document.getElementById('suiviCards');
+        if(cards){
+            cards.innerHTML=rows.length?rows.map(r=>{
+                const act=canEdit()&&period==='jour'&&r.id
+                    ?`<div class="suivi-card-act no-print"><button type="button" class="bc-ico suivi-edit-btn" data-suivi-edit="${esc(r.id)}" title="Modifier l'heure d'entrée">${EDIT_ICO}</button></div>`
+                    :'';
+                const tip=r.raw?.remarque?` title="${esc(r.raw.remarque)}"`:'';
+                return`<article class="suivi-card"${tip}>
+                    <div class="suivi-card-head">
+                        <div>
+                            <div class="suivi-card-id">${esc(r.peId||'—')}</div>
+                            <div class="suivi-card-name">${esc(r.nom)}</div>
+                        </div>
+                        <span class="suivi-tag${r.open?'':' out'}">${esc(r.st)}</span>
+                    </div>
+                    <div class="suivi-card-grid">
+                        <div class="suivi-card-cell"><span>Date</span><b>${esc(r.dateLbl)}</b></div>
+                        <div class="suivi-card-cell"><span>Heures</span><b class="suivi-hrs">${esc(r.hrs)}</b></div>
+                        <div class="suivi-card-cell"><span>Arrivée</span><b>${esc(r.arr)}</b></div>
+                        <div class="suivi-card-cell"><span>Départ</span><b>${esc(r.dep)}</b></div>
+                    </div>
+                    ${act}
+                </article>`;
+            }).join(''):`<div class="suivi-card"><div class="suivi-card-name" style="color:#667085;font-size:13px">Aucune présence pour ce filtre.</div></div>`;
         }
         const totalMins=rows.reduce((s,r)=>s+(Number(r.mins)||0),0);
         const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
@@ -10020,13 +10081,15 @@ const SUIVI=(function(){
             document.querySelectorAll('#suiviPeriod button').forEach(b=>b.classList.toggle('on',b===btn));
             render();
         });
-        document.getElementById('suiviBody')?.addEventListener('click',e=>{
+        const openEdit=e=>{
             const btn=e.target.closest('[data-suivi-edit]');
             if(!btn)return;
             const id=btn.dataset.suiviEdit;
             const row=entries.find(x=>x&&String(x.id)===String(id));
             if(row)openEditModal({id,raw:row});
-        });
+        };
+        document.getElementById('suiviBody')?.addEventListener('click',openEdit);
+        document.getElementById('suiviCards')?.addEventListener('click',openEdit);
         render();
         refreshFromServer();
         setInterval(refreshFromServer,30*1000);
@@ -10060,38 +10123,39 @@ const POINTAGE=(function(){
         el.hidden=false;el.textContent=text;el.className='hint '+(cls||'');
     }
     function fillLists(){
-        const people=staff();
-        const idList=document.getElementById('pt_id_list');
-        const nomList=document.getElementById('pt_nom_list');
-        if(idList)idList.innerHTML=people.map(p=>`<option value="${String(p.id).replace(/"/g,'')}">`).join('');
-        if(nomList)nomList.innerHTML=people.map(p=>`<option value="${String(p.nom).replace(/"/g,'')}">`).join('');
-    }
-    function syncFromId(){
-        const id=(document.getElementById('pt_id')?.value||'').trim();
-        if(!id)return;
-        const p=staff().find(x=>String(x.id).toLowerCase()===id.toLowerCase());
-        if(p){
-            const nom=document.getElementById('pt_nom');
-            if(nom)nom.value=p.nom||'';
-            const idEl=document.getElementById('pt_id');
-            if(idEl)idEl.value=p.id;
-        }
+        const people=staff().slice().sort((a,b)=>String(a.nom||'').localeCompare(String(b.nom||''),'fr',{sensitivity:'base'}));
+        const sel=document.getElementById('pt_nom');
+        if(!sel)return;
+        const cur=sel.value;
+        sel.innerHTML='<option value="">— Sélectionner —</option>'+people.map(p=>{
+            const id=String(p.id||'').replace(/"/g,'&quot;');
+            const nom=String(p.nom||'').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+            return`<option value="${id}">${nom}</option>`;
+        }).join('');
+        if(cur&&[...sel.options].some(o=>o.value===cur))sel.value=cur;
+        syncFromNom();
     }
     function syncFromNom(){
-        const nom=(document.getElementById('pt_nom')?.value||'').trim().toLowerCase();
-        if(!nom)return;
-        const p=staff().find(x=>String(x.nom||'').trim().toLowerCase()===nom);
-        if(p){
-            const idEl=document.getElementById('pt_id');
-            if(idEl)idEl.value=p.id||'';
-            const nomEl=document.getElementById('pt_nom');
-            if(nomEl)nomEl.value=p.nom||'';
+        const sel=document.getElementById('pt_nom');
+        const idEl=document.getElementById('pt_id');
+        if(!sel||!idEl)return;
+        const peId=sel.value||'';
+        idEl.value=peId;
+        if(!peId)return;
+        const p=staff().find(x=>String(x.id)===peId);
+        if(p&&p.nom){
+            const opt=[...sel.options].find(o=>o.value===peId);
+            if(opt)opt.textContent=p.nom;
         }
     }
     function reset(keepDate){
         const dateEl=document.getElementById('pt_date');
         const keep=keepDate&&dateEl?dateEl.value:'';
-        ['pt_id','pt_nom','pt_arr','pt_dep','pt_rem'].forEach(id=>{
+        const idEl=document.getElementById('pt_id');
+        const nomEl=document.getElementById('pt_nom');
+        if(idEl)idEl.value='';
+        if(nomEl)nomEl.value='';
+        ['pt_arr','pt_dep','pt_rem'].forEach(id=>{
             const el=document.getElementById(id);if(el)el.value='';
         });
         if(dateEl)dateEl.value=keep||todayFr();
@@ -10111,16 +10175,16 @@ const POINTAGE=(function(){
     async function save(){
         if(!canSaisir()){msg('Droit saisir/modifier Pointage requis (autorisations utilisateur).','err');return;}
         fillLists();
-        syncFromId();
         syncFromNom();
         const peId=(document.getElementById('pt_id')?.value||'').trim();
-        const nom=(document.getElementById('pt_nom')?.value||'').trim();
+        const sel=document.getElementById('pt_nom');
+        const nom=(sel?.selectedOptions?.[0]?.textContent||'').trim();
         const dateRaw=document.getElementById('pt_date')?.value||'';
         const date=typeof ajIso==='function'?ajIso(dateRaw):'';
         const arr=(document.getElementById('pt_arr')?.value||'').trim();
         const dep=(document.getElementById('pt_dep')?.value||'').trim();
         const remarque=(document.getElementById('pt_rem')?.value||'').trim();
-        if(!peId||!nom){msg('ID et nom obligatoires (fiche personnel).','err');return;}
+        if(!peId||!nom||nom==='— Sélectionner —'){msg('Sélectionnez un responsable (fiche personnel).','err');return;}
         if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)){msg('Date invalide.','err');return;}
         if(!arr){msg('Heure d\'arrivée obligatoire.','err');return;}
         const hit=staff().find(p=>String(p.id).toLowerCase()===peId.toLowerCase());
@@ -10152,10 +10216,7 @@ const POINTAGE=(function(){
     function init(){
         fillLists();
         reset(false);
-        document.getElementById('pt_id')?.addEventListener('change',syncFromId);
-        document.getElementById('pt_id')?.addEventListener('blur',syncFromId);
         document.getElementById('pt_nom')?.addEventListener('change',syncFromNom);
-        document.getElementById('pt_nom')?.addEventListener('blur',syncFromNom);
         document.getElementById('ptSave')?.addEventListener('click',e=>{e.preventDefault();save();});
         document.getElementById('ptClose')?.addEventListener('click',e=>{e.preventDefault();closeForm();});
         document.querySelector('.sb-item[data-target="pers-pointage"]')?.addEventListener('click',()=>{fillLists();if(!document.getElementById('pt_date')?.value)reset(false);});
