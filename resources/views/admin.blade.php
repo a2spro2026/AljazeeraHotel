@@ -4963,8 +4963,25 @@
         #occResilModal .suivi-person-card{
             background:#f8fafc;border:1px solid #e7ebf0;border-radius:12px;padding:12px
         }
+        #occResilModal .suivi-person-card .suivi-card-top{
+            display:flex;align-items:flex-start;justify-content:space-between;gap:10px
+        }
         #occResilModal .suivi-person-card .suivi-card-id{font:700 11px 'Montserrat',sans-serif;letter-spacing:.04em;color:#b8923c}
         #occResilModal .suivi-person-card .suivi-card-name{margin-top:4px;font:700 14px/1.25 'Montserrat',sans-serif;color:var(--navy-mid);text-transform:uppercase}
+        #occResilModal .suivi-person-card .suivi-card-hrs{
+            flex:0 0 auto;min-width:76px;text-align:right;background:#eef6fc;border:1px solid #d7e8f5;
+            border-radius:10px;padding:8px 10px
+        }
+        #occResilModal .suivi-person-card .suivi-card-hrs.open{
+            background:#fffbeb;border-color:#fde68a
+        }
+        #occResilModal .suivi-person-card .suivi-card-hrs span{
+            display:block;font:700 9px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#667085
+        }
+        #occResilModal .suivi-person-card .suivi-card-hrs b{
+            display:block;margin-top:4px;font:700 14px/1.15 'Montserrat',sans-serif;color:#1769aa;font-variant-numeric:tabular-nums
+        }
+        #occResilModal .suivi-person-card .suivi-card-hrs.open b{color:#a16207}
         #occResilModal .suivi-person-card .suivi-card-grid{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
         #occResilModal .suivi-person-card .suivi-card-cell{background:#fff;border-radius:10px;padding:10px;border:1px solid #eef1f5}
         #occResilModal .suivi-person-card .suivi-card-cell span{display:block;font:700 9px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#667085}
@@ -9981,9 +9998,19 @@ const SUIVI=(function(){
         if(!items||!items.length)return`<div class="suivi-person-card"><div class="suivi-card-name" style="color:#667085;font-size:13px;text-transform:none">Aucun personnel.</div></div>`;
         return items.map(r=>{
             const open=!r.depart;
+            const mins=rowMinutes(r);
+            const hrsLbl=fmtHours(mins);
             return`<article class="suivi-person-card">
-                <div class="suivi-card-id">${esc(persIdOf(r)||'—')}</div>
-                <div class="suivi-card-name">${esc(fullNameOf(r))}</div>
+                <div class="suivi-card-top">
+                    <div>
+                        <div class="suivi-card-id">${esc(persIdOf(r)||'—')}</div>
+                        <div class="suivi-card-name">${esc(fullNameOf(r))}</div>
+                    </div>
+                    <div class="suivi-card-hrs${open?' open':''}" title="${open?'Heures en cours':'Nbrs heures'}">
+                        <span>Nbrs heures</span>
+                        <b>${esc(hrsLbl)}</b>
+                    </div>
+                </div>
                 <div class="suivi-card-grid">
                     <div class="suivi-card-cell arr"><span>Arrivée</span><b class="suivi-time-arr">${esc(frTime(r.arrivee))}</b></div>
                     <div class="suivi-card-cell ${open?'open':'dep'}"><span>Départ</span><b class="${open?'suivi-time-open':'suivi-time-dep'}">${esc(open?'En cours':frTime(r.depart))}</b></div>
