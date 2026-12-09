@@ -6853,7 +6853,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <select id="pe_profil">
                                 <option value="">— Sélectionner —</option>
                                 <option>Direction</option><option>Administration</option><option>Réception</option>
-                                <option>Comptabilité</option><option>Commercial</option><option>Maintenance</option><option>Restauration</option>
+                                <option>Comptabilité</option><option>Commercial</option><option>Maintenance</option><option>Ménage</option><option>Restauration</option>
                             </select>
                         </div>
                         <div class="field"><label>Type contrat</label>
