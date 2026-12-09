@@ -1,0 +1,313 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Support\Facades\File;
+
+class HotelPresence
+{
+    public static function path(): string
+    {
+        return storage_path('app/hotel_presence.json');
+    }
+
+    public static function backupDir(): string
+    {
+        return storage_path('app/backups');
+    }
+
+    private static function dayKey(string $login, string $date): string
+    {
+        return mb_strtolower(trim($login)).'|'.$date;
+    }
+
+    private static function snapshotCurrent(): void
+    {
+        $path = self::path();
+        if (! File::exists($path)) {
+            return;
+        }
+        $dir = self::backupDir();
+        File::ensureDirectoryExists($dir);
+        $stamp = now()->format('Y-m-d_H-i-s');
+        $dest = $dir.DIRECTORY_SEPARATOR."hotel_presence_{$stamp}.json";
+        if (! File::exists($dest)) {
+            File::copy($path, $dest);
+        }
+        $files = glob($dir.DIRECTORY_SEPARATOR.'hotel_presence_*.json') ?: [];
+        rsort($files);
+        foreach (array_slice($files, 40) as $old) {
+            @unlink($old);
+        }
+    }
+
+    private static function atomicWrite(string $path, string $json): void
+    {
+        File::ensureDirectoryExists(dirname($path));
+        $tmp = $path.'.tmp.'.getmypid().'.'.bin2hex(random_bytes(4));
+        File::put($tmp, $json);
+        if (! @rename($tmp, $path)) {
+            File::put($path, $json);
+            @unlink($tmp);
+        }
+    }
+
+    public static function load(): array
+    {
+        $path = self::path();
+        if (! File::exists($path)) {
+            return ['entries' => [], 'updated_at' => null];
+        }
+        $data = json_decode(File::get($path), true) ?: [];
+        $entries = is_array($data['entries'] ?? null) ? array_values($data['entries']) : [];
+
+        return [
+            'entries' => $entries,
+            'updated_at' => $data['updated_at'] ?? null,
+        ];
+    }
+
+    private static function writeEntries(array $byId): array
+    {
+        self::snapshotCurrent();
+        $entries = array_values($byId);
+        usort($entries, function ($a, $b) {
+            $da = (string) ($a['date'] ?? '');
+            $db = (string) ($b['date'] ?? '');
+            if ($da !== $db) {
+                return strcmp($db, $da);
+            }
+
+            return strcmp((string) ($a['nom'] ?? $a['login'] ?? ''), (string) ($b['nom'] ?? $b['login'] ?? ''));
+        });
+        $data = [
+            'entries' => $entries,
+            'updated_at' => now()->toIso8601String(),
+        ];
+        $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        if ($json !== false) {
+            self::atomicWrite(self::path(), $json);
+        }
+
+        return $data;
+    }
+
+    private static function indexById(array $entries): array
+    {
+        $byId = [];
+        foreach ($entries as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            $id = (string) ($row['id'] ?? '');
+            if ($id === '') {
+                $login = (string) ($row['login'] ?? '');
+                $date = substr((string) ($row['date'] ?? ''), 0, 10);
+                if ($login === '' || $date === '') {
+                    continue;
+                }
+                $id = self::dayKey($login, $date);
+            }
+            if (isset($byId[$id])) {
+                // Conserver la version la plus complète (arrivée la plus tôt, départ le plus tard)
+                $byId[$id] = self::mergeEntry($byId[$id], $row);
+            } else {
+                $row['id'] = $id;
+                $byId[$id] = $row;
+            }
+        }
+
+        return $byId;
+    }
+
+    private static function mergeEntry(array $a, array $b): array
+    {
+        $out = array_merge($a, $b);
+        $out['id'] = (string) ($a['id'] ?? $b['id'] ?? '');
+        // Arrivée = la plus tôt (premier accès)
+        $aa = (string) ($a['arrivee'] ?? '');
+        $ba = (string) ($b['arrivee'] ?? '');
+        if ($aa !== '' && $ba !== '') {
+            $out['arrivee'] = strcmp($aa, $ba) <= 0 ? $aa : $ba;
+        } elseif ($aa !== '') {
+            $out['arrivee'] = $aa;
+        } elseif ($ba !== '') {
+            $out['arrivee'] = $ba;
+        }
+        // Départ = le plus tard (dernière déconnexion)
+        $ad = (string) ($a['depart'] ?? '');
+        $bd = (string) ($b['depart'] ?? '');
+        if ($ad !== '' && $bd !== '') {
+            $out['depart'] = strcmp($ad, $bd) >= 0 ? $ad : $bd;
+        } elseif ($ad !== '') {
+            $out['depart'] = $ad;
+        } elseif ($bd !== '') {
+            $out['depart'] = $bd;
+        }
+        $al = (string) ($a['lastSeen'] ?? '');
+        $bl = (string) ($b['lastSeen'] ?? '');
+        if ($al !== '' && $bl !== '') {
+            $out['lastSeen'] = strcmp($al, $bl) >= 0 ? $al : $bl;
+        } elseif ($bl !== '') {
+            $out['lastSeen'] = $bl;
+        } elseif ($al !== '') {
+            $out['lastSeen'] = $al;
+        }
+        if (empty($out['nom']) && ! empty($a['nom'])) {
+            $out['nom'] = $a['nom'];
+        }
+        if (empty($out['login']) && ! empty($a['login'])) {
+            $out['login'] = $a['login'];
+        }
+
+        return $out;
+    }
+
+    /** Premier accès du jour = heure d'arrivée (ne se réécrit jamais). */
+    public static function punchIn(string $login, ?string $nom = null): array
+    {
+        $login = trim($login);
+        if ($login === '') {
+            return self::load();
+        }
+        $lock = @fopen(self::path().'.lock', 'c');
+        if ($lock) {
+            @flock($lock, LOCK_EX);
+        }
+        try {
+            $loaded = self::load();
+            $byId = self::indexById($loaded['entries']);
+            $date = now()->toDateString();
+            $id = self::dayKey($login, $date);
+            $now = now()->toIso8601String();
+            if (! isset($byId[$id])) {
+                $byId[$id] = [
+                    'id' => $id,
+                    'date' => $date,
+                    'login' => $login,
+                    'nom' => $nom ?: $login,
+                    'arrivee' => $now,
+                    'depart' => null,
+                    'lastSeen' => $now,
+                    'source' => 'login',
+                ];
+            } else {
+                $row = $byId[$id];
+                if (empty($row['arrivee'])) {
+                    $row['arrivee'] = $now;
+                }
+                // Reconnexion le même jour : on efface le départ pour marquer « encore présent »
+                $row['depart'] = null;
+                $row['lastSeen'] = $now;
+                if ($nom) {
+                    $row['nom'] = $nom;
+                }
+                $byId[$id] = $row;
+            }
+
+            return self::writeEntries($byId);
+        } finally {
+            if ($lock) {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+            }
+        }
+    }
+
+    /** Déconnexion = heure de départ. */
+    public static function punchOut(string $login): array
+    {
+        $login = trim($login);
+        if ($login === '') {
+            return self::load();
+        }
+        $lock = @fopen(self::path().'.lock', 'c');
+        if ($lock) {
+            @flock($lock, LOCK_EX);
+        }
+        try {
+            $loaded = self::load();
+            $byId = self::indexById($loaded['entries']);
+            $date = now()->toDateString();
+            $id = self::dayKey($login, $date);
+            $now = now()->toIso8601String();
+            if (! isset($byId[$id])) {
+                $byId[$id] = [
+                    'id' => $id,
+                    'date' => $date,
+                    'login' => $login,
+                    'nom' => $login,
+                    'arrivee' => $now,
+                    'depart' => $now,
+                    'lastSeen' => $now,
+                    'source' => 'logout',
+                ];
+            } else {
+                $row = $byId[$id];
+                $row['depart'] = $now;
+                $row['lastSeen'] = $now;
+                $byId[$id] = $row;
+            }
+
+            return self::writeEntries($byId);
+        } finally {
+            if ($lock) {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+            }
+        }
+    }
+
+    /** Ping activité (admin ouvert) : met à jour lastSeen sans changer l'arrivée. */
+    public static function heartbeat(string $login, ?string $nom = null): array
+    {
+        $login = trim($login);
+        if ($login === '') {
+            return self::load();
+        }
+        $lock = @fopen(self::path().'.lock', 'c');
+        if ($lock) {
+            @flock($lock, LOCK_EX);
+        }
+        try {
+            $loaded = self::load();
+            $byId = self::indexById($loaded['entries']);
+            $date = now()->toDateString();
+            $id = self::dayKey($login, $date);
+            $now = now()->toIso8601String();
+            if (! isset($byId[$id])) {
+                $byId[$id] = [
+                    'id' => $id,
+                    'date' => $date,
+                    'login' => $login,
+                    'nom' => $nom ?: $login,
+                    'arrivee' => $now,
+                    'depart' => null,
+                    'lastSeen' => $now,
+                    'source' => 'heartbeat',
+                ];
+            } else {
+                $row = $byId[$id];
+                if (empty($row['arrivee'])) {
+                    $row['arrivee'] = $now;
+                }
+                $row['lastSeen'] = $now;
+                if ($nom) {
+                    $row['nom'] = $nom;
+                }
+                // Toujours présent tant que l'admin est ouvert
+                if (! empty($row['depart']) && strcmp((string) $row['depart'], $now) < 0) {
+                    // ne pas rouvrir automatiquement un départ déjà posé par logout
+                }
+                $byId[$id] = $row;
+            }
+
+            return self::writeEntries($byId);
+        } finally {
+            if ($lock) {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+            }
+        }
+    }
+}

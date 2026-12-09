@@ -4757,6 +4757,50 @@
         .bc-money{font-variant-numeric:tabular-nums;font-weight:600}
         .bc-solde.ok{color:#1f8a4c}
         .bc-solde.due{color:#b45309}
+        #pers-suivi .suivi-block{padding:0;overflow:hidden}
+        #pers-suivi .suivi-toolbar{
+            display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;
+            padding:14px 16px 12px;border-bottom:1px solid rgba(10,23,54,.08);
+        }
+        #pers-suivi .suivi-toolbar h3{margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--navy-mid)}
+        #pers-suivi .suivi-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+        #pers-suivi .suivi-field{display:flex;flex-direction:column;gap:5px;font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#8a6a2c}
+        #pers-suivi .suivi-field input,#pers-suivi .suivi-field select{
+            height:38px;min-width:140px;border:1px solid rgba(10,23,54,.14);border-radius:10px;padding:0 10px;
+            font:600 13px 'Montserrat',sans-serif;color:var(--navy-mid);background:#fff;
+        }
+        #pers-suivi .suivi-period{
+            display:inline-flex;padding:4px;border-radius:12px;background:#f6f2e8;border:1px solid rgba(197,160,89,.25);gap:4px;
+        }
+        #pers-suivi .suivi-period button{
+            border:0;background:transparent;height:30px;padding:0 12px;border-radius:9px;cursor:pointer;
+            font:700 11px 'Montserrat',sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#6b7280;
+        }
+        #pers-suivi .suivi-period button.on{background:linear-gradient(135deg,var(--navy-mid),#0a1736);color:#f6efdd}
+        #pers-suivi .suivi-kpis{
+            display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 16px;
+            background:linear-gradient(180deg,#fffaf0,#f7f1e4);border-bottom:1px solid rgba(197,160,89,.2);
+        }
+        #pers-suivi .suivi-kpi{background:#fff;border:1px solid rgba(197,160,89,.22);border-radius:12px;padding:10px 12px}
+        #pers-suivi .suivi-kpi span{display:block;font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#8a6a2c}
+        #pers-suivi .suivi-kpi b{display:block;margin-top:4px;font:700 18px/1.1 'Montserrat',sans-serif;color:var(--navy-mid)}
+        #pers-suivi .suivi-kpi-src{font-size:13px!important}
+        #pers-suivi .suivi-table{width:100%;border-collapse:collapse;min-width:760px}
+        #pers-suivi .suivi-table th,#pers-suivi .suivi-table td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(10,23,54,.07);font-size:13px;white-space:nowrap}
+        #pers-suivi .suivi-table thead th{
+            background:linear-gradient(180deg,#122a58,#0a1736);color:#f6efdd;font:700 10px 'Montserrat',sans-serif;
+            letter-spacing:.6px;text-transform:uppercase;
+        }
+        #pers-suivi .suivi-table tbody tr:nth-child(even) td{background:#fcfaf6}
+        #pers-suivi .suivi-name{font-weight:700;color:var(--navy-mid)}
+        #pers-suivi .suivi-hrs{font-variant-numeric:tabular-nums;font-weight:700;color:#1f7a45}
+        #pers-suivi .suivi-tag{
+            display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font:700 10px 'Montserrat',sans-serif;
+            background:#eef6ff;color:#1d4ed8;border:1px solid rgba(29,78,216,.2);
+        }
+        #pers-suivi .suivi-tag.out{background:#f3f4f6;color:#6b7280;border-color:#e5e7eb}
+        @media(max-width:900px){#pers-suivi .suivi-kpis{grid-template-columns:1fr 1fr}}
+
         .bc-type{
             display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;
             background:rgba(197,160,89,.12);color:#8a6a2f;
@@ -4851,6 +4895,8 @@ window.AJ_STATE_API=@json(url('admin/api/state'));
 window.AJ_SERVER_STATE=@json(\App\Support\HotelState::load());
 window.AJ_SERVER_CATALOG=@json(\App\Support\HotelState::publicCatalog());
 window.AJ_SERVER_RESAS=@json(\App\Support\HotelReservations::load());
+window.AJ_PRESENCE_API=@json(url('admin/api/presence'));
+window.AJ_SERVER_PRESENCE=@json(\App\Support\HotelPresence::load());
 
 /* ===== Synchronisation multi-PC de tout l'état partagé de l'hôtel ===== */
 window.AJ_STATE_SYNC=(function(){
@@ -6862,15 +6908,47 @@ window.AJ_IS_DEV=@json($isDeveloper);
 
             <section class="panel" id="pers-suivi">
                 <h2 class="serif">Suivi Journalier</h2>
-                <p class="sub">Présence et activité quotidienne</p>
-                <div class="block">
-                    <div class="row-head"><h3>Suivi du jour</h3><button class="btn-gold">Valider la journée</button></div>
-                    <table>
-                        <thead><tr><th>Employé</th><th>Arrivée</th><th>Départ</th><th>Heures</th><th>Statut</th></tr></thead>
-                        <tbody>
-                            <tr class="empty-row"><td colspan="6">Aucune donnée.</td></tr>
-                        </tbody>
-                    </table>
+                <p class="sub">Heures calculées depuis le panneau de connexion (arrivée = 1er accès système)</p>
+                <div class="block suivi-block">
+                    <div class="suivi-toolbar">
+                        <h3>Présences personnel</h3>
+                        <div class="suivi-filters">
+                            <label class="suivi-field">Mois
+                                <input type="month" id="suiviMonth">
+                            </label>
+                            <label class="suivi-field">Responsable
+                                <select id="suiviResp"><option value="">Tous</option></select>
+                            </label>
+                            <div class="suivi-period" id="suiviPeriod" role="group" aria-label="Période">
+                                <button type="button" class="on" data-p="jour">Jour</button>
+                                <button type="button" data-p="semaine">Semaine</button>
+                                <button type="button" data-p="mois">Mois</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="suivi-kpis">
+                        <div class="suivi-kpi"><span>Lignes</span><b id="suiviKpiLines">0</b></div>
+                        <div class="suivi-kpi"><span>Heures période</span><b id="suiviKpiHours">0h00</b></div>
+                        <div class="suivi-kpi"><span>Présents</span><b id="suiviKpiPresent">0</b></div>
+                        <div class="suivi-kpi"><span>Source</span><b class="suivi-kpi-src">Login système</b></div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="suivi-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Nom responsable</th>
+                                    <th id="suiviThArr">Heure arrivée (jour)</th>
+                                    <th id="suiviThDep">Heure départ (jour)</th>
+                                    <th id="suiviThHrs">Nbr heures (jour)</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody id="suiviBody">
+                                <tr class="empty-row"><td colspan="6">Aucune présence enregistrée.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
 
@@ -9549,6 +9627,223 @@ const PERS=(function(){
     return{list:load,render,init};
 })();
 window.PERS=PERS;
+
+/* ===== Suivi journalier — présences depuis login système ===== */
+const SUIVI=(function(){
+    const API=window.AJ_PRESENCE_API;
+    const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
+    const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    let entries=Array.isArray(window.AJ_SERVER_PRESENCE?.entries)?window.AJ_SERVER_PRESENCE.entries:[];
+    let period='jour';
+
+    const pad=n=>String(n).padStart(2,'0');
+    const todayMonth=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1);};
+    const toDate=iso=>{
+        if(!iso)return null;
+        const d=new Date(iso);
+        return Number.isNaN(d.getTime())?null:d;
+    };
+    const frDate=iso=>{
+        const s=String(iso||'').slice(0,10);
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return '—';
+        return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);
+    };
+    const frTime=iso=>{
+        const d=toDate(iso);
+        if(!d)return '—';
+        return pad(d.getHours())+':'+pad(d.getMinutes());
+    };
+    const fmtHours=mins=>{
+        if(mins==null||!Number.isFinite(mins)||mins<0)return '—';
+        const h=Math.floor(mins/60),m=Math.round(mins%60);
+        return h+'h'+pad(m);
+    };
+    const minutesBetween=(a,b)=>{
+        const d1=toDate(a),d2=toDate(b);
+        if(!d1||!d2||d2<d1)return 0;
+        return Math.round((d2-d1)/60000);
+    };
+    const weekKey=dateStr=>{
+        const d=new Date(String(dateStr).slice(0,10)+'T00:00:00');
+        if(Number.isNaN(d.getTime()))return '';
+        const tmp=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+        const day=tmp.getUTCDay()||7;
+        tmp.setUTCDate(tmp.getUTCDate()+4-day);
+        const yearStart=new Date(Date.UTC(tmp.getUTCFullYear(),0,1));
+        const week=Math.ceil((((tmp-yearStart)/86400000)+1)/7);
+        return tmp.getUTCFullYear()+'-W'+pad(week);
+    };
+    const weekLabel=dateStr=>{
+        const d=new Date(String(dateStr).slice(0,10)+'T00:00:00');
+        if(Number.isNaN(d.getTime()))return dateStr;
+        const day=d.getDay()||7;
+        const mon=new Date(d);mon.setDate(d.getDate()-(day-1));
+        const sun=new Date(mon);sun.setDate(mon.getDate()+6);
+        const f=x=>pad(x.getDate())+'/'+pad(x.getMonth()+1);
+        return 'Sem. '+weekKey(dateStr).slice(6)+' · '+f(mon)+'→'+f(sun);
+    };
+    const monthLabel=ym=>{
+        const mois=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+        const m=parseInt(String(ym).slice(5,7),10);
+        return (mois[m-1]||ym)+' '+String(ym).slice(0,4);
+    };
+
+    function rowMinutes(r){
+        if(!r?.arrivee)return 0;
+        if(r.depart)return minutesBetween(r.arrivee,r.depart);
+        // En cours : jusqu'à lastSeen ou maintenant
+        return minutesBetween(r.arrivee,r.lastSeen||new Date().toISOString());
+    }
+
+    function filteredDays(){
+        const month=document.getElementById('suiviMonth')?.value||'';
+        const resp=(document.getElementById('suiviResp')?.value||'').trim().toLowerCase();
+        return (entries||[]).filter(r=>{
+            if(!r||!r.date)return false;
+            if(month&&String(r.date).slice(0,7)!==month)return false;
+            if(resp){
+                const nom=String(r.nom||r.login||'').trim().toLowerCase();
+                const login=String(r.login||'').trim().toLowerCase();
+                if(nom!==resp&&login!==resp)return false;
+            }
+            return true;
+        });
+    }
+
+    function aggregate(list){
+        if(period==='jour'){
+            return list.map(r=>{
+                const open=!r.depart;
+                const mins=rowMinutes(r);
+                return{
+                    dateLbl:frDate(r.date),
+                    nom:r.nom||r.login||'—',
+                    arr:frTime(r.arrivee),
+                    dep:open?'—':frTime(r.depart),
+                    hrs:open?(fmtHours(mins)+' · en cours'):fmtHours(mins),
+                    mins,
+                    st:open?'Connecté':'Clôturé',
+                    open
+                };
+            }).sort((a,b)=>String(b.dateLbl).localeCompare(String(a.dateLbl))||String(a.nom).localeCompare(String(b.nom),'fr'));
+        }
+        const map=new Map();
+        list.forEach(r=>{
+            const keyPart=period==='semaine'?weekKey(r.date):String(r.date).slice(0,7);
+            const nom=r.nom||r.login||'—';
+            const k=keyPart+'|'+String(nom).toLowerCase();
+            if(!map.has(k)){
+                map.set(k,{
+                    dateLbl:period==='semaine'?weekLabel(r.date):monthLabel(String(r.date).slice(0,7)),
+                    nom,
+                    arrSum:0,arrN:0,depSum:0,depN:0,mins:0,days:0,open:false
+                });
+            }
+            const ag=map.get(k);
+            ag.days+=1;
+            ag.mins+=rowMinutes(r);
+            const a=toDate(r.arrivee); if(a){ag.arrSum+=a.getHours()*60+a.getMinutes();ag.arrN++;}
+            const d=toDate(r.depart); if(d){ag.depSum+=d.getHours()*60+d.getMinutes();ag.depN++;}
+            if(!r.depart)ag.open=true;
+        });
+        const avg=mins=>{
+            if(!mins&&mins!==0)return '—';
+            return pad(Math.floor(mins/60))+':'+pad(Math.round(mins%60))+' (moy.)';
+        };
+        return Array.from(map.values()).map(ag=>({
+            dateLbl:ag.dateLbl,
+            nom:ag.nom,
+            arr:ag.arrN?avg(ag.arrSum/ag.arrN):'—',
+            dep:ag.depN?avg(ag.depSum/ag.depN):(ag.open?'—':'—'),
+            hrs:fmtHours(ag.mins),
+            mins:ag.mins,
+            st:ag.days+' jour'+(ag.days>1?'s':''),
+            open:ag.open
+        })).sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr'));
+    }
+
+    function fillResp(list){
+        const sel=document.getElementById('suiviResp');
+        if(!sel)return;
+        const cur=sel.value;
+        const names=[...new Set((entries||[]).map(r=>String(r.nom||r.login||'').trim()).filter(Boolean))]
+            .sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
+        sel.innerHTML='<option value="">Tous</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+        if(names.includes(cur))sel.value=cur;
+    }
+
+    function render(){
+        const label={jour:'jour',semaine:'semaine',mois:'mois'}[period]||'jour';
+        const thA=document.getElementById('suiviThArr');
+        const thD=document.getElementById('suiviThDep');
+        const thH=document.getElementById('suiviThHrs');
+        if(thA)thA.textContent='Heure arrivée ('+label+')';
+        if(thD)thD.textContent='Heure départ ('+label+')';
+        if(thH)thH.textContent='Nbr heures ('+label+')';
+        const days=filteredDays();
+        fillResp(days);
+        const rows=aggregate(days);
+        const body=document.getElementById('suiviBody');
+        if(body){
+            body.innerHTML=rows.length?rows.map(r=>`<tr>
+                <td>${esc(r.dateLbl)}</td>
+                <td class="suivi-name">${esc(r.nom)}</td>
+                <td>${esc(r.arr)}</td>
+                <td>${esc(r.dep)}</td>
+                <td class="suivi-hrs">${esc(r.hrs)}</td>
+                <td><span class="suivi-tag${r.open?'':' out'}">${esc(r.st)}</span></td>
+            </tr>`).join(''):'<tr class="empty-row"><td colspan="6">Aucune présence pour ce filtre.</td></tr>';
+        }
+        const totalMins=rows.reduce((s,r)=>s+(Number(r.mins)||0),0);
+        const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+        set('suiviKpiLines',String(rows.length));
+        set('suiviKpiHours',fmtHours(totalMins));
+        set('suiviKpiPresent',String(rows.filter(r=>r.open).length));
+    }
+
+    async function refreshFromServer(){
+        if(!API)return;
+        try{
+            const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'}});
+            if(!res.ok)return;
+            const data=await res.json();
+            if(Array.isArray(data.entries))entries=data.entries;
+            render();
+        }catch(e){}
+    }
+
+    async function heartbeat(){
+        if(!API)return;
+        try{
+            await fetch(API+'/heartbeat',{
+                method:'POST',credentials:'same-origin',
+                headers:{Accept:'application/json','X-CSRF-TOKEN':csrf()}
+            });
+        }catch(e){}
+    }
+
+    function init(){
+        const monthEl=document.getElementById('suiviMonth');
+        if(monthEl&&!monthEl.value)monthEl.value=todayMonth();
+        document.getElementById('suiviMonth')?.addEventListener('change',render);
+        document.getElementById('suiviResp')?.addEventListener('change',render);
+        document.getElementById('suiviPeriod')?.addEventListener('click',e=>{
+            const btn=e.target.closest('button[data-p]');
+            if(!btn)return;
+            period=btn.dataset.p||'jour';
+            document.querySelectorAll('#suiviPeriod button').forEach(b=>b.classList.toggle('on',b===btn));
+            render();
+        });
+        render();
+        refreshFromServer();
+        heartbeat();
+        setInterval(heartbeat,5*60*1000);
+        setInterval(refreshFromServer,30*1000);
+    }
+
+    return{init,render,refreshFromServer};
+})();
+window.SUIVI=SUIVI;
 </script>
 <script>
 /* ===== Module Configuration ===== */
@@ -10835,6 +11130,7 @@ const CFG=(function(){
             if(e.key==='Escape'&&cuOverlay()?.classList.contains('show'))closeUserModal();
         });
         window.PERS?.init();
+        window.SUIVI?.init?.();
         renderUsers();
         renderAuth();
         document.getElementById('auth_check_all')?.addEventListener('change',e=>setAllAuth(e.target.checked));

@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\HabillageController;
+use App\Http\Controllers\HotelPresenceController;
 use App\Http\Controllers\HotelReservationController;
 use App\Http\Controllers\HotelStateController;
 use App\Http\Controllers\HotelUserController;
 use App\Http\Controllers\HotelWebReservationController;
 use App\Models\HotelUser;
+use App\Support\HotelPresence;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
@@ -57,6 +59,10 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         $request->session()->put("space_$gate", true);
         $request->session()->put("space_{$gate}_login", $config['login']);
         $request->session()->forget(["space_{$gate}_profil", "space_{$gate}_nom", "space_{$gate}_auth"]);
+        try {
+            HotelPresence::punchIn((string) $config['login'], (string) ($config['login'] ?? 'Direction'));
+        } catch (\Throwable $e) {
+        }
 
         return redirect()->route($config['route']);
     }
@@ -85,6 +91,10 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
             'space_admin_auth',
             $user->profil === 'Direction' ? null : ($user->autorisations ?? [])
         );
+        try {
+            HotelPresence::punchIn((string) $user->login, (string) ($user->nom ?: $user->login));
+        } catch (\Throwable $e) {
+        }
 
         return redirect()->route($config['route'] ?? 'admin');
     }
@@ -96,6 +106,17 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
 
 // Déconnexion d'un espace
 Route::post('/espace/{space}/logout', function (Request $request, string $space) {
+    $login = (string) (
+        $request->session()->get('space_admin_login')
+        ?: $request->session()->get("space_{$space}_login")
+        ?: ''
+    );
+    if ($login !== '') {
+        try {
+            HotelPresence::punchOut($login);
+        } catch (\Throwable $e) {
+        }
+    }
     $request->session()->forget([
         "space_$space",
         "space_{$space}_login",
@@ -103,6 +124,15 @@ Route::post('/espace/{space}/logout', function (Request $request, string $space)
         "space_{$space}_nom",
         "space_{$space}_auth",
     ]);
+    if ($space === 'admin' || $request->session()->get('space_admin')) {
+        $request->session()->forget([
+            'space_admin',
+            'space_admin_login',
+            'space_admin_profil',
+            'space_admin_nom',
+            'space_admin_auth',
+        ]);
+    }
 
     return redirect()->route('home');
 })->name('space.logout');
@@ -116,6 +146,11 @@ Route::prefix('admin/api/users')->controller(HotelUserController::class)->group(
     Route::post('/', 'store');
     Route::post('/{code}/auth', 'saveAuth');
     Route::delete('/{code}', 'destroy');
+});
+
+Route::prefix('admin/api/presence')->controller(HotelPresenceController::class)->group(function () {
+    Route::get('/', 'index');
+    Route::post('/heartbeat', 'heartbeat');
 });
 
 Route::prefix('admin/api/reservations')->controller(HotelReservationController::class)->group(function () {
