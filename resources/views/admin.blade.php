@@ -4842,7 +4842,10 @@
             background-position:calc(100% - 16px) 18px,calc(100% - 10px) 18px;
             background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:32px;
         }
-        #pers-pointage #pt_id{background:#f5f7fa;color:#667085}
+        #pers-pointage #pt_id,
+        #pers-pointage #pt_arr.is-locked{
+            background:#f5f7fa;color:#667085;cursor:not-allowed;
+        }
         #pers-pointage .pointage-f-rem{grid-column:1/-1}
         #pers-pointage .pointage-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
         #pers-pointage #ptMsg{margin:12px 0 0;font-size:13px}
@@ -10099,7 +10102,18 @@ const SUIVI=(function(){
         if(Array.isArray(data?.entries)){entries=data.entries;render();}
     }
 
-    return{init,render,refreshFromServer,ingest};
+    function findDay(peId,dateIso){
+        const pe=String(peId||'').trim().toLowerCase();
+        const d=String(dateIso||'').slice(0,10);
+        if(!pe||!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;
+        return (entries||[]).find(r=>{
+            if(!r||String(r.date||'').slice(0,10)!==d)return false;
+            const rowPe=String(r.peId||r.login||'').trim().toLowerCase();
+            return rowPe===pe;
+        })||null;
+    }
+
+    return{init,render,refreshFromServer,ingest,findDay,entries:()=>entries.slice()};
 })();
 window.SUIVI=SUIVI;
 </script>
@@ -10135,18 +10149,66 @@ const POINTAGE=(function(){
         if(cur&&[...sel.options].some(o=>o.value===cur))sel.value=cur;
         syncFromNom();
     }
+    function timeHHMM(iso){
+        if(!iso)return '';
+        const d=new Date(iso);
+        if(Number.isNaN(d.getTime()))return '';
+        return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    }
+    function setArriveeLocked(locked,value){
+        const arr=document.getElementById('pt_arr');
+        if(!arr)return;
+        if(value!=null)arr.value=value;
+        arr.readOnly=!!locked;
+        arr.classList.toggle('is-locked',!!locked);
+        if(locked)arr.setAttribute('tabindex','-1');
+        else arr.removeAttribute('tabindex');
+    }
+    function applyExistingDay(){
+        const peId=(document.getElementById('pt_id')?.value||'').trim();
+        const dateRaw=document.getElementById('pt_date')?.value||'';
+        const date=typeof ajIso==='function'?ajIso(dateRaw):'';
+        const depEl=document.getElementById('pt_dep');
+        const remEl=document.getElementById('pt_rem');
+        if(!peId||!date){
+            setArriveeLocked(false,'');
+            if(depEl)depEl.value='';
+            return;
+        }
+        const row=typeof window.SUIVI?.findDay==='function'?window.SUIVI.findDay(peId,date):null;
+        if(row?.arrivee){
+            setArriveeLocked(true,timeHHMM(row.arrivee));
+            if(depEl){
+                depEl.value=row.depart?timeHHMM(row.depart):'';
+                setTimeout(()=>depEl.focus(),40);
+            }
+            if(remEl&&row.remarque!=null&&row.remarque!=='')remEl.value=String(row.remarque);
+            msg(row.depart
+                ?'Arrivée déjà enregistrée — vous pouvez corriger le départ.'
+                :'Arrivée déjà enregistrée — saisissez l\'heure de départ.','ok');
+        }else{
+            setArriveeLocked(false,'');
+            if(depEl)depEl.value='';
+            msg('');
+        }
+    }
     function syncFromNom(){
         const sel=document.getElementById('pt_nom');
         const idEl=document.getElementById('pt_id');
         if(!sel||!idEl)return;
         const peId=sel.value||'';
         idEl.value=peId;
-        if(!peId)return;
+        if(!peId){
+            setArriveeLocked(false,'');
+            msg('');
+            return;
+        }
         const p=staff().find(x=>String(x.id)===peId);
         if(p&&p.nom){
             const opt=[...sel.options].find(o=>o.value===peId);
             if(opt)opt.textContent=p.nom;
         }
+        applyExistingDay();
     }
     function reset(keepDate){
         const dateEl=document.getElementById('pt_date');
@@ -10155,7 +10217,8 @@ const POINTAGE=(function(){
         const nomEl=document.getElementById('pt_nom');
         if(idEl)idEl.value='';
         if(nomEl)nomEl.value='';
-        ['pt_arr','pt_dep','pt_rem'].forEach(id=>{
+        setArriveeLocked(false,'');
+        ['pt_dep','pt_rem'].forEach(id=>{
             const el=document.getElementById(id);if(el)el.value='';
         });
         if(dateEl)dateEl.value=keep||todayFr();
@@ -10186,7 +10249,9 @@ const POINTAGE=(function(){
         const remarque=(document.getElementById('pt_rem')?.value||'').trim();
         if(!peId||!nom||nom==='— Sélectionner —'){msg('Sélectionnez un responsable (fiche personnel).','err');return;}
         if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)){msg('Date invalide.','err');return;}
+        const arrLocked=!!document.getElementById('pt_arr')?.classList.contains('is-locked');
         if(!arr){msg('Heure d\'arrivée obligatoire.','err');return;}
+        if(arrLocked&&!dep){msg('Saisissez l\'heure de départ.','err');return;}
         const hit=staff().find(p=>String(p.id).toLowerCase()===peId.toLowerCase());
         if(!hit){msg('ID inconnu : créez d\'abord la fiche personnel.','err');return;}
         if(!API){msg('API présence indisponible.','err');return;}
@@ -10208,7 +10273,9 @@ const POINTAGE=(function(){
             }
             window.SUIVI?.ingest?.(data);
             reset(true);
-            msg('Pointage enregistré — visible dans Suivi journalier.','ok');
+            msg(arrLocked&&dep
+                ?'Départ enregistré — visible dans Suivi journalier.'
+                :'Pointage enregistré — visible dans Suivi journalier.','ok');
         }catch(e){
             msg('Erreur réseau. Réessayez.','err');
         }
@@ -10217,9 +10284,16 @@ const POINTAGE=(function(){
         fillLists();
         reset(false);
         document.getElementById('pt_nom')?.addEventListener('change',syncFromNom);
+        document.getElementById('pt_date')?.addEventListener('change',applyExistingDay);
+        document.getElementById('pt_date')?.addEventListener('blur',applyExistingDay);
         document.getElementById('ptSave')?.addEventListener('click',e=>{e.preventDefault();save();});
         document.getElementById('ptClose')?.addEventListener('click',e=>{e.preventDefault();closeForm();});
-        document.querySelector('.sb-item[data-target="pers-pointage"]')?.addEventListener('click',()=>{fillLists();if(!document.getElementById('pt_date')?.value)reset(false);});
+        document.querySelector('.sb-item[data-target="pers-pointage"]')?.addEventListener('click',()=>{
+            fillLists();
+            if(!document.getElementById('pt_date')?.value)reset(false);
+            else applyExistingDay();
+            window.SUIVI?.refreshFromServer?.();
+        });
     }
     return{init,fillLists,reset};
 })();
