@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
     <title>Direction — Al Jazeera Hotel</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
@@ -5046,7 +5048,8 @@
 <body>
 <script>
 (function(){
-    var V='aj_reset_v5';
+    /* v6 : purge cache mobile figé (données bloquées au 06/12) puis vérité serveur */
+    var V='aj_reset_v6';
     if(localStorage.getItem('aj_data_version')!==V){
         for(var i=localStorage.length-1;i>=0;i--){
             var k=localStorage.key(i);
@@ -5093,94 +5096,29 @@ window.AJ_STATE_SYNC=(function(){
         return out;
     }
 
-    /* Hydratation immédiate : serveur + conservation des saisies locales non encore poussées */
+    /* Hydratation : vérité serveur uniquement (le cache local mobile ne doit plus écraser) */
     (function hydrateInitial(){
         const st=window.AJ_SERVER_STATE;
         if(st&&st.keys&&typeof st.keys==='object'){
             Object.keys(st.keys).forEach(k=>{
                 if(!SHARED_KEYS.has(k)||st.keys[k]==null)return;
-                try{
-                    /* Listes/maps : ne pas écraser une version locale plus longue / plus riche */
-                    let next=st.keys[k];
-                    try{
-                        const prev=JSON.parse(localStorage.getItem(k)||'null');
-                        if(Array.isArray(prev)&&Array.isArray(next)&&prev.length>next.length){
-                            const byId=new Map();
-                            next.forEach(r=>{if(r&&typeof r==='object')byId.set(String(r.id||r.uid||JSON.stringify(r)),r);});
-                            prev.forEach(r=>{
-                                if(!r||typeof r!=='object')return;
-                                const id=String(r.id||r.uid||JSON.stringify(r));
-                                byId.set(id,byId.has(id)?{...byId.get(id),...r}:r);
-                            });
-                            next=Array.from(byId.values());
-                        }else if(prev&&typeof prev==='object'&&!Array.isArray(prev)&&next&&typeof next==='object'&&!Array.isArray(next)){
-                            next={...next,...prev};
-                        }
-                    }catch(e){}
-                    rawSet(k,JSON.stringify(next));
-                }catch(e){}
+                try{rawSet(k,JSON.stringify(st.keys[k]));}catch(e){}
             });
         }
         const rs=window.AJ_SERVER_RESAS;
         if(rs&&typeof rs==='object'){
             try{
-                let localLog=[];
-                try{localLog=JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[];}catch(e){}
-                let localResas={};
-                try{localResas=JSON.parse(localStorage.getItem('aj_ch_resa')||'{}')||{};}catch(e){}
-                let localStatuses={};
-                try{localStatuses=JSON.parse(localStorage.getItem('aj_ch_status')||'{}')||{};}catch(e){}
-
-                const stamp=r=>Math.max(Number(r?.at)||0,Number(r?.closedAt)||0,Number(r?.cancelledAt)||0,Number(r?.updatedAt)||0);
-                const keyOf=r=>{
-                    if(!r||typeof r!=='object')return 'empty';
-                    if(r.uid)return 'uid:'+String(r.uid);
-                    const nom=String(r.nom||'').trim().toLowerCase();
-                    if(r.at)return 'at:'+String(r.at)+'|'+nom;
-                    return 'k:'+String(r.date||'')+'|'+nom+'|'+String(r.num||'');
-                };
-                const pick=(a,b)=>{
-                    if(!a)return b; if(!b)return a;
-                    const newer=stamp(b)>=stamp(a)?b:a;
-                    const older=stamp(b)>=stamp(a)?a:b;
-                    const m={...older,...newer};
-                    Object.keys(older).forEach(k=>{
-                        if(!(k in newer))return;
-                        if((newer[k]==null||newer[k]==='')&&older[k]!=null&&older[k]!=='')m[k]=older[k];
-                    });
-                    return m;
-                };
-                const map=new Map();
-                (Array.isArray(rs.log)?rs.log:[]).forEach(r=>{if(r&&typeof r==='object')map.set(keyOf(r),r);});
-                (Array.isArray(localLog)?localLog:[]).forEach(r=>{
-                    if(!r||typeof r!=='object')return;
-                    const k=keyOf(r);
-                    map.set(k,map.has(k)?pick(map.get(k),r):r);
-                });
-                rawSet('aj_resa_log',JSON.stringify(Array.from(map.values())));
-
+                rawSet('aj_resa_log',JSON.stringify(Array.isArray(rs.log)?rs.log:[]));
                 const serverResas=cleanMap(rs.resas&&typeof rs.resas==='object'?rs.resas:{});
-                const mergedResas={};
-                new Set([...Object.keys(serverResas),...Object.keys(localResas||{})]).forEach(num=>{
-                    if(serverResas[num]&&localResas[num]){
-                        // Serveur = base ; local complète les champs vides (anti-perte saisie)
-                        mergedResas[num]=pick(localResas[num],serverResas[num]);
-                    }else{
-                        mergedResas[num]=serverResas[num]||localResas[num];
-                    }
-                });
-                rawSet('aj_ch_resa',JSON.stringify(cleanMap(mergedResas)));
-
-                // Statuts : vérité serveur (évite un vieux cache mobile qui écrase les KPI)
                 const serverStatuses=cleanMap(rs.statuses&&typeof rs.statuses==='object'?rs.statuses:{});
-                const mergedStatuses={...cleanMap(localStatuses||{}),...serverStatuses};
-                Object.keys(mergedResas).forEach(n=>{
-                    const st=mergedResas[n]?.statusChambre;
-                    if(st==='occupee'||st==='reservee'||st==='disponible'||st==='nettoyage'||st==='maintenance'){
-                        mergedStatuses[n]=st;
+                Object.keys(serverResas).forEach(n=>{
+                    const stCh=serverResas[n]?.statusChambre;
+                    if(stCh==='occupee'||stCh==='reservee'||stCh==='disponible'||stCh==='nettoyage'||stCh==='maintenance'){
+                        serverStatuses[n]=stCh;
                     }
                 });
-                rawSet('aj_ch_status',JSON.stringify(cleanMap(mergedStatuses)));
+                rawSet('aj_ch_resa',JSON.stringify(serverResas));
+                rawSet('aj_ch_status',JSON.stringify(serverStatuses));
             }catch(e){}
         }
     })();
@@ -5236,10 +5174,11 @@ window.AJ_STATE_SYNC=(function(){
     async function pull(force){
         const startedAt=Date.now();
         try{
-            const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'}});
+            const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
             if(!res.ok)return{ok:false,changed:false};
             const data=await res.json();
-            if(lastLocalWriteAt>startedAt||dirty.size>0)return{ok:true,changed:false};
+            /* force = toujours appliquer ; sinon ne pas écraser une saisie en cours */
+            if(!force&&(lastLocalWriteAt>startedAt||dirty.size>0))return{ok:true,changed:false};
             const changed=!!force||(data.updated_at&&data.updated_at!==lastUpdatedAt);
             if(data.keys&&typeof data.keys==='object'){
                 Object.keys(data.keys).forEach(k=>{
@@ -5247,6 +5186,7 @@ window.AJ_STATE_SYNC=(function(){
                     try{rawSet(k,JSON.stringify(data.keys[k]));}catch(e){}
                 });
             }
+            if(force)dirty.clear();
             if(data.updated_at)lastUpdatedAt=data.updated_at;
             return{ok:true,changed};
         }catch(e){
@@ -18180,9 +18120,11 @@ window.GESTCH=GESTCH;
 /* VUEENS: public/js/activite-generale.js */
 (async()=>{
     try{
+        /* Au démarrage : tirer le serveur (sans fusion locale), puis rafraîchir l'UI */
         await window.AJ_RESA_SYNC?.syncFromServer?.(true);
-        /* Pousse immédiatement les saisies locales conservées à l'hydratation */
-        await window.AJ_RESA_SYNC?.syncToServer?.();
+        window.AJ_RESA_SYNC?.refreshUi?.();
+        window.DASH?.render?.();
+        window.SUIVI?.render?.();
     }catch(e){}
     window.AJ_RESA_SYNC?.startAutoSync?.();
 })();
