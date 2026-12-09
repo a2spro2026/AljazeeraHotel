@@ -9,11 +9,42 @@
         return n === 1 ? '1er étage' : n + 'e étage';
     }
 
+    /** Catalogue serveur = map {num: room} (jamais une liste 0..n). */
+    function catalogToMap(raw) {
+        if (!raw || typeof raw !== 'object') return {};
+        const out = {};
+        if (Array.isArray(raw)) {
+            raw.forEach((room, idx) => {
+                if (!room || typeof room !== 'object') return;
+                const num = String(room.num || '').trim();
+                if (!num || room._deleted) return;
+                out[num] = { ...room, num };
+            });
+            return out;
+        }
+        Object.keys(raw).forEach((key) => {
+            const room = raw[key];
+            if (!room || typeof room !== 'object' || room._deleted) return;
+            const num = String(room.num || key).trim();
+            if (!num || !/^[A-Za-z0-9_-]+$/.test(num)) return;
+            out[num] = { ...room, num };
+        });
+        return out;
+    }
+
     /* Hydrate localStorage depuis l'état serveur si présent (source de vérité multi-PC) */
     (function hydrateFromServer() {
         const srv = global.AJ_SERVER_CATALOG;
         if (!srv || typeof srv !== 'object') return;
-        [K_CATALOG, K_FLOORS, K_CAROUSEL].forEach((k) => {
+        try {
+            if (Object.prototype.hasOwnProperty.call(srv, K_CATALOG) && srv[K_CATALOG] != null) {
+                localStorage.setItem(K_CATALOG, JSON.stringify(catalogToMap(srv[K_CATALOG])));
+            } else if (!Object.prototype.hasOwnProperty.call(srv, K_FLOORS) && !Object.prototype.hasOwnProperty.call(srv, K_CAROUSEL)) {
+                /* Compat : AJ_SERVER_CATALOG = map/liste directe */
+                localStorage.setItem(K_CATALOG, JSON.stringify(catalogToMap(srv)));
+            }
+        } catch (e) {}
+        [K_FLOORS, K_CAROUSEL].forEach((k) => {
             if (Object.prototype.hasOwnProperty.call(srv, k) && srv[k] != null) {
                 try {
                     localStorage.setItem(k, JSON.stringify(srv[k]));
@@ -24,7 +55,9 @@
 
     function load(key) {
         try {
-            return JSON.parse(localStorage.getItem(key) || 'null');
+            const v = JSON.parse(localStorage.getItem(key) || 'null');
+            if (key === K_CATALOG) return catalogToMap(v);
+            return v;
         } catch (e) {
             return null;
         }

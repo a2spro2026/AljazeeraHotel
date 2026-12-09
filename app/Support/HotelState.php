@@ -111,18 +111,30 @@ class HotelState
         return $out;
     }
 
-    /** Retire les photos base64 du catalogue (4Mo+) pour le navigateur. */
+    /**
+     * Catalogue navigateur : conserve la map {num: room}, force room.num,
+     * et ignore seulement les base64 (les photos doivent être des URLs fichiers).
+     */
     public static function slimCatalog(mixed $catalog): array
     {
         if (! is_array($catalog)) {
             return [];
         }
         $out = [];
-        foreach ($catalog as $room) {
+        foreach ($catalog as $key => $room) {
             if (! is_array($room)) {
                 continue;
             }
-            if (! empty($room['img']) && is_string($room['img']) && str_starts_with($room['img'], 'data:')) {
+            if (! empty($room['_deleted'])) {
+                continue;
+            }
+            $num = trim((string) ($room['num'] ?? $key));
+            if ($num === '' || ! preg_match('/^[A-Za-z0-9_-]+$/', $num)) {
+                continue;
+            }
+            $room['num'] = $num;
+            $img = (string) ($room['img'] ?? '');
+            if ($img !== '' && str_starts_with($img, 'data:')) {
                 $room['img'] = '/images/rooms/default.svg';
             }
             if (! empty($room['imgs']) && is_array($room['imgs'])) {
@@ -130,11 +142,11 @@ class HotelState
                     $room['imgs'],
                     static fn ($u) => is_string($u) && $u !== '' && ! str_starts_with($u, 'data:')
                 ));
-                if ($room['imgs'] === [] && empty($room['img'])) {
-                    $room['img'] = '/images/rooms/default.svg';
-                }
             }
-            $out[] = $room;
+            if (($room['img'] ?? '') === '/images/rooms/default.svg' && ! empty($room['imgs'][0])) {
+                $room['img'] = $room['imgs'][0];
+            }
+            $out[$num] = $room;
         }
 
         return $out;

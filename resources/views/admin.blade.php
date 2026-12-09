@@ -5074,8 +5074,8 @@
 <body>
 <script>
 (function(){
-    /* v9 : purge locale saturée (photos base64) puis réhydrate statuts/resas en premier */
-    var V='aj_reset_v9';
+    /* v10 : corrige catalogue liste→map + photos fichiers */
+    var V='aj_reset_v10';
     if(localStorage.getItem('aj_data_version')!==V){
         for(var i=localStorage.length-1;i>=0;i--){
             var k=localStorage.key(i);
@@ -5091,10 +5091,16 @@ window.AJ_STATE_API=@json(url('admin/api/state'));
     $ajStateClient = \App\Support\HotelState::loadForClient();
     $ajStateKeys = (array) ($ajStateClient['keys'] ?? []);
     $ajCatalogSlim = \App\Support\HotelState::slimCatalog($ajStateKeys['aj_ch_catalog'] ?? []);
+    $ajStateKeys['aj_ch_catalog'] = $ajCatalogSlim;
+    $ajStateClient['keys'] = $ajStateKeys === [] ? new \stdClass : (object) $ajStateKeys;
 @endphp
-/* Embed allégé (sans photos/pièces base64) — sinon localStorage plein = projet « vide ». */
+/* Embed allégé : catalogue = map {num:room} avec URLs fichiers (pas de base64). */
 window.AJ_SERVER_STATE=@json($ajStateClient);
-window.AJ_SERVER_CATALOG=@json($ajCatalogSlim);
+window.AJ_SERVER_CATALOG=@json([
+    'aj_ch_catalog' => $ajCatalogSlim,
+    'aj_ch_floors' => $ajStateKeys['aj_ch_floors'] ?? [],
+    'aj_cfg_carousel' => $ajStateKeys['aj_cfg_carousel'] ?? new \stdClass,
+]);
 window.AJ_SERVER_RESAS=@json(\App\Support\HotelReservations::loadForClient());
 window.AJ_PRESENCE_API=@json(url('admin/api/presence'));
 window.AJ_SERVER_PRESENCE=@json(\App\Support\HotelPresence::load());
@@ -5166,14 +5172,36 @@ window.AJ_STATE_SYNC=(function(){
             }catch(e){}
         }
         try{
-            const cat=window.AJ_SERVER_CATALOG;
-            if(Array.isArray(cat)&&cat.length)safeSet('aj_ch_catalog',cat);
+            const pack=window.AJ_SERVER_CATALOG;
+            const rawCat=pack&&typeof pack==='object'&&pack.aj_ch_catalog!=null?pack.aj_ch_catalog:null;
+            if(rawCat&&typeof rawCat==='object'){
+                const map={};
+                if(Array.isArray(rawCat)){
+                    rawCat.forEach(room=>{
+                        if(!room||typeof room!=='object'||room._deleted)return;
+                        const num=String(room.num||'').trim();
+                        if(!num)return;
+                        map[num]={...room,num};
+                    });
+                }else{
+                    Object.keys(rawCat).forEach(k=>{
+                        const room=rawCat[k];
+                        if(!room||typeof room!=='object'||room._deleted)return;
+                        const num=String(room.num||k).trim();
+                        if(!num)return;
+                        map[num]={...room,num};
+                    });
+                }
+                if(Object.keys(map).length)safeSet('aj_ch_catalog',map);
+            }
+            if(pack&&pack.aj_ch_floors!=null)safeSet('aj_ch_floors',pack.aj_ch_floors);
+            if(pack&&pack.aj_cfg_carousel!=null)safeSet('aj_cfg_carousel',pack.aj_cfg_carousel);
         }catch(e){}
         const st=window.AJ_SERVER_STATE;
         if(st&&st.keys&&typeof st.keys==='object'){
             Object.keys(st.keys).forEach(k=>{
                 if(!SHARED_KEYS.has(k)||st.keys[k]==null)return;
-                if(k==='aj_ch_catalog'&&Array.isArray(window.AJ_SERVER_CATALOG)&&window.AJ_SERVER_CATALOG.length)return;
+                if(k==='aj_ch_catalog'||k==='aj_ch_floors'||k==='aj_cfg_carousel')return;
                 safeSet(k,st.keys[k]);
             });
         }
