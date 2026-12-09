@@ -36,7 +36,9 @@
             background:var(--surface);
             color:var(--text-dark);
             line-height:1.6;
+            text-transform:uppercase;
         }
+        input[type="password"],textarea[data-keep-case],.no-upper,.no-upper *{text-transform:none}
         body.page-home{background:var(--white)}
         a{text-decoration:none;color:inherit}
         .serif{font-family:'Cormorant Garamond',serif}

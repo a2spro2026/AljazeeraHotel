@@ -29,7 +29,8 @@
         }
         *{margin:0;padding:0;box-sizing:border-box}
         html{height:100%;overflow:hidden;scroll-behavior:smooth}
-        body{height:100%;overflow:hidden;font-family:'Montserrat',sans-serif;background:var(--surface);color:var(--text-dark)}
+        body{height:100%;overflow:hidden;font-family:'Montserrat',sans-serif;background:var(--surface);color:var(--text-dark);text-transform:uppercase}
+        input[type="password"],textarea[data-keep-case],.no-upper,.no-upper *{text-transform:none}
         a{text-decoration:none;color:inherit}
         .serif{font-family:'Cormorant Garamond',serif}
         .admin-wrap{display:flex;height:100%;min-height:0;overflow:hidden}
