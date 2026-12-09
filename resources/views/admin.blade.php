@@ -4815,6 +4815,25 @@
         #pers-suivi .suivi-table tbody tr:nth-child(even) td{background:#fafbfc}
         #pers-suivi .suivi-name{font-weight:700;color:var(--navy-mid)}
         #pers-suivi .suivi-hrs{font-variant-numeric:tabular-nums;font-weight:700;color:#1769aa}
+        .suivi-time-arr,.suivi-time-open,.suivi-time-dep{
+            display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+            font:700 12px/1.2 'Montserrat',sans-serif;font-variant-numeric:tabular-nums;
+        }
+        .suivi-time-arr{background:#ecfdf3;color:#15803d;border:1px solid #bbf7d0}
+        .suivi-time-open{background:#fffbeb;color:#a16207;border:1px solid #fde68a}
+        .suivi-time-dep{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}
+        #occResilModal .suivi-person-card .suivi-card-cell.arr b,
+        #pers-suivi .suivi-card-cell.arr b{color:#15803d}
+        #occResilModal .suivi-person-card .suivi-card-cell.open b,
+        #pers-suivi .suivi-card-cell.open b{color:#a16207}
+        #occResilModal .suivi-person-card .suivi-card-cell.dep b,
+        #pers-suivi .suivi-card-cell.dep b{color:#6d28d9}
+        #occResilModal .suivi-person-card .suivi-card-cell.arr,
+        #pers-suivi .suivi-card-cell.arr{background:#ecfdf3;border-color:#bbf7d0}
+        #occResilModal .suivi-person-card .suivi-card-cell.open,
+        #pers-suivi .suivi-card-cell.open{background:#fffbeb;border-color:#fde68a}
+        #occResilModal .suivi-person-card .suivi-card-cell.dep,
+        #pers-suivi .suivi-card-cell.dep{background:#f5f3ff;border-color:#ddd6fe}
         #pers-suivi .suivi-tag{
             display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font:700 10px 'Montserrat',sans-serif;
             background:#eef6fc;color:#1769aa;border:1px solid #d7e8f5;
@@ -9877,8 +9896,8 @@ const SUIVI=(function(){
                 <div class="suivi-card-id">${esc(persIdOf(r)||'—')}</div>
                 <div class="suivi-card-name">${esc(fullNameOf(r))}</div>
                 <div class="suivi-card-grid">
-                    <div class="suivi-card-cell"><span>Arrivée</span><b>${esc(frTime(r.arrivee))}</b></div>
-                    <div class="suivi-card-cell"><span>Départ</span><b>${esc(open?'En cours':frTime(r.depart))}</b></div>
+                    <div class="suivi-card-cell arr"><span>Arrivée</span><b class="suivi-time-arr">${esc(frTime(r.arrivee))}</b></div>
+                    <div class="suivi-card-cell ${open?'open':'dep'}"><span>Départ</span><b class="${open?'suivi-time-open':'suivi-time-dep'}">${esc(open?'En cours':frTime(r.depart))}</b></div>
                 </div>
             </article>`;
         }).join('');
@@ -9944,9 +9963,9 @@ const SUIVI=(function(){
             return`<tr>
                 <td><strong>${esc(persIdOf(r)||'—')}</strong></td>
                 <td class="suivi-name">${esc(fullNameOf(r))}</td>
-                <td>${esc(frTime(r.arrivee))}</td>
-                <td>${esc(open?'—':frTime(r.depart))}</td>
-                <td class="suivi-hrs">${esc(open?(fmtHours(mins)+' · en cours'):fmtHours(mins))}</td>
+                <td><span class="suivi-time-arr">${esc(frTime(r.arrivee))}</span></td>
+                <td>${open?'<span class="suivi-time-open">En cours</span>':`<span class="suivi-time-dep">${esc(frTime(r.depart))}</span>`}</td>
+                <td class="suivi-hrs">${open?`<span class="suivi-time-open">${esc(fmtHours(mins)+' · en cours')}</span>`:esc(fmtHours(mins))}</td>
             </tr>`;
         }).join('');
     }
