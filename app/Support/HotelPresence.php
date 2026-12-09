@@ -159,8 +159,86 @@ class HotelPresence
         if (empty($out['login']) && ! empty($a['login'])) {
             $out['login'] = $a['login'];
         }
+        if (empty($out['peId']) && ! empty($a['peId'])) {
+            $out['peId'] = $a['peId'];
+        }
+        if (empty($out['remarque']) && ! empty($a['remarque'])) {
+            $out['remarque'] = $a['remarque'];
+        }
 
         return $out;
+    }
+
+    /**
+     * Saisie Pointage (fiche personnel) : upsert 1 ligne / personne / jour.
+     * Clé = peId|date ; rattache aussi une ligne login existante du même nom/jour.
+     */
+    public static function upsertPointage(
+        string $peId,
+        string $nom,
+        string $date,
+        string $arriveeIso,
+        ?string $departIso = null,
+        ?string $remarque = null
+    ): array {
+        $peId = trim($peId);
+        $nom = trim($nom);
+        $date = substr(trim($date), 0, 10);
+        if ($peId === '' || $nom === '' || ! preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || $arriveeIso === '') {
+            return self::load();
+        }
+        $lock = @fopen(self::path().'.lock', 'c');
+        if ($lock) {
+            @flock($lock, LOCK_EX);
+        }
+        try {
+            $loaded = self::load();
+            $byId = self::indexById($loaded['entries']);
+            $targetId = self::dayKey($peId, $date);
+            $foundId = null;
+            $nomLower = mb_strtolower($nom);
+            $peLower = mb_strtolower($peId);
+
+            foreach ($byId as $id => $row) {
+                $rowDate = substr((string) ($row['date'] ?? ''), 0, 10);
+                if ($rowDate !== $date) {
+                    continue;
+                }
+                $rowPe = mb_strtolower(trim((string) ($row['peId'] ?? '')));
+                $rowLogin = mb_strtolower(trim((string) ($row['login'] ?? '')));
+                $rowNom = mb_strtolower(trim((string) ($row['nom'] ?? '')));
+                if ($rowPe === $peLower || $rowLogin === $peLower || $id === $targetId || $rowNom === $nomLower) {
+                    $foundId = $id;
+                    break;
+                }
+            }
+
+            $id = $foundId ?: $targetId;
+            $prev = $byId[$id] ?? null;
+            $row = is_array($prev) ? $prev : [];
+            $row['id'] = $id;
+            $row['date'] = $date;
+            $row['peId'] = $peId;
+            $row['login'] = (string) ($row['login'] ?? $peId);
+            $row['nom'] = $nom;
+            $row['arrivee'] = $arriveeIso;
+            $row['depart'] = $departIso ?: null;
+            $row['lastSeen'] = $departIso ?: $arriveeIso;
+            $row['remarque'] = $remarque !== null ? trim($remarque) : ($row['remarque'] ?? '');
+            $row['source'] = 'pointage';
+            $row['editedAt'] = now()->toIso8601String();
+            if (! empty($row['depart']) && strcmp((string) $row['depart'], (string) $row['arrivee']) < 0) {
+                $row['depart'] = $row['arrivee'];
+            }
+            $byId[$id] = $row;
+
+            return self::writeEntries($byId);
+        } finally {
+            if ($lock) {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+            }
+        }
     }
 
     /** Premier accès du jour = heure d'arrivée (ne se réécrit jamais). */

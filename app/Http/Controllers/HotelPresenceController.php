@@ -25,6 +25,47 @@ class HotelPresenceController extends Controller
         return response()->json(HotelPresence::heartbeat($login, $nom ?: null));
     }
 
+    public function pointage(Request $request): JsonResponse
+    {
+        $this->authorizePointage($request);
+
+        $data = $request->validate([
+            'peId' => ['required', 'string', 'max:40'],
+            'nom' => ['required', 'string', 'max:120'],
+            'date' => ['required', 'date_format:Y-m-d'],
+            'arrivee' => ['required', 'string', 'max:40'],
+            'depart' => ['nullable', 'string', 'max:40'],
+            'remarque' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $date = (string) $data['date'];
+        $arrRaw = trim((string) $data['arrivee']);
+        if (preg_match('/^\d{2}:\d{2}$/', $arrRaw)) {
+            $arrRaw = $date.' '.$arrRaw;
+        }
+        $arriveeIso = $this->parseLocalDateTime($arrRaw);
+        abort_unless($arriveeIso !== null, 422, 'Heure d\'arrivée invalide.');
+
+        $departIso = null;
+        $depRaw = trim((string) ($data['depart'] ?? ''));
+        if ($depRaw !== '') {
+            if (preg_match('/^\d{2}:\d{2}$/', $depRaw)) {
+                $depRaw = $date.' '.$depRaw;
+            }
+            $departIso = $this->parseLocalDateTime($depRaw);
+            abort_unless($departIso !== null, 422, 'Heure de départ invalide.');
+        }
+
+        return response()->json(HotelPresence::upsertPointage(
+            (string) $data['peId'],
+            (string) $data['nom'],
+            $date,
+            $arriveeIso,
+            $departIso,
+            isset($data['remarque']) ? (string) $data['remarque'] : null
+        ));
+    }
+
     public function update(Request $request): JsonResponse
     {
         $this->authorizeDirection($request);
@@ -95,5 +136,29 @@ class HotelPresenceController extends Controller
             || strcasecmp($login, 'Direction') === 0
             || ($devLogin !== '' && strcasecmp($login, $devLogin) === 0);
         abort_unless($ok, 403, 'Réservé à la Direction.');
+    }
+
+    /** Direction / accès total, ou droit saisir/modifier sur pers-pointage. */
+    private function authorizePointage(Request $request): void
+    {
+        $this->authorizeSpace($request);
+        $profil = (string) $request->session()->get('space_admin_profil', '');
+        $login = (string) $request->session()->get('space_admin_login', '');
+        $devLogin = (string) config('admin_spaces.developer_login', '');
+        if ($profil === 'Direction'
+            || strcasecmp($login, 'Direction') === 0
+            || ($devLogin !== '' && strcasecmp($login, $devLogin) === 0)) {
+            return;
+        }
+        $auth = $request->session()->get('space_admin_auth');
+        if ($auth === null) {
+            return;
+        }
+        $row = is_array($auth) ? ($auth['pers-pointage'] ?? null) : null;
+        $ok = is_array($row) && (
+            ! empty($row['saisir'])
+            || ! empty($row['modifier'])
+        );
+        abort_unless($ok, 403, 'Pointage non autorisé pour ce compte.');
     }
 }

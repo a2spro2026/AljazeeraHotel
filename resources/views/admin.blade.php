@@ -4811,6 +4811,25 @@
             height:42px;border-radius:10px;border:1px solid rgba(10,23,54,.14);
             padding:0 12px;font:600 14px 'Montserrat',sans-serif;color:var(--navy-mid);background:#fff;
         }
+        #pers-pointage .pointage-block h3{margin:0 0 14px;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--navy-mid)}
+        #pers-pointage .pointage-form{
+            display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 14px;align-items:end;
+        }
+        #pers-pointage .pointage-form .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+        #pers-pointage .pointage-form .field label{
+            font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#8a6a2c;
+        }
+        #pers-pointage .pointage-form .field input{
+            width:100%;min-height:42px;border:1px solid rgba(197,160,89,.35);border-radius:10px;
+            padding:8px 12px;background:#fff;font:600 13px/1.2 'Montserrat',sans-serif;color:var(--navy-mid);
+        }
+        #pers-pointage .pointage-f-rem{grid-column:1/-1}
+        #pers-pointage .pointage-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+        #pers-pointage #ptMsg{margin:12px 0 0;font-size:13px}
+        #pers-pointage #ptMsg.ok{color:#1f7a45}
+        #pers-pointage #ptMsg.err{color:#b91c1c}
+        @media(max-width:1100px){#pers-pointage .pointage-form{grid-template-columns:repeat(3,minmax(0,1fr))}}
+        @media(max-width:700px){#pers-pointage .pointage-form{grid-template-columns:1fr 1fr}}
         @media(max-width:900px){#pers-suivi .suivi-kpis{grid-template-columns:1fr 1fr}}
 
         .bc-type{
@@ -5567,11 +5586,12 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 <div class="sb-parent" id="persParent">
                     <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
                     <span class="lbl">Personnel</span>
-                    <span class="sb-badge">4</span>
+                    <span class="sb-badge">5</span>
                     <span class="caret">&#9662;</span>
                 </div>
                 <div class="sb-sub" id="persSub">
                     <div class="sb-item" data-target="pers-fiche"><span class="sb-dot"></span><span class="lbl">Fiche personnel</span></div>
+                    <div class="sb-item" data-target="pers-pointage"><span class="sb-dot"></span><span class="lbl">Pointage</span></div>
                     <div class="sb-item" data-target="pers-taches"><span class="sb-dot"></span><span class="lbl">Gestion des tâches</span></div>
                     <div class="sb-item" data-target="pers-suivi"><span class="sb-dot"></span><span class="lbl">Suivi journalier</span></div>
                     <div class="sb-item" data-target="pers-paiement"><span class="sb-dot"></span><span class="lbl">État paiement</span></div>
@@ -6904,6 +6924,33 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </div>
 
+            <section class="panel" id="pers-pointage">
+                <h2 class="serif">Pointage</h2>
+                <p class="sub">Saisie des heures pour tout le personnel (fiche personnel) — affichées dans Suivi journalier</p>
+                <div class="block pointage-block">
+                    <h3>Saisie pointage</h3>
+                    <div class="pointage-form" id="pointageForm">
+                        <div class="field"><label>Date</label><input type="text" class="js-date" id="pt_date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>
+                        <div class="field"><label>ID</label>
+                            <input type="text" id="pt_id" list="pt_id_list" placeholder="Pe0001" autocomplete="off">
+                            <datalist id="pt_id_list"></datalist>
+                        </div>
+                        <div class="field"><label>Nom responsable</label>
+                            <input type="text" id="pt_nom" list="pt_nom_list" placeholder="Nom complet" autocomplete="off">
+                            <datalist id="pt_nom_list"></datalist>
+                        </div>
+                        <div class="field"><label>Heure arrivée</label><input type="time" id="pt_arr" required></div>
+                        <div class="field"><label>Heure départ</label><input type="time" id="pt_dep"></div>
+                        <div class="field pointage-f-rem"><label>Remarque</label><input type="text" id="pt_rem" placeholder="Optionnel" autocomplete="off"></div>
+                    </div>
+                    <div class="actions pointage-actions">
+                        <button type="button" class="btn gold" id="ptSave">Valider</button>
+                        <button type="button" class="btn ghost" id="ptClose">Fermer</button>
+                    </div>
+                    <p class="hint" id="ptMsg" hidden></p>
+                </div>
+            </section>
+
             <section class="panel" id="pers-taches">
                 <h2 class="serif">Gestion des Taches</h2>
                 <p class="sub">Affectation et suivi des tâches</p>
@@ -6920,7 +6967,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
 
             <section class="panel" id="pers-suivi">
                 <h2 class="serif">Suivi Journalier</h2>
-                <p class="sub">Heures calculées depuis le panneau de connexion (arrivée = 1er accès système)</p>
+                <p class="sub">Heures saisies via Pointage (fiche personnel) et connexion système</p>
                 <div class="block suivi-block">
                     <div class="suivi-toolbar">
                         <h3>Présences personnel</h3>
@@ -6942,12 +6989,13 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="suivi-kpi"><span>Lignes</span><b id="suiviKpiLines">0</b></div>
                         <div class="suivi-kpi"><span>Heures période</span><b id="suiviKpiHours">0h00</b></div>
                         <div class="suivi-kpi"><span>Présents</span><b id="suiviKpiPresent">0</b></div>
-                        <div class="suivi-kpi"><span>Source</span><b class="suivi-kpi-src">Login système</b></div>
+                        <div class="suivi-kpi"><span>Source</span><b class="suivi-kpi-src">Pointage / Login</b></div>
                     </div>
                     <div class="table-scroll">
                         <table class="suivi-table">
                             <thead>
                                 <tr>
+                                    <th>ID</th>
                                     <th>Date</th>
                                     <th>Nom responsable</th>
                                     <th id="suiviThArr">Heure arrivée (jour)</th>
@@ -6958,7 +7006,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                 </tr>
                             </thead>
                             <tbody id="suiviBody">
-                                <tr class="empty-row"><td colspan="7">Aucune présence enregistrée.</td></tr>
+                                <tr class="empty-row"><td colspan="8">Aucune présence enregistrée.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -9586,6 +9634,7 @@ const PERS=(function(){
         catch(e){ alert('Les copies sont trop volumineuses pour ce navigateur. Importez des fichiers plus légers.'); return; }
         render();
         window.CFG?.refreshUserSources?.();
+        window.POINTAGE?.fillLists?.();
         close();
     }
     function init(){
@@ -9714,6 +9763,28 @@ const SUIVI=(function(){
         return minutesBetween(r.arrivee,r.lastSeen||new Date().toISOString());
     }
 
+    /** ID fiche personnel (Pe0001…) : peId stocké, sinon nom / login. */
+    function persIdOf(presence){
+        if(presence?.peId)return String(presence.peId).trim();
+        const list=typeof window.PERS?.list==='function'?window.PERS.list():[];
+        if(!Array.isArray(list)||!list.length)return '';
+        const login=String(presence?.login||'').trim().toLowerCase();
+        const nom=String(presence?.nom||'').trim().toLowerCase();
+        let hit=list.find(p=>nom&&String(p.nom||'').trim().toLowerCase()===nom);
+        if(hit?.id)return String(hit.id);
+        const users=typeof window.CFG?.users==='function'?window.CFG.users():[];
+        const u=users.find(x=>login&&String(x.login||'').trim().toLowerCase()===login);
+        if(u?.nom){
+            hit=list.find(p=>String(p.nom||'').trim().toLowerCase()===String(u.nom).trim().toLowerCase());
+            if(hit?.id)return String(hit.id);
+        }
+        if(login){
+            hit=list.find(p=>String(p.id||'').trim().toLowerCase()===login||String(p.cin||'').trim().toLowerCase()===login);
+            if(hit?.id)return String(hit.id);
+        }
+        return '';
+    }
+
     function filteredDays(){
         const month=document.getElementById('suiviMonth')?.value||'';
         const resp=(document.getElementById('suiviResp')?.value||'').trim().toLowerCase();
@@ -9723,7 +9794,8 @@ const SUIVI=(function(){
             if(resp){
                 const nom=String(r.nom||r.login||'').trim().toLowerCase();
                 const login=String(r.login||'').trim().toLowerCase();
-                if(nom!==resp&&login!==resp)return false;
+                const peId=persIdOf(r).toLowerCase();
+                if(nom!==resp&&login!==resp&&peId!==resp)return false;
             }
             return true;
         });
@@ -9736,6 +9808,7 @@ const SUIVI=(function(){
                 const mins=rowMinutes(r);
                 return{
                     id:r.id||'',
+                    peId:persIdOf(r)||'—',
                     raw:r,
                     dateLbl:frDate(r.date),
                     nom:r.nom||r.login||'—',
@@ -9746,21 +9819,24 @@ const SUIVI=(function(){
                     st:open?'Connecté':'Clôturé',
                     open
                 };
-            }).sort((a,b)=>String(b.dateLbl).localeCompare(String(a.dateLbl))||String(a.nom).localeCompare(String(b.nom),'fr'));
+            }).sort((a,b)=>String(a.peId).localeCompare(String(b.peId),'fr',{numeric:true})||String(b.dateLbl).localeCompare(String(a.dateLbl))||String(a.nom).localeCompare(String(b.nom),'fr'));
         }
         const map=new Map();
         list.forEach(r=>{
             const keyPart=period==='semaine'?weekKey(r.date):String(r.date).slice(0,7);
             const nom=r.nom||r.login||'—';
+            const peId=persIdOf(r)||'—';
             const k=keyPart+'|'+String(nom).toLowerCase();
             if(!map.has(k)){
                 map.set(k,{
+                    peId,
                     dateLbl:period==='semaine'?weekLabel(r.date):monthLabel(String(r.date).slice(0,7)),
                     nom,
                     arrSum:0,arrN:0,depSum:0,depN:0,mins:0,days:0,open:false
                 });
             }
             const ag=map.get(k);
+            if((!ag.peId||ag.peId==='—')&&peId&&peId!=='—')ag.peId=peId;
             ag.days+=1;
             ag.mins+=rowMinutes(r);
             const a=toDate(r.arrivee); if(a){ag.arrSum+=a.getHours()*60+a.getMinutes();ag.arrN++;}
@@ -9773,6 +9849,7 @@ const SUIVI=(function(){
         };
         return Array.from(map.values()).map(ag=>({
             id:'',
+            peId:ag.peId||'—',
             dateLbl:ag.dateLbl,
             nom:ag.nom,
             arr:ag.arrN?avg(ag.arrSum/ag.arrN):'—',
@@ -9781,16 +9858,25 @@ const SUIVI=(function(){
             mins:ag.mins,
             st:ag.days+' jour'+(ag.days>1?'s':''),
             open:ag.open
-        })).sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr'));
+        })).sort((a,b)=>String(a.peId).localeCompare(String(b.peId),'fr',{numeric:true})||String(a.nom).localeCompare(String(b.nom),'fr'));
     }
 
     function fillResp(){
         const sel=document.getElementById('suiviResp');
         if(!sel)return;
         const cur=sel.value;
-        const names=[...new Set((entries||[]).map(r=>String(r.nom||r.login||'').trim()).filter(Boolean))]
-            .sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
-        sel.innerHTML='<option value="">Tous</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+        const byNom=new Map();
+        (entries||[]).forEach(r=>{
+            const nom=String(r.nom||r.login||'').trim();
+            if(!nom)return;
+            if(!byNom.has(nom))byNom.set(nom,persIdOf(r)||'');
+        });
+        const names=[...byNom.keys()].sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
+        sel.innerHTML='<option value="">Tous</option>'+names.map(n=>{
+            const id=byNom.get(n);
+            const label=id?`${id} — ${n}`:n;
+            return`<option value="${esc(n)}">${esc(label)}</option>`;
+        }).join('');
         if(names.includes(cur))sel.value=cur;
     }
 
@@ -9881,7 +9967,9 @@ const SUIVI=(function(){
                 const act=canEdit()&&period==='jour'&&r.id
                     ?`<td class="no-print"><button type="button" class="bc-ico suivi-edit-btn" data-suivi-edit="${esc(r.id)}" title="Modifier l'heure d'entrée">${EDIT_ICO}</button></td>`
                     :(canEdit()&&period==='jour'?`<td class="no-print">—</td>`:'');
-                return`<tr>
+                const tip=r.raw?.remarque?` title="${esc(r.raw.remarque)}"`:'';
+                return`<tr${tip}>
+                <td><strong>${esc(r.peId||'—')}</strong></td>
                 <td>${esc(r.dateLbl)}</td>
                 <td class="suivi-name">${esc(r.nom)}</td>
                 <td>${esc(r.arr)}</td>
@@ -9890,7 +9978,7 @@ const SUIVI=(function(){
                 <td><span class="suivi-tag${r.open?'':' out'}">${esc(r.st)}</span></td>
                 ${act}
             </tr>`;
-            }).join(''):`<tr class="empty-row"><td colspan="${canEdit()&&period==='jour'?7:6}">Aucune présence pour ce filtre.</td></tr>`;
+            }).join(''):`<tr class="empty-row"><td colspan="${canEdit()&&period==='jour'?8:7}">Aucune présence pour ce filtre.</td></tr>`;
         }
         const totalMins=rows.reduce((s,r)=>s+(Number(r.mins)||0),0);
         const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
@@ -9905,8 +9993,7 @@ const SUIVI=(function(){
             const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'}});
             if(!res.ok)return;
             const data=await res.json();
-            if(Array.isArray(data.entries))entries=data.entries;
-            render();
+            ingest(data);
         }catch(e){}
     }
 
@@ -9946,9 +10033,137 @@ const SUIVI=(function(){
         setInterval(refreshFromServer,30*1000);
     }
 
-    return{init,render,refreshFromServer};
+    function ingest(data){
+        if(Array.isArray(data?.entries)){entries=data.entries;render();}
+    }
+
+    return{init,render,refreshFromServer,ingest};
 })();
 window.SUIVI=SUIVI;
+</script>
+<script>
+/* ===== Pointage personnel → présence / suivi ===== */
+const POINTAGE=(function(){
+    const API=window.AJ_PRESENCE_API;
+    const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
+    const todayFr=()=>{
+        const iso=window.AJ_CALC?.todayIso?.()||new Date().toISOString().slice(0,10);
+        return typeof ajDate==='function'?ajDate(iso):iso;
+    };
+    function staff(){
+        const list=typeof window.PERS?.list==='function'?window.PERS.list():[];
+        return Array.isArray(list)?list.filter(p=>p&&p.id&&p.nom):[];
+    }
+    function msg(text,cls){
+        const el=document.getElementById('ptMsg');
+        if(!el)return;
+        if(!text){el.hidden=true;el.textContent='';el.className='hint';return;}
+        el.hidden=false;el.textContent=text;el.className='hint '+(cls||'');
+    }
+    function fillLists(){
+        const people=staff();
+        const idList=document.getElementById('pt_id_list');
+        const nomList=document.getElementById('pt_nom_list');
+        if(idList)idList.innerHTML=people.map(p=>`<option value="${String(p.id).replace(/"/g,'')}">`).join('');
+        if(nomList)nomList.innerHTML=people.map(p=>`<option value="${String(p.nom).replace(/"/g,'')}">`).join('');
+    }
+    function syncFromId(){
+        const id=(document.getElementById('pt_id')?.value||'').trim();
+        if(!id)return;
+        const p=staff().find(x=>String(x.id).toLowerCase()===id.toLowerCase());
+        if(p){
+            const nom=document.getElementById('pt_nom');
+            if(nom)nom.value=p.nom||'';
+            const idEl=document.getElementById('pt_id');
+            if(idEl)idEl.value=p.id;
+        }
+    }
+    function syncFromNom(){
+        const nom=(document.getElementById('pt_nom')?.value||'').trim().toLowerCase();
+        if(!nom)return;
+        const p=staff().find(x=>String(x.nom||'').trim().toLowerCase()===nom);
+        if(p){
+            const idEl=document.getElementById('pt_id');
+            if(idEl)idEl.value=p.id||'';
+            const nomEl=document.getElementById('pt_nom');
+            if(nomEl)nomEl.value=p.nom||'';
+        }
+    }
+    function reset(keepDate){
+        const dateEl=document.getElementById('pt_date');
+        const keep=keepDate&&dateEl?dateEl.value:'';
+        ['pt_id','pt_nom','pt_arr','pt_dep','pt_rem'].forEach(id=>{
+            const el=document.getElementById(id);if(el)el.value='';
+        });
+        if(dateEl)dateEl.value=keep||todayFr();
+        msg('');
+    }
+    function closeForm(){
+        reset(false);
+        msg('');
+    }
+    function canSaisir(){
+        if(window.AJ_MENU_AUTH==null)return true;
+        if(String(window.AJ_SESSION?.profil||'')==='Direction')return true;
+        if(window.AJ_IS_DEV===true)return true;
+        const row=window.AJ_MENU_AUTH['pers-pointage'];
+        return !!(row&&(row.saisir||row.modifier));
+    }
+    async function save(){
+        if(!canSaisir()){msg('Droit saisir/modifier Pointage requis (autorisations utilisateur).','err');return;}
+        fillLists();
+        syncFromId();
+        syncFromNom();
+        const peId=(document.getElementById('pt_id')?.value||'').trim();
+        const nom=(document.getElementById('pt_nom')?.value||'').trim();
+        const dateRaw=document.getElementById('pt_date')?.value||'';
+        const date=typeof ajIso==='function'?ajIso(dateRaw):'';
+        const arr=(document.getElementById('pt_arr')?.value||'').trim();
+        const dep=(document.getElementById('pt_dep')?.value||'').trim();
+        const remarque=(document.getElementById('pt_rem')?.value||'').trim();
+        if(!peId||!nom){msg('ID et nom obligatoires (fiche personnel).','err');return;}
+        if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)){msg('Date invalide.','err');return;}
+        if(!arr){msg('Heure d\'arrivée obligatoire.','err');return;}
+        const hit=staff().find(p=>String(p.id).toLowerCase()===peId.toLowerCase());
+        if(!hit){msg('ID inconnu : créez d\'abord la fiche personnel.','err');return;}
+        if(!API){msg('API présence indisponible.','err');return;}
+        msg('Enregistrement…','');
+        try{
+            const res=await fetch(API+'/pointage',{
+                method:'POST',credentials:'same-origin',
+                headers:{
+                    'Accept':'application/json',
+                    'Content-Type':'application/json',
+                    'X-CSRF-TOKEN':csrf()
+                },
+                body:JSON.stringify({peId:hit.id,nom:hit.nom||nom,date,arrivee:arr,depart:dep||null,remarque:remarque||null})
+            });
+            const data=await res.json().catch(()=>({}));
+            if(!res.ok){
+                msg(data.message||data.error||('Erreur '+(res.status)),'err');
+                return;
+            }
+            window.SUIVI?.ingest?.(data);
+            reset(true);
+            msg('Pointage enregistré — visible dans Suivi journalier.','ok');
+        }catch(e){
+            msg('Erreur réseau. Réessayez.','err');
+        }
+    }
+    function init(){
+        fillLists();
+        reset(false);
+        document.getElementById('pt_id')?.addEventListener('change',syncFromId);
+        document.getElementById('pt_id')?.addEventListener('blur',syncFromId);
+        document.getElementById('pt_nom')?.addEventListener('change',syncFromNom);
+        document.getElementById('pt_nom')?.addEventListener('blur',syncFromNom);
+        document.getElementById('ptSave')?.addEventListener('click',e=>{e.preventDefault();save();});
+        document.getElementById('ptClose')?.addEventListener('click',e=>{e.preventDefault();closeForm();});
+        document.querySelector('.sb-item[data-target="pers-pointage"]')?.addEventListener('click',()=>{fillLists();if(!document.getElementById('pt_date')?.value)reset(false);});
+    }
+    return{init,fillLists,reset};
+})();
+window.POINTAGE=POINTAGE;
 </script>
 <script>
 /* ===== Module Configuration ===== */
@@ -9988,6 +10203,7 @@ const CFG=(function(){
         {id:'ch-dispo',label:'Config Chambres',section:'Hébergement',hint:'Paramétrage chambres'},
         {id:'ch-calendrier',label:'Calendrier',section:'Pilotage',hint:'Planning d’occupation'},
         {id:'pers-fiche',label:'Fiche Personnel',section:'Exploitation',hint:'Dossiers du personnel'},
+        {id:'pers-pointage',label:'Pointage',section:'Exploitation',hint:'Affecter la saisie des heures (Valider = saisir/modifier)'},
         {id:'pers-taches',label:'Gestion des Taches',section:'Exploitation',hint:'Affectation des tâches'},
         {id:'pers-suivi',label:'Suivi Journalier',section:'Exploitation',hint:'Suivi quotidien'},
         {id:'pers-paiement',label:'Etat Paiement',section:'Exploitation',hint:'Paiements du personnel'},
@@ -11236,6 +11452,7 @@ const CFG=(function(){
         });
         window.PERS?.init();
         window.SUIVI?.init?.();
+        window.POINTAGE?.init?.();
         renderUsers();
         renderAuth();
         document.getElementById('auth_check_all')?.addEventListener('change',e=>setAllAuth(e.target.checked));
@@ -11266,6 +11483,7 @@ const CFG=(function(){
         saveUser,newUser,editUser,delUser,openAuth,refreshUserSources:()=>{
             if(editUserId)fillUserForm(usersCache.find(u=>u.id===editUserId)||null);
         },
+        users:()=>usersCache.slice(),
         saveAuth,
         renderCarousel,saveCarousel,addCarouselSlide
     };
