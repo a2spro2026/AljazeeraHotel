@@ -1385,18 +1385,20 @@
             .rm-form-grid.pay-line .field.pay-type{max-width:none}
         }
         .rm-form-grid.heberg-line{
-            display:flex;flex-wrap:nowrap;align-items:flex-end;gap:8px;
+            display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;
         }
-        .rm-form-grid.heberg-line .field{flex:1 1 0;min-width:0;margin:0}
-        .rm-form-grid.heberg-line .field.meals{flex:0 0 auto}
+        .rm-form-grid.heberg-line .field{flex:1 1 110px;min-width:96px;margin:0}
+        .rm-form-grid.heberg-line .field.meals{flex:1 1 160px}
+        .rm-form-grid.heberg-line .field.rf-sous-field{
+            flex:1 1 140px;min-width:130px;
+        }
+        .rm-form-grid.heberg-line .field.rf-sous-field input{
+            font-weight:700;color:#1769aa;background:#eef6fc;border-color:#d7e8f5;
+        }
         .rm-form-grid.heberg-line .field label{font-size:9px;letter-spacing:.35px;margin-bottom:4px}
         .rm-form-grid.heberg-line .field input,
         .rm-form-grid.heberg-line .field select{
             min-height:0;padding:6px 8px;font-size:12px;border-radius:8px;
-        }
-        @media(max-width:900px){
-            .rm-form-grid.heberg-line{flex-wrap:wrap}
-            .rm-form-grid.heberg-line .field{flex:1 1 120px}
         }
         .rf-origine{position:relative}
         .rf-origine-btn{
@@ -13435,7 +13437,7 @@ const CHETAT=(function(){
                     <div class="field meals"><label>Formules</label>
                         <div class="rf-meals" id="rfMeals">${MEALS.map(m=>`<button type="button" class="rf-meal m-${m.id}${repas.includes(m.id)?' is-on':''}" data-meal="${m.id}" aria-pressed="${repas.includes(m.id)}">${esc(m.label)}</button>`).join('')}</div>
                     </div>
-                    <div class="field"><label>Sous-total</label><input type="text" id="rf_sous" readonly></div>
+                    <div class="field rf-sous-field"><label>Sous-total (nuités × tarif)</label><input type="text" id="rf_sous" readonly tabindex="-1"></div>
                 </div>
             </div>
             <div class="rm-form-sec">
@@ -13486,10 +13488,21 @@ const CHETAT=(function(){
         </div>`;
     }
 
+    function parseMoney(v){
+        if(v==null||v==='')return 0;
+        if(typeof v==='number')return Number.isFinite(v)?v:0;
+        const s=String(v).trim().replace(/\s/g,'').replace(',', '.');
+        const n=Number(s);
+        return Number.isFinite(n)?n:0;
+    }
     function calcTotals(){
-        const nuits=num(document.getElementById('rf_nuits')?.value);
-        const tarif=num(document.getElementById('rf_tarif')?.value);
-        const sous=nuits*tarif;
+        const nuitsEl=document.getElementById('rf_nuits');
+        const tarifEl=document.getElementById('rf_tarif');
+        let nuits=Math.max(0,Math.round(parseMoney(nuitsEl?.value)));
+        if(nuitsEl&&nuitsEl.value!==''&&nuits<1)nuits=1;
+        if(nuitsEl&&(nuitsEl.value===''||nuitsEl.value==null))nuits=0;
+        const tarif=Math.round(parseMoney(tarifEl?.value)*100)/100;
+        const sous=Math.round(nuits*tarif*100)/100;
         const total=sous;
         const type=normalizePayType(document.getElementById('rf_type')?.value||'');
         const mntEl=document.getElementById('rf_mnt');
@@ -13498,8 +13511,8 @@ const CHETAT=(function(){
         }else if(mntEl&&!mntEl.dataset.manual){
             mntEl.value=String(total);
         }
-        const paye=type==='En compte'?0:num(mntEl?.value);
-        const solde=Math.max(0,total-paye);
+        const paye=type==='En compte'?0:parseMoney(mntEl?.value);
+        const solde=Math.max(0,Math.round((total-paye)*100)/100);
         const sousEl=document.getElementById('rf_sous');
         const duEl=document.getElementById('rf_total_du');
         const payeEl=document.getElementById('rf_mnt_paye');
@@ -13509,7 +13522,7 @@ const CHETAT=(function(){
         if(payeEl)payeEl.value=fmtAmt(paye);
         if(soldeEl)soldeEl.value=fmtAmt(solde);
         /* Compat : ht/ttc = total dû (sans TVA) */
-        return{sous,ht:total,tva:0,ttc:total,total,paye,solde};
+        return{sous,ht:total,tva:0,ttc:total,total,paye,solde,nuits,tarif};
     }
 
     function updatePaySummary(){
@@ -13676,9 +13689,9 @@ const CHETAT=(function(){
         const canal=document.getElementById('rf_canal')?.value||'comptoir';
         const encRaw=document.getElementById('rf_encaisse')?.value||'';
         const mntRaw=(document.getElementById('rf_mnt')?.value??'').toString().trim();
-        const mnt=type==='En compte'?0:(mntRaw!==''?num(mntRaw):totals.ttc);
+        const mnt=type==='En compte'?0:(mntRaw!==''?parseMoney(mntRaw):totals.ttc);
         const dateIso=typeof ajIso==='function'?ajIso(document.getElementById('rf_date')?.value):today();
-        const nuitsVal=Math.max(1,num(document.getElementById('rf_nuits')?.value)||1);
+        const nuitsVal=Math.max(1,parseMoney(document.getElementById('rf_nuits')?.value)||1);
         const departRaw=(document.getElementById('rf_depart')?.value||'').trim();
         const departIso=departRaw?(typeof ajIso==='function'?ajIso(departRaw):''):'';
         const openStay=!departIso;
@@ -13703,8 +13716,8 @@ const CHETAT=(function(){
             tel:document.getElementById('rf_tel')?.value.trim()||'',
             email:document.getElementById('rf_email')?.value.trim()||'',
             personnes:num(document.getElementById('rf_personnes')?.value),
-            nuits:num(document.getElementById('rf_nuits')?.value),
-            tarif:num(document.getElementById('rf_tarif')?.value),
+            nuits:nuitsVal,
+            tarif:parseMoney(document.getElementById('rf_tarif')?.value),
             repas:[...document.querySelectorAll('.rf-meal.is-on')].map(b=>b.dataset.meal),
             mnt,
             type,
@@ -14271,6 +14284,14 @@ const CHETAT=(function(){
                 }
             }
         }
+        const refreshMoney=()=>{
+            calcTotals();
+            if(document.getElementById('rfPayPanel')?.classList.contains('is-open')){
+                const totalEl=document.getElementById('pp_total');
+                if(totalEl)totalEl.value=fmtAmt(calcTotals().ttc);
+                syncPayPanelSolde();
+            }
+        };
         const syncDepartFromNuits=()=>{
             const dateEl=document.getElementById('rf_date');
             const depEl=document.getElementById('rf_depart');
@@ -14278,7 +14299,7 @@ const CHETAT=(function(){
             if(!dateEl||!depEl||!nuitsEl)return;
             if(!depEl.value.trim())return;
             const isoIn=typeof ajIso==='function'?ajIso(dateEl.value):'';
-            const n=Math.max(1,num(nuitsEl.value)||1);
+            const n=Math.max(1,parseMoney(nuitsEl.value)||1);
             if(isoIn)depEl.value=dateFr(printAddDays(isoIn,n));
         };
         const syncNuitsFromDepart=()=>{
@@ -14294,27 +14315,30 @@ const CHETAT=(function(){
             const diff=Math.round((d2-d1)/86400000);
             if(diff>=1){
                 nuitsEl.value=String(diff);
-                calcTotals();
-                if(document.getElementById('rfPayPanel')?.classList.contains('is-open')){
-                    const totalEl=document.getElementById('pp_total');
-                    if(totalEl)totalEl.value=fmtAmt(calcTotals().ttc);
-                    syncPayPanelSolde();
-                }
+            }else if(diff===0){
+                /* Même jour : 1 nuitée minimum si un départ est saisi */
+                nuitsEl.value='1';
             }
+            refreshMoney();
         };
-        document.getElementById('rf_date')?.addEventListener('change',syncDepartFromNuits);
-        document.getElementById('rf_date')?.addEventListener('blur',syncDepartFromNuits);
+        document.getElementById('rf_date')?.addEventListener('change',()=>{syncDepartFromNuits();refreshMoney();});
+        document.getElementById('rf_date')?.addEventListener('blur',()=>{syncDepartFromNuits();refreshMoney();});
         document.getElementById('rf_depart')?.addEventListener('change',syncNuitsFromDepart);
         document.getElementById('rf_depart')?.addEventListener('blur',syncNuitsFromDepart);
-        ['rf_nuits','rf_tarif','rf_personnes'].forEach(id=>document.getElementById(id)?.addEventListener('input',()=>{
-            if(id==='rf_nuits')syncDepartFromNuits();
-            calcTotals();
-            if(document.getElementById('rfPayPanel')?.classList.contains('is-open')){
-                const totalEl=document.getElementById('pp_total');
-                if(totalEl)totalEl.value=fmtAmt(calcTotals().ttc);
-                syncPayPanelSolde();
-            }
-        }));
+        ['rf_heureArrivee','rf_heureDepart'].forEach(id=>{
+            document.getElementById(id)?.addEventListener('change',refreshMoney);
+            document.getElementById(id)?.addEventListener('blur',refreshMoney);
+        });
+        ['rf_nuits','rf_tarif','rf_personnes'].forEach(id=>{
+            const el=document.getElementById(id);
+            if(!el)return;
+            const onEdit=()=>{
+                if(id==='rf_nuits')syncDepartFromNuits();
+                refreshMoney();
+            };
+            el.addEventListener('input',onEdit);
+            el.addEventListener('change',onEdit);
+        });
         document.getElementById('rfValider')?.addEventListener('click',()=>{
             if(locked)return;
             if(document.getElementById('rfPayPanel')?.classList.contains('is-open')){
