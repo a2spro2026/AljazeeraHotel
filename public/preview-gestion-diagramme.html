@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu — Gestion Chambres · Diagramme</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#c5a059; --gold-soft:rgba(197,160,89,.28);
+    --navy:#0a1736; --text:#1a2332; --muted:#6b7280; --bg:#f7f5f0;
+    --dispo:#15803d; --occ:#dc2626; --nett:#1d4ed8; --maint:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--text);background:var(--bg)}
+  .wrap{max-width:1280px;margin:0 auto;padding:14px 18px 28px}
+  .note{background:#fff8e6;border:1px solid var(--gold-soft);border-radius:10px;padding:10px 14px;font-size:12px;color:#7a5b1e;margin-bottom:12px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+  h1{font-family:'Cormorant Garamond',serif;font-size:26px;margin:0;color:var(--navy)}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:8px}
+  .kpi{background:#fff;border:1px solid var(--gold-soft);border-radius:10px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+  .kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3.5px}
+  .kpi.dispo::before{background:var(--dispo)} .kpi.occ::before{background:var(--occ)}
+  .kpi.nett::before{background:var(--nett)} .kpi.maint::before{background:var(--maint)}
+  .kpi span{font-size:9.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+  .kpi b{font-size:18px;color:var(--navy)}
+  .bar{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--gold-soft);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+  .tabs{display:inline-flex;background:#f3efe6;padding:4px;border-radius:11px;gap:4px}
+  .tab{border:none;background:transparent;padding:8px 14px;border-radius:8px;cursor:pointer;font:700 12px inherit;color:var(--navy)}
+  .tab.on{background:linear-gradient(135deg,#0a1736,#1a2a5e);color:#f6e7c1}
+  .eye{
+    width:36px;height:36px;border-radius:9px;border:1px solid var(--gold-soft);background:#fff;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;color:var(--navy);
+  }
+  .eye.on{background:var(--navy);color:#f6e7c1;border-color:transparent}
+  .eye svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+  .legend{display:flex;gap:14px;font-size:11.5px;font-weight:600;margin:0 0 8px 2px}
+  .leg{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .dot.dispo{background:var(--dispo)} .dot.occ{background:var(--occ)} .dot.nett{background:var(--nett)} .dot.maint{background:var(--maint)}
+  .card{background:#fff;border:1px solid var(--gold-soft);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(10,23,54,.05)}
+  table{width:100%;border-collapse:collapse}
+  th{background:var(--navy);color:#f3e6c4;padding:11px 10px;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;text-align:left}
+  td{padding:10px;border-bottom:1px solid rgba(10,23,54,.07);font-size:13px}
+  .num{display:inline-flex;min-width:42px;height:26px;align-items:center;justify-content:center;border-radius:8px;background:rgba(10,23,54,.07);font-weight:700}
+  .chart{padding:16px 18px 18px}
+  .chart h2{margin:0 0 4px;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--navy)}
+  .chart .sub{margin:0 0 14px;font-size:12px;color:var(--muted)}
+  .plot{height:320px;padding:4px 0 0}
+  .plot svg{width:100%;height:300px;display:block}
+  .plot .grid{stroke:rgba(10,23,54,.08);stroke-width:1}
+  .plot .axis{fill:var(--muted);font-size:11px;font-family:'Montserrat',sans-serif;font-weight:600}
+  .plot .line{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+  .plot .area{opacity:.16}
+  .plot .dot{stroke:#fff;stroke-width:1.5}
+  .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .sum{border:1px solid var(--gold-soft);border-radius:10px;padding:10px 12px;background:#fffdf7}
+  .sum span{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .sum b{font-size:16px}
+  .sum.dispo b{color:var(--dispo)} .sum.occ b{color:var(--occ)} .sum.nett b{color:var(--nett)} .sum.maint b{color:var(--maint)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="note"><b>Aperçu local — autre style.</b> Cliquez l'icône œil : le tableau se cache et des courbes d'activité s'affichent (une courbe par statut). Recliquez pour revenir au tableau. Les onglets Semaine / Mois / Année changent la période.</div>
+  <div class="top">
+    <h1>Gestion Chambres</h1>
+    <div class="kpis">
+      <div class="kpi dispo"><span>Disponibles</span><b>12</b></div>
+      <div class="kpi occ"><span>Occupées</span><b>6</b></div>
+      <div class="kpi nett"><span>Nettoyage</span><b>1</b></div>
+      <div class="kpi maint"><span>Maintenance</span><b>1</b></div>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab on" data-p="semaine">Semaine</button>
+      <button type="button" class="tab" data-p="mois">Mois</button>
+      <button type="button" class="tab" data-p="annee">Année</button>
+    </div>
+    <button type="button" class="eye" id="eye" title="Voir le diagramme" aria-label="Basculer tableau / diagramme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </div>
+  <div class="legend">
+    <span class="leg"><i class="dot occ"></i> Occupée</span>
+    <span class="leg"><i class="dot dispo"></i> Disponible</span>
+    <span class="leg"><i class="dot nett"></i> Nettoyage</span>
+    <span class="leg"><i class="dot maint"></i> Maintenance</span>
+  </div>
+  <div class="card" id="tableCard">
+    <table>
+      <thead><tr><th>N° Chambre</th><th>Titre Chambre</th><th>Catégorie</th><th>Statut — Semaine 1 (01 → 07)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="num">101</span></td><td>Simple Standard</td><td>Single</td><td>Occ. · Occ. · Dispo · Dispo · Occ. · Occ. · Nett.</td></tr>
+        <tr><td><span class="num">102</span></td><td>Simple Économique</td><td>Single</td><td>Dispo · Dispo · Occ. · Occ. · Dispo · Dispo · Dispo</td></tr>
+        <tr><td><span class="num">106</span></td><td>Familiale Confort</td><td>Double</td><td>Occ. · Maint. · Maint. · Dispo · Dispo · Occ. · Occ.</td></tr>
+        <tr><td><span class="num">206</span></td><td>Suite Senior Mer</td><td>Suite Senior</td><td>Occ. · Occ. · Occ. · Nett. · Dispo · Occ. · Occ.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card chart hidden" id="chartCard">
+    <h2 id="chartTitle">Activité des chambres — Semaine</h2>
+    <p class="sub" id="chartSub">Nombre de chambres par statut, pour chaque jour. Hauteur = parc complet (20 chambres).</p>
+    <div class="plot" id="plot"></div>
+    <div class="summary" id="summary"></div>
+  </div>
+</div>
+<script>
+const ROOMS = 20;
+const DATA = {
+  semaine: {
+    title: 'Activité des chambres — Semaine 1 (01 → 07/12)',
+    labels: ['Dim 01','Lun 02','Mar 03','Mer 04','Jeu 05','Ven 06','Sam 07'],
+    // [occ, dispo, nett, maint] qui totalisent 20
+    rows: [[8,10,1,1],[9,9,1,1],[7,11,1,1],[6,12,1,1],[10,8,1,1],[12,6,1,1],[11,7,1,1]]
+  },
+  mois: {
+    title: 'Activité des chambres — Décembre 2026',
+    labels: Array.from({length:30},(_,i)=>String(i+1)),
+    rows: Array.from({length:30},(_,i)=>{
+      const occ = 6 + ((i*3)%8);
+      const maint = i%9===0?2:1;
+      const nett = i%5===0?2:1;
+      return [occ, ROOMS-occ-maint-nett, nett, maint];
+    })
+  },
+  annee: {
+    title: 'Activité des chambres — Année 2026',
+    labels: ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'],
+    rows: [[7,11,1,1],[8,10,1,1],[9,9,1,1],[10,8,1,1],[11,7,1,1],[14,4,1,1],[16,2,1,1],[15,3,1,1],[12,6,1,1],[9,9,1,1],[8,10,1,1],[7,11,1,1]]
+  }
+};
+let period = 'semaine';
+let chartOn = false;
+
+function renderChart(){
+  const d = DATA[period];
+  document.getElementById('chartTitle').textContent = d.title;
+  document.getElementById('chartSub').textContent = 'Courbes d\'activité : nombre de chambres par statut sur la période (parc de 20 chambres).';
+  const W = 1100, H = 300, padL = 36, padR = 12, padT = 16, padB = 28;
+  const n = d.rows.length;
+  const innerW = W - padL - padR;
+  const innerH = H - padT - padB;
+  const x = i => padL + (n===1 ? innerW/2 : (i/(n-1))*innerW);
+  const y = v => padT + innerH - (v/ROOMS)*innerH;
+  const series = [
+    {key:0, color:'#dc2626', name:'occ'},
+    {key:1, color:'#15803d', name:'dispo'},
+    {key:2, color:'#1d4ed8', name:'nett'},
+    {key:3, color:'#b45309', name:'maint'}
+  ];
+  const grid = [0,5,10,15,20].map(v=>{
+    const yy = y(v);
+    return `<line class="grid" x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}"/><text class="axis" x="${padL-6}" y="${yy+4}" text-anchor="end">${v}</text>`;
+  }).join('');
+  const curves = series.map(s=>{
+    const pts = d.rows.map((r,i)=>`${x(i).toFixed(1)},${y(r[s.key]).toFixed(1)}`);
+    const line = pts.join(' ');
+    const area = `${padL},${y(0)} `+line+` ${(x(n-1)).toFixed(1)},${y(0)}`;
+    const dots = period==='mois' ? '' : d.rows.map((r,i)=>`<circle class="dot" cx="${x(i).toFixed(1)}" cy="${y(r[s.key]).toFixed(1)}" r="3.2" fill="${s.color}"/>`).join('');
+    return `<polygon class="area" points="${area}" fill="${s.color}"/><polyline class="line" points="${line}" stroke="${s.color}"/>${dots}`;
+  }).join('');
+  const step = period==='mois' ? 2 : 1;
+  const labels = d.labels.map((lb,i)=>{
+    if(i%step!==0 && i!==n-1) return '';
+    return `<text class="axis" x="${x(i).toFixed(1)}" y="${H-8}" text-anchor="middle">${lb}</text>`;
+  }).join('');
+  document.getElementById('plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbes d'activité des chambres">${grid}${curves}${labels}</svg>`;
+  const tot = d.rows.reduce((a,r)=>[a[0]+r[0],a[1]+r[1],a[2]+r[2],a[3]+r[3]],[0,0,0,0]);
+  const avg = tot.map(v=>(v/n).toFixed(1));
+  const rate = Math.round(tot[0]/(n*ROOMS)*100);
+  document.getElementById('summary').innerHTML = `
+    <div class="sum occ"><span>Taux d'occupation</span><b>${rate} %</b></div>
+    <div class="sum dispo"><span>Dispo. / jour (moy.)</span><b>${avg[1]}</b></div>
+    <div class="sum nett"><span>Nettoyage / jour (moy.)</span><b>${avg[2]}</b></div>
+    <div class="sum maint"><span>Maintenance / jour (moy.)</span><b>${avg[3]}</b></div>`;
+}
+
+function paint(){
+  document.getElementById('tableCard').classList.toggle('hidden', chartOn);
+  document.getElementById('chartCard').classList.toggle('hidden', !chartOn);
+  document.getElementById('eye').classList.toggle('on', chartOn);
+  document.getElementById('eye').title = chartOn ? 'Revenir au tableau' : 'Voir le diagramme';
+  if(chartOn) renderChart();
+}
+
+document.getElementById('eye').addEventListener('click', ()=>{ chartOn=!chartOn; paint(); });
+document.getElementById('tabs').addEventListener('click', e=>{
+  const b = e.target.closest('.tab');
+  if(!b) return;
+  period = b.dataset.p;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===b));
+  if(chartOn) renderChart();
+});
+</script>
+</body>
+</html>

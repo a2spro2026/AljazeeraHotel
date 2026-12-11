@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu — Gestion Chambres (Suivi des statuts)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#c5a059; --gold-soft:rgba(197,160,89,.25);
+    --navy:#0a1736; --indigo:#1a2a5e;
+    --text:#1a2332; --muted:#6b7280; --bg:#f7f5f0;
+    --st-dispo:#15803d; --st-dispo-bg:#dcfce7;
+    --st-occ:#dc2626; --st-occ-bg:#fee2e2;
+    --st-nett:#1d4ed8; --st-nett-bg:#dbeafe;
+    --st-maint:#b45309; --st-maint-bg:#fef3c7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--text);background:var(--bg)}
+  .wrap{max-width:1440px;margin:0 auto;padding:20px 24px 36px}
+  .head{text-align:center;margin-bottom:16px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:12px;font-size:10.5px;font-weight:700;
+    letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);
+  }
+  .kicker::before,.kicker::after{content:'';width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
+  h1{font-family:'Cormorant Garamond',serif;font-size:30px;margin:6px 0 4px;color:var(--navy)}
+  .sub{margin:0;font-size:12.5px;color:var(--muted)}
+
+  /* KPI cards */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 14px}
+  .kpi{
+    background:#fff;border:1px solid var(--gold-soft);border-radius:14px;padding:13px 16px;
+    position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(10,23,54,.04);
+  }
+  .kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+  .kpi.dispo::before{background:var(--st-dispo)}
+  .kpi.occ::before{background:var(--st-occ)}
+  .kpi.nett::before{background:var(--st-nett)}
+  .kpi.maint::before{background:var(--st-maint)}
+  .kpi-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--muted)}
+  .kpi-val{font-size:22px;font-weight:700;margin-top:4px;color:var(--navy)}
+  .kpi-sub{font-size:11px;color:var(--muted);margin-top:2px}
+
+  /* Controls bar */
+  .bar{
+    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;
+    background:#fff;border:1px solid var(--gold-soft);border-radius:14px;padding:12px 16px;
+    margin-bottom:14px;box-shadow:0 4px 14px rgba(10,23,54,.04);
+  }
+  .tabs{display:inline-flex;background:#f3efe6;padding:4px;border-radius:11px;gap:4px}
+  .tab{
+    border:none;background:transparent;padding:8px 16px;border-radius:8px;cursor:pointer;
+    font:700 12px 'Montserrat',sans-serif;color:var(--navy);transition:.15s;
+  }
+  .tab.on{background:linear-gradient(135deg,var(--navy),var(--indigo));color:#f6e7c1;box-shadow:0 3px 10px rgba(10,23,54,.18)}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .f{display:flex;flex-direction:column;gap:4px}
+  .f label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+  .f input,.f select{
+    height:36px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;
+    font:500 12.5px 'Montserrat',sans-serif;color:var(--text);background:#fff;
+  }
+  .legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:11.5px;font-weight:600;margin:0 0 12px 2px}
+  .leg{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .dot.dispo{background:var(--st-dispo)}
+  .dot.occ{background:var(--st-occ)}
+  .dot.nett{background:var(--st-nett)}
+  .dot.maint{background:var(--st-maint)}
+
+  /* Table card */
+  .card{
+    background:#fff;border:1px solid var(--gold-soft);border-radius:16px;overflow:hidden;
+    box-shadow:0 8px 24px rgba(10,23,54,.05);
+  }
+  .table-wrap{overflow:auto;max-height:62vh}
+  table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px}
+  thead th{
+    position:sticky;top:0;z-index:5;background:var(--navy);color:#f3e6c4;
+    padding:12px 10px;font-size:10.5px;letter-spacing:.9px;text-transform:uppercase;
+    border-bottom:2px solid var(--gold);border-right:1px solid rgba(243,230,196,.12);
+    text-align:center;white-space:nowrap;
+  }
+  thead th.l{text-align:left}
+  tbody td{
+    padding:11px 10px;font-size:12.5px;border-bottom:1px solid rgba(10,23,54,.07);
+    border-right:1px solid rgba(10,23,54,.04);vertical-align:middle;text-align:center;background:#fff;
+  }
+  tbody td.l{text-align:left}
+  tbody tr{cursor:pointer;transition:background .12s}
+  tbody tr:hover td{background:rgba(197,160,89,.07)}
+  .room-num{
+    display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;
+    border-radius:8px;background:rgba(10,23,54,.07);font-weight:700;color:var(--navy);
+  }
+  .cat-tag{
+    display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;
+    background:#f5efe0;color:#7a5b1e;border:1px solid rgba(197,160,89,.35);white-space:nowrap;
+  }
+
+  /* Status badges & timelines */
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+    font-size:11px;font-weight:700;white-space:nowrap;
+  }
+  .badge.dispo{background:var(--st-dispo-bg);color:var(--st-dispo)}
+  .badge.occ{background:var(--st-occ-bg);color:var(--st-occ)}
+  .badge.nett{background:var(--st-nett-bg);color:var(--st-nett)}
+  .badge.maint{background:var(--st-maint-bg);color:var(--st-maint)}
+
+  /* Day timeline */
+  .day-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .slot{
+    display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;
+    font-size:11px;font-weight:600;border:1px solid transparent;
+  }
+  .slot.dispo{background:var(--st-dispo-bg);color:var(--st-dispo);border-color:rgba(21,128,61,.2)}
+  .slot.occ{background:var(--st-occ-bg);color:var(--st-occ);border-color:rgba(220,38,38,.2)}
+  .slot.nett{background:var(--st-nett-bg);color:var(--st-nett);border-color:rgba(29,78,216,.2)}
+  .slot.maint{background:var(--st-maint-bg);color:var(--st-maint);border-color:rgba(180,83,9,.22)}
+  .slot small{opacity:.8;font-weight:500}
+  .arrow{color:#9ca3af;font-weight:700}
+
+  /* Week grid */
+  .wk-grid{display:grid;grid-template-columns:repeat(7,minmax(58px,1fr));gap:5px;min-width:440px}
+  .wk-cell{
+    border-radius:8px;padding:5px 4px;font-size:10px;font-weight:700;text-align:center;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .wk-cell span{font-size:9px;opacity:.75;font-weight:600}
+  .wk-cell.dispo{background:var(--st-dispo-bg);color:var(--st-dispo)}
+  .wk-cell.occ{background:var(--st-occ-bg);color:var(--st-occ)}
+  .wk-cell.nett{background:var(--st-nett-bg);color:var(--st-nett)}
+  .wk-cell.maint{background:var(--st-maint-bg);color:var(--st-maint)}
+
+  /* Month strip */
+  .mo-wrap{display:flex;flex-direction:column;gap:6px;min-width:460px}
+  .mo-strip{display:grid;grid-template-columns:repeat(30,minmax(10px,1fr));gap:2px}
+  .mo-day{
+    height:22px;border-radius:3px;font-size:8.5px;font-weight:700;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .mo-day.dispo{background:var(--st-dispo)}
+  .mo-day.occ{background:var(--st-occ)}
+  .mo-day.nett{background:var(--st-nett)}
+  .mo-day.maint{background:var(--st-maint)}
+  .mo-sum{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:600}
+  .mo-sum .s-dispo{color:var(--st-dispo)}
+  .mo-sum .s-occ{color:var(--st-occ)}
+  .mo-sum .s-nett{color:var(--st-nett)}
+  .mo-sum .s-maint{color:var(--st-maint)}
+
+  /* Year bars */
+  .yr-wrap{display:flex;flex-direction:column;gap:6px;min-width:500px}
+  .yr-grid{display:grid;grid-template-columns:repeat(12,minmax(36px,1fr));gap:4px}
+  .yr-m{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .yr-bar{
+    width:100%;height:14px;border-radius:4px;overflow:hidden;display:flex;background:#eee;
+  }
+  .yr-bar i{display:block;height:100%}
+  .yr-bar i.occ{background:var(--st-occ)}
+  .yr-bar i.dispo{background:var(--st-dispo)}
+  .yr-bar i.nett{background:var(--st-nett)}
+  .yr-bar i.maint{background:var(--st-maint)}
+  .yr-m small{font-size:9.5px;color:var(--muted);font-weight:600}
+
+  /* Modal detail */
+  .modal-bg{
+    position:fixed;inset:0;background:rgba(10,23,54,.55);display:none;align-items:center;justify-content:center;
+    z-index:99;padding:18px;
+  }
+  .modal-bg.show{display:flex}
+  .modal{
+    background:#fff;border-radius:16px;max-width:600px;width:100%;padding:20px 22px;
+    border:1px solid var(--gold-soft);box-shadow:0 20px 50px rgba(10,23,54,.25);
+  }
+  .modal h3{font-family:'Cormorant Garamond',serif;font-size:24px;margin:0 0 4px;color:var(--navy)}
+  .modal .msub{font-size:12px;color:var(--muted);margin:0 0 14px}
+  .hist-list{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto}
+  .hist-item{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:9px 12px;border-radius:10px;background:#faf8f3;border:1px solid rgba(197,160,89,.25);
+    font-size:12px;
+  }
+  .hist-item small{color:var(--muted);font-size:11px}
+  .btn-close{
+    margin-top:16px;padding:9px 18px;border:none;border-radius:9px;cursor:pointer;
+    background:linear-gradient(135deg,#d4b06a,#b88c3a);color:#fff;font:700 12px 'Montserrat',sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="kicker">Administration · Aperçu local</div>
+    <h1>Gestion Chambres</h1>
+    <p class="sub">Historique et suivi des statuts par chambre — Jour / Semaine / Mois / Année (cliquez sur une ligne pour voir le journal détaillé)</p>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="bar">
+    <div class="tabs" id="periodTabs">
+      <button type="button" class="tab on" data-p="jour">Jour</button>
+      <button type="button" class="tab" data-p="semaine">Semaine</button>
+      <button type="button" class="tab" data-p="mois">Mois</button>
+      <button type="button" class="tab" data-p="annee">Année</button>
+    </div>
+    <div class="filters">
+      <div class="f" id="periodPickerWrap"></div>
+      <div class="f">
+        <label>Recherche</label>
+        <input type="search" id="fSearch" placeholder="N° ou Titre…">
+      </div>
+      <div class="f">
+        <label>Catégorie</label>
+        <select id="fCat">
+          <option value="">Toutes</option>
+          <option value="Grand Suite">Grand Suite</option>
+          <option value="Suite Senior">Suite Senior</option>
+          <option value="Suite Junior">Suite Junior</option>
+          <option value="Double">Double</option>
+          <option value="Single">Single</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Statut actuel</label>
+        <select id="fStatus">
+          <option value="">Tous</option>
+          <option value="dispo">Disponible</option>
+          <option value="occ">Occupée</option>
+          <option value="nett">Nettoyage</option>
+          <option value="maint">Maintenance</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="leg"><i class="dot dispo"></i> Disponible</span>
+    <span class="leg"><i class="dot occ"></i> Occupée</span>
+    <span class="leg"><i class="dot nett"></i> Nettoyage</span>
+    <span class="leg"><i class="dot maint"></i> Maintenance</span>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:105px">N° Chambre</th>
+            <th class="l" style="width:200px">Titre Chambre</th>
+            <th style="width:140px">Catégorie</th>
+            <th class="l" id="statutColHead">Statut — Jour (02/12/2026)</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<script>
+const LBL = { dispo:'Disponible', occ:'Occupée', nett:'Nettoyage', maint:'Maintenance' };
+const SHORT = { dispo:'Dispo', occ:'Occ.', nett:'Nett.', maint:'Maint.' };
+const DAYS = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+const MONTHS = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+
+const ROOMS = [
+  {
+    num:'101', title:'Simple Standard', cat:'Single', cur:'occ',
+    day:[{h:'00h–11h',st:'dispo'},{h:'11h–12h',st:'nett'},{h:'12h–24h',st:'occ',note:'M. Alami'}],
+    week:['occ','occ','nett','dispo','dispo','occ','occ'],
+    month:['occ','occ','occ','nett','dispo','dispo','occ','occ','occ','occ','nett','dispo','dispo','dispo','occ','occ','occ','nett','dispo','occ','occ','occ','occ','occ','nett','dispo','dispo','occ','occ','occ'],
+    year:[[18,9,3,0],[16,10,2,0],[20,8,2,1],[19,8,3,0],[22,6,2,1],[25,3,2,0],[27,2,2,0],[28,1,2,0],[21,6,2,1],[18,9,3,1],[17,10,2,1],[20,8,3,0]],
+    log:[
+      {dt:'02/12/2026 12:15',from:'nett',to:'occ',by:'Accueil',note:'Check-in RG0012'},
+      {dt:'02/12/2026 11:00',from:'dispo',to:'nett',by:'House Keeping',note:'Préparation arrivée'},
+      {dt:'30/11/2026 10:30',from:'occ',to:'nett',by:'Direction',note:'Clôture RG0008'},
+      {dt:'30/11/2026 11:45',from:'nett',to:'dispo',by:'House Keeping',note:'Chambre prête'}
+    ]
+  },
+  {
+    num:'102', title:'Simple Économique', cat:'Single', cur:'dispo',
+    day:[{h:'00h–10h',st:'occ',note:'Départ'},{h:'10h–11h30',st:'nett'},{h:'11h30–24h',st:'dispo'}],
+    week:['occ','occ','occ','nett','dispo','dispo','dispo'],
+    month:['dispo','dispo','occ','occ','occ','nett','dispo','dispo','dispo','occ','occ','nett','dispo','dispo','dispo','occ','occ','occ','nett','dispo','dispo','occ','occ','nett','dispo','dispo','dispo','dispo','occ','dispo'],
+    year:[[12,15,3,0],[11,15,2,0],[14,14,3,0],[15,12,3,0],[17,11,3,0],[20,8,2,0],[24,5,2,0],[25,4,2,0],[16,12,2,0],[14,14,3,0],[12,15,3,0],[15,13,3,0]],
+    log:[
+      {dt:'02/12/2026 11:30',from:'nett',to:'dispo',by:'House Keeping',note:'Prête à la vente'},
+      {dt:'02/12/2026 10:05',from:'occ',to:'nett',by:'Accueil',note:'Départ client'}
+    ]
+  },
+  {
+    num:'106', title:'Familiale Confort', cat:'Double', cur:'maint',
+    day:[{h:'00h–09h',st:'dispo'},{h:'09h–24h',st:'maint',note:'Climatisation'}],
+    week:['occ','occ','nett','dispo','maint','maint','maint'],
+    month:['occ','occ','nett','dispo','dispo','occ','occ','occ','nett','dispo','dispo','maint','maint','maint','nett','dispo','occ','occ','occ','nett','dispo','dispo','occ','occ','nett','dispo','maint','maint','maint','maint'],
+    year:[[15,10,2,3],[14,11,2,1],[18,10,2,1],[16,10,2,2],[19,9,2,1],[22,6,2,0],[25,4,2,0],[26,3,2,0],[18,8,2,2],[15,11,2,3],[14,10,2,4],[16,8,2,5]],
+    log:[
+      {dt:'02/12/2026 09:00',from:'dispo',to:'maint',by:'S. Technique',note:'Révision climatiseur'},
+      {dt:'29/11/2026 14:00',from:'nett',to:'dispo',by:'House Keeping',note:'Contrôle OK'}
+    ]
+  },
+  {
+    num:'206', title:'Suite Senior Mer', cat:'Suite Senior', cur:'nett',
+    day:[{h:'00h–11h30',st:'occ',note:'Check-out'},{h:'11h30–14h',st:'nett',note:'En cours'}],
+    week:['occ','occ','occ','occ','occ','occ','nett'],
+    month:['occ','occ','occ','occ','nett','dispo','occ','occ','occ','occ','occ','nett','dispo','occ','occ','occ','occ','nett','dispo','dispo','occ','occ','occ','occ','occ','occ','occ','occ','occ','nett'],
+    year:[[22,6,2,0],[20,6,2,0],[24,5,2,0],[23,5,2,0],[25,4,2,0],[26,2,2,0],[28,1,2,0],[29,0,2,0],[24,4,2,0],[22,6,2,1],[21,7,2,0],[24,5,2,0]],
+    log:[
+      {dt:'02/12/2026 11:30',from:'occ',to:'nett',by:'Accueil',note:'Départ suite — ménage complet'},
+      {dt:'26/11/2026 15:00',from:'dispo',to:'occ',by:'Direction',note:'Arrivée séjour 6 nuits'}
+    ]
+  },
+  {
+    num:'302', title:'Suite Executive', cat:'Grand Suite', cur:'occ',
+    day:[{h:'00h–24h',st:'occ',note:'Séjour en cours'}],
+    week:['occ','occ','occ','occ','occ','occ','occ'],
+    month:['occ','occ','occ','occ','occ','nett','dispo','occ','occ','occ','occ','occ','occ','nett','dispo','dispo','occ','occ','occ','occ','occ','occ','occ','occ','occ','occ','occ','occ','occ','occ'],
+    year:[[24,5,2,0],[22,4,2,0],[25,4,2,0],[24,4,2,0],[26,3,2,0],[27,1,2,0],[29,0,2,0],[29,0,2,0],[25,3,2,0],[24,5,2,0],[23,5,2,0],[26,3,2,0]],
+    log:[
+      {dt:'28/11/2026 14:20',from:'dispo',to:'occ',by:'Direction',note:'Check-in VIP'}
+    ]
+  }
+];
+
+let period = 'jour';
+
+function renderPicker(){
+  const w = document.getElementById('periodPickerWrap');
+  if(period==='jour') w.innerHTML = `<label>Date</label><input type="date" id="pVal" value="2026-12-02">`;
+  else if(period==='semaine') w.innerHTML = `<label>Semaine</label><input type="week" id="pVal" value="2026-W49">`;
+  else if(period==='mois') w.innerHTML = `<label>Mois</label><input type="month" id="pVal" value="2026-12">`;
+  else w.innerHTML = `<label>Année</label><select id="pVal"><option value="2026" selected>2026</option><option value="2025">2025</option></select>`;
+  document.getElementById('pVal')?.addEventListener('change', render);
+}
+
+function periodLabel(){
+  const v = document.getElementById('pVal')?.value || '';
+  if(period==='jour') return 'Statut — Jour (' + (v ? v.split('-').reverse().join('/') : '02/12/2026') + ')';
+  if(period==='semaine') return 'Statut — Semaine (' + (v || '2026-W49') + ')';
+  if(period==='mois') return 'Statut — Mois (' + (v || '2026-12') + ') · Jour par jour (1 → 30)';
+  return 'Statut — Année (' + (v || '2026') + ') · Jan → Déc';
+}
+
+function renderCell(r){
+  if(period==='jour'){
+    return `<div class="day-flow">` + r.day.map((s,i)=>
+      (i?`<span class="arrow">→</span>`:'') +
+      `<span class="slot ${s.st}"><b>${LBL[s.st]}</b> <small>${s.h}${s.note?' · '+s.note:''}</small></span>`
+    ).join('') + `</div>`;
+  }
+  if(period==='semaine'){
+    return `<div class="wk-grid">` + r.week.map((st,i)=>
+      `<div class="wk-cell ${st}" title="${DAYS[i]} : ${LBL[st]}"><span>${DAYS[i]}</span>${SHORT[st]}</div>`
+    ).join('') + `</div>`;
+  }
+  if(period==='mois'){
+    const cnt = {dispo:0,occ:0,nett:0,maint:0};
+    r.month.forEach(s=>cnt[s]++);
+    return `<div class="mo-wrap">
+      <div class="mo-strip">${r.month.map((st,i)=>`<div class="mo-day ${st}" title="Jour ${i+1} : ${LBL[st]}">${i+1}</div>`).join('')}</div>
+      <div class="mo-sum">
+        <span class="s-occ">${cnt.occ}j Occupée</span>
+        <span class="s-dispo">${cnt.dispo}j Disponible</span>
+        <span class="s-nett">${cnt.nett}j Nettoyage</span>
+        <span class="s-maint">${cnt.maint}j Maintenance</span>
+      </div>
+    </div>`;
+  }
+  const tot = {occ:0,dispo:0,nett:0,maint:0};
+  const bars = r.year.map((m,i)=>{
+    const [o,d,n,ma] = m;
+    tot.occ+=o; tot.dispo+=d; tot.nett+=n; tot.maint+=ma;
+    const sum = o+d+n+ma || 1;
+    return `<div class="yr-m" title="${MONTHS[i]} : ${o}j Occ · ${d}j Dispo · ${n}j Nett · ${ma}j Maint">
+      <div class="yr-bar">
+        <i class="occ" style="width:${(o/sum*100).toFixed(1)}%"></i>
+        <i class="dispo" style="width:${(d/sum*100).toFixed(1)}%"></i>
+        <i class="nett" style="width:${(n/sum*100).toFixed(1)}%"></i>
+        <i class="maint" style="width:${(ma/sum*100).toFixed(1)}%"></i>
+      </div>
+      <small>${MONTHS[i]}</small>
+    </div>`;
+  }).join('');
+  return `<div class="yr-wrap">
+    <div class="yr-grid">${bars}</div>
+    <div class="mo-sum">
+      <span class="s-occ">${tot.occ}j Occupée</span>
+      <span class="s-dispo">${tot.dispo}j Disponible</span>
+      <span class="s-nett">${tot.nett}j Nettoyage</span>
+      <span class="s-maint">${tot.maint}j Maintenance</span>
+    </div>
+  </div>`;
+}
+
+function render(){
+  const q = (document.getElementById('fSearch').value||'').trim().toLowerCase();
+  const cat = document.getElementById('fCat').value;
+  const st = document.getElementById('fStatus').value;
+  const list = ROOMS.filter(r=>
+    (!q || r.num.toLowerCase().includes(q) || r.title.toLowerCase().includes(q)) &&
+    (!cat || r.cat===cat) &&
+    (!st || r.cur===st)
+  );
+  document.getElementById('statutColHead').textContent = periodLabel();
+
+  const c = {dispo:0,occ:0,nett:0,maint:0};
+  list.forEach(r=>c[r.cur]++);
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi dispo"><div class="kpi-lbl">Disponibles</div><div class="kpi-val">${c.dispo}</div><div class="kpi-sub">Prêtes à réserver</div></div>
+    <div class="kpi occ"><div class="kpi-lbl">Occupées</div><div class="kpi-val">${c.occ}</div><div class="kpi-sub">Séjours en cours</div></div>
+    <div class="kpi nett"><div class="kpi-lbl">Nettoyage</div><div class="kpi-val">${c.nett}</div><div class="kpi-sub">House Keeping</div></div>
+    <div class="kpi maint"><div class="kpi-lbl">Maintenance</div><div class="kpi-val">${c.maint}</div><div class="kpi-sub">Service Technique</div></div>
+  `;
+
+  document.getElementById('tbody').innerHTML = list.map(r=>`
+    <tr data-num="${r.num}">
+      <td><span class="room-num">${r.num}</span></td>
+      <td class="l"><strong>${r.title}</strong></td>
+      <td><span class="cat-tag">${r.cat}</span></td>
+      <td class="l">${renderCell(r)}</td>
+    </tr>
+  `).join('') || `<tr><td colspan="4" style="padding:40px;color:#6b7280">Aucune chambre trouvée.</td></tr>`;
+}
+
+document.getElementById('periodTabs').addEventListener('click', e=>{
+  const btn = e.target.closest('.tab');
+  if(!btn) return;
+  period = btn.dataset.p;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b===btn));
+  renderPicker();
+  render();
+});
+['fSearch','fCat','fStatus'].forEach(id=>document.getElementById(id).addEventListener('input', render));
+document.getElementById('tbody').addEventListener('click', e=>{
+  const tr = e.target.closest('tr[data-num]');
+  if(!tr) return;
+  const r = ROOMS.find(x=>x.num===tr.dataset.num);
+  if(!r) return;
+  document.getElementById('modalBox').innerHTML = `
+    <h3>Chambre ${r.num} — ${r.title}</h3>
+    <p class="msub">${r.cat} · Statut actuel : <span class="badge ${r.cur}">${LBL[r.cur]}</span></p>
+    <div class="hist-list">${r.log.map(ev=>`
+      <div class="hist-item">
+        <div>
+          <span class="badge ${ev.from}">${LBL[ev.from]}</span> → <span class="badge ${ev.to}">${LBL[ev.to]}</span>
+          <div style="margin-top:4px;font-size:11.5px">${ev.note}</div>
+        </div>
+        <div style="text-align:right"><b>${ev.by}</b><br><small>${ev.dt}</small></div>
+      </div>
+    `).join('')}</div>
+    <button type="button" class="btn-close" id="mClose">Fermer</button>
+  `;
+  document.getElementById('modalBg').classList.add('show');
+  document.getElementById('mClose').onclick = ()=>document.getElementById('modalBg').classList.remove('show');
+});
+document.getElementById('modalBg').addEventListener('click', e=>{ if(e.target.id==='modalBg') e.target.classList.remove('show'); });
+
+renderPicker();
+render();
+</script>
+</body>
+</html>

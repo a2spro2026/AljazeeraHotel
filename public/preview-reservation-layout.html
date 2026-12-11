@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu — Panneau réservation (nouvelle disposition)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c5a059;--gold-soft:rgba(197,160,89,.28);--navy:#0a1736;--text:#1a2332;--muted:#6b7280;--bg:#f3efe6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--text);background:#2b2f3a;min-height:100vh;padding:24px 14px}
+  .note{max-width:900px;margin:0 auto 14px;background:#fff8e6;border:1px solid var(--gold-soft);border-radius:10px;padding:10px 14px;font-size:12px;color:#7a5b1e}
+  .modal{
+    max-width:900px;margin:0 auto;background:#fdfbf7;border-radius:16px;padding:22px 26px 20px;
+    border:1px solid var(--gold-soft);box-shadow:0 20px 50px rgba(0,0,0,.35);
+  }
+  /* En-tête : titre à gauche, Responsable + fermer à droite */
+  .head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .head h3{font-family:'Cormorant Garamond',serif;font-size:26px;margin:0;color:var(--navy)}
+  .head-right{display:flex;align-items:center;gap:10px}
+  .head-right .resp{display:flex;flex-direction:column;gap:3px;min-width:200px}
+  .head-right label{font-size:9.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+  .head-right select{height:36px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;font:600 13px 'Montserrat',sans-serif;background:#fff;color:var(--text)}
+  .close{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold-soft);background:#fff;font-size:18px;cursor:pointer;color:var(--navy)}
+  .sec{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin:14px 0 8px;border-bottom:1px solid var(--gold-soft);padding-bottom:4px}
+  .grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);text-align:center}
+  .field input,.field select{height:38px;border:1px solid rgba(197,160,89,.35);border-radius:9px;padding:0 10px;font:600 13px 'Montserrat',sans-serif;background:#fff;color:var(--text);text-align:center}
+  .field input[readonly]{background:#f4f6f9;color:#475569}
+  .field.auto input{background:#f4f6f9}
+  .hl{outline:2px dashed #15803d;outline-offset:3px;border-radius:12px}
+  .tag{display:inline-block;margin-left:6px;font-size:9px;padding:2px 6px;border-radius:999px;background:#dcfce7;color:#15803d;font-weight:700;vertical-align:middle}
+  .foot{display:flex;gap:10px;justify-content:flex-start;margin-top:16px;flex-wrap:wrap}
+  .btn{height:40px;padding:0 18px;border-radius:10px;border:none;cursor:pointer;font:700 12px 'Montserrat',sans-serif}
+  .btn.gold{background:linear-gradient(135deg,#d4b06a,#b88c3a);color:#fff}
+  .btn.ghost{background:#fff;border:1px solid var(--gold-soft);color:var(--navy)}
+  .placeholder{margin-top:10px;font-size:11.5px;color:var(--muted);font-style:italic}
+  @media(max-width:760px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.head{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="note">
+  <b>Aperçu uniquement — rien n'est modifié dans le site.</b>
+  Changements visibles : <b>Responsable</b> remonté en haut à droite (à côté de la fermeture) et <b>Heure saisie</b> placée à côté de <b>Date saisie</b>. En vert, les éléments modifiés.
+</div>
+
+<div class="modal">
+  <div class="head">
+    <h3>Réservation — Chambre 102</h3>
+    <div class="head-right">
+      <div class="resp hl">
+        <label for="resp">Responsable</label>
+        <select id="resp"><option>zerragui</option><option>Direction</option><option>Accueil</option></select>
+      </div>
+      <button type="button" class="close" aria-label="Fermer">&times;</button>
+    </div>
+  </div>
+
+  <p class="sec">Info technique</p>
+  <div class="grid5">
+    <div class="field"><label>N° Chambre</label><input type="text" value="102" readonly></div>
+    <div class="field"><label>N° Étage</label><input type="text" value="1er étage" readonly></div>
+    <div class="field auto hl"><label>Date saisie <span class="tag">auto</span></label><input type="text" value="03/12/2026" readonly></div>
+    <div class="field auto hl"><label>Heure saisie <span class="tag">auto</span></label><input type="text" id="heure" readonly></div>
+    <div class="field"><label>Date départ</label><input type="text" placeholder="Ouverte (facultatif)"></div>
+  </div>
+
+  <p class="sec">Infos personnel</p>
+  <div class="grid3">
+    <div class="field"><label>Nom complet</label><input type="text" placeholder="Nom et prénom"></div>
+    <div class="field"><label>Nationalité</label><input type="text" placeholder="Marocaine"></div>
+    <div class="field"><label>N° contact</label><input type="text" placeholder="06 XX XX XX XX"></div>
+  </div>
+
+  <p class="sec">Hébergement</p>
+  <div class="grid5">
+    <div class="field"><label>Origine</label><select><option>Comptoir</option></select></div>
+    <div class="field"><label>Personnes</label><input type="text" value="1"></div>
+    <div class="field"><label>Nuitées</label><input type="text" value="1" readonly></div>
+    <div class="field"><label>Tarif / u</label><input type="text" value="550"></div>
+    <div class="field"><label>Sous-total</label><input type="text" value="550.00" readonly></div>
+  </div>
+
+  <div class="foot">
+    <button type="button" class="btn gold">Valider</button>
+    <button type="button" class="btn ghost">Annuler</button>
+    <button type="button" class="btn ghost">Imprimer</button>
+    <button type="button" class="btn ghost">PDF</button>
+  </div>
+  <p class="placeholder">Aperçu simplifié : les champs paiement, photo et formules restent inchangés.</p>
+</div>
+
+<script>
+  const d=new Date();
+  document.getElementById('heure').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+</script>
+</body>
+</html>

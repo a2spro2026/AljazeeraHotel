@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu — Nos chambres · Statuts</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c5a059;--navy:#0d1f4a;--indigo:#1a2a5e;--muted:#6b7280;--text:#1a2332}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--text);background:#f6f1e7}
+  .wrap{max-width:1360px;margin:0 auto;padding:12px 18px 30px}
+  .note{background:#fff8e6;border:1px solid rgba(197,160,89,.3);border-radius:10px;padding:9px 14px;font-size:12px;color:#7a5b1e;margin-bottom:10px}
+  .head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  h2{font-family:'Cormorant Garamond',serif;font-size:26px;margin:0;color:var(--navy)}
+  .tabs{display:inline-flex;background:#efe8d9;padding:4px;border-radius:11px;gap:4px;margin-left:auto}
+  .tab{border:none;background:transparent;padding:7px 13px;border-radius:8px;cursor:pointer;font:700 11.5px 'Montserrat',sans-serif;color:var(--navy)}
+  .tab.on{background:linear-gradient(135deg,#0d1f4a,#1a2a5e);color:#f6e7c1}
+
+  /* Pastilles de filtre statut (colorées) */
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid rgba(212,176,106,.3);font:600 10.5px 'Montserrat',sans-serif;cursor:pointer}
+  .chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+  .chip b{min-width:18px;padding:1px 6px;border-radius:20px;font-size:9.5px;text-align:center;background:var(--t);color:var(--c)}
+  .chip.on{background:var(--c);color:#fff;border-color:transparent}
+  .chip.on i{background:#fff}
+  .chip.on b{background:rgba(255,255,255,.25);color:#fff}
+
+  /* Palette par statut */
+  .st-disponible{--c:#047857;--c2:#10b981;--t:#dff7ee}
+  .st-occupee{--c:#9f1239;--c2:#e11d48;--t:#fde7ec}
+  .st-reservee{--c:#3730a3;--c2:#6366f1;--t:#e8e9fd}
+  .st-nettoyage{--c:#0e7490;--c2:#22b8cf;--t:#def5f9}
+  .st-maintenance{--c:#b45309;--c2:#f59e0b;--t:#fdf1dc}
+  .st-all{--c:#0d1f4a;--t:#e8ebf3}
+
+  .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  @media(max-width:1300px){.grid{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+  .card{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;cursor:pointer;transition:box-shadow .25s,transform .25s}
+  .img{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#d8cdb6,#efe6d3)}
+  .img img{width:100%;height:100%;object-fit:cover;display:block}
+  .num{position:absolute;left:12px;bottom:10px;z-index:2;font:800 13px 'Montserrat',sans-serif;color:#fff;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+  .fiche{position:absolute;top:10px;right:10px;z-index:3;width:32px;height:32px;border-radius:10px;background:rgba(12,20,40,.66);border:1px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center}
+  .fiche svg{width:15px;height:15px;stroke:#f3d38a;fill:none;stroke-width:2}
+  .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .cat{font:700 10px 'Montserrat',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#8a6a2c}
+  .body h3{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;margin:0;line-height:1.2}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+  .floor{font-size:11px;color:var(--muted)}
+  .price{font-size:14px;font-weight:800;color:var(--navy)}
+  .price small{font-size:10px;font-weight:500;color:var(--muted)}
+  .occ-info{display:none;font-size:11px;font-weight:600;color:var(--c);background:var(--t);border-radius:8px;padding:6px 9px;line-height:1.35}
+  .card.st-occupee .occ-info,.card.st-reservee .occ-info{display:block}
+  .ico{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+  /* ===== Design A : Bandeau sur la photo ===== */
+  .vA .card{border:2px solid var(--c);box-shadow:0 8px 22px rgba(8,20,51,.08)}
+  .vA .card:hover{box-shadow:0 16px 36px rgba(8,20,51,.16),0 0 0 3px var(--t)}
+  .vA .band{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:9px 12px;
+    background:linear-gradient(90deg,var(--c),var(--c2));color:#fff;font:800 11px 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase}
+  .vA .num{bottom:9px;z-index:2}
+  .vA .badge{display:none}
+  .vA .card.st-occupee .img img,.vA .card.st-maintenance .img img{filter:saturate(.55) brightness(.85)}
+
+  /* ===== Design B : Cadre teinté + gros badge ===== */
+  .vB .card{border:1px solid rgba(212,176,106,.2);box-shadow:0 8px 22px rgba(8,20,51,.08)}
+  .vB .card::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;z-index:4;background:linear-gradient(90deg,var(--c),var(--c2))}
+  .vB .card:hover{box-shadow:0 16px 36px rgba(8,20,51,.16),0 0 0 2px var(--c)}
+  .vB .body{background:linear-gradient(180deg,var(--t),#fff 70%)}
+  .vB .band{display:none}
+  .vB .badge{position:absolute;top:14px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:30px;
+    background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;font:800 10.5px 'Montserrat',sans-serif;letter-spacing:.9px;text-transform:uppercase;
+    box-shadow:0 0 0 3px rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.25)}
+  .vB .card.st-occupee .img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(159,18,57,.10),rgba(159,18,57,.45))}
+  .vB .card.st-maintenance .img::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(180,83,9,.0) 0 14px,rgba(180,83,9,.18) 14px 28px)}
+  .vB .card.st-nettoyage .img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,116,144,.05),rgba(14,116,144,.35))}
+
+  /* ===== Design C : Pastille ronde + liseré latéral ===== */
+  .vC .card{border:1px solid rgba(212,176,106,.2);box-shadow:0 8px 22px rgba(8,20,51,.08);border-left:6px solid var(--c)}
+  .vC .card:hover{box-shadow:0 16px 36px rgba(8,20,51,.16)}
+  .vC .band{display:none}
+  .vC .badge{position:absolute;top:12px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:30px;
+    background:rgba(255,255,255,.94);color:var(--c);font:800 10.5px 'Montserrat',sans-serif;letter-spacing:.8px;text-transform:uppercase;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+  .vC .badge .dot{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--c2));display:flex;align-items:center;justify-content:center}
+  .vC .badge .dot .ico{stroke:#fff;width:12px;height:12px}
+  .vC .card.st-occupee .img img{filter:grayscale(.35)}
+  .vC .price{color:var(--c)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="note"><b>Aperçu local uniquement — rien n'est déployé.</b> Trois designs au choix (en haut à droite). Couleurs = palette Prestige de la Vue d'ensemble : <b>Disponible émeraude</b>, <b>Occupée bordeaux</b>, <b>Réservée indigo</b>, <b>Nettoyage turquoise</b>, <b>Maintenance ambre</b>. Les photos sont des exemples ; le site gardera vos vraies photos.</div>
+  <div class="head">
+    <h2>Nos chambres</h2>
+    <div class="chips" id="chips"></div>
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab on" data-v="vA">A · Bandeau</button>
+      <button type="button" class="tab" data-v="vB">B · Cadre teinté</button>
+      <button type="button" class="tab" data-v="vC">C · Pastille</button>
+    </div>
+  </div>
+  <div class="grid vA" id="grid"></div>
+</div>
+<script>
+const STATUS={disponible:'Disponible',occupee:'Occupée',reservee:'Réservée',nettoyage:'Nettoyage',maintenance:'Maintenance'};
+const ICO={
+  disponible:'<path d="M20 6L9 17l-5-5"/>',
+  occupee:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  reservee:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  nettoyage:'<path d="M14 3l7 7M10 9l-6.5 6.5c-.8.8-.8 2.2 0 3l2 2c.8.8 2.2.8 3 0L15 14"/><path d="M5 3v2M4 4h2"/>',
+  maintenance:'<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 1 1-3-3l7.7-7.7a4 4 0 0 0-2-2z"/>'
+};
+const IMGS=[
+  'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=70',
+  'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=70',
+  'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600&q=70',
+  'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=70',
+  'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=70'
+];
+const ROOMS=[
+  {n:'101',t:'Simple Standard',c:'Suite',f:'1er étage',p:650,s:'disponible'},
+  {n:'102',t:'Simple Économique',c:'Double',f:'1er étage',p:550,s:'occupee',cl:'M. Benali',dep:'05/12'},
+  {n:'103',t:'Simple Vue Jardin',c:'Single',f:'1er étage',p:350,s:'disponible'},
+  {n:'104',t:'Simple Cosy',c:'Single',f:'1er étage',p:350,s:'occupee',cl:'Mme Idrissi',dep:'04/12'},
+  {n:'105',t:'Simple Business',c:'Single',f:'1er étage',p:350,s:'nettoyage'},
+  {n:'106',t:'Familiale Confort',c:'Single',f:'1er étage',p:350,s:'reservee',cl:'M. Alaoui',dep:'arrivée 06/12'},
+  {n:'107',t:'Familiale Plus',c:'Double',f:'1er étage',p:550,s:'maintenance'},
+  {n:'109',t:'Familiale Jardin',c:'Double',f:'1er étage',p:550,s:'disponible'},
+  {n:'110',t:'Familiale Deluxe',c:'Double',f:'1er étage',p:550,s:'occupee',cl:'M. Tazi',dep:'08/12'},
+  {n:'201',t:'Simple Supérieure',c:'Suite',f:'2e étage',p:650,s:'disponible'}
+];
+let view='vA', filter='';
+const svg=p=>`<svg class="ico" viewBox="0 0 24 24">${p}</svg>`;
+const fiche='<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+function render(){
+  const cnt={};ROOMS.forEach(r=>cnt[r.s]=(cnt[r.s]||0)+1);
+  document.getElementById('chips').innerHTML=[['','Toutes','all'],...Object.keys(STATUS).map(k=>[k,STATUS[k]+(k==='disponible'||k==='occupee'||k==='reservee'?'s':''),k])]
+    .map(([k,l,cls])=>`<button type="button" class="chip st-${cls}${filter===k?' on':''}" data-f="${k}"><i></i>${l}<b>${k?cnt[k]||0:ROOMS.length}</b></button>`).join('');
+  const g=document.getElementById('grid');
+  g.className='grid '+view;
+  g.innerHTML=ROOMS.filter(r=>!filter||r.s===filter).map((r,i)=>`
+    <article class="card st-${r.s}">
+      <div class="img">
+        <img src="${IMGS[i%IMGS.length]}" alt="" loading="lazy" onerror="this.remove()">
+        <span class="badge">${view==='vC'?`<span class="dot">${svg(ICO[r.s])}</span>`:svg(ICO[r.s])}${STATUS[r.s]}</span>
+        <span class="band">${svg(ICO[r.s])}${STATUS[r.s]}</span>
+        <span class="num">N° ${r.n}</span>
+        <span class="fiche">${fiche}</span>
+      </div>
+      <div class="body">
+        <span class="cat">${r.c}</span>
+        <h3>${r.t}</h3>
+        ${r.cl?`<div class="occ-info">${r.s==='reservee'?'Réservée par':'Client :'} ${r.cl}<br>${r.s==='reservee'?'':'Départ : '}${r.dep}</div>`:''}
+        <div class="foot"><span class="floor">${r.f}</span><span class="price">${r.p.toFixed(2)} <small>/ nuit</small></span></div>
+      </div>
+    </article>`).join('');
+}
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('.tab');if(!b)return;
+  view=b.dataset.v;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render();
+});
+document.getElementById('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;render();
+});
+render();
+</script>
+</body>
+</html>

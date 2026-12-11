@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu — Verrouillage UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#c5a059;--navy:#0a1839;--text:#1a2332;--muted:#7a8190;
+    --topbar-h:64px;--kpi-bar-h:96px;--lock-top:var(--kpi-bar-h);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden;font-family:'Montserrat',sans-serif;color:var(--text);background:#ebe4d4}
+  .note{
+    position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;
+    font:600 11px/1.4 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;
+    color:#8a6a2f;background:rgba(255,255,255,.92);border:1px solid rgba(197,160,89,.35);
+    padding:8px 14px;border-radius:999px;
+  }
+  .shell{display:flex;flex-direction:column;height:100%;overflow:hidden}
+  .topbar{
+    flex:0 0 auto;height:var(--topbar-h);display:flex;align-items:center;padding:0 22px;
+    background:#fff;border-bottom:1px solid rgba(197,160,89,.25);z-index:30;
+    font:700 14px 'Montserrat',sans-serif;
+  }
+  .kpi{
+    position:fixed;top:var(--topbar-h);left:0;right:0;z-index:25;height:var(--kpi-bar-h);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 22px;
+    background:rgba(255,255,255,.97);border-bottom:1px solid rgba(197,160,89,.2);
+  }
+  .kpi .card{background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:12px;padding:10px 12px}
+  .kpi .card:hover{transform:none!important}
+  .kpi small{display:block;font:600 10px 'Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .kpi b{display:block;margin-top:4px;font:700 22px 'Cormorant Garamond',serif}
+  .content{
+    flex:1 1 auto;min-height:0;overflow:auto;padding:calc(var(--kpi-bar-h) + 18px) 22px 40px;
+    overscroll-behavior:contain;
+  }
+  .bar{
+    position:sticky;top:var(--lock-top);z-index:18;
+    display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border-radius:14px;
+    background:rgba(247,245,240,.97);border:1px solid rgba(212,176,106,.28);
+    box-shadow:0 6px 18px rgba(8,20,51,.08);backdrop-filter:blur(12px);
+  }
+  .pill{padding:7px 12px;border-radius:999px;border:1px solid rgba(212,176,106,.3);background:#fff;font:600 11px 'Montserrat',sans-serif}
+  .pill.on{background:linear-gradient(135deg,#0a1839,#1a2a5e);color:#f3d38a;border:0}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  .room{background:#fff;border:1px solid rgba(212,176,106,.25);border-radius:14px;overflow:hidden}
+  .room:hover{transform:none!important}
+  .room .ph{height:100px;background:linear-gradient(135deg,#d8c9a0,#b9a67a)}
+  .room .bd{padding:12px}
+  .room h3{margin:0;font:600 18px 'Cormorant Garamond',serif}
+  .table-wrap{border:1px solid rgba(197,160,89,.28);border-radius:12px;background:#fff;overflow:visible}
+  table{width:100%;border-collapse:separate;border-spacing:0}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(0,0,0,.06);font-size:13px}
+  thead th{
+    position:sticky;top:calc(var(--lock-top) + 52px);z-index:16;
+    background:#f8f3e8;color:#8a6a2c;text-transform:uppercase;font-size:11px;letter-spacing:.08em;
+    box-shadow:0 1px 0 rgba(197,160,89,.28);
+  }
+  .hint{margin-top:12px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+  <div class="note">Aperçu local — scrollez le contenu central</div>
+  <div class="shell">
+    <div class="topbar">Header figé · Al Jazeera</div>
+    <div class="kpi">
+      <div class="card"><small>Total</small><b>18</b></div>
+      <div class="card"><small>Occupées</small><b>0</b></div>
+      <div class="card"><small>Disponibles</small><b>18</b></div>
+    </div>
+    <div class="content">
+      <div class="bar">
+        <span class="pill on">Tous</span>
+        <span class="pill">1er étage</span>
+        <span class="pill">Suites</span>
+        <span class="pill">Disponibles</span>
+      </div>
+      <div class="cards">
+        <article class="room"><div class="ph"></div><div class="bd"><h3>Simple Standard</h3></div></article>
+        <article class="room"><div class="ph"></div><div class="bd"><h3>Familiale</h3></div></article>
+        <article class="room"><div class="ph"></div><div class="bd"><h3>Suite Junior</h3></div></article>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Nom</th><th>Étage</th><th>Statut</th><th>Prix</th></tr></thead>
+          <tbody>
+            <tr><td>101</td><td>Simple Standard</td><td>1er</td><td>Disponible</td><td>450.00</td></tr>
+            <tr><td>102</td><td>Simple Économique</td><td>1er</td><td>Disponible</td><td>380.00</td></tr>
+            <tr><td>115</td><td>Familiale Confort</td><td>1er</td><td>Disponible</td><td>950.00</td></tr>
+            <tr><td>201</td><td>Simple Supérieure</td><td>2e</td><td>Disponible</td><td>520.00</td></tr>
+            <tr><td>202</td><td>Simple Lumineuse</td><td>2e</td><td>Disponible</td><td>480.00</td></tr>
+            <tr><td>203</td><td>Simple Zen</td><td>2e</td><td>Disponible</td><td>460.00</td></tr>
+            <tr><td>204</td><td>Simple City View</td><td>2e</td><td>Disponible</td><td>500.00</td></tr>
+            <tr><td>205</td><td>Simple Deluxe</td><td>2e</td><td>Disponible</td><td>550.00</td></tr>
+            <tr><td>301</td><td>Suite Junior</td><td>3e</td><td>Disponible</td><td>1 100.00</td></tr>
+            <tr><td>302</td><td>Suite Executive</td><td>3e</td><td>Disponible</td><td>1 350.00</td></tr>
+            <tr><td>116</td><td>Familiale Plus</td><td>1er</td><td>Disponible</td><td>1 050.00</td></tr>
+            <tr><td>117</td><td>Familiale Jardin</td><td>1er</td><td>Disponible</td><td>980.00</td></tr>
+            <tr><td>118</td><td>Familiale Deluxe</td><td>1er</td><td>Disponible</td><td>1 200.00</td></tr>
+            <tr><td>119</td><td>Familiale Twin</td><td>1er</td><td>Disponible</td><td>920.00</td></tr>
+            <tr><td>120</td><td>Familiale Premium</td><td>1er</td><td>Disponible</td><td>1 100.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">Seul ce bloc central défile. Header + cartes KPI + barre filtres + en-tête tableau restent verrouillés.</p>
+    </div>
+  </div>
+</body>
+</html>

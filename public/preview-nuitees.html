@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu — Calcul des nuitées (départ 12h)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c5a059;--gold-soft:rgba(197,160,89,.3);--navy:#0a1736;--text:#1a2332;--muted:#6b7280;--bg:#f7f5f0;--ok:#15803d;--warn:#b45309}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--text);background:var(--bg);padding:28px 16px}
+  .wrap{max-width:760px;margin:0 auto}
+  .note{background:#fff8e6;border:1px solid var(--gold-soft);border-radius:10px;padding:10px 14px;font-size:12px;color:#7a5b1e;margin-bottom:16px}
+  h1{font-family:'Cormorant Garamond',serif;font-size:28px;margin:0 0 14px;color:var(--navy)}
+  .card{background:#fff;border:1px solid var(--gold-soft);border-radius:14px;padding:18px 20px;box-shadow:0 6px 18px rgba(10,23,54,.05)}
+  .sec-title{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+  .field input,.field select,.field textarea{
+    height:38px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;
+    font:500 13px 'Montserrat',sans-serif;color:var(--text);background:#fff;
+  }
+  .field textarea{height:auto;min-height:60px;padding:8px 10px;resize:vertical}
+  .field input[readonly]{background:#f4f6f9;color:#475569;font-weight:600}
+  .auto-tag{font-size:9.5px;color:var(--muted);font-weight:600}
+  .result{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .kpi{border:1px solid var(--gold-soft);border-radius:12px;padding:12px 14px;background:#fffdf7}
+  .kpi span{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+  .kpi b{display:block;font-size:20px;color:var(--navy);margin-top:4px}
+  .kpi small{font-size:11px;color:var(--muted)}
+  .motif{
+    display:none;margin-top:16px;border:2px solid var(--warn);background:#fffbeb;border-radius:12px;padding:14px 16px;
+  }
+  .motif.show{display:block}
+  .motif h3{margin:0 0 6px;font-size:14px;color:var(--warn)}
+  .motif p{margin:0 0 10px;font-size:12px;color:#7a5b1e}
+  .motif .grid2{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+  .btns{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+  .btn{height:40px;padding:0 18px;border-radius:10px;border:none;cursor:pointer;font:700 12.5px 'Montserrat',sans-serif}
+  .btn.gold{background:linear-gradient(135deg,#d4b06a,#b88c3a);color:#fff}
+  .btn.ghost{background:#f3efe6;color:var(--navy)}
+  .log{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.6}
+  .log b{color:var(--text)}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+  .pill.ok{background:#dcfce7;color:var(--ok)}
+  .pill.warn{background:#fef3c7;color:var(--warn)}
+  @media(max-width:640px){.grid,.result{grid-template-columns:1fr}.motif .grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="note">
+    <b>Aperçu local — rien n'est enregistré.</b> En production, la date et l'heure de saisie sont remplies automatiquement.
+    Ici, l'heure d'entrée est réglable uniquement pour simuler les cas (10h, 14h, etc.).
+  </div>
+  <h1>Réservation — calcul des nuitées</h1>
+
+  <div class="card">
+    <p class="sec-title">Entrée</p>
+    <div class="grid">
+      <div class="field">
+        <label for="saisieDate">Date saisie <span class="auto-tag">· auto</span></label>
+        <input type="text" id="saisieDate" readonly>
+      </div>
+      <div class="field">
+        <label for="saisieHeure">Heure saisie <span class="auto-tag">· auto</span></label>
+        <input type="text" id="saisieHeure" readonly>
+      </div>
+      <div class="field">
+        <label for="simHeure">Heure d'entrée (simulation)</label>
+        <input type="time" id="simHeure" value="10:00">
+      </div>
+    </div>
+
+    <p class="sec-title" style="margin-top:16px">Départ</p>
+    <div class="grid">
+      <div class="field">
+        <label for="depDate">Date départ</label>
+        <input type="date" id="depDate">
+      </div>
+      <div class="field">
+        <label for="depHeure">Heure départ</label>
+        <input type="time" id="depHeure" value="12:00">
+      </div>
+      <div class="field">
+        <label for="tarif">Tarif / nuit</label>
+        <input type="number" id="tarif" min="0" step="0.01" value="500">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="kpi"><span>Nuitées</span><b id="rNuits">—</b><small id="rNuitsTxt"></small></div>
+      <div class="kpi"><span>Total</span><b id="rTotal">—</b><small>nuitées × tarif</small></div>
+      <div class="kpi"><span>Départ</span><b id="rDepart">—</b><small id="rDepartTxt"></small></div>
+    </div>
+
+    <div class="motif" id="motifBox">
+      <h3>Départ après 12h — motif requis</h3>
+      <p>Le client part après 12h. Aucune nuitée supplémentaire n'est comptée, mais la raison doit être notée.</p>
+      <div class="grid2">
+        <div class="field">
+          <label for="motifSel">Motif</label>
+          <select id="motifSel">
+            <option value="">— Choisir —</option>
+            <option>Demande du client</option>
+            <option>Vol / train tardif</option>
+            <option>Late check-out accordé</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="motifTxt">Précision (facultatif)</label>
+          <textarea id="motifTxt" placeholder="Ex : vol à 16h, accord de la Réception"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button type="button" class="btn ghost" id="btnReset">Réinitialiser</button>
+      <button type="button" class="btn gold" id="btnSave">Enregistrer (aperçu)</button>
+    </div>
+    <div class="log" id="log"></div>
+  </div>
+</div>
+
+<script>
+const pad=n=>String(n).padStart(2,'0');
+const isoDay=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const frDay=s=>{const [y,m,d]=s.split('-');return `${d}/${m}/${y}`;};
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return isoDay(new Date(y,m-1,d+n));};
+
+// Une nuitée se termine à 12h le lendemain (ou le jour même si entrée avant 12h).
+// Nuitées = nombre de passages de 12h entre l'entrée et le départ, minimum 1.
+function computeNights(entryDay,entryTime,depDay,depTime){
+  // La première nuitée se termine à 12h le lendemain de l'entrée, quelle que soit l'heure d'entrée.
+  const dMin=(()=>{const [h,m]=depTime.split(':').map(Number);return h*60+m;})();
+  let cut=addDays(entryDay,1);
+  let count=0;
+  // Chaque coupure (12h) atteinte ou dépassée par le départ compte une nuitée.
+  while(true){
+    const reached = cut<depDay || (cut===depDay && 12*60<=dMin);
+    if(!reached)break;
+    count++;
+    cut=addDays(cut,1);
+    if(count>400)break;
+  }
+  return {nuits:Math.max(1,count)};
+}
+
+function fmtDH(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+const now=new Date();
+document.getElementById('saisieDate').value=frDay(isoDay(now));
+document.getElementById('saisieHeure').value=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+document.getElementById('depDate').value=addDays(isoDay(now),1);
+
+function update(){
+  const entryDay=isoDay(now); // date de saisie = date d'arrivée
+  const entryTime=document.getElementById('simHeure').value||'10:00';
+  const depDay=document.getElementById('depDate').value;
+  const depTime=document.getElementById('depHeure').value||'12:00';
+  const tarif=Number(document.getElementById('tarif').value)||0;
+  const log=document.getElementById('log');
+  const motif=document.getElementById('motifBox');
+  if(!depDay){document.getElementById('rNuits').textContent='—';return;}
+
+  const [h,m]=depTime.split(':').map(Number);
+  const late=(h*60+m)>12*60;
+  const {nuits}=computeNights(entryDay,entryTime,depDay,depTime);
+  // Remarque : entryTime ne change pas le nombre de nuitées (toujours 12h), seulement la première nuitée.
+
+  document.getElementById('rNuits').textContent=nuits;
+  document.getElementById('rNuitsTxt').textContent=`${nuits} nuit(s) · entrée ${entryTime} → sortie ${depTime}`;
+  document.getElementById('rTotal').textContent=fmtDH(nuits*tarif);
+  document.getElementById('rDepart').textContent=frDay(depDay);
+  document.getElementById('rDepartTxt').innerHTML=late?'<span class="pill warn">Après 12h</span>':'<span class="pill ok">À 12h ou avant</span>';
+  motif.classList.toggle('show',late);
+  log.innerHTML=`Règle : une nuitée se termine à 12h. Entrée ${entryTime} → passages de 12h comptés : <b>${nuits}</b>.`
+    +(late?'<br>Départ après 12h : pas de nuitée en plus, motif à renseigner.':'');
+}
+
+['simHeure','depDate','depHeure','tarif'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+document.getElementById('btnReset').addEventListener('click',()=>{
+  document.getElementById('simHeure').value='10:00';
+  document.getElementById('depHeure').value='12:00';
+  document.getElementById('depDate').value=addDays(isoDay(now),1);
+  document.getElementById('tarif').value='500';
+  document.getElementById('motifSel').value='';
+  document.getElementById('motifTxt').value='';
+  update();
+});
+document.getElementById('btnSave').addEventListener('click',()=>{
+  const late=document.getElementById('motifBox').classList.contains('show');
+  if(late&&!document.getElementById('motifSel').value){
+    alert('Veuillez choisir un motif (départ après 12h).');return;
+  }
+  alert('Aperçu : enregistrement simulé. Aucune donnée n\'a été sauvegardée.');
+});
+update();
+</script>
+</body>
+</html>

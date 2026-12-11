@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu — Ajouter étage / chambre</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c5a059;--gold-light:#e2bf72;--navy:#0a1839;--text:#1a2332;--muted:#7a8190}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 16px;font-family:'Montserrat',sans-serif;color:var(--text);background:linear-gradient(160deg,#f4efe4,#e7dfcf)}
+  .note{position:fixed;top:16px;left:50%;transform:translateX(-50%);font:600 11px 'Montserrat',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8a6a2f;background:rgba(255,255,255,.9);border:1px solid rgba(197,160,89,.35);padding:10px 16px;border-radius:999px}
+  .wrap{width:min(980px,100%)}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px;padding:12px;border-radius:14px;background:rgba(255,255,255,.88);border:1px solid rgba(212,176,106,.28)}
+  .search{flex:1;min-width:200px;padding:10px 12px;border-radius:8px;border:1px solid #e5e7eb}
+  .btn{border:none;cursor:pointer;padding:10px 16px;border-radius:10px;font:700 11px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase}
+  .btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1304}
+  .btn.ghost{background:#fff;border:1px solid rgba(197,160,89,.4);color:var(--gold)}
+  .modal{width:min(480px,100%);margin:0 auto;background:#fff;border-radius:16px;border:1px solid rgba(197,160,89,.28);box-shadow:0 28px 70px rgba(8,20,51,.16);padding:22px 24px}
+  .kicker{margin:0 0 6px;font:600 10px 'Montserrat',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  h3{margin:0 0 14px;font:600 24px 'Cormorant Garamond',serif}
+  .mode{display:flex;gap:8px;margin-bottom:14px}
+  .mode button{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(197,160,89,.35);background:#fff;font:700 11px 'Montserrat',sans-serif;text-transform:uppercase;cursor:pointer}
+  .mode button.on{background:linear-gradient(135deg,#0a1839,#1a2a5e);color:#f3d38a;border-color:transparent}
+  .pane{display:none;flex-direction:column;gap:12px}
+  .pane.on{display:flex}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font:700 10px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a6a2f}
+  .field input,.field select{padding:11px 12px;border-radius:10px;border:1px solid rgba(197,160,89,.32);background:#fcfbf8;font:500 14px 'Montserrat',sans-serif}
+  .actions{display:flex;gap:10px;margin-top:16px}
+  .actions .btn{flex:1}
+  .hint{font-size:12px;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+  <div class="note">Aperçu local — non déployé</div>
+  <div class="wrap">
+    <div class="toolbar">
+      <input class="search" placeholder="Rechercher par étage..." disabled>
+      <select disabled><option>Étage : Tous</option></select>
+      <button type="button" class="btn gold">+ Ajouter</button>
+    </div>
+    <div class="modal">
+      <p class="kicker">Hébergement</p>
+      <h3>Ajouter</h3>
+      <div class="mode">
+        <button type="button" class="on" id="mRoom">Chambre</button>
+        <button type="button" id="mFloor">Étage</button>
+      </div>
+      <div class="pane on" id="pRoom">
+        <div class="field"><label>N° chambre</label><input value="401"></div>
+        <div class="field"><label>Titre</label><input value="Suite Panorama"></div>
+        <div class="field"><label>Catégorie</label><select><option>Grand Suite</option><option>Suite Junior</option><option>Single</option><option>Double</option></select></div>
+        <div class="field"><label>Étage</label><select><option>1er étage</option><option>2e étage</option><option>3e étage</option><option selected>4e étage (nouveau)</option></select></div>
+        <div class="field"><label>Prix / nuit</label><input value="1200.00"></div>
+      </div>
+      <div class="pane" id="pFloor">
+        <div class="field"><label>N° d'étage</label><input type="number" value="4"></div>
+        <p class="hint">L'étage apparaîtra même sans chambre. Vous pourrez y ajouter des chambres ensuite.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn gold">Enregistrer</button>
+        <button type="button" class="btn ghost">Annuler</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const room=document.getElementById('mRoom'), floor=document.getElementById('mFloor');
+    const pRoom=document.getElementById('pRoom'), pFloor=document.getElementById('pFloor');
+    room.onclick=()=>{room.classList.add('on');floor.classList.remove('on');pRoom.classList.add('on');pFloor.classList.remove('on');};
+    floor.onclick=()=>{floor.classList.add('on');room.classList.remove('on');pFloor.classList.add('on');pRoom.classList.remove('on');};
+  </script>
+</body>
+</html>

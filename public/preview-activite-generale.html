@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu — Activité générale de l'hôtel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1736; --indigo:#1a2a5e; --gold:#c5a059; --gold-soft:rgba(197,160,89,.28);
+    --text:#1a2332; --muted:#6b7280; --bg:#eef1f6; --card:#fff;
+    --line:rgba(10,23,54,.08);
+    --occ:#e11d48; --dispo:#10b981; --resa:#6366f1; --warn:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    font-family:'Montserrat',sans-serif;color:var(--text);min-height:100vh;height:100vh;overflow:auto;
+    background:
+      radial-gradient(ellipse 70% 35% at 50% -10%,rgba(197,160,89,.14),transparent 55%),
+      linear-gradient(180deg,#f7f8fb 0%,var(--bg) 40%,#e8ecf3 100%);
+  }
+  .wrap{
+    width:100%;max-width:none;margin:0;min-height:100vh;height:100vh;
+    padding:10px 14px 14px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;
+  }
+  .note{
+    background:linear-gradient(135deg,#fff8e6,#fff);
+    border:1px solid var(--gold-soft);border-radius:12px;padding:8px 14px;
+    font-size:12px;color:#7a5b1e;font-weight:600;flex:0 0 auto;
+  }
+
+  /* Header */
+  .head{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    background:var(--card);border:1px solid rgba(197,160,89,.22);
+    border-radius:18px;padding:12px 18px;box-shadow:0 10px 28px rgba(10,23,54,.06);flex:0 0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .mark{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#07122c,#1a2a5e);color:#f6e7c1;
+    box-shadow:0 8px 18px rgba(10,23,54,.25);font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;
+  }
+  .head h1{font-family:'Cormorant Garamond',serif;font-size:28px;margin:0;color:var(--navy);line-height:1.05}
+  .head .who{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:4px}
+  .head-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .period{
+    display:flex;align-items:flex-end;gap:8px;background:#f7f8fb;
+    border:1px solid var(--line);border-radius:14px;padding:8px 10px;
+  }
+  .period label{display:block;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .period input{
+    height:34px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;
+    font:600 12px 'Montserrat',sans-serif;color:var(--navy);background:#fff;min-width:132px;
+  }
+  .period button{
+    height:34px;border:0;border-radius:9px;padding:0 14px;cursor:pointer;
+    font:800 11.5px 'Montserrat',sans-serif;background:linear-gradient(135deg,var(--navy),var(--indigo));color:#f6e7c1;
+  }
+  .user{
+    display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:999px;
+    background:#f7f8fb;border:1px solid var(--line);
+  }
+  .user .av{
+    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(145deg,#c5a059,#9a7a2c);color:#fff;font-weight:800;font-size:13px;
+  }
+  .user b{display:block;font-size:12.5px;color:var(--navy)}
+  .user span{display:block;font-size:10px;color:var(--muted);font-weight:600}
+
+  /* KPI row — ChatGPT style: white cards + round icons */
+  .kpis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;flex:0 0 auto}
+  .kpi{
+    background:var(--card);border:1px solid rgba(197,160,89,.18);border-radius:16px;
+    padding:14px 12px 12px;box-shadow:0 8px 20px rgba(10,23,54,.05);
+    display:flex;flex-direction:column;gap:8px;min-height:118px;position:relative;overflow:hidden;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .kpi:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(10,23,54,.1)}
+  .kpi::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,var(--c1),var(--c2));
+  }
+  .kpi .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .kpi .l{font-size:9.5px;font-weight:800;letter-spacing:.55px;text-transform:uppercase;color:var(--muted);line-height:1.25;padding-right:4px}
+  .kpi .ico{
+    width:40px;height:40px;border-radius:50%;flex:0 0 auto;
+    display:grid;place-items:center;background:linear-gradient(145deg,var(--c1),var(--c2));
+    box-shadow:0 8px 16px color-mix(in srgb, var(--c1) 35%, transparent);
+  }
+  .kpi .ico svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .kpi .v{font-size:24px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+  .kpi .v.sm{font-size:16px}
+  .kpi .v small{font-size:11px;font-weight:700;margin-left:4px;color:var(--c1)}
+  .kpi .s{font-size:10.5px;font-weight:600;color:var(--muted);margin-top:auto}
+
+  /* Panels — fill remaining viewport */
+  .rows{flex:1 1 auto;display:flex;flex-direction:column;gap:12px;min-height:0}
+  .row{display:grid;gap:12px;flex:1 1 0;min-height:0}
+  .row-3{grid-template-columns:1.45fr .85fr 1fr}
+  .row-3b{grid-template-columns:1.15fr .95fr .9fr}
+  .row-3c{grid-template-columns:1.2fr .95fr .85fr}
+  .panel{
+    background:var(--card);border:1px solid rgba(197,160,89,.2);border-radius:18px;
+    overflow:hidden;box-shadow:0 10px 26px rgba(10,23,54,.06);display:flex;flex-direction:column;min-height:0;height:100%;
+  }
+  .panel h3{
+    margin:0;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.85px;text-transform:uppercase;text-align:center;
+    padding:12px 14px;position:relative;
+    background:linear-gradient(135deg,#07122c 0%,#0a1736 45%,#1a2a5e 100%);
+  }
+  .panel h3::after{
+    content:'';position:absolute;left:12%;right:12%;bottom:0;height:2px;
+    background:linear-gradient(90deg,transparent,#e7c77f,var(--gold),#9a7a2c,transparent);
+  }
+  .panel .body{padding:14px 16px;flex:1;display:flex;flex-direction:column;min-height:0;overflow:auto}
+
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:10px;align-items:center}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .legend .line{width:18px;height:3px;border-radius:99px;background:linear-gradient(90deg,#fb923c,#f59e0b,#d97706)}
+  .legend .right{margin-left:auto;font-weight:600;font-size:11px;color:#9a7a2c}
+
+  .chart{flex:1;min-height:160px}
+  .chart svg{width:100%;height:100%;min-height:160px;display:block}
+  .axis{fill:var(--muted);font-size:10px;font-weight:600}
+  .tip{margin-top:auto;padding-top:8px;font-size:10.5px;color:var(--muted);font-weight:600}
+
+  /* Gauge */
+  .gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .gauge{width:100%;max-width:220px}
+  .gauge-meta{text-align:center}
+  .gauge-meta b{display:block;font-size:15px;color:var(--navy);margin-bottom:2px}
+  .gauge-meta span{font-size:11px;color:var(--muted);font-weight:600}
+  .mini-stat{
+    margin-top:12px;width:100%;display:flex;justify-content:space-between;align-items:center;
+    padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#f8fafc,#fff);
+    border:1px solid var(--line);
+  }
+  .mini-stat span{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+  .mini-stat b{font-size:20px;color:var(--navy)}
+  .mini-stat em{font-style:normal;font-size:11px;font-weight:800;color:#059669}
+
+  /* Service / charges legends */
+  .donut-wrap{display:flex;align-items:center;gap:14px}
+  .donut{width:150px;height:150px;flex:0 0 auto}
+  .svc-legend{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:600;flex:1}
+  .svc-legend div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .svc-legend .left{display:flex;align-items:center;gap:8px}
+  .svc-legend i{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+  .svc-legend b{font-size:12px;color:var(--navy);white-space:nowrap}
+  .svc-foot{
+    margin-top:12px;padding:11px 13px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;
+    background:linear-gradient(135deg,#07122c,#1a2a5e);color:#fff;
+  }
+  .svc-foot span{font-size:10.5px;font-weight:700;color:rgba(246,231,193,.85);text-transform:uppercase;letter-spacing:.5px}
+  .svc-foot b{font-size:17px;color:#f6e7c1}
+  .soon{
+    display:inline-flex;align-items:center;font-size:9px;font-weight:800;color:#9a7a2c;
+    background:linear-gradient(135deg,#fff8e6,#f7e7c1);border:1px solid var(--gold-soft);
+    border-radius:99px;padding:2px 7px;margin-left:4px;
+  }
+
+  /* Flow costs */
+  .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .flow .box{
+    border-radius:14px;padding:12px 8px;text-align:center;color:#fff;
+    background:linear-gradient(145deg,var(--c1),var(--c2));
+    box-shadow:0 8px 16px color-mix(in srgb, var(--c1) 28%, transparent);
+  }
+  .flow .box span{display:block;font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:rgba(255,255,255,.82);margin-bottom:5px}
+  .flow .box b{font-size:13.5px;color:#fff}
+  .flow-chart{margin-top:12px;flex:1;min-height:120px}
+  .flow-chart svg{width:100%;height:100%;min-height:120px;display:block}
+
+  /* Category bars */
+  .bars-cat{display:flex;flex-direction:column;gap:12px}
+  .bars-cat .rowc{display:grid;grid-template-columns:100px 1fr 58px;gap:10px;align-items:center}
+  .bars-cat .name{font-size:12px;font-weight:700;color:var(--navy)}
+  .bars-cat .track{height:12px;border-radius:99px;background:#eef0f4;overflow:hidden}
+  .bars-cat .track i{display:block;height:100%;border-radius:99px}
+  .bars-cat .pct{font-size:12.5px;font-weight:800;text-align:right;color:var(--navy)}
+  .bars-cat .pct small{display:block;font-size:10px;color:var(--muted);font-weight:600}
+
+  /* Table */
+  table.simple{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  table.simple th{
+    background:linear-gradient(135deg,#07122c,#1a2a5e);color:#fff;font-size:10.5px;
+    padding:10px 8px;text-align:center;letter-spacing:.4px;
+  }
+  table.simple td{padding:9px 8px;font-size:12px;font-weight:600;text-align:center;border-top:1px solid var(--line);background:#fff}
+  table.simple tr:hover td{background:#fafbfd}
+  table.simple td:nth-child(2){text-align:left}
+  .badge{display:inline-flex;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:800}
+  .badge.ok{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#047857}
+  .badge.off{background:linear-gradient(135deg,#fee2e2,#fecaca);color:#9f1239}
+  .badge.open{background:linear-gradient(135deg,#e0e7ff,#c7d2fe);color:#3730a3}
+
+  /* Staff */
+  .staff{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .staff .box{
+    border-radius:14px;padding:14px 10px;text-align:center;color:#fff;
+    background:linear-gradient(145deg,var(--c1),var(--c2));
+    box-shadow:0 8px 16px color-mix(in srgb, var(--c1) 25%, transparent);
+  }
+  .staff .box span{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.45px;color:rgba(255,255,255,.82);margin-bottom:4px}
+  .staff .box b{font-size:24px;color:#fff}
+
+  /* Indicators */
+  .ind .it{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:11px 4px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;
+  }
+  .ind .it:last-child{border-bottom:0}
+  .ind .it .lab{display:flex;align-items:center;gap:10px;color:var(--text)}
+  .ind .it .lab .di{
+    width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#f8fafc,#eef2ff);border:1px solid var(--line);
+  }
+  .ind .it .lab svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ind .it b{font-size:14.5px;color:var(--navy)}
+  .foot{margin-top:10px;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.45}
+
+  @media(max-width:1200px){
+    .wrap{min-height:auto;height:auto}
+    .rows,.row{flex:none}
+    .kpis{grid-template-columns:repeat(4,1fr)}
+    .row-3,.row-3b,.row-3c{grid-template-columns:1fr}
+    .flow{grid-template-columns:repeat(3,1fr)}
+    .chart svg,.flow-chart svg{height:220px}
+  }
+  @media(max-width:720px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .flow{grid-template-columns:1fr 1fr}
+    .staff{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="note"><b>Aperçu local uniquement — rien n'est déployé.</b> Restylage type ChatGPT : fiche Direction professionnelle, cadres remplis, diagrammes en dégradés. Chiffres d’exemple adaptés à votre hôtel (~22 chambres).</div>
+
+  <div class="head">
+    <div class="brand">
+      <div class="mark">AJ</div>
+      <div>
+        <h1>Activité générale de l'hôtel</h1>
+        <div class="who">Vue Direction · accès restreint · données période sélectionnée</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <div class="period">
+        <div><label>Du</label><input type="date" id="d1" value="2026-12-01"></div>
+        <div><label>Au</label><input type="date" id="d2" value="2026-12-05"></div>
+        <button type="button" id="apply">Appliquer</button>
+      </div>
+      <div class="user">
+        <div class="av">ZE</div>
+        <div><b>zerragui</b><span>Direction</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="rows">
+    <div class="row row-3">
+      <div class="panel">
+        <h3>Évolution du chiffre d'affaires</h3>
+        <div class="body">
+          <div class="legend">
+            <span><i style="background:linear-gradient(180deg,#60a5fa,#1d4ed8)"></i>CA hébergement</span>
+            <span><i class="line"></i>Taux d'occupation</span>
+            <span class="right" id="evolMeta"></span>
+          </div>
+          <div class="chart" id="evol"></div>
+          <div class="tip">Survolez une barre ou un point pour le détail du jour.</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Taux d'occupation</h3>
+        <div class="body" id="occBox"></div>
+      </div>
+      <div class="panel">
+        <h3>Répartition du CA par service</h3>
+        <div class="body" id="svcBox"></div>
+      </div>
+    </div>
+
+    <div class="row row-3b">
+      <div class="panel">
+        <h3>Achats / Charges / Salaires → Résultat</h3>
+        <div class="body">
+          <div class="flow" id="flow"></div>
+          <div class="flow-chart" id="flowChart"></div>
+          <p class="foot">Résultat net = CA total services − (Achats + Charges + Salaires).</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Répartition des charges</h3>
+        <div class="body" id="costBox"></div>
+      </div>
+      <div class="panel">
+        <h3>Activité du personnel</h3>
+        <div class="body" id="staff"></div>
+      </div>
+    </div>
+
+    <div class="row row-3c">
+      <div class="panel">
+        <h3>Séjours récents</h3>
+        <div class="body" id="recent"></div>
+      </div>
+      <div class="panel">
+        <h3>Occupation par catégorie</h3>
+        <div class="body" id="catBox"></div>
+      </div>
+      <div class="panel">
+        <h3>Indicateurs clés</h3>
+        <div class="body" id="inds"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PARC=22;
+const CATS=[
+  {k:'Single',n:7,c:'#047857',c2:'#34d399'},
+  {k:'Double',n:5,c:'#1d4ed8',c2:'#60a5fa'},
+  {k:'Suite Junior',n:3,c:'#b45309',c2:'#fbbf24'},
+  {k:'Suite Senior',n:3,c:'#7c3aed',c2:'#c4b5fd'},
+  {k:'Grand Suite',n:2,c:'#c5a059',c2:'#f0d78c'}
+];
+const ICO={
+  bed:'<path d="M3 21h18M5 21V7a2 2 0 012-2h10a2 2 0 012 2v14"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/><path d="M10 21v-3h4v3"/>',
+  occ:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  moon:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>',
+  cash:'<path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>',
+  check:'<path d="M20 6L9 17l-5-5"/>',
+  warn:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 4.3L2.8 17.5A2 2 0 004.5 20.5h15a2 2 0 001.7-3L13.7 4.3a2 2 0 00-3.4 0z"/>',
+  trend:'<path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  users:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>',
+  chart:'<path d="M4 19V5M4 19h16"/><path d="M8 17V10M12 17V7M16 17v-4"/>',
+  coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h4.5a2 2 0 010 4H9"/>'
+};
+const fmt=v=>Number(v||0).toLocaleString('fr-FR',{maximumFractionDigits:0});
+const fmtM=v=>Number(v||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=v=>Math.round(v*1000)/10;
+const fr=iso=>iso?iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4):'';
+const svg=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+
+function eachDay(a,b){
+  const out=[]; let d=new Date(a+'T00:00:00'); const end=new Date(b+'T00:00:00');
+  if(Number.isNaN(d)||Number.isNaN(end)||end<d) return [a];
+  while(d<=end){out.push(d.toISOString().slice(0,10)); d.setDate(d.getDate()+1);}
+  return out;
+}
+
+function build(from,to){
+  const days=eachDay(from,to), n=days.length;
+  const series=days.map((d,i)=>{
+    const rate=.46+.1*Math.sin(i/1.5)+((i%7===4||i%7===5)?.14:0);
+    const occ=Math.round(PARC*Math.min(.93,Math.max(.3,rate)));
+    const ca=occ*520 + Math.round((Math.sin(i*1.3)+1.2)*1100);
+    return {d,occ,dispo:PARC-occ,rate:occ/PARC,ca};
+  });
+  const occAvg=Math.round(series.reduce((s,x)=>s+x.occ,0)/n);
+  const rate=occAvg/PARC;
+  const caHeb=series.reduce((s,x)=>s+x.ca,0);
+  const caRest=Math.round(caHeb*.22);
+  const caCafe=Math.round(caHeb*.09);
+  const caAutre=Math.round(caHeb*.05);
+  const caTotal=caHeb+caRest+caCafe+caAutre;
+  const paye=Math.round(caHeb*.64);
+  const solde=caHeb-paye;
+  const nuitees=series.reduce((s,x)=>s+x.occ,0);
+  const reseas=Math.max(1,Math.round(n*4.1));
+  const conf=Math.max(1,Math.round(reseas*.89));
+  const ann=Math.max(0,reseas-conf);
+  const perCat=CATS.map((c,i)=>{
+    const r=.42+.14*Math.sin(i+1)+i*.05;
+    const o=Math.max(0,Math.min(c.n,Math.round(c.n*Math.min(.95,r))));
+    return {...c,o,rate:o/c.n};
+  });
+  const achats=Math.round(caTotal*.16);
+  const charges=Math.round(caTotal*.10);
+  const salaires=Math.round(caTotal*.08);
+  const couts=achats+charges+salaires;
+  const resultat=caTotal-couts;
+  const best=series.reduce((a,b)=>b.ca>a.ca?b:a,series[0]);
+  return {n,series,occAvg,rate,caHeb,caRest,caCafe,caAutre,caTotal,paye,solde,nuitees,reseas,conf,ann,perCat,achats,charges,salaires,couts,resultat,best,from,to};
+}
+
+function donut(segs,center,sub,opts={}){
+  const R=opts.r||52, SW=opts.sw||26, C=2*Math.PI*R, total=segs.reduce((s,x)=>s+x.v,0)||1;
+  const uid='dg'+Math.random().toString(36).slice(2,7);
+  let acc=0, labels='', grads='';
+  const arcs=segs.map((s,i)=>{
+    grads+=`<linearGradient id="${uid}${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${s.c2||s.c}"/><stop offset="1" stop-color="${s.c}"/></linearGradient>`;
+    const len=s.v/total*C;
+    const el=`<circle cx="80" cy="80" r="${R}" fill="none" stroke="url(#${uid}${i})" stroke-width="${SW}" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 80 80)"/>`;
+    if(opts.pct&&s.v/total>=.07){
+      const a=((acc+len/2)/C)*2*Math.PI-Math.PI/2;
+      labels+=`<text x="${(80+R*Math.cos(a)).toFixed(1)}" y="${(80+R*Math.sin(a)+3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${Math.round(s.v/total*100)}%</text>`;
+    }
+    acc+=len; return el;
+  }).join('');
+  const mid=center!==''?`<text x="80" y="${sub?78:86}" text-anchor="middle" font-size="24" font-weight="800" fill="#0a1736">${center}</text>${sub?`<text x="80" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#6b7280">${sub}</text>`:''}`:'';
+  return `<svg class="donut" viewBox="0 0 160 160"><defs>${grads}</defs><circle cx="80" cy="80" r="${R}" fill="none" stroke="#eceff3" stroke-width="${SW}"/>${arcs}${labels}${mid}</svg>`;
+}
+
+function gauge(rate){
+  const W=220,H=130,cx=110,cy=112,R=86,SW=18;
+  const start=Math.PI, end=0;
+  const ang=start+(end-start)*Math.min(1,Math.max(0,rate));
+  const arc=(a0,a1,color)=>{
+    const x0=cx+R*Math.cos(a0), y0=cy+R*Math.sin(a0);
+    const x1=cx+R*Math.cos(a1), y1=cy+R*Math.sin(a1);
+    const large=a1-a0>Math.PI?1:0;
+    return `<path d="M${x0} ${y0} A${R} ${R} 0 ${large} 1 ${x1} ${y1}" fill="none" stroke="${color}" stroke-width="${SW}" stroke-linecap="round"/>`;
+  };
+  const needleX=cx+(R-8)*Math.cos(ang), needleY=cy+(R-8)*Math.sin(ang);
+  return `<svg class="gauge" viewBox="0 0 ${W} ${H}">
+    <defs>
+      <linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#34d399"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/>
+      </linearGradient>
+    </defs>
+    ${arc(Math.PI,0,'#e5e7eb')}
+    ${arc(Math.PI,ang,'url(#gg)')}
+    <circle cx="${cx}" cy="${cy}" r="7" fill="#0a1736"/>
+    <line x1="${cx}" y1="${cy}" x2="${needleX}" y2="${needleY}" stroke="#0a1736" stroke-width="3" stroke-linecap="round"/>
+    <text x="${cx}" y="58" text-anchor="middle" font-size="28" font-weight="800" fill="#0a1736">${pct(rate)}%</text>
+    <text x="${cx}" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#6b7280">occupation</text>
+  </svg>`;
+}
+
+function renderEvol(d){
+  const W=640,H=230,pl=44,pr=40,pt=26,pb=32, iw=W-pl-pr, ih=H-pt-pb, n=d.series.length;
+  const maxCa=Math.max(...d.series.map(x=>x.ca),1);
+  const x=i=>pl+(n===1?iw/2:i/(n-1)*iw);
+  const yCa=v=>pt+ih-(v/maxCa)*ih;
+  const yR=v=>pt+ih-v*ih;
+  const slot=iw/Math.max(n,1), bw=Math.min(34,slot*.55);
+  const grid=[0,.25,.5,.75,1].map(t=>{
+    const y=yR(t);
+    return `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="rgba(10,23,54,.07)" stroke-dasharray="${t===0?'':'3 4'}"/>
+      <text class="axis" x="${pl-6}" y="${y+3}" text-anchor="end">${fmt(maxCa*t)}</text>
+      <text class="axis" x="${W-pr+6}" y="${y+3}">${pct(t)}%</text>`;
+  }).join('');
+  const defs=`<defs>
+    <linearGradient id="barG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+    <linearGradient id="barBest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d78c"/><stop offset="1" stop-color="#c5a059"/></linearGradient>
+    <linearGradient id="lineG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+    <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".25"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient>
+  </defs>`;
+  const bars=d.series.map((s,i)=>{
+    const h=Math.max(4,(s.ca/maxCa)*ih), bx=x(i)-bw/2, best=s.d===d.best.d;
+    return `<g>
+      <title>${fr(s.d)} — CA ${fmtM(s.ca)} · Occup. ${s.occ}/${PARC} (${pct(s.rate)}%)</title>
+      <rect x="${bx}" y="${yCa(s.ca)}" width="${bw}" height="${h}" rx="7" fill="${best?'url(#barBest)':'url(#barG)'}"/>
+      <text x="${x(i)}" y="${yCa(s.ca)-7}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${best?'#9a7a2c':'#1e3a8a'}">${fmt(s.ca)}</text>
+    </g>`;
+  }).join('');
+  let path=`M${x(0)},${yR(d.series[0].rate)}`;
+  for(let i=1;i<n;i++){const cx=(x(i-1)+x(i))/2; path+=` C${cx},${yR(d.series[i-1].rate)} ${cx},${yR(d.series[i].rate)} ${x(i)},${yR(d.series[i].rate)}`;}
+  const area=`${path} L${x(n-1)},${yR(0)} L${x(0)},${yR(0)} Z`;
+  const dots=d.series.map((s,i)=>`<g>
+    <title>${fr(s.d)} — Occupation ${pct(s.rate)}%</title>
+    <circle cx="${x(i)}" cy="${yR(s.rate)}" r="4.8" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+  </g>`).join('');
+  const xl=d.series.map((s,i)=>`<text class="axis" x="${x(i)}" y="${H-8}" text-anchor="middle">${s.d.slice(8,10)}/${s.d.slice(5,7)}</text>`).join('');
+  document.getElementById('evolMeta').textContent=`Meilleur jour : ${fr(d.best.d)} · ${fmtM(d.best.ca)}`;
+  document.getElementById('evol').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution">${defs}${grid}<path d="${area}" fill="url(#areaG)"/>${bars}<path d="${path}" fill="none" stroke="url(#lineG)" stroke-width="3" stroke-linecap="round"/>${dots}${xl}</svg>`;
+}
+
+function render(){
+  const from=document.getElementById('d1').value, to=document.getElementById('d2').value;
+  const d=build(from,to);
+  const marge=pct(d.resultat/d.caTotal);
+
+  const cards=[
+    {l:'Chambres totales',v:PARC,s:'Parc hôtel',c1:'#2563eb',c2:'#60a5fa',i:'bed'},
+    {l:'Occupées',v:d.occAvg,s:'Moyenne / jour',c1:'#e11d48',c2:'#fb7185',i:'occ',extra:pct(d.rate)+'%'},
+    {l:'Disponibles',v:PARC-d.occAvg,s:'Moyenne / jour',c1:'#059669',c2:'#34d399',i:'key',extra:pct(1-d.rate)+'%'},
+    {l:'Séjours',v:d.reseas,s:d.n+' jour(s)',c1:'#7c3aed',c2:'#a78bfa',i:'cal'},
+    {l:'Confirmés',v:d.conf,s:pct(d.conf/d.reseas)+'% des séjours',c1:'#0d9488',c2:'#2dd4bf',i:'check'},
+    {l:'Annulés',v:d.ann,s:pct(d.ann/d.reseas)+'% des séjours',c1:'#dc2626',c2:'#f87171',i:'warn'},
+    {l:"Chiffre d'affaires",v:fmtM(d.caTotal),s:'Tous services',c1:'#b45309',c2:'#f59e0b',i:'cash',money:true},
+    {l:'Résultat net',v:fmtM(d.resultat),s:'Marge '+marge+'%',c1:'#1d4ed8',c2:'#60a5fa',i:'trend',money:true}
+  ];
+
+  document.getElementById('kpis').innerHTML=cards.map(c=>`
+    <div class="kpi" style="--c1:${c.c1};--c2:${c.c2}">
+      <div class="top"><span class="l">${c.l}</span><div class="ico">${svg(ICO[c.i])}</div></div>
+      <div class="v${c.money?' sm':''}">${c.v}${c.extra?`<small>${c.extra}</small>`:''}</div>
+      <div class="s">${c.s}</div>
+    </div>`).join('');
+
+  renderEvol(d);
+
+  document.getElementById('occBox').innerHTML=`
+    <div class="gauge-wrap">
+      ${gauge(d.rate)}
+      <div class="gauge-meta"><b>${d.occAvg} / ${PARC} chambres</b><span>${fr(from)} → ${fr(to)}</span></div>
+    </div>
+    <div class="mini-stat"><div><span>Nuitées</span><div><b>${d.nuitees}</b></div></div><em>période</em></div>`;
+
+  const svcs=[
+    {k:'Hébergement',v:d.caHeb,c:'#1d4ed8',c2:'#60a5fa',live:true},
+    {k:'Restauration',v:d.caRest,c:'#b45309',c2:'#fbbf24',live:false},
+    {k:'Café',v:d.caCafe,c:'#0e7490',c2:'#22d3ee',live:false},
+    {k:'Autre',v:d.caAutre,c:'#7c3aed',c2:'#c4b5fd',live:false}
+  ];
+  document.getElementById('svcBox').innerHTML=`
+    <div class="donut-wrap">${donut(svcs.map(s=>({v:s.v,c:s.c,c2:s.c2})),'','',{pct:true,sw:28})}
+      <div class="svc-legend">${svcs.map(s=>`
+        <div><div class="left"><i style="background:linear-gradient(135deg,${s.c2},${s.c})"></i>${s.k}${s.live?'':' <span class="soon">à venir</span>'}</div><b>${fmtM(s.v)}</b></div>`).join('')}
+      </div>
+    </div>
+    <div class="svc-foot"><span>CA total</span><b>${fmtM(d.caTotal)}</b></div>
+    <p class="foot">Hébergement = réel. Restauration / Café / Autre = maquette jusqu’aux modules.</p>`;
+
+  const flowItems=[
+    {k:'CA services',v:d.caTotal,c1:'#0a1736',c2:'#3b82f6'},
+    {k:'Achats',v:d.achats,c1:'#b45309',c2:'#f59e0b'},
+    {k:'Charges',v:d.charges,c1:'#0e7490',c2:'#22d3ee'},
+    {k:'Salaires',v:d.salaires,c1:'#6d28d9',c2:'#a78bfa'},
+    {k:'Résultat',v:d.resultat,c1:'#047857',c2:'#34d399'}
+  ];
+  document.getElementById('flow').innerHTML=flowItems.map(c=>`
+    <div class="box" style="--c1:${c.c1};--c2:${c.c2}"><span>${c.k}</span><b>${fmtM(c.v)}</b></div>`).join('');
+
+  const fW=520,fH=168,fPad={t:24,r:10,b:30,l:10},fIh=fH-fPad.t-fPad.b,fIw=fW-fPad.l-fPad.r;
+  const fMax=Math.max(...flowItems.map(x=>x.v),1);
+  const fGap=12,fBw=(fIw-(flowItems.length-1)*fGap)/flowItems.length;
+  const fDefs=flowItems.map((c,i)=>`<linearGradient id="fc${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c.c2}"/><stop offset="100%" stop-color="${c.c1}"/></linearGradient>`).join('');
+  const fBars=flowItems.map((c,i)=>{
+    const h=Math.max(8,(c.v/fMax)*fIh), x=fPad.l+i*(fBw+fGap), y=fPad.t+(fIh-h);
+    return `<g>
+      <title>${c.k} — ${fmtM(c.v)}</title>
+      <rect x="${x}" y="${y}" width="${fBw}" height="${h}" rx="8" fill="url(#fc${i})"/>
+      <text x="${x+fBw/2}" y="${y-7}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0a1736">${fmt(c.v)}</text>
+      <text x="${x+fBw/2}" y="${fH-8}" text-anchor="middle" font-size="10" font-weight="700" fill="#6b7280">${c.k.split(' ')[0]}</text>
+    </g>`;
+  }).join('');
+  document.getElementById('flowChart').innerHTML=`<svg viewBox="0 0 ${fW} ${fH}"><defs>${fDefs}</defs>${fBars}</svg>`;
+
+  const costSegs=[
+    {k:'Achats',v:d.achats,c:'#b45309',c2:'#fbbf24'},
+    {k:'Charges',v:d.charges,c:'#0e7490',c2:'#67e8f9'},
+    {k:'Salaires',v:d.salaires,c:'#6d28d9',c2:'#c4b5fd'}
+  ];
+  document.getElementById('costBox').innerHTML=`
+    <div class="donut-wrap">${donut(costSegs.map(s=>({v:s.v,c:s.c,c2:s.c2})),'','',{pct:true,sw:28})}
+      <div class="svc-legend">${costSegs.map(s=>`
+        <div><div class="left"><i style="background:linear-gradient(135deg,${s.c2},${s.c})"></i>${s.k}</div><b>${fmtM(s.v)}</b></div>`).join('')}
+      </div>
+    </div>
+    <div class="svc-foot"><span>Total coûts</span><b>${fmtM(d.couts)}</b></div>`;
+
+  document.getElementById('staff').innerHTML=`
+    <div class="staff">
+      <div class="box" style="--c1:#0a1736;--c2:#3b82f6"><span>Employés</span><b>24</b></div>
+      <div class="box" style="--c1:#047857;--c2:#34d399"><span>Actifs</span><b>22</b></div>
+      <div class="box" style="--c1:#b45309;--c2:#f59e0b"><span>En congé</span><b>1</b></div>
+      <div class="box" style="--c1:#9f1239;--c2:#fb7185"><span>Absent</span><b>1</b></div>
+    </div>
+    <p class="foot">Issu de Fiche Personnel (exemple). En production : vos vrais dossiers.</p>`;
+
+  document.getElementById('catBox').innerHTML=`<div class="bars-cat">${d.perCat.map(c=>`
+    <div class="rowc">
+      <div class="name">${c.k}</div>
+      <div class="track"><i style="width:${pct(c.rate)}%;background:linear-gradient(90deg,${c.c2},${c.c})"></i></div>
+      <div class="pct">${pct(c.rate)}%<small>${c.o}/${c.n}</small></div>
+    </div>`).join('')}</div>`;
+
+  const recent=[
+    {id:'RG0042',nom:'Ahmed Balla',ch:'103',dates:'03→05/12',st:'open'},
+    {id:'RG0041',nom:'Hicham Akechtabou',ch:'106',dates:'02→05/12',st:'open'},
+    {id:'RG0040',nom:'Sara Idrissi',ch:'201',dates:'01→03/12',st:'ok'},
+    {id:'RG0039',nom:'Youssef Tazi',ch:'110',dates:'28/11→01/12',st:'ok'},
+    {id:'RG0038',nom:'Nadia Alaoui',ch:'102',dates:'—',st:'off'}
+  ];
+  const stLbl={open:'En cours',ok:'Clôturé',off:'Annulé'};
+  document.getElementById('recent').innerHTML=`<table class="simple"><thead><tr><th>Réf</th><th>Client</th><th>Ch.</th><th>Séjour</th><th>Statut</th></tr></thead><tbody>
+    ${recent.map(r=>`<tr><td>${r.id}</td><td>${r.nom}</td><td>${r.ch}</td><td>${r.dates}</td><td><span class="badge ${r.st}">${stLbl[r.st]}</span></td></tr>`).join('')}
+  </tbody></table>`;
+
+  const duree=(d.nuitees/Math.max(1,d.reseas)).toFixed(1);
+  const revpar=Math.round(d.caHeb/(PARC*d.n));
+  const caSejour=Math.round(d.caHeb/Math.max(1,d.reseas));
+  const inds=[
+    {l:'Durée moy. séjour',v:duree+' nuits',i:'clock'},
+    {l:'Nuitées vendues',v:String(d.nuitees),i:'moon'},
+    {l:'Clients / séjours',v:String(d.reseas),i:'users'},
+    {l:'RevPAR',v:fmtM(revpar),i:'chart'},
+    {l:'CA moyen / séjour',v:fmtM(caSejour),i:'coin'},
+    {l:'Marge nette',v:marge+'%',i:'trend'}
+  ];
+  document.getElementById('inds').innerHTML=`<div class="ind">${inds.map(x=>`
+    <div class="it"><div class="lab"><div class="di">${svg(ICO[x.i])}</div>${x.l}</div><b>${x.v}</b></div>`).join('')}</div>`;
+}
+
+document.getElementById('apply').addEventListener('click',render);
+['d1','d2'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+render();
+</script>
+</body>
+</html>

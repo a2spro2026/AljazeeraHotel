@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu mobile — Suivi / Pointage</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1b3a;--ink:#15233d;--muted:#667085;--line:#e7ebf0;--soft:#f5f7fa;--gold:#b8923c;--ok:#1769aa;--ok-bg:#eef6fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,sans-serif;background:#eef1f5;color:var(--ink)}
+.page{max-width:420px;margin:0 auto;padding:16px;min-height:100vh;padding-bottom:88px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.brand{font:800 11px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.tools{display:flex;gap:8px}
+.ico{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center}
+h1{margin:0;font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--navy)}
+.sub{margin:6px 0 14px;color:var(--muted);font:600 12px/1.4 Manrope,sans-serif}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.kpi span{display:block;font:800 9px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;margin-top:6px;font:800 16px/1 Manrope,sans-serif;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.head{display:flex;justify-content:space-between;gap:10px}
+.id{font:800 11px/1 Manrope,sans-serif;color:var(--gold)}
+.name{margin-top:6px;font:800 14px/1.2 Manrope,sans-serif;color:var(--navy);text-transform:uppercase}
+.tag{height:26px;padding:0 10px;border-radius:999px;background:var(--ok-bg);color:var(--ok);border:1px solid #d7e8f5;font:800 10px/26px Manrope,sans-serif}
+.actions{display:flex;gap:6px;margin-top:12px}
+.btn{height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font:800 10px/1 Manrope,sans-serif;text-transform:uppercase}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px max(10px,env(safe-area-inset-bottom))}
+.nav button{border:0;background:transparent;font:800 9px/1.2 Manrope,sans-serif;text-transform:uppercase;color:#98a2b3;padding:8px}
+.nav button.on{color:var(--navy)}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <div class="brand">Al Jazeera Hotel</div>
+      <div class="tools">
+        <button class="ico" type="button" title="Actualiser">↻</button>
+        <button class="ico" type="button" title="Notifications">🔔</button>
+      </div>
+    </div>
+    <h1>Suivi journalier</h1>
+    <p class="sub">Récapitulatif journalier — scroll mobile OK · KPI réels</p>
+    <div class="kpis">
+      <div class="kpi"><span>Jours</span><b>1</b></div>
+      <div class="kpi"><span>Effectif</span><b>3</b></div>
+      <div class="kpi"><span>Source</span><b style="font-size:12px">Pointage</b></div>
+    </div>
+    <article class="card">
+      <div class="head">
+        <div>
+          <div class="id">09/12/2026</div>
+          <div class="name">Meriem Mosaid</div>
+        </div>
+        <span class="tag">3 eff.</span>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button">Voir</button>
+        <button class="btn" type="button">Imprimer</button>
+        <button class="btn" type="button">PDF</button>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <div>
+          <div class="id">08/12/2026</div>
+          <div class="name">Direction</div>
+        </div>
+        <span class="tag">2 eff.</span>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button">Voir</button>
+        <button class="btn" type="button">Imprimer</button>
+        <button class="btn" type="button">PDF</button>
+      </div>
+    </article>
+  </div>
+  <nav class="nav">
+    <button type="button">Fiche</button>
+    <button type="button">Pointage</button>
+    <button type="button" class="on">Suivi</button>
+    <button type="button">Plus</button>
+  </nav>
+</body>
+</html>

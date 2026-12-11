@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu correct — Nos chambres</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c5a059;--tw-navy:#0a1839;--tw-indigo:#1a2a5e;--text-dark:#1a2332;--muted:#7a8190;--surface:#f7f5f0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--text-dark);background:var(--surface)}
+  .topbar{height:64px;display:flex;align-items:center;padding:0 20px;background:#fff;border-bottom:1px solid rgba(197,160,89,.25);font-weight:700;letter-spacing:.08em}
+  .kpi{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+    padding:14px 20px 16px;background:linear-gradient(180deg,#fffaf0,#f4ede0);
+    border-bottom:1px solid rgba(197,160,89,.28);
+  }
+  .kpi div{background:#fff;border:1px solid rgba(197,160,89,.25);border-radius:12px;padding:12px 14px;font-size:12px}
+  .kpi b{display:block;font-size:20px;margin-top:4px}
+  .content{padding:18px 20px 28px}
+  .note{margin:0 0 12px;font:600 12px/1.4 'Montserrat',sans-serif;color:#8a6a2f}
+  .dr-head{
+    display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
+    margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid rgba(212,176,106,.22);
+    position:static;background:transparent;
+  }
+  .dr-title{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0;white-space:nowrap}
+  .dr-filters{display:flex;align-items:center;gap:5px;flex:1;min-width:0;overflow-x:auto}
+  .pill{
+    display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+    font:600 10px 'Montserrat',sans-serif;background:#fff;border:1px solid rgba(212,176,106,.28);white-space:nowrap;
+  }
+  .pill.on{background:linear-gradient(135deg,var(--tw-navy),var(--tw-indigo));color:#fff;border-color:transparent}
+  .pill b{font-size:9px;padding:1px 5px;border-radius:20px;background:rgba(212,176,106,.16);color:#8a6a2c}
+  .pill.on b{background:rgba(240,207,133,.25);color:#f3d38a}
+  .eye{width:30px;height:30px;border-radius:10px;border:1px solid rgba(240,207,133,.45);background:linear-gradient(135deg,var(--tw-navy),var(--tw-indigo));color:#f3d38a;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .eye svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+  .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .card{background:#fff;border:1px solid rgba(212,176,106,.2);border-radius:14px;overflow:hidden}
+  .img{aspect-ratio:4/3;background:linear-gradient(135deg,#d8c9a6,#b9a47a)}
+  .body{padding:10px 12px}
+  .body small{display:block;font:600 10px 'Montserrat',sans-serif;color:#8a6a2c;letter-spacing:.6px;text-transform:uppercase}
+  .body h3{font-family:'Cormorant Garamond',serif;font-size:17px;margin:4px 0 0}
+</style>
+</head>
+<body>
+  <div class="topbar">AL JAZEERA HOTEL</div>
+  <div class="kpi">
+    <div>Total chambres<b>13</b></div>
+    <div>Occupées<b>0</b></div>
+    <div>Charges du jour<b>0.00</b></div>
+    <div>Solde dû<b>0.00</b></div>
+    <div>Caisse du jour<b>0.00</b></div>
+  </div>
+  <div class="content">
+    <p class="note">Ordre correct : KPI → titre + pastilles → photos (rien ne se chevauche)</p>
+    <div class="dr-head">
+      <h2 class="dr-title">Nos chambres</h2>
+      <button class="eye" type="button" title="Masquer pastilles" aria-label="Masquer pastilles">
+        <svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg>
+      </button>
+      <div class="dr-filters">
+        <span class="pill on">Tous <b>13</b></span>
+        <span class="pill">1er étage <b>5</b></span>
+        <span class="pill">2e étage <b>4</b></span>
+        <span class="pill">3e étage <b>2</b></span>
+        <span class="pill on">Toutes <b>13</b></span>
+        <span class="pill">Single <b>6</b></span>
+        <span class="pill">Double <b>7</b></span>
+        <span class="pill on">Disponibles <b>13</b></span>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="img"></div><div class="body"><small>Single</small><h3>Simple Standard</h3></div></article>
+      <article class="card"><div class="img"></div><div class="body"><small>Single</small><h3>Simple Économique</h3></div></article>
+      <article class="card"><div class="img"></div><div class="body"><small>Single</small><h3>Simple Vue Jardin</h3></div></article>
+      <article class="card"><div class="img"></div><div class="body"><small>Single</small><h3>Simple Cosy</h3></div></article>
+      <article class="card"><div class="img"></div><div class="body"><small>Double</small><h3>Familiale Confort</h3></div></article>
+    </div>
+  </div>
+</body>
+</html>

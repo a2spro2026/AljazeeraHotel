@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu — Suivi journalier personnel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#c5a059;--gold-soft:rgba(197,160,89,.22);--navy:#0a1736;--navy-mid:#122a58;
+    --text:#1a2332;--muted:#6b7280;--surface:#f4f1ea;--line:rgba(10,23,54,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--text);background:
+    radial-gradient(900px 420px at 8% -10%,rgba(197,160,89,.18),transparent 60%),
+    linear-gradient(180deg,#faf8f3,#efe8da 40%,#e8e1d2);}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+    background:#fff;border:1px solid var(--gold-soft);color:#8a6a2c;font:700 11px/1 Montserrat,sans-serif;
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;
+  }
+  h1{font-family:'Cormorant Garamond',serif;font-size:40px;margin:0 0 6px;color:var(--navy)}
+  .sub{margin:0 0 18px;color:var(--muted);font:600 13px/1.5 Montserrat,sans-serif;max-width:720px}
+  .logic{
+    background:#fff;border:1px solid rgba(197,160,89,.3);border-radius:14px;padding:14px 16px;margin-bottom:18px;
+    font:600 13px/1.55 Montserrat,sans-serif;color:#3b4453;
+  }
+  .logic b{color:var(--navy)}
+  .logic ol{margin:8px 0 0;padding-left:18px}
+  .panel{background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(10,23,54,.08)}
+  .panel-head{padding:16px 18px 12px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+  .panel-head h2{margin:0;font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--navy-mid)}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font:700 10px Montserrat,sans-serif;letter-spacing:.7px;text-transform:uppercase;color:#8a6a2c}
+  .field input,.field select{
+    height:40px;min-width:150px;border:1px solid rgba(10,23,54,.14);border-radius:10px;padding:0 12px;
+    font:600 13px Montserrat,sans-serif;background:#fff;color:var(--navy);
+  }
+  .period{
+    display:inline-flex;padding:4px;border-radius:12px;background:#f6f2e8;border:1px solid rgba(197,160,89,.25);gap:4px;
+  }
+  .period button{
+    border:0;background:transparent;height:32px;padding:0 12px;border-radius:9px;cursor:pointer;
+    font:700 11px Montserrat,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#6b7280;
+  }
+  .period button.on{background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#f6efdd}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 18px;background:linear-gradient(180deg,#fffaf0,#f7f1e4);border-bottom:1px solid rgba(197,160,89,.2)}
+  .kpi{background:#fff;border:1px solid rgba(197,160,89,.22);border-radius:12px;padding:10px 12px}
+  .kpi span{display:block;font:700 10px Montserrat,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#8a6a2c}
+  .kpi b{display:block;margin-top:4px;font:700 20px/1.1 Montserrat,sans-serif;color:var(--navy)}
+  .table-wrap{overflow:auto}
+  table{width:100%;border-collapse:collapse;min-width:860px}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}
+  thead th{
+    background:linear-gradient(180deg,#122a58,#0a1736);color:#f6efdd;font:700 10px Montserrat,sans-serif;
+    letter-spacing:.7px;text-transform:uppercase;
+  }
+  tbody tr:nth-child(even) td{background:#fcfaf6}
+  tbody tr:hover td{background:#fbf7ef}
+  .name{font-weight:700;color:var(--navy)}
+  .hrs{font-variant-numeric:tabular-nums;font-weight:700}
+  .hrs.ok{color:#1f7a45}
+  .tag{
+    display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font:700 10px Montserrat,sans-serif;
+    background:#eef6ff;color:#1d4ed8;border:1px solid rgba(29,78,216,.2);
+  }
+  .tag.out{background:#f3f4f6;color:#6b7280;border-color:#e5e7eb}
+  .foot{padding:12px 18px;color:var(--muted);font:600 12px/1.45 Montserrat,sans-serif;border-top:1px solid var(--line)}
+  @media (max-width:800px){
+    h1{font-size:32px}
+    .kpis{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Aperçu local · Personnel → Suivi journalier</div>
+    <h1>Suivi journalier</h1>
+    <p class="sub">Présences calculées depuis le panneau de connexion : l’heure d’arrivée = premier accès au système le jour J. Le départ = déconnexion (ou dernière activité si pas de logout).</p>
+
+    <div class="logic">
+      <b>Compris ainsi :</b>
+      <ol>
+        <li>Filtres : <b>mois</b> + <b>responsable</b>.</li>
+        <li>Vue <b>Jour / Semaine / Mois</b> pour afficher arrivée–départ et total d’heures selon la période.</li>
+        <li>Source des heures : <b>login admin</b> (accès système), pas de pointeuse manuelle.</li>
+        <li>Tableau : Date · Nom responsable · Heure arrivée · Heure départ · Nbr heures.</li>
+      </ol>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Présences personnel</h2>
+        </div>
+        <div class="filters">
+          <div class="field">
+            <label>Mois</label>
+            <input type="month" id="fMonth" value="2026-12">
+          </div>
+          <div class="field">
+            <label>Responsable</label>
+            <select id="fResp">
+              <option value="">Tous</option>
+              <option>Meriem</option>
+              <option selected>Karim</option>
+              <option>Direction</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Période</label>
+            <div class="period" id="periodBtns">
+              <button type="button" class="on" data-p="jour">Jour</button>
+              <button type="button" data-p="semaine">Semaine</button>
+              <button type="button" data-p="mois">Mois</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><span>Lignes</span><b id="kLines">3</b></div>
+        <div class="kpi"><span>Heures période</span><b id="kHours">24h30</b></div>
+        <div class="kpi"><span>Présents</span><b id="kPresent">2</b></div>
+        <div class="kpi"><span>Source</span><b style="font-size:14px">Login système</b></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Nom responsable</th>
+              <th id="thArr">Heure arrivée (jour)</th>
+              <th id="thDep">Heure départ (jour)</th>
+              <th id="thHrs">Nbr heures (jour)</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="foot">Exemple fictif pour validation visuelle. Après OK → intégration réelle : horodatage login/logout en base + agrégation jour/semaine/mois.</div>
+    </div>
+  </div>
+
+<script>
+const rowsJour=[
+  {peId:'Pe0001',date:'08/12/2026',nom:'Karim',arr:'08:42',dep:'17:15',hrs:'8h33',st:'Clôturé',cls:'out'},
+  {peId:'Pe0002',date:'08/12/2026',nom:'Meriem',arr:'09:05',dep:'—',hrs:'en cours',st:'Connecté',cls:''},
+  {peId:'Pe0001',date:'07/12/2026',nom:'Karim',arr:'08:50',dep:'16:40',hrs:'7h50',st:'Clôturé',cls:'out'},
+];
+const rowsSemaine=[
+  {peId:'Pe0001',date:'Sem. 50 · 07→13/12',nom:'Karim',arr:'08:46 (moy.)',dep:'16:57 (moy.)',hrs:'16h23',st:'2 jours',cls:'out'},
+  {peId:'Pe0002',date:'Sem. 50 · 07→13/12',nom:'Meriem',arr:'09:05',dep:'—',hrs:'en cours',st:'1 jour',cls:''},
+];
+const rowsMois=[
+  {peId:'Pe0001',date:'Décembre 2026',nom:'Karim',arr:'08:44 (moy.)',dep:'17:02 (moy.)',hrs:'142h10',st:'18 jours',cls:'out'},
+  {peId:'Pe0002',date:'Décembre 2026',nom:'Meriem',arr:'09:11 (moy.)',dep:'17:20 (moy.)',hrs:'128h45',st:'16 jours',cls:'out'},
+  {peId:'Pe0003',date:'Décembre 2026',nom:'Direction',arr:'10:02 (moy.)',dep:'15:40 (moy.)',hrs:'46h00',st:'8 jours',cls:'out'},
+];
+
+const thArr=document.getElementById('thArr');
+const thDep=document.getElementById('thDep');
+const thHrs=document.getElementById('thHrs');
+const tbody=document.getElementById('tbody');
+const fResp=document.getElementById('fResp');
+
+function render(period){
+  const map={jour:rowsJour,semaine:rowsSemaine,mois:rowsMois};
+  const label={jour:'jour',semaine:'semaine',mois:'mois'}[period];
+  thArr.textContent='Heure arrivée ('+label+')';
+  thDep.textContent='Heure départ ('+label+')';
+  thHrs.textContent='Nbr heures ('+label+')';
+  let list=map[period]||rowsJour;
+  const resp=fResp.value;
+  if(resp)list=list.filter(r=>r.nom===resp);
+  tbody.innerHTML=list.map(r=>`<tr>
+    <td><strong>${r.peId||'—'}</strong></td>
+    <td>${r.date}</td>
+    <td class="name">${r.nom}</td>
+    <td>${r.arr}</td>
+    <td>${r.dep}</td>
+    <td class="hrs ok">${r.hrs}</td>
+    <td><span class="tag ${r.cls}">${r.st}</span></td>
+  </tr>`).join('')||`<tr><td colspan="7" style="text-align:center;color:#6b7280;padding:28px">Aucune présence pour ce filtre.</td></tr>`;
+  document.getElementById('kLines').textContent=String(list.length);
+  document.getElementById('kPresent').textContent=String(list.filter(r=>r.cls!=='out'||r.st.includes('jours')||r.st.includes('jour')).length);
+}
+
+document.getElementById('periodBtns').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-p]');
+  if(!btn)return;
+  document.querySelectorAll('#periodBtns button').forEach(b=>b.classList.toggle('on',b===btn));
+  render(btn.dataset.p);
+});
+fResp.addEventListener('change',()=>{
+  const on=document.querySelector('#periodBtns button.on');
+  render(on?.dataset.p||'jour');
+});
+render('jour');
+</script>
+</body>
+</html>
