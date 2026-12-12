@@ -5182,165 +5182,254 @@
             background:#f3f1ec;color:#4b5563;cursor:default;opacity:.92;
         }
         #fcModal .actions{display:flex;justify-content:center;gap:10px;align-items:center}
-        #fcViewModal{
-            z-index:240;
-        }
+        #fcViewModal{z-index:240}
         #fcViewModal .fc-view-dialog{
-            width:min(760px,100%);max-height:92vh;overflow:auto;padding:18px 18px 16px;
-            background:linear-gradient(180deg,#f4f1ea 0%,#ebe6dc 100%);
-            border:1px solid rgba(197,160,89,.28);
-            text-transform:none;
+            width:min(860px,100%);max-height:95vh;overflow:auto;padding:10px;
+            background:#d5dde8;border:1px solid rgba(0,45,80,.12);text-transform:none;
+            scrollbar-width:none;-ms-overflow-style:none;
         }
-        #fcViewModal .fc-view-dialog,
-        #fcViewModal .fc-view-dialog *{
-            text-transform:none!important;
-            letter-spacing:normal;
-        }
-        #fcViewModal .fc-v-badge,
-        #fcViewModal .fc-v-hotel-sub,
-        #fcViewModal .fc-v-box h4,
-        #fcViewModal .fc-v-paybox h4,
-        #fcViewModal .fc-v-table th,
-        #fcViewModal .fc-v-tot-row.is-total span{
-            text-transform:uppercase!important;
-            letter-spacing:1px;
-        }
+        #fcViewModal .fc-view-dialog::-webkit-scrollbar{width:0;height:0;display:none}
+        #fcViewModal .fc-view-dialog,#fcViewModal .fc-view-dialog *{text-transform:none!important;letter-spacing:normal}
         #fcViewModal .fc-view-sheet{
-            background:#fff;border-radius:6px;overflow:hidden;margin-bottom:12px;
-            min-height:min(980px,72vh);
-            display:flex;flex-direction:column;
-            box-shadow:0 18px 40px rgba(10,23,54,.12),0 1px 0 rgba(255,255,255,.7) inset;
+            background:#fff;border-radius:10px;overflow:hidden;margin-bottom:10px;
+            min-height:min(1120px,82vh);display:flex;flex-direction:column;
+            border:1px solid rgba(0,45,80,.1);box-shadow:0 24px 56px rgba(0,45,80,.18);position:relative;
         }
-        #fcViewModal .fc-v-topbar{
-            height:5px;background:linear-gradient(90deg,var(--gold),#e0c07a,var(--gold));flex:0 0 auto;
+        #fcViewModal .fc-v-sheet{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:100%;background:#f7f9fc}
+        #fcViewModal .fc-v-wm{
+            position:absolute;inset:18% 4% 22%;z-index:0;pointer-events:none;
+            display:flex;align-items:center;justify-content:center;overflow:hidden;
         }
-        #fcViewModal .fc-v-head{
-            display:grid;grid-template-columns:1.15fr .95fr;gap:14px;align-items:start;
-            padding:14px 22px 10px;flex:0 0 auto;background:#fff;
+        #fcViewModal .fc-v-wm-text{
+            font:800 64px/1 'Playfair Display','Cormorant Garamond',Georgia,serif;
+            letter-spacing:.18em;text-transform:uppercase!important;text-align:center;
+            color:transparent;
+            background:linear-gradient(120deg,
+                rgba(212,175,55,.08) 0%,
+                rgba(255,248,220,.42) 28%,
+                rgba(243,228,168,.55) 50%,
+                rgba(255,248,220,.38) 72%,
+                rgba(212,175,55,.08) 100%);
+            -webkit-background-clip:text;background-clip:text;
+            text-shadow:
+                0 0 28px rgba(255,236,170,.35),
+                0 0 60px rgba(212,175,55,.22),
+                0 2px 0 rgba(255,255,255,.25);
+            filter:drop-shadow(0 0 18px rgba(243,228,168,.45));
+            transform:rotate(-18deg);white-space:nowrap;user-select:none;
         }
-        #fcViewModal .fc-v-brand{display:flex;gap:10px;align-items:center;min-width:0}
-        #fcViewModal .fc-v-brand img{
-            width:52px;height:52px;object-fit:contain;border-radius:10px;
-            border:1px solid #e8dfcc;padding:3px;background:#fff;flex-shrink:0;
+        #fcViewModal .fc-v-hero{
+            position:relative;flex:0 0 auto;height:210px;overflow:hidden;z-index:2;background:#001526;
         }
-        #fcViewModal .fc-v-hotel,
-        #fcViewModal h3.fc-v-hotel{
-            margin:0;font:700 28px/1 'Cormorant Garamond',Georgia,serif;color:#0b1c3f!important;
-            text-transform:none!important;
+        #fcViewModal .fc-v-hero-bg{
+            position:absolute;inset:0;background-size:cover;background-position:center 35%;
+            transform:scale(1.04);
         }
-        #fcViewModal .fc-v-coords{
-            margin:6px 0 0;color:#6b7280;font:500 11px/1.45 'Montserrat',sans-serif;
+        #fcViewModal .fc-v-hero::before{
+            content:'';position:absolute;inset:0;z-index:1;
+            background:
+                linear-gradient(180deg,rgba(0,18,40,.15) 0%,rgba(0,18,40,.05) 35%,rgba(0,18,40,.72) 100%),
+                linear-gradient(90deg,rgba(0,24,48,.55) 0%,transparent 55%);
         }
-        #fcViewModal .fc-v-coords b{color:#1a2332;font-weight:600}
-        #fcViewModal .fc-v-meta{text-align:right}
-        #fcViewModal .fc-v-meta h2{
-            margin:0 0 6px;font:700 18px/1.2 'Cormorant Garamond',Georgia,serif;color:#0b1c3f;
-            text-transform:none!important;
+        #fcViewModal .fc-v-hero-inner{
+            position:relative;z-index:3;display:flex;align-items:flex-end;gap:14px;
+            height:100%;padding:0 28px 48px;
         }
+        #fcViewModal .fc-v-logo{
+            width:68px;height:68px;border-radius:50%;object-fit:contain;flex-shrink:0;padding:5px;
+            border:2.5px solid #d4af37;box-shadow:0 10px 28px rgba(0,0,0,.4);background:#f7f1e4;
+        }
+        #fcViewModal .fc-v-hotel{
+            margin:0;font:700 32px/1 'Playfair Display','Cormorant Garamond',Georgia,serif;color:#fff!important;
+            text-shadow:0 3px 16px rgba(0,0,0,.45);
+        }
+        #fcViewModal .fc-v-stars{
+            margin-top:7px;color:#d4af37;font-size:14px;letter-spacing:3px;line-height:1;
+            text-shadow:0 2px 8px rgba(0,0,0,.4);
+        }
+        #fcViewModal .fc-v-goldwave{
+            position:relative;z-index:3;margin-top:-36px;height:46px;line-height:0;pointer-events:none;
+        }
+        #fcViewModal .fc-v-goldwave svg{width:100%;height:46px;display:block}
+        #fcViewModal .fc-v-headblock{
+            position:relative;z-index:1;padding:10px 30px 0;background:#f7f9fc;
+        }
+        #fcViewModal .fc-v-titlebar{
+            display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+        }
+        #fcViewModal .fc-v-title{
+            font:800 34px/1 'Montserrat',sans-serif;color:#0b2a4a;letter-spacing:-.3px;
+        }
+        #fcViewModal .fc-v-meta-right{text-align:right}
         #fcViewModal .fc-v-badge{
-            display:inline-block;padding:4px 9px;border:1px solid var(--gold);color:#0b1c3f;
-            font:700 9px 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase!important;
-            background:#faf7f0;margin-bottom:6px;border-radius:0;
+            display:inline-block;padding:10px 18px;border-radius:999px;
+            background:linear-gradient(145deg,#f8e9b8,#e2c36a 42%,#d4af37);
+            color:#0b2a4a;font:800 12px 'Montserrat',sans-serif;letter-spacing:.3px;
+            box-shadow:0 8px 18px rgba(212,175,55,.32);
         }
-        #fcViewModal .fc-v-meta p{
-            margin:5px 0 0;color:#6b7280;font:500 11px 'Montserrat',sans-serif;
+        #fcViewModal .fc-v-date{
+            margin-top:12px;display:inline-flex;align-items:center;gap:8px;
+            color:#5b6b7c;font:600 13px 'Montserrat',sans-serif;
         }
-        #fcViewModal .fc-v-meta p b{color:#1a2332}
-        #fcViewModal .fc-v-banner-lite{
-            padding:14px 22px 10px;background:#fff;border-bottom:1px solid #e8dfcc;flex:0 0 auto;
+        #fcViewModal .fc-v-date svg{width:15px;height:15px;color:#c5a059}
+        #fcViewModal .fc-v-rule{
+            height:2px;margin:16px 0 18px;border:0;
+            background:linear-gradient(90deg,transparent,#d4af37 12%,#f3e4a8 50%,#d4af37 88%,transparent);
         }
-        #fcViewModal .fc-v-banner-lite .fc-v-meta{text-align:left}
+        #fcViewModal .fc-v-banner-lite{padding:22px 30px 0;background:#f7f9fc;z-index:1}
         #fcViewModal .fc-v-body{
-            padding:18px 22px 0;flex:1 1 auto;display:flex;flex-direction:column;min-height:0;
+            position:relative;z-index:1;padding:0 30px 20px;flex:1 1 auto;
+            display:flex;flex-direction:column;min-height:0;background:#f7f9fc;
         }
-        #fcViewModal .fc-v-content{flex:0 0 auto}
-        #fcViewModal .fc-v-parties{
-            display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-bottom:18px;
-        }
+        #fcViewModal .fc-v-content{flex:0 0 auto;position:relative;z-index:1}
+        #fcViewModal .fc-v-parties{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
         #fcViewModal .fc-v-box{
-            border:1px solid #e8dfcc;border-radius:0;padding:12px 14px;background:#fff;
+            border:0;border-radius:14px;overflow:hidden;background:#fff;
+            box-shadow:0 8px 20px rgba(11,42,74,.07);
         }
         #fcViewModal .fc-v-box h4{
-            margin:0 0 10px;padding:6px 0 8px;border-bottom:1px solid #e8dfcc;
-            font:700 10px 'Montserrat',sans-serif;letter-spacing:1.1px;text-transform:uppercase!important;color:var(--gold);
-            background:linear-gradient(90deg,rgba(197,160,89,.16),rgba(197,160,89,.04));
-            margin-left:-14px;margin-right:-14px;margin-top:-12px;padding-left:14px;padding-right:14px;
+            margin:0;padding:10px 14px;display:flex;align-items:center;gap:8px;
+            font:700 12px 'Montserrat',sans-serif;letter-spacing:.2px;text-transform:none!important;color:#0b2a4a;
+            background:#fff;border-bottom:1px solid #eef2f7;
+        }
+        #fcViewModal .fc-v-box h4 .fc-hico{
+            width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+            background:linear-gradient(145deg,#f7e7b4,#d4af37);color:#0b2a4a;box-shadow:0 3px 8px rgba(212,175,55,.25);
+        }
+        #fcViewModal .fc-v-box h4 .fc-hico svg{width:14px;height:14px}
+        #fcViewModal .fc-v-box-body{padding:8px 14px 12px}
+        #fcViewModal .fc-v-fields{
+            display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;
+        }
+        #fcViewModal .fc-v-name{
+            margin:0;font:800 14px/1.25 'Montserrat',sans-serif;color:#0b2a4a;letter-spacing:.2px;
         }
         #fcViewModal .fc-v-line{
-            display:flex;justify-content:space-between;gap:12px;margin:0 0 7px;
-            font:500 12.5px 'Montserrat',sans-serif;color:#6b7280;
+            display:flex;align-items:center;gap:8px;margin:0;min-width:0;
+            font:500 12px/1.3 'Montserrat',sans-serif;color:#5b6b7c;
         }
-        #fcViewModal .fc-v-line:last-child{margin-bottom:0}
-        #fcViewModal .fc-v-line b{color:#12233f;font-weight:700;text-align:right}
-        #fcViewModal .fc-v-name{
-            margin:0 0 8px;font:700 16px 'Montserrat',sans-serif;color:#0a1736;
+        #fcViewModal .fc-v-line .fc-line-ico{
+            width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+            background:#eef4fa;color:#1a5f8f;flex-shrink:0;
         }
+        #fcViewModal .fc-v-line .fc-line-ico svg{width:12px;height:12px}
+        #fcViewModal .fc-v-line .txt{flex:1 1 auto;min-width:0}
+        #fcViewModal .fc-v-line .txt b{color:#0b2a4a;font-weight:700}
         #fcViewModal .fc-v-table-wrap{
-            border:1px solid #e8dfcc;border-radius:0;overflow:hidden;margin-bottom:16px;
+            border:0;border-radius:14px;overflow:hidden;margin-bottom:12px;background:#fff;
+            box-shadow:0 8px 20px rgba(11,42,74,.07);
         }
         #fcViewModal .fc-v-table{width:100%;border-collapse:collapse}
         #fcViewModal .fc-v-table th{
-            background:#faf7f0;color:#6b7280;padding:10px 12px;
-            font:700 9px 'Montserrat',sans-serif;letter-spacing:.7px;text-transform:uppercase!important;
-            text-align:left;border:0;border-bottom:1px solid #e8dfcc;
+            background:linear-gradient(135deg,#0b2a4a,#123a63);color:#fff;padding:10px 12px;
+            font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase!important;
+            text-align:left;border:0;
         }
         #fcViewModal .fc-v-table td{
-            padding:12px;border-bottom:1px solid #e8dfcc;
-            font:500 13px 'Montserrat',sans-serif;color:#1a2332;background:#fff;text-align:left;
+            padding:9px 12px;border-bottom:1px solid #eef2f7;
+            font:500 12.5px 'Montserrat',sans-serif;color:#1a2332;background:#fff;vertical-align:middle;
         }
         #fcViewModal .fc-v-table tbody tr:last-child td{border-bottom:0}
-        #fcViewModal .fc-v-table th.r, #fcViewModal .fc-v-table td.r{text-align:right}
-        #fcViewModal .fc-v-table th.c, #fcViewModal .fc-v-table td.c{text-align:center}
-        #fcViewModal .fc-v-table td.ch{font-weight:700;color:#0a1736}
+        #fcViewModal .fc-v-table th.r,#fcViewModal .fc-v-table td.r{text-align:right}
+        #fcViewModal .fc-v-table th.c,#fcViewModal .fc-v-table td.c{text-align:center}
+        #fcViewModal .fc-v-table td.ch{font-weight:700;color:#0b2a4a}
         #fcViewModal .fc-v-summary{
-            display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch;margin-bottom:8px;
+            display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch;margin-bottom:4px;
         }
         #fcViewModal .fc-v-paybox{
-            border:1px dashed rgba(197,160,89,.45);border-radius:0;padding:14px 16px;background:#fffdf8;
+            position:relative;overflow:hidden;border:0;border-radius:18px;padding:16px 18px;background:#fff;
+            box-shadow:0 12px 28px rgba(11,42,74,.08);
+        }
+        #fcViewModal .fc-v-pay-bell{
+            position:absolute;right:-18px;bottom:-28px;width:150px;height:150px;object-fit:cover;
+            opacity:.18;pointer-events:none;transform:rotate(-8deg);
+            mask-image:linear-gradient(225deg,#000 20%,transparent 85%);
+            -webkit-mask-image:linear-gradient(225deg,#000 20%,transparent 85%);
         }
         #fcViewModal .fc-v-paybox h4{
-            margin:0 0 8px;font:700 10px 'Montserrat',sans-serif;letter-spacing:1px;
-            text-transform:uppercase!important;color:var(--gold);
+            position:relative;z-index:1;margin:0 0 12px;display:flex;align-items:center;gap:10px;
+            font:700 14px 'Montserrat',sans-serif;color:#0b2a4a;text-transform:none!important;letter-spacing:0;
         }
-        #fcViewModal .fc-v-paybox p{
-            margin:0;font:500 12.5px 'Montserrat',sans-serif;color:#4b5563;line-height:1.55;
+        #fcViewModal .fc-v-paybox h4 .fc-pay-ico{
+            width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+            background:linear-gradient(145deg,#f7e7b4,#d4af37);color:#0b2a4a;
         }
-        #fcViewModal .fc-v-paybox strong{color:#0a1736;font-weight:700}
+        #fcViewModal .fc-v-paybox h4 .fc-pay-ico svg{width:16px;height:16px}
+        #fcViewModal .fc-v-paybox p{position:relative;z-index:1;margin:0;font:500 13.5px 'Montserrat',sans-serif;color:#5b6b7c;line-height:1.6}
+        #fcViewModal .fc-v-paybox strong{color:#0b2a4a;font-weight:800}
         #fcViewModal .fc-v-totals{
-            border-radius:0;overflow:hidden;border:1px solid #e8dfcc;
-            background:#fff;
+            border-radius:18px;overflow:hidden;border:0;background:#fff;
+            box-shadow:0 12px 28px rgba(11,42,74,.08);display:flex;flex-direction:column;justify-content:flex-end;
         }
         #fcViewModal .fc-v-tot-row{
-            display:flex;justify-content:space-between;gap:12px;padding:10px 14px;
-            font:500 12.5px 'Montserrat',sans-serif;color:#6b7280;
-            border-bottom:1px solid #eee8dc;
+            display:flex;justify-content:space-between;gap:12px;padding:12px 16px;
+            font:500 13px 'Montserrat',sans-serif;color:#5b6b7c;border-bottom:1px solid #eef2f7;
         }
-        #fcViewModal .fc-v-tot-row b{color:#1a2332;font-weight:700}
+        #fcViewModal .fc-v-tot-row b{color:#0b2a4a;font-weight:700}
         #fcViewModal .fc-v-tot-row.is-total{
-            background:rgba(197,160,89,.08);color:#0b1c3f;
-            border-bottom:0;padding:14px;
+            margin-top:auto;
+            background:linear-gradient(95deg,#e8c56a 0%,#f3e4a8 40%,#fff6d8 70%,#e8c56a 100%);
+            border-bottom:0;padding:15px 16px;
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
         }
         #fcViewModal .fc-v-tot-row.is-total span{
-            font:700 10px 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase!important;color:#0b1c3f;
+            font:800 12px 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase!important;color:#0b2a4a;
         }
-        #fcViewModal .fc-v-tot-row.is-total b{
-            font:700 20px 'Montserrat',sans-serif;color:#0b1c3f;
+        #fcViewModal .fc-v-tot-row.is-total b{font:800 22px 'Montserrat',sans-serif;color:#0b2a4a}
+        #fcViewModal .fc-v-foot{
+            position:relative;z-index:2;margin-top:auto;flex:0 0 auto;color:#fff;overflow:hidden;
+            background:linear-gradient(135deg,#001526 0%,#0b2a4a 50%,#123a63 100%);
+            padding:44px 30px 22px;
         }
-        #fcViewModal .fc-v-footer{
-            margin-top:auto;padding:10px 22px 16px;border-top:1.5px solid var(--gold);
-            text-align:center;flex:0 0 auto;color:#6b7280;
-            font:600 10px/1.55 'Montserrat',sans-serif;
+        #fcViewModal .fc-v-foot::before{
+            content:'';position:absolute;left:0;right:0;top:-1px;height:34px;
+            background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'%3E%3Cpath d='M0 44 C200 8 380 72 560 40 C740 8 920 70 1100 36 C1150 26 1180 30 1200 32 L1200 0 L0 0 Z' fill='%23f7f9fc'/%3E%3Cpath d='M0 44 C200 8 380 72 560 40 C740 8 920 70 1100 36 C1150 26 1180 30 1200 32' fill='none' stroke='%23d4af37' stroke-width='7'/%3E%3C/svg%3E") center top/100% 100% no-repeat;
         }
-        #fcViewModal .fc-v-footer b{color:#0b1c3f;font-weight:700}
+        #fcViewModal .fc-v-foot-bell{
+            position:absolute;right:110px;bottom:-22px;width:180px;height:150px;object-fit:cover;
+            opacity:.34;pointer-events:none;mask-image:linear-gradient(225deg,#000 18%,transparent 80%);
+            -webkit-mask-image:linear-gradient(225deg,#000 18%,transparent 80%);
+        }
+        #fcViewModal .fc-v-foot-palm{
+            position:absolute;right:-6px;bottom:-8px;width:150px;height:150px;pointer-events:none;opacity:.9;z-index:0;
+        }
+        #fcViewModal .fc-v-foot-palm svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,.25))}
+        #fcViewModal .fc-v-foot-stars{
+            position:absolute;right:18px;bottom:118px;z-index:1;color:#d4af37;font-size:13px;letter-spacing:3px;
+            text-shadow:0 0 10px rgba(243,228,168,.55);pointer-events:none;
+        }
+        #fcViewModal .fc-v-foot-top{
+            position:relative;z-index:1;margin:0 0 14px;
+            font:600 italic 26px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff;
+            text-shadow:0 2px 14px rgba(0,0,0,.25);
+        }
+        #fcViewModal .fc-v-foot-inner{
+            position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;
+        }
+        #fcViewModal .fc-v-foot-left{font:500 12px/1.6 'Montserrat',sans-serif;color:rgba(255,255,255,.9);max-width:58%}
+        #fcViewModal .fc-v-foot-left b{color:#f3e4a8;font-weight:700}
+        #fcViewModal .fc-v-foot-left .row{display:flex;align-items:center;gap:8px;margin:4px 0}
+        #fcViewModal .fc-v-foot-left svg{width:13px;height:13px;color:#d4af37;flex-shrink:0}
+        #fcViewModal .fc-v-foot-lite{
+            margin-top:auto;padding:14px 28px;background:#0b2a4a;color:rgba(255,255,255,.85);
+            font:600 11px 'Montserrat',sans-serif;text-align:center;z-index:1;
+        }
         @media(max-width:700px){
             #fcViewModal .fc-view-sheet{min-height:0}
-            #fcViewModal .fc-v-head,
-            #fcViewModal .fc-v-parties,
-            #fcViewModal .fc-v-summary{grid-template-columns:1fr;display:grid}
-            #fcViewModal .fc-v-meta{text-align:left}
-            #fcViewModal .fc-v-body{padding:16px 16px 0}
-            #fcViewModal .fc-v-head{padding:12px 16px 8px}
-            #fcViewModal .fc-v-footer{padding:10px 16px 14px}
+            #fcViewModal .fc-v-parties,#fcViewModal .fc-v-summary{display:grid;grid-template-columns:1fr}
+            #fcViewModal .fc-v-foot-inner{flex-direction:column;align-items:flex-start}
+            #fcViewModal .fc-v-titlebar{flex-direction:column}
+            #fcViewModal .fc-v-meta-right{text-align:left}
+            #fcViewModal .fc-v-body,#fcViewModal .fc-v-headblock{padding-left:16px;padding-right:16px}
+            #fcViewModal .fc-v-hero{height:160px}
+            #fcViewModal .fc-v-hero-inner{padding:0 16px 40px}
+            #fcViewModal .fc-v-hotel{font-size:24px}
+            #fcViewModal .fc-v-title{font-size:26px}
+            #fcViewModal .fc-v-wm-text{font-size:36px;letter-spacing:.12em}
+            #fcViewModal .fc-v-foot{padding:40px 16px 18px}
+            #fcViewModal .fc-v-foot-bell{width:120px;height:100px;right:70px;opacity:.26}
+            #fcViewModal .fc-v-foot-palm{width:110px;height:110px}
+            #fcViewModal .fc-v-foot-stars{right:12px;bottom:90px;font-size:11px}
         }
         #fcImportModal .bc-dialog h3{
             font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;letter-spacing:.02em;
@@ -5379,6 +5468,17 @@
         #fcImportModal #fc_import_table .fc-money{font-variant-numeric:tabular-nums;font-weight:600}
         #fcImportModal #fc_import_table .fc-solde-ok{color:#166534}
         #fcImportModal #fc_import_table .fc-solde-due{color:#b45309}
+        #fcImportModal .fc-check-col{width:42px;text-align:center}
+        #fcImportModal .fc-check-col input{width:16px;height:16px;accent-color:var(--gold);cursor:pointer}
+        #fcImportModal #fc_import_table tbody tr.is-checked td{background:#f7f1e4}
+        #fcImportModal .fc-import-bar{
+            display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+            margin-top:14px;padding-top:12px;border-top:1px solid rgba(197,160,89,.28);
+        }
+        #fcImportModal .fc-import-bar-info{
+            font:600 13px 'Montserrat',sans-serif;color:#0a1736;text-transform:none;letter-spacing:0;
+        }
+        #fcImportModal .fc-import-bar-info b{color:var(--gold)}
         #fcImportModal #fc_import_table .empty-row td{
             text-align:center;color:#6b7280;font:500 13px 'Montserrat',sans-serif;padding:28px 16px !important;
         }
@@ -5389,7 +5489,19 @@
         }
         .fc-print-opts{display:grid;gap:10px;margin:8px 0 4px}
         .fc-opt{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#f8f5ee;border:1px solid rgba(197,160,89,.25);font-size:14px;font-weight:600;color:var(--navy-mid);cursor:pointer;text-transform:none;letter-spacing:0}
-        .fc-opt input{width:18px;height:18px;accent-color:var(--gold);flex-shrink:0}
+        .fc-opt input[type="checkbox"]{width:18px;height:18px;accent-color:var(--gold);flex-shrink:0}
+        .fc-opt-tva{flex-wrap:wrap}
+        .fc-opt-tva-rate{
+            display:inline-flex;align-items:center;gap:6px;margin-left:auto;
+            font:600 12px 'Montserrat',sans-serif;color:var(--navy-mid);
+        }
+        .fc-opt-tva-rate input{
+            width:64px;height:32px;padding:0 8px;border-radius:8px;
+            border:1px solid rgba(10,23,54,.18);background:#fff;color:#0a1736;
+            font:700 13px 'Montserrat',sans-serif;text-align:right;
+        }
+        .fc-opt-tva-rate input:disabled{opacity:.45;background:#f4f6f9}
+        .fc-opt-tva-rate.is-off{opacity:.55}
         .fc-opt-group{
             display:grid;gap:8px;padding:12px 14px;border-radius:12px;
             background:#f8f5ee;border:1px solid rgba(197,160,89,.25);
@@ -6913,21 +7025,26 @@ window.AJ_IS_DEV=@json($isDeveloper);
 
                 <div class="bc-modal" id="fcImportModal" aria-hidden="true">
                     <div class="bc-dialog fc-import-dialog" role="dialog" aria-modal="true">
-                        <h3>Choisir un séjour terminé</h3>
-                        <p class="bc-sub">Séjours clôturés ou historiques non encore facturés. <span id="fcImportCount"></span></p>
+                        <h3>Choisir un ou plusieurs séjours</h3>
+                        <p class="bc-sub">Cochez les séjours à regrouper (ex. staff société). <span id="fcImportCount"></span></p>
                         <div class="fc-import-filters">
                             <input type="search" id="fcImportQ" placeholder="Nom, chambre, CIN…" autocomplete="off">
                         </div>
                         <div class="table-wrap fc-import-wrap">
                             <table id="fc_import_table">
                                 <thead><tr>
-                                    <th>Client</th><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Nuités</th><th>Total</th><th>Solde</th><th></th>
+                                    <th class="fc-check-col"><input type="checkbox" id="fcImportAll" title="Tout sélectionner" aria-label="Tout sélectionner"></th>
+                                    <th>Client</th><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Nuités</th><th>Total</th><th>Solde</th>
                                 </tr></thead>
                                 <tbody id="fc_import_tbody"></tbody>
                             </table>
                         </div>
-                        <div class="bc-dialog-actions">
-                            <button type="button" class="btn ghost" id="fcImportClose">Fermer</button>
+                        <div class="fc-import-bar">
+                            <div class="fc-import-bar-info" id="fcImportSelInfo">Aucun séjour sélectionné</div>
+                            <div class="bc-dialog-actions" style="margin:0">
+                                <button type="button" class="btn gold" id="fcImportGo" disabled>Créer la facture</button>
+                                <button type="button" class="btn ghost" id="fcImportClose">Fermer</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -6935,12 +7052,14 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 <div class="bc-modal" id="fcModal" aria-hidden="true">
                     <div class="bc-dialog fc-dialog" role="dialog" aria-modal="true" aria-labelledby="fcPanelTitle">
                         <h3 id="fcPanelTitle">Nouvelle facture client</h3>
-                        <p class="bc-sub" id="fcStayLabel">Données importées du séjour — champs client / chambre verrouillés.</p>
+                        <p class="bc-sub" id="fcStayLabel">Données importées du séjour — nom client modifiable (ex. société).</p>
                         <input type="hidden" id="fc_stay_uid" value="">
+                        <input type="hidden" id="fc_stay_uids" value="">
+                        <input type="hidden" id="fc_lines_json" value="">
                         <div class="fc-form-grid" id="fcForm">
                             <div class="field"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="fc_date"></div>
                             <div class="field"><label>N° facture</label><input type="text" id="fc_num" placeholder="Auto"></div>
-                            <div class="field"><label>Nom client</label><input type="text" id="fc_nom" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
+                            <div class="field"><label>Nom client / société</label><input type="text" id="fc_nom" placeholder="Ex. Société ABC" autocomplete="off"></div>
                             <div class="field"><label>N° Identité</label><input type="text" id="fc_cin" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
                             <div class="field"><label>Nationalité</label><input type="text" id="fc_nat" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
                             <div class="field"><label>N° Chambre</label><input type="text" id="fc_chambre" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
@@ -7009,7 +7128,15 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                 <label><input type="radio" name="fcOptBrand" id="fcOptHeaderOn" value="1" checked> Avec en-tête et pied de page hôtel</label>
                                 <label><input type="radio" name="fcOptBrand" id="fcOptHeaderOff" value="0"> Sans en-tête ni pied de page</label>
                             </div>
-                            <label class="fc-opt"><input type="checkbox" id="fcOptTva"> Afficher le détail TVA (HT / TVA / TTC)</label>
+                            <label class="fc-opt fc-opt-tva">
+                                <input type="checkbox" id="fcOptTva">
+                                <span>Afficher le détail TVA (HT / TVA / TTC)</span>
+                                <span class="fc-opt-tva-rate is-off" id="fcOptTvaRateWrap">
+                                    Taux
+                                    <input type="number" id="fcOptTvaRate" min="0" max="100" step="0.01" value="20" disabled aria-label="Taux TVA en %">
+                                    %
+                                </span>
+                            </label>
                         </div>
                         <div class="bc-dialog-actions">
                             <button type="button" class="btn gold" id="fcPrintGo">Aperçu</button>
@@ -9733,8 +9860,8 @@ FRNS.init();
 /* ===== Module Facture client (import séjours terminés) ===== */
 const FACTCLT = (function(){
     const K='aj_fact_clt';
-    const TVA_RATE=0.20;
-    const LOCK_IDS=['fc_nom','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_type','fc_nreg','fc_bnq','fc_tire','fc_encaisse'];
+    const TVA_RATE_DEFAULT=0.20;
+    const LOCK_IDS=['fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_type','fc_nreg','fc_bnq','fc_tire','fc_encaisse'];
     const get=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
     const set=v=>localStorage.setItem(K,JSON.stringify(v));
     const uid=()=>'fc_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -9758,7 +9885,38 @@ const FACTCLT = (function(){
     let afterSaveId=null;
     let currentStayUid='';
     let currentStayRef='';
-    let lastPrintOpts={withHeader:true,withTva:false};
+    let currentStayUids=[];
+    let currentLines=[];
+    let selectedImportKeys=new Set();
+    let lastPrintOpts={withHeader:true,withTva:false,tvaRate:TVA_RATE_DEFAULT};
+
+    function normalizeTvaRate(v){
+        const n=Number(v);
+        if(!Number.isFinite(n))return TVA_RATE_DEFAULT;
+        if(n<0)return 0;
+        if(n>1)return Math.min(n,100)/100; // saisie en % (ex. 20)
+        return n; // déjà fraction (ex. 0.2)
+    }
+
+    function tvaRateFromUi(){
+        const el=document.getElementById('fcOptTvaRate');
+        if(!el)return lastPrintOpts.tvaRate||TVA_RATE_DEFAULT;
+        const raw=Number(el.value);
+        if(!Number.isFinite(raw)||raw<0)return TVA_RATE_DEFAULT;
+        return Math.min(raw,100)/100;
+    }
+
+    function syncTvaRateUi(forceRate){
+        const chk=document.getElementById('fcOptTva');
+        const rate=document.getElementById('fcOptTvaRate');
+        const wrap=document.getElementById('fcOptTvaRateWrap');
+        const on=!!chk?.checked;
+        if(rate){
+            if(forceRate!=null)rate.value=String(+(normalizeTvaRate(forceRate)*100).toFixed(2));
+            rate.disabled=!on;
+        }
+        if(wrap)wrap.classList.toggle('is-off',!on);
+    }
 
     function hotelMeta(){
         const defaults={raison:'Al Jazeera Hotel',gerant:'',ville:'',adresse:'',contact:'',fixe:'',email:'',siteweb:'',rc:'',patente:'',ifiscal:'',ice:'',statut:'4'};
@@ -9789,12 +9947,19 @@ const FACTCLT = (function(){
         return '';
     }
 
+    function factureStayKeys(f){
+        const keys=[];
+        if(f.stayUid)keys.push(String(f.stayUid));
+        if(f.stayRef)keys.push(String(f.stayRef));
+        if(Array.isArray(f.stayUids))f.stayUids.forEach(k=>{if(k)keys.push(String(k));});
+        return keys;
+    }
+
     function usedStayKeys(){
         const used=new Set();
         get().forEach(f=>{
             if(editId&&f.id===editId)return;
-            if(f.stayUid)used.add(String(f.stayUid));
-            if(f.stayRef)used.add(String(f.stayRef));
+            factureStayKeys(f).forEach(k=>used.add(k));
         });
         return used;
     }
@@ -9940,26 +10105,46 @@ const FACTCLT = (function(){
         editId=null;
         currentStayUid='';
         currentStayRef='';
+        currentStayUids=[];
+        currentLines=[];
         const today=new Date().toISOString().slice(0,10);
         const setVal=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
         setVal('fc_stay_uid','');
+        setVal('fc_stay_uids','');
+        setVal('fc_lines_json','');
         setVal('fc_date',typeof ajDate==='function'?ajDate(today):showDate(today));
         setVal('fc_num',nextNum());
         ['fc_nom','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_nreg','fc_tire','fc_encaisse'].forEach(id=>setVal(id,''));
         setVal('fc_type','Esp');
         setVal('fc_bnq','');
         setLocked(true);
+        const nom=document.getElementById('fc_nom');
+        if(nom){nom.readOnly=false;nom.classList.remove('fc-lock');}
         const title=document.getElementById('fcPanelTitle');
         if(title)title.textContent='Nouvelle facture client';
         const lbl=document.getElementById('fcStayLabel');
-        if(lbl)lbl.textContent='Données importées du séjour — champs client / chambre verrouillés.';
+        if(lbl)lbl.textContent='Données importées — nom client / société modifiable.';
     }
 
     function readForm(){
         const typeEl=document.getElementById('fc_type');
         const bnqEl=document.getElementById('fc_bnq');
+        let stayUids=currentStayUids.slice();
+        let lines=currentLines.slice();
+        try{
+            const rawU=document.getElementById('fc_stay_uids')?.value||'';
+            if(rawU)stayUids=JSON.parse(rawU);
+        }catch(e){}
+        try{
+            const rawL=document.getElementById('fc_lines_json')?.value||'';
+            if(rawL)lines=JSON.parse(rawL);
+        }catch(e){}
+        if(!Array.isArray(stayUids))stayUids=[];
+        if(!Array.isArray(lines))lines=[];
         return {
             stayUid:String(document.getElementById('fc_stay_uid')?.value||currentStayUid||'').trim(),
+            stayUids,
+            lines,
             date:toIso(document.getElementById('fc_date')?.value||''),
             num:String(document.getElementById('fc_num')?.value||'').trim()||nextNum(),
             nom:String(document.getElementById('fc_nom')?.value||'').trim(),
@@ -9985,7 +10170,11 @@ const FACTCLT = (function(){
         const setVal=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
         currentStayUid=String(f.stayUid||'');
         currentStayRef=String(f.stayRef||'');
+        currentStayUids=Array.isArray(f.stayUids)?f.stayUids.map(String):(currentStayUid?[currentStayUid]:[]);
+        currentLines=Array.isArray(f.lines)?f.lines:[];
         setVal('fc_stay_uid',currentStayUid);
+        setVal('fc_stay_uids',JSON.stringify(currentStayUids));
+        setVal('fc_lines_json',JSON.stringify(currentLines));
         setVal('fc_date',showDate(f.date)==='—'?'':showDate(f.date));
         setVal('fc_num',f.num||'');
         setVal('fc_nom',f.nom||'');
@@ -10006,13 +10195,30 @@ const FACTCLT = (function(){
         setVal('fc_tire',f.tire||'');
         setVal('fc_encaisse',showDate(f.encaisse)==='—'?'':showDate(f.encaisse));
         setLocked(true);
+        const nom=document.getElementById('fc_nom');
+        if(nom){nom.readOnly=false;nom.classList.remove('fc-lock');nom.focus();}
     }
 
     function mapStayToFacture(s){
         const today=new Date().toISOString().slice(0,10);
+        const key=stayKey(s);
+        const line={
+            stayUid:key,
+            chambre:String(s.num||''),
+            guestNom:s.nom||'',
+            arrDate:s.date||'',
+            arrHeure:s.heureArrivee||s.heure||'',
+            depDate:s.depart||'',
+            depHeure:s.heureDepart||'',
+            nuits:num(s.nuits),
+            tarif:num(s.tarif),
+            montant:num(s.total!=null?s.total:s.montant)
+        };
         return {
-            stayUid:stayKey(s),
+            stayUid:key,
             stayRef:String(s.ref||s.id||''),
+            stayUids:[key],
+            lines:[line],
             date:today,
             num:nextNum(),
             nom:s.nom||'',
@@ -10034,6 +10240,79 @@ const FACTCLT = (function(){
         };
     }
 
+    function mapStaysToFacture(stays){
+        if(!stays||!stays.length)return null;
+        if(stays.length===1)return mapStayToFacture(stays[0]);
+        const today=new Date().toISOString().slice(0,10);
+        const lines=stays.map(s=>{
+            const key=stayKey(s);
+            return {
+                stayUid:key,
+                chambre:String(s.num||''),
+                guestNom:s.nom||'',
+                arrDate:s.date||'',
+                arrHeure:s.heureArrivee||s.heure||'',
+                depDate:s.depart||'',
+                depHeure:s.heureDepart||'',
+                nuits:num(s.nuits),
+                tarif:num(s.tarif),
+                montant:num(s.total!=null?s.total:s.montant)
+            };
+        });
+        const rooms=[...new Set(lines.map(l=>l.chambre).filter(Boolean))];
+        const total=lines.reduce((s,l)=>s+num(l.montant),0);
+        const nuits=lines.reduce((s,l)=>s+num(l.nuits),0);
+        const arrDates=lines.map(l=>String(l.arrDate||'')).filter(Boolean).sort();
+        const depDates=lines.map(l=>String(l.depDate||'')).filter(Boolean).sort();
+        const first=stays[0];
+        return {
+            stayUid:lines[0].stayUid,
+            stayRef:String(first.ref||first.id||''),
+            stayUids:lines.map(l=>l.stayUid),
+            lines,
+            date:today,
+            num:nextNum(),
+            nom:'',
+            cin:'',
+            nat:first.nationalite||first.nat||'',
+            chambre:rooms.join(' · '),
+            arrDate:arrDates[0]||'',
+            arrHeure:'',
+            depDate:depDates[depDates.length-1]||'',
+            depHeure:'',
+            nuits,
+            tarif:0,
+            total:+total.toFixed(2),
+            type:first.type||'Esp',
+            nreg:first.nreg||'',
+            bnq:first.bnq||'',
+            tire:first.tire||'',
+            encaisse:first.encaisse||''
+        };
+    }
+
+    function updateImportSelBar(visibleList){
+        const info=document.getElementById('fcImportSelInfo');
+        const go=document.getElementById('fcImportGo');
+        const all=document.getElementById('fcImportAll');
+        const keys=visibleList?visibleList.map(stayKey):[];
+        const selected=keys.filter(k=>selectedImportKeys.has(k));
+        const total=selected.reduce((sum,k)=>{
+            const s=(visibleList||listImportableStays()).find(x=>stayKey(x)===k);
+            return sum+num(s?(s.total!=null?s.total:s.montant):0);
+        },0);
+        if(info){
+            info.innerHTML=selected.length
+                ?`<b>${selected.length}</b> séjour${selected.length>1?'s':''} · Total <b>${esc(money(total))}</b>`
+                :'Aucun séjour sélectionné';
+        }
+        if(go)go.disabled=!selected.length;
+        if(all){
+            all.checked=!!keys.length&&keys.every(k=>selectedImportKeys.has(k));
+            all.indeterminate=!!selected.length&&selected.length<keys.length;
+        }
+    }
+
     function renderImportList(){
         const tb=document.getElementById('fc_import_tbody');
         if(!tb)return;
@@ -10045,17 +10324,22 @@ const FACTCLT = (function(){
                 return blob.includes(q);
             });
         }
+        const valid=new Set(listImportableStays().map(stayKey));
+        selectedImportKeys=new Set([...selectedImportKeys].filter(k=>valid.has(k)));
         const countEl=document.getElementById('fcImportCount');
         if(countEl)countEl.textContent=list.length? (list.length+' séjour'+(list.length>1?'s':'')) : '';
         if(!list.length){
             tb.innerHTML='<tr class="empty-row"><td colspan="8">Aucun séjour à facturer.<br>Clôturez une occupation dans <b>C-Occupées</b>, puis réessayez.</td></tr>';
+            updateImportSelBar([]);
             return;
         }
         tb.innerHTML=list.map(s=>{
-            const k=esc(stayKey(s));
+            const k=stayKey(s);
+            const checked=selectedImportKeys.has(k);
             const solde=num(s.solde);
             const soldeCls=solde>0.009?'fc-solde-due':'fc-solde-ok';
-            return `<tr class="fc-import-row" data-stay="${k}" tabindex="0">
+            return `<tr class="fc-import-row${checked?' is-checked':''}" data-stay="${esc(k)}" tabindex="0">
+                <td class="fc-check-col"><input type="checkbox" class="fc-import-check" data-stay="${esc(k)}" ${checked?'checked':''} aria-label="Sélectionner"></td>
                 <td><div class="fc-client">${esc(s.nom||'—')}</div>${s.cin?`<div class="fc-cin">${esc(s.cin)}</div>`:''}</td>
                 <td>${esc(s.num||'—')}</td>
                 <td>${esc(showDate(s.date))}</td>
@@ -10063,45 +10347,66 @@ const FACTCLT = (function(){
                 <td>${esc(s.nuits||0)}</td>
                 <td class="fc-money">${esc(money(s.total!=null?s.total:s.montant))}</td>
                 <td class="fc-money ${soldeCls}">${esc(money(solde))}</td>
-                <td><button type="button" class="fc-pick" data-stay="${k}">Sélectionner</button></td>
             </tr>`;
         }).join('');
-        tb.querySelectorAll('.fc-pick').forEach(btn=>{
-            btn.addEventListener('click',e=>{e.stopPropagation();pickStay(btn.getAttribute('data-stay'));});
-        });
-        tb.querySelectorAll('tr.fc-import-row').forEach(tr=>{
-            tr.addEventListener('click',()=>pickStay(tr.getAttribute('data-stay')));
-            tr.addEventListener('keydown',e=>{
-                if(e.key==='Enter'||e.key===' '){e.preventDefault();pickStay(tr.getAttribute('data-stay'));}
+        tb.querySelectorAll('.fc-import-check').forEach(chk=>{
+            chk.addEventListener('click',e=>e.stopPropagation());
+            chk.addEventListener('change',()=>{
+                const k=chk.getAttribute('data-stay');
+                if(chk.checked)selectedImportKeys.add(k); else selectedImportKeys.delete(k);
+                const tr=chk.closest('tr');
+                if(tr)tr.classList.toggle('is-checked',chk.checked);
+                updateImportSelBar(list);
             });
         });
+        tb.querySelectorAll('tr.fc-import-row').forEach(tr=>{
+            tr.addEventListener('click',e=>{
+                if(e.target.closest('input'))return;
+                const chk=tr.querySelector('.fc-import-check');
+                if(!chk)return;
+                chk.checked=!chk.checked;
+                chk.dispatchEvent(new Event('change'));
+            });
+        });
+        updateImportSelBar(list);
     }
 
-    function pickStay(key){
-        const s=listImportableStays().find(x=>stayKey(x)===key);
-        if(!s){alert('Séjour introuvable ou déjà facturé.');renderImportList();return;}
+    function confirmImportSelection(){
+        const all=listImportableStays();
+        const stays=all.filter(s=>selectedImportKeys.has(stayKey(s)));
+        if(!stays.length){alert('Sélectionnez au moins un séjour.');return;}
         clearForm();
-        fillForm(mapStayToFacture(s));
+        const mapped=mapStaysToFacture(stays);
+        fillForm(mapped);
         const lbl=document.getElementById('fcStayLabel');
-        if(lbl)lbl.textContent='Séjour '+esc(s.ref||s.id||'')+' · Ch. '+esc(s.num||'')+' · '+esc(s.nom||'')+' — verrouillé.';
+        if(lbl){
+            lbl.textContent=stays.length>1
+                ? (stays.length+' chambres regroupées — saisissez le nom de la société, puis validez.')
+                : ('Séjour Ch. '+(stays[0].num||'')+' · '+(stays[0].nom||'')+' — nom client modifiable.');
+        }
+        selectedImportKeys=new Set();
         closeModal('fcImportModal');
         openModal('fcModal');
+        const nom=document.getElementById('fc_nom');
+        if(nom&&stays.length>1){nom.placeholder='Nom de la société';nom.focus();}
     }
 
     function save(){
         const data=readForm();
-        if(!data.stayUid&&!editId){
+        const stayUids=Array.isArray(data.stayUids)?data.stayUids.filter(Boolean):[];
+        if(!data.stayUid&&!stayUids.length&&!editId){
             alert('Choisissez un séjour terminé via Ajouter. Saisie libre interdite.');
             return;
         }
         if(!data.nom||!data.chambre){
-            alert('Facture incomplète : nom et chambre obligatoires (import séjour).');
+            alert('Facture incomplète : nom client / société et chambre obligatoires.');
             return;
         }
         const list=get();
-        if(data.stayUid){
-            const clash=list.find(x=>x.id!==editId&&String(x.stayUid||'')===String(data.stayUid));
-            if(clash){alert('Ce séjour est déjà facturé ('+(clash.num||clash.id)+').');return;}
+        const keysToCheck=stayUids.length?stayUids:[data.stayUid].filter(Boolean);
+        for(const k of keysToCheck){
+            const clash=list.find(x=>x.id!==editId&&factureStayKeys(x).includes(String(k)));
+            if(clash){alert('Un séjour sélectionné est déjà facturé ('+(clash.num||clash.id)+').');return;}
         }
         const prev=editId?list.find(x=>x.id===editId):null;
         const row={
@@ -10109,6 +10414,8 @@ const FACTCLT = (function(){
             ...data,
             stayUid:data.stayUid||(prev&&prev.stayUid)||'',
             stayRef:currentStayRef||(prev&&prev.stayRef)||'',
+            stayUids:stayUids.length?stayUids:(prev&&Array.isArray(prev.stayUids)?prev.stayUids:[]),
+            lines:Array.isArray(data.lines)&&data.lines.length?data.lines:(prev&&Array.isArray(prev.lines)?prev.lines:[]),
             updatedAt:Date.now()
         };
         const i=list.findIndex(x=>x.id===row.id);
@@ -10118,6 +10425,8 @@ const FACTCLT = (function(){
         editId=null;
         currentStayUid='';
         currentStayRef='';
+        currentStayUids=[];
+        currentLines=[];
         closeModal('fcModal');
         render();
         window.ARCH?.render?.();
@@ -10127,6 +10436,7 @@ const FACTCLT = (function(){
     function add(){
         const q=document.getElementById('fcImportQ');
         if(q)q.value='';
+        selectedImportKeys=new Set();
         renderImportList();
         openModal('fcImportModal');
     }
@@ -10134,7 +10444,7 @@ const FACTCLT = (function(){
     function edit(id){
         const f=get().find(x=>x.id===id);
         if(!f)return;
-        if(!f.stayUid){
+        if(!f.stayUid&&!(Array.isArray(f.stayUids)&&f.stayUids.length)){
             alert('Ancienne facture sans lien séjour : suppression puis nouvel import recommandé.');
         }
         editId=id;
@@ -10142,28 +10452,98 @@ const FACTCLT = (function(){
         const title=document.getElementById('fcPanelTitle');
         if(title)title.textContent='Modifier facture client';
         const lbl=document.getElementById('fcStayLabel');
-        if(lbl)lbl.textContent=f.stayUid
-            ?('Séjour lié '+f.stayUid+' — client / chambre verrouillés. Date et N° facture modifiables.')
-            :'Données séjour verrouillées.';
+        const nLines=Array.isArray(f.lines)?f.lines.length:0;
+        if(lbl)lbl.textContent=nLines>1
+            ? (nLines+' chambres regroupées — nom société modifiable.')
+            : (f.stayUid
+                ?('Séjour lié — nom client / société modifiable. Date et N° facture modifiables.')
+                :'Données séjour verrouillées.');
         openModal('fcModal');
     }
 
     function readPrintOpts(){
         const withHeader=!!document.getElementById('fcOptHeaderOn')?.checked;
         const withTva=!!document.getElementById('fcOptTva')?.checked;
-        return {withHeader,withTva};
+        const tvaRate=tvaRateFromUi();
+        return {withHeader,withTva,tvaRate};
+    }
+
+    function fcIco(name){
+        const common='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+        const map={
+            doc:`<svg viewBox="0 0 24 24" ${common}><path d="M8 3h6l4 4v14H8z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg>`,
+            cal:`<svg viewBox="0 0 24 24" ${common}><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>`,
+            user:`<svg viewBox="0 0 24 24" ${common}><circle cx="12" cy="8" r="3.2"/><path d="M5 19c1.6-3.2 4-4.8 7-4.8S17.4 15.8 19 19"/></svg>`,
+            id:`<svg viewBox="0 0 24 24" ${common}><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M13 11h5M13 14h3"/></svg>`,
+            flag:`<svg viewBox="0 0 24 24" ${common}><path d="M5 21V4"/><path d="M5 4h11l-2 3 2 3H5"/></svg>`,
+            bed:`<svg viewBox="0 0 24 24" ${common}><path d="M3 18V9h8a4 4 0 0 1 4 4v5"/><path d="M3 14h18v4"/><path d="M21 14V9h-4"/></svg>`,
+            card:`<svg viewBox="0 0 24 24" ${common}><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14h3"/></svg>`,
+            pin:`<svg viewBox="0 0 24 24" ${common}><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="11" r="2"/></svg>`,
+            mail:`<svg viewBox="0 0 24 24" ${common}><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m4 8 8 6 8-6"/></svg>`,
+            web:`<svg viewBox="0 0 24 24" ${common}><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`
+        };
+        return map[name]||'';
+    }
+
+    function fcPalmSvg(){
+        return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <linearGradient id="fcPalmG" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f7e7b4"/>
+                    <stop offset="45%" stop-color="#d4af37"/>
+                    <stop offset="100%" stop-color="#8f6d2d"/>
+                </linearGradient>
+            </defs>
+            <g fill="url(#fcPalmG)" opacity=".95">
+                <path d="M102 188c-3-42-4-78-2-118 8 22 22 40 40 52-22-4-40-16-52-34 14 18 36 30 58 34-24 2-46-8-62-26 10 28 12 58 10 92h8z"/>
+                <path d="M98 70c-18-28-46-44-78-48 28 12 50 32 62 58-20-10-44-14-68-10 26 8 48 24 64 46 2-16 8-32 20-46z"/>
+                <path d="M104 68c22-30 54-48 90-52-34 14-58 36-70 62 24-8 50-10 76-4-28 6-52 22-68 44-4-16-12-34-28-50z"/>
+                <path d="M100 78c-2-34 8-64 28-90-8 30-6 58 4 84-16-8-24-20-32-36 2 14 2 28 0 42z"/>
+                <rect x="96" y="92" width="8" height="96" rx="3"/>
+            </g>
+        </svg>`;
+    }
+
+    function fcGoldWave(fillColor){
+        const gid='fcg'+Math.random().toString(36).slice(2,8);
+        const fill=fillColor||'#f7f9fc';
+        return `<div class="fc-v-goldwave" aria-hidden="true">
+            <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#8f6d2d"/>
+                        <stop offset="28%" stop-color="#d4af37"/>
+                        <stop offset="50%" stop-color="#f7e7b4"/>
+                        <stop offset="72%" stop-color="#d4af37"/>
+                        <stop offset="100%" stop-color="#8f6d2d"/>
+                    </linearGradient>
+                </defs>
+                <path d="M0,30 C180,58 320,4 480,32 C640,58 780,8 940,34 C1060,48 1140,18 1200,28 L1200,60 L0,60 Z" fill="${fill}"/>
+                <path d="M0,24 C180,52 320,0 480,26 C640,52 780,4 940,28 C1060,42 1140,14 1200,22" fill="none" stroke="url(#${gid})" stroke-width="10" stroke-linecap="round"/>
+                <path d="M0,34 C180,56 320,12 480,36 C640,56 780,14 940,38 C1060,48 1140,26 1200,34" fill="none" stroke="url(#${gid})" stroke-width="3" opacity=".5"/>
+            </svg>
+        </div>`;
+    }
+
+    function roomThumbUrl(num){
+        const origin=window.location.origin||'';
+        const n=String(num||'').replace(/[^\d]/g,'');
+        if(!n)return origin+'/images/rooms/default.svg';
+        return origin+'/images/rooms/room-'+n+'.jpg';
     }
 
     function buildFactureSheet(f,opts){
         const o=opts||{};
         const withHeader=o.withHeader!==false;
         const withTva=!!o.withTva;
+        const tvaRate=normalizeTvaRate(o.tvaRate!=null?o.tvaRate:TVA_RATE_DEFAULT);
+        const tvaPct=+(tvaRate*100).toFixed(2);
         const h=hotelMeta();
-        const arrH=f.arrHeure?(' · '+f.arrHeure):'';
-        const depH=f.depHeure?(' · '+f.depHeure):'';
+        const arrTxt=showDate(f.arrDate)+(f.arrHeure?(' - '+f.arrHeure):'');
+        const depTxt=showDate(f.depDate)+(f.depHeure?(' - '+f.depHeure):'');
         const sousTotal=+(num(f.nuits)*num(f.tarif)).toFixed(2);
         const total=num(f.total)||sousTotal;
-        const ht=withTva?+(total/(1+TVA_RATE)).toFixed(2):total;
+        const ht=withTva?+(total/(1+tvaRate)).toFixed(2):total;
         const tvaAmt=withTva?+(total-ht).toFixed(2):0;
         const payRows=[
             ['Type',typeLabel(f.type)],
@@ -10174,114 +10554,129 @@ const FACTCLT = (function(){
         ].filter(r=>r[1]&&r[1]!=='—');
         const payHtml=payRows.length
             ?payRows.map(r=>`${esc(r[0])} : <strong>${esc(r[1])}</strong>`).join('<br>')
-            :`<strong>${esc(typeLabel(f.type))}</strong>`;
-        const phone=h.contact||h.fixe||'';
-        const email=h.email||'';
+            :`Type : <strong>${esc(typeLabel(f.type))}</strong>`;
+        const origin=window.location.origin||'';
         const logoUrl=(document.querySelector('.login-logo')?.src)
             ||(document.querySelector('.top-logo-wrap img')?.src)
-            ||((window.location.origin||'')+'/apple-touch-icon.png');
-        const footBits=[];
-        const pushFoot=(label,val)=>{
-            const v=String(val||'').trim();
-            if(!v)return;
-            footBits.push(label?`${label} : ${v}`:v);
-        };
-        pushFoot('',h.raison||'Al Jazeera Hotel');
-        pushFoot('Ville',h.ville);
-        pushFoot('Adresse',h.adresse);
-        pushFoot('Tél.',h.contact);
-        pushFoot('Fixe',h.fixe);
-        pushFoot('E-mail',h.email);
-        pushFoot('Site web',h.siteweb);
-        pushFoot('RC',h.rc);
-        pushFoot('Patente',h.patente);
-        pushFoot('IF',h.ifiscal);
-        pushFoot('ICE',h.ice);
+            ||(origin+'/images/logo.png');
+        const heroUrl=origin+'/images/hotel-hero.png';
+        const bellUrl=origin+'/images/invoice-bell.jpg';
+        const starsN=Math.max(1,Math.min(5,parseInt(h.statut,10)||5));
+        const stars='★'.repeat(starsN);
+        const multi=Array.isArray(f.lines)&&f.lines.length>1;
         const totRows=withTva
-            ?`<div class="fc-v-tot-row"><span>Total HT</span><b>${esc(money(ht))}</b></div>
-              <div class="fc-v-tot-row"><span>TVA (${Math.round(TVA_RATE*100)} %)</span><b>${esc(money(tvaAmt))}</b></div>
-              <div class="fc-v-tot-row is-total"><span>Total TTC</span><b>${esc(money(total))}</b></div>`
-            :`<div class="fc-v-tot-row"><span>Sous-total</span><b>${esc(money(sousTotal||total))}</b></div>
-              <div class="fc-v-tot-row is-total"><span>Total TTC</span><b>${esc(money(total))}</b></div>`;
+            ?`<div class="fc-v-tot-row"><span>Total HT</span><b>${esc(money(ht))} MAD</b></div>
+              <div class="fc-v-tot-row"><span>TVA (${esc(tvaPct)} %)</span><b>${esc(money(tvaAmt))} MAD</b></div>
+              <div class="fc-v-tot-row is-total"><span>TOTAL TTC</span><b>${esc(money(total))} MAD</b></div>`
+            :`<div class="fc-v-tot-row"><span>Sous-total</span><b>${esc(money(sousTotal||total))} MAD</b></div>
+              <div class="fc-v-tot-row is-total"><span>TOTAL TTC</span><b>${esc(money(total))} MAD</b></div>`;
+        const lineRow=(label,ico,val)=>`<div class="fc-v-line"><span class="fc-line-ico">${fcIco(ico)}</span><span class="txt">${esc(label)} : <b>${esc(val)}</b></span></div>`;
+        const headBlock=`
+            <div class="fc-v-headblock">
+                <div class="fc-v-titlebar">
+                    <div class="fc-v-title">Facture Client</div>
+                    <div class="fc-v-meta-right">
+                        <div class="fc-v-badge">N° ${esc(f.num||'—')}</div>
+                    </div>
+                </div>
+                <div class="fc-v-date">${fcIco('cal')}<span>Date : ${esc(showDate(f.date))}</span></div>
+                <div class="fc-v-rule"></div>
+            </div>`;
         const banner=withHeader?`
-            <div class="fc-v-topbar"></div>
-            <header class="fc-v-head">
-                <div>
-                    <div class="fc-v-brand">
-                        <img src="${esc(logoUrl)}" alt="Logo">
-                        <div>
-                            <h3 class="fc-v-hotel">${esc(h.raison||'Al Jazeera Hotel')}</h3>
-                        </div>
-                    </div>
-                    <div class="fc-v-coords">
-                        ${phone?`<div><b>Tél.</b> ${esc(phone)}</div>`:''}
-                        ${email?`<div><b>E-mail</b> ${esc(email)}</div>`:''}
+            <header class="fc-v-hero">
+                <div class="fc-v-hero-bg" style="background-image:url('${esc(heroUrl)}')"></div>
+                <div class="fc-v-hero-inner">
+                    <img class="fc-v-logo" src="${esc(logoUrl)}" alt="Logo">
+                    <div>
+                        <h3 class="fc-v-hotel">${esc(h.raison||'Al Jazeera Hotel')}</h3>
+                        <div class="fc-v-stars">${esc(stars)}</div>
                     </div>
                 </div>
-                <div class="fc-v-meta">
-                    <h2>Facture client</h2>
-                    <div class="fc-v-badge">N° ${esc(f.num||'—')}</div>
-                    <p>Date <b>${esc(showDate(f.date))}</b></p>
-                </div>
-            </header>`:`
-            <div class="fc-v-banner-lite">
-                <div class="fc-v-meta">
-                    <h2>Facture client</h2>
-                    <div class="fc-v-badge">N° ${esc(f.num||'—')}</div>
-                    <p>Date <b>${esc(showDate(f.date))}</b></p>
-                </div>
-            </div>`;
+            </header>
+            ${fcGoldWave('#f7f9fc')}
+            ${headBlock}`:`
+            <div class="fc-v-banner-lite">${headBlock}</div>`;
+        const hotelName=h.raison||'Al Jazeera Hotel';
+        const addr=[h.adresse,h.ville,'Maroc'].filter(Boolean).join(', ');
+        const footContact=[];
+        footContact.push(`<div class="row">${fcIco('pin')}<span>${esc(addr||hotelName)}</span></div>`);
+        if(h.email)footContact.push(`<div class="row">${fcIco('mail')}<span>${esc(h.email)}</span></div>`);
+        const site=h.siteweb||origin;
+        if(site)footContact.push(`<div class="row">${fcIco('web')}<span>${esc(site)}</span></div>`);
+        if(h.contact||h.fixe)footContact.push(`<div class="row">${fcIco('card')}<span>${esc(h.contact||h.fixe)}</span></div>`);
         const footer=withHeader?`
-            <div class="fc-v-footer">
-                ${footBits.length?footBits.map(x=>esc(x)).join(' &nbsp;·&nbsp; '):esc(h.raison||'Al Jazeera Hotel')}
-            </div>`:`
-            <div class="fc-v-footer">
-                Facture ${esc(f.num||'')} · ${esc(showDate(f.date))}
-            </div>`;
+            <footer class="fc-v-foot">
+                <img class="fc-v-foot-bell" src="${esc(bellUrl)}" alt="" aria-hidden="true">
+                <div class="fc-v-foot-stars" aria-hidden="true">${esc(stars)}</div>
+                <div class="fc-v-foot-palm" aria-hidden="true">${fcPalmSvg()}</div>
+                <div class="fc-v-foot-top">Merci pour votre confiance !</div>
+                <div class="fc-v-foot-inner">
+                    <div class="fc-v-foot-left">${footContact.join('')}</div>
+                </div>
+            </footer>`:`
+            <div class="fc-v-foot-lite">Facture ${esc(f.num||'')} · ${esc(showDate(f.date))}</div>`;
+        const lines=Array.isArray(f.lines)&&f.lines.length?f.lines:[{
+            chambre:f.chambre,guestNom:'',nuits:f.nuits,tarif:f.tarif,montant:sousTotal||total
+        }];
         return `
-            ${banner}
-            <div class="fc-v-body">
-                <div class="fc-v-content">
-                    <div class="fc-v-parties">
-                        <div class="fc-v-box">
-                            <h4>Facturé à</h4>
-                            <p class="fc-v-name">${esc(f.nom||'—')}</p>
-                            <div class="fc-v-line"><span>N° Identité</span><b>${esc(f.cin||'—')}</b></div>
-                            <div class="fc-v-line"><span>Nationalité</span><b>${esc(f.nat||'—')}</b></div>
+            <div class="fc-v-sheet">
+                <div class="fc-v-wm" aria-hidden="true"><div class="fc-v-wm-text">ALJAZEERA HOTEL</div></div>
+                ${banner}
+                <div class="fc-v-body">
+                    <div class="fc-v-content">
+                        <div class="fc-v-parties">
+                            <div class="fc-v-box">
+                                <h4><span class="fc-hico">${fcIco('user')}</span> Facturé à</h4>
+                                <div class="fc-v-box-body">
+                                    <div class="fc-v-fields">
+                                        <div class="fc-v-line"><span class="fc-line-ico">${fcIco('user')}</span><span class="txt"><b class="fc-v-name">${esc(f.nom||'—')}</b></span></div>
+                                        ${lineRow('N° Identité','id',f.cin||'—')}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="fc-v-box">
+                                <h4><span class="fc-hico">${fcIco('bed')}</span> ${multi?'Séjours regroupés':'Séjour'}</h4>
+                                <div class="fc-v-box-body">
+                                    <div class="fc-v-fields">
+                                        ${lineRow('Arrivée','cal',arrTxt)}
+                                        ${lineRow('Départ','cal',depTxt)}
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="fc-v-box">
-                            <h4>Séjour</h4>
-                            <div class="fc-v-line"><span>Chambre</span><b>${esc(f.chambre||'—')}</b></div>
-                            <div class="fc-v-line"><span>Arrivée</span><b>${esc(showDate(f.arrDate)+arrH)}</b></div>
-                            <div class="fc-v-line"><span>Départ</span><b>${esc(showDate(f.depDate)+depH)}</b></div>
+                        <div class="fc-v-table-wrap">
+                            <table class="fc-v-table">
+                                <thead>
+                                    <tr>
+                                        <th>Désignation</th>
+                                        <th class="c">Nuitées</th>
+                                        <th class="r">Tarif / Nuit</th>
+                                        <th class="r">Montant</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${lines.map(line=>{
+                                        const mnt=num(line.montant!=null?line.montant:(num(line.nuits)*num(line.tarif)));
+                                        const ch=line.chambre||f.chambre||'—';
+                                        const guest=line.guestNom?` · ${esc(line.guestNom)}`:'';
+                                        return `<tr>
+                                            <td class="ch">Hébergement – Chambre ${esc(ch)}${guest}</td>
+                                            <td class="c">${esc(line.nuits||0)}</td>
+                                            <td class="r">${esc(money(line.tarif))}</td>
+                                            <td class="r">${esc(money(mnt))} MAD</td>
+                                        </tr>`;
+                                    }).join('')}
+                                </tbody>
+                            </table>
                         </div>
-                    </div>
-                    <div class="fc-v-table-wrap">
-                        <table class="fc-v-table">
-                            <thead>
-                                <tr>
-                                    <th>Désignation</th>
-                                    <th class="c">Nuités</th>
-                                    <th class="r">Tarif / nuit</th>
-                                    <th class="r">Montant</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="ch">Hébergement · Chambre ${esc(f.chambre||'—')}</td>
-                                    <td class="c">${esc(f.nuits||0)}</td>
-                                    <td class="r">${esc(money(f.tarif))}</td>
-                                    <td class="r">${esc(money(sousTotal||total))}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="fc-v-summary">
-                        <div class="fc-v-paybox">
-                            <h4>Mode de règlement</h4>
-                            <p>${payHtml}</p>
+                        <div class="fc-v-summary">
+                            <div class="fc-v-paybox">
+                                <img class="fc-v-pay-bell" src="${esc(bellUrl)}" alt="" aria-hidden="true">
+                                <h4><span class="fc-pay-ico">${fcIco('card')}</span> Mode de règlement</h4>
+                                <p>${payHtml}</p>
+                            </div>
+                            <div class="fc-v-totals">${totRows}</div>
                         </div>
-                        <div class="fc-v-totals">${totRows}</div>
                     </div>
                 </div>
                 ${footer}
@@ -10293,7 +10688,8 @@ const FACTCLT = (function(){
         if(!f)return;
         const o={
             withHeader:opts&&typeof opts.withHeader==='boolean'?opts.withHeader:true,
-            withTva:!!(opts&&opts.withTva)
+            withTva:!!(opts&&opts.withTva),
+            tvaRate:normalizeTvaRate(opts&&opts.tvaRate!=null?opts.tvaRate:TVA_RATE_DEFAULT)
         };
         lastPrintOpts=o;
         const sheet=document.getElementById('fcViewGrid');
@@ -10307,7 +10703,7 @@ const FACTCLT = (function(){
         if(!f){alert('Facture introuvable.');return;}
         afterSaveId=id;
         printTargetId=id;
-        showPreview({withHeader:true,withTva:false});
+        showPreview({withHeader:true,withTva:false,tvaRate:TVA_RATE_DEFAULT});
     }
 
     function del(id){
@@ -10330,6 +10726,7 @@ const FACTCLT = (function(){
         if(on)on.checked=!!lastPrintOpts.withHeader;
         if(off)off.checked=!lastPrintOpts.withHeader;
         if(tva)tva.checked=!!lastPrintOpts.withTva;
+        syncTvaRateUi(lastPrintOpts.tvaRate!=null?lastPrintOpts.tvaRate:TVA_RATE_DEFAULT);
         openModal('fcPrintModal');
     }
 
@@ -10347,69 +10744,93 @@ const FACTCLT = (function(){
     function doPrint(){
         const f=currentFacture();
         if(!f)return;
-        printFacture(f,!!lastPrintOpts.withHeader,!!lastPrintOpts.withTva,false);
+        printFacture(f,lastPrintOpts,false);
     }
 
     function doPdf(){
         const f=currentFacture();
         if(!f)return;
-        printFacture(f,!!lastPrintOpts.withHeader,!!lastPrintOpts.withTva,true);
+        printFacture(f,lastPrintOpts,true);
     }
 
-    function buildFactureHtml(f,withHeader,withTva){
+    function buildFactureHtml(f,opts){
+        const withHeader=!!(opts&&opts.withHeader);
+        const withTva=!!(opts&&opts.withTva);
+        const tvaRate=normalizeTvaRate(opts&&opts.tvaRate!=null?opts.tvaRate:TVA_RATE_DEFAULT);
         const css=`*{box-sizing:border-box}
             html,body{margin:0;padding:0;background:#fff;color:#1a2332;font:500 11px/1.4 Arial,Helvetica,sans-serif;text-transform:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
             .sheet{background:#fff;width:100%;min-height:277mm;display:flex;flex-direction:column;overflow:hidden}
-            .fc-v-topbar{height:5px;background:linear-gradient(90deg,#c5a059,#e0c07a,#c5a059);flex:0 0 auto}
-            .fc-v-head{display:grid;grid-template-columns:1.15fr .95fr;gap:14px;align-items:start;padding:10px 4px 8px;flex:0 0 auto}
-            .fc-v-brand{display:flex;gap:10px;align-items:center}
-            .fc-v-brand img{width:52px;height:52px;object-fit:contain;border-radius:10px;border:1px solid #e8dfcc;padding:3px}
-            .fc-v-hotel,h3.fc-v-hotel{margin:0;font:700 28px/1 Georgia,'Times New Roman',serif;color:#0b1c3f!important}
-            .fc-v-coords{margin:6px 0 0;color:#6b7280;font:500 10px/1.45 Arial,sans-serif}
-            .fc-v-coords b{color:#1a2332;font-weight:600}
-            .fc-v-meta{text-align:right}
-            .fc-v-meta h2{margin:0 0 6px;font:700 16px/1.2 Georgia,'Times New Roman',serif;color:#0b1c3f}
-            .fc-v-badge{display:inline-block;padding:4px 9px;border:1px solid #c5a059;color:#0b1c3f;font:700 9px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;background:#faf7f0;margin-bottom:6px}
-            .fc-v-meta p{margin:5px 0 0;color:#6b7280;font:500 10.5px Arial,sans-serif}
-            .fc-v-meta p b{color:#1a2332}
-            .fc-v-banner-lite{padding:10px 4px 8px;border-bottom:1px solid #e8dfcc;flex:0 0 auto}
-            .fc-v-banner-lite .fc-v-meta{text-align:left}
-            .fc-v-body{padding:12px 4px 0;flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
-            .fc-v-content{flex:0 0 auto}
-            .fc-v-parties{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-bottom:12px}
-            .fc-v-box{border:1px solid #e8dfcc;padding:10px 12px;background:#fff}
-            .fc-v-box h4{margin:-10px -12px 8px;padding:6px 12px;border-bottom:1px solid #e8dfcc;background:linear-gradient(90deg,rgba(197,160,89,.16),rgba(197,160,89,.04));font:700 10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#c5a059}
-            .fc-v-line{display:flex;justify-content:space-between;gap:10px;margin:0 0 5px;font:500 11px Arial,sans-serif;color:#6b7280}
-            .fc-v-line:last-child{margin-bottom:0}
-            .fc-v-line b{color:#12233f;font-weight:700;text-align:right}
-            .fc-v-name{margin:0 0 6px;font:700 14px Arial,sans-serif;color:#0a1736}
-            .fc-v-table-wrap{border:1px solid #e8dfcc;overflow:hidden;margin-bottom:12px}
+            .fc-v-sheet{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:277mm;background:#f7f9fc}
+            .fc-v-wm{position:absolute;inset:18% 4% 22%;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+            .fc-v-wm-text{font:800 52px/1 Georgia,'Times New Roman',serif;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:transparent;background:linear-gradient(120deg,rgba(212,175,55,.08),rgba(255,248,220,.42) 28%,rgba(243,228,168,.55) 50%,rgba(255,248,220,.38) 72%,rgba(212,175,55,.08));-webkit-background-clip:text;background-clip:text;text-shadow:0 0 24px rgba(255,236,170,.35),0 0 48px rgba(212,175,55,.2);filter:drop-shadow(0 0 14px rgba(243,228,168,.4));transform:rotate(-18deg);white-space:nowrap}
+            .fc-v-hero{position:relative;flex:0 0 auto;height:170px;overflow:hidden;z-index:2;background:#001526}
+            .fc-v-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 35%}
+            .fc-v-hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,18,40,.15) 0%,rgba(0,18,40,.05) 35%,rgba(0,18,40,.72) 100%),linear-gradient(90deg,rgba(0,24,48,.5) 0%,transparent 55%)}
+            .fc-v-hero-inner{position:relative;z-index:3;display:flex;align-items:flex-end;gap:12px;height:100%;padding:0 18px 40px}
+            .fc-v-logo{width:58px;height:58px;border-radius:50%;object-fit:contain;padding:4px;border:2.5px solid #d4af37;background:#f7f1e4}
+            .fc-v-hotel,h3.fc-v-hotel{margin:0;font:700 26px/1 Georgia,'Times New Roman',serif;color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+            .fc-v-stars{margin-top:5px;color:#d4af37;font-size:12px;letter-spacing:3px}
+            .fc-v-goldwave{position:relative;z-index:3;margin-top:-32px;height:40px;line-height:0}
+            .fc-v-goldwave svg{width:100%;height:40px;display:block}
+            .fc-v-headblock{position:relative;z-index:1;padding:8px 18px 0;background:#f7f9fc}
+            .fc-v-titlebar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+            .fc-v-title{font:800 26px/1 Arial,sans-serif;color:#0b2a4a}
+            .fc-v-meta-right{text-align:right}
+            .fc-v-badge{display:inline-block;padding:8px 14px;border-radius:999px;background:linear-gradient(145deg,#f8e9b8,#d4af37);color:#0b2a4a;font:800 11px Arial,sans-serif}
+            .fc-v-date{margin-top:10px;display:inline-flex;align-items:center;gap:6px;color:#5b6b7c;font:600 11px Arial,sans-serif}
+            .fc-v-date svg,.fc-hico svg,.fc-line-ico svg,.fc-pay-ico svg,.fc-v-foot-left svg{width:13px;height:13px;display:block}
+            .fc-v-rule{height:2px;margin:12px 0 14px;border:0;background:linear-gradient(90deg,transparent,#d4af37 12%,#f3e4a8 50%,#d4af37 88%,transparent)}
+            .fc-v-banner-lite{padding:16px 18px 0;background:#f7f9fc;z-index:1}
+            .fc-v-body{position:relative;z-index:1;padding:0 18px 14px;flex:1 1 auto;display:flex;flex-direction:column;min-height:0;background:#f7f9fc}
+            .fc-v-content{flex:0 0 auto;position:relative;z-index:1}
+            .fc-v-parties{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+            .fc-v-box{border:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 18px rgba(11,42,74,.07)}
+            .fc-v-box h4{margin:0;padding:11px 12px;display:flex;align-items:center;gap:8px;font:700 12px Arial,sans-serif;color:#0b2a4a;background:#fff;border-bottom:1px solid #eef2f7;text-transform:none}
+            .fc-hico{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f7e7b4,#d4af37);color:#0b2a4a}
+            .fc-v-box-body{padding:6px 12px 10px}
+            .fc-v-fields{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+            .fc-v-name{margin:0;font:800 12px Arial,sans-serif;color:#0b2a4a}
+            .fc-v-line{display:flex;align-items:center;gap:6px;margin:0;min-width:0;font:500 10.5px/1.3 Arial,sans-serif;color:#5b6b7c}
+            .fc-line-ico{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#eef4fa;color:#1a5f8f;flex-shrink:0}
+            .fc-v-line .txt{flex:1 1 auto;min-width:0}
+            .fc-v-line .txt b{color:#0b2a4a;font-weight:700}
+            .fc-v-table-wrap{border:0;border-radius:12px;overflow:hidden;margin-bottom:10px;background:#fff;box-shadow:0 6px 14px rgba(11,42,74,.06)}
             .fc-v-table{width:100%;border-collapse:collapse}
-            .fc-v-table th{background:#faf7f0;color:#6b7280;padding:8px 10px;font:700 9px Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase;text-align:left;border-bottom:1px solid #e8dfcc}
-            .fc-v-table td{padding:10px;border-bottom:1px solid #e8dfcc;font:500 11.5px Arial,sans-serif;color:#1a2332;background:#fff;text-align:left}
+            .fc-v-table th{background:linear-gradient(135deg,#0b2a4a,#123a63);color:#fff;padding:8px 10px;font:700 9px Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-align:left;border:0}
+            .fc-v-table td{padding:7px 10px;border-bottom:1px solid #eef2f7;font:500 11px Arial,sans-serif;color:#1a2332;background:#fff;vertical-align:middle}
             .fc-v-table tbody tr:last-child td{border-bottom:0}
             .fc-v-table th.r,.fc-v-table td.r{text-align:right}
             .fc-v-table th.c,.fc-v-table td.c{text-align:center}
-            .fc-v-table td.ch{font-weight:700;color:#0a1736}
-            .fc-v-summary{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;align-items:stretch}
-            .fc-v-paybox{border:1px dashed #d4b56a;padding:12px;background:#fffdf8}
-            .fc-v-paybox h4{margin:0 0 6px;font:700 10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#c5a059}
-            .fc-v-paybox p{margin:0;font:500 11px Arial,sans-serif;color:#4b5563;line-height:1.5}
-            .fc-v-paybox strong{color:#0a1736;font-weight:700}
-            .fc-v-totals{overflow:hidden;border:1px solid #e8dfcc;background:#fff}
-            .fc-v-tot-row{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font:500 11px Arial,sans-serif;color:#6b7280;border-bottom:1px solid #eee8dc}
-            .fc-v-tot-row b{color:#1a2332;font-weight:700}
-            .fc-v-tot-row.is-total{background:rgba(197,160,89,.08);color:#0b1c3f;border-bottom:0;padding:12px}
-            .fc-v-tot-row.is-total span{font:700 10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#0b1c3f}
-            .fc-v-tot-row.is-total b{font:700 18px Arial,sans-serif;color:#0b1c3f}
-            .fc-v-footer{margin-top:auto;padding:8px 4px 4px;border-top:1.5px solid #c5a059;text-align:center;flex:0 0 auto;color:#6b7280;font:600 9.5px/1.55 Arial,sans-serif}
-            .fc-v-footer b{color:#0b1c3f;font-weight:700}
-            @page{size:A4;margin:8mm 10mm 10mm}
-            @media print{
-                .sheet{min-height:277mm;border:0}
-            }`;
+            .fc-v-table td.ch{font-weight:700;color:#0b2a4a}
+            .fc-v-summary{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;align-items:stretch}
+            .fc-v-paybox{position:relative;overflow:hidden;border:0;border-radius:14px;padding:12px;background:#fff;box-shadow:0 8px 18px rgba(11,42,74,.07)}
+            .fc-v-pay-bell{position:absolute;right:-16px;bottom:-24px;width:120px;height:120px;object-fit:cover;opacity:.16;pointer-events:none;transform:rotate(-8deg)}
+            .fc-v-paybox h4{position:relative;z-index:1;margin:0 0 8px;display:flex;align-items:center;gap:8px;font:700 12px Arial,sans-serif;color:#0b2a4a;text-transform:none}
+            .fc-pay-ico{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f7e7b4,#d4af37);color:#0b2a4a}
+            .fc-v-paybox p{position:relative;z-index:1;margin:0;font:500 11.5px Arial,sans-serif;color:#5b6b7c;line-height:1.5}
+            .fc-v-paybox strong{color:#0b2a4a;font-weight:800}
+            .fc-v-totals{overflow:hidden;border:0;border-radius:14px;background:#fff;box-shadow:0 8px 18px rgba(11,42,74,.07);display:flex;flex-direction:column;justify-content:flex-end}
+            .fc-v-tot-row{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font:500 11px Arial,sans-serif;color:#5b6b7c;border-bottom:1px solid #eef2f7}
+            .fc-v-tot-row b{color:#0b2a4a;font-weight:700}
+            .fc-v-tot-row.is-total{margin-top:auto;background:linear-gradient(95deg,#e8c56a,#f3e4a8 40%,#fff6d8 70%,#e8c56a);border-bottom:0;padding:12px}
+            .fc-v-tot-row.is-total span{font:800 10px Arial,sans-serif;letter-spacing:.7px;text-transform:uppercase;color:#0b2a4a}
+            .fc-v-tot-row.is-total b{font:800 17px Arial,sans-serif;color:#0b2a4a}
+            .fc-v-foot{position:relative;z-index:2;margin-top:auto;flex:0 0 auto;color:#fff;overflow:hidden;background:linear-gradient(135deg,#001526,#0b2a4a 50%,#123a63);padding:36px 18px 14px}
+            .fc-v-foot::before{content:'';position:absolute;left:0;right:0;top:-1px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'%3E%3Cpath d='M0 44 C200 8 380 72 560 40 C740 8 920 70 1100 36 C1150 26 1180 30 1200 32 L1200 0 L0 0 Z' fill='%23f7f9fc'/%3E%3Cpath d='M0 44 C200 8 380 72 560 40 C740 8 920 70 1100 36 C1150 26 1180 30 1200 32' fill='none' stroke='%23d4af37' stroke-width='7'/%3E%3C/svg%3E") center top/100% 100% no-repeat}
+            .fc-v-foot-bell{position:absolute;right:90px;bottom:-16px;width:150px;height:120px;object-fit:cover;opacity:.32;pointer-events:none}
+            .fc-v-foot-palm{position:absolute;right:-4px;bottom:-6px;width:120px;height:120px;pointer-events:none;opacity:.9;z-index:0}
+            .fc-v-foot-palm svg{width:100%;height:100%;display:block}
+            .fc-v-foot-stars{position:absolute;right:14px;bottom:96px;z-index:1;color:#d4af37;font-size:11px;letter-spacing:2px;pointer-events:none}
+            .fc-v-foot-top{position:relative;z-index:1;margin:0 0 10px;font:600 italic 20px/1.15 Georgia,'Times New Roman',serif;color:#fff}
+            .fc-v-foot-inner{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+            .fc-v-foot-left{font:500 10px/1.5 Arial,sans-serif;color:rgba(255,255,255,.9);max-width:58%}
+            .fc-v-foot-left b{color:#f3e4a8;font-weight:700}
+            .fc-v-foot-left .row{display:flex;align-items:center;gap:6px;margin:3px 0}
+            .fc-v-foot-lite{margin-top:auto;padding:12px 18px;background:#0b2a4a;color:rgba(255,255,255,.85);font:600 10px Arial,sans-serif;text-align:center;z-index:1}
+            @page{size:A4;margin:4mm 6mm 6mm}
+            @media print{.sheet,.fc-v-sheet{min-height:277mm;border:0}}`;
         return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Facture ${esc(f.num||'')}</title><style>${css}</style></head><body>
-            <div class="sheet">${buildFactureSheet(f,{withHeader:!!withHeader,withTva:!!withTva})}</div>
+            <div class="sheet">${buildFactureSheet(f,{withHeader:!!withHeader,withTva:!!withTva,tvaRate})}</div>
         </body></html>`;
     }
 
@@ -10491,8 +10912,13 @@ const FACTCLT = (function(){
         setTimeout(trigger,450);
     }
 
-    function printFacture(f,withHeader,withTva,asPdf){
-        const html=buildFactureHtml(f,withHeader,withTva);
+    function printFacture(f,opts,asPdf){
+        const o=opts&&typeof opts==='object'?opts:{withHeader:!!opts,withTva:false,tvaRate:TVA_RATE_DEFAULT};
+        const html=buildFactureHtml(f,{
+            withHeader:o.withHeader!==false,
+            withTva:!!o.withTva,
+            tvaRate:normalizeTvaRate(o.tvaRate!=null?o.tvaRate:TVA_RATE_DEFAULT)
+        });
         if(asPdf){
             exportFacturePdf(html,'Facture_'+(f.num||'client').replace(/[^\w\-]+/g,'_'));
             return;
@@ -10521,9 +10947,13 @@ const FACTCLT = (function(){
         if(!tb)return;
         const list=filtered();
         const total=list.reduce((s,f)=>s+num(f.total),0);
+        const chambres=list.reduce((s,f)=>{
+            if(Array.isArray(f.lines)&&f.lines.length)return s+f.lines.length;
+            return s+1;
+        },0);
         const kpiCh=document.getElementById('fcKpiChambres');
         const kpiMnt=document.getElementById('fcKpiMontant');
-        if(kpiCh)kpiCh.textContent=String(list.length);
+        if(kpiCh)kpiCh.textContent=String(chambres);
         if(kpiMnt)kpiMnt.innerHTML=typeof ajMoney==='function'?ajMoney(total):Number(total).toFixed(2);
         if(!list.length){
             tb.innerHTML='<tr class="empty-row"><td colspan="19">Aucune facture client.</td></tr>';
@@ -10567,6 +10997,15 @@ const FACTCLT = (function(){
         document.getElementById('fc_close_btn')?.addEventListener('click',()=>{editId=null;currentStayUid='';currentStayRef='';closeModal('fcModal');});
         document.getElementById('fcImportClose')?.addEventListener('click',()=>closeModal('fcImportModal'));
         document.getElementById('fcImportQ')?.addEventListener('input',renderImportList);
+        document.getElementById('fcImportGo')?.addEventListener('click',confirmImportSelection);
+        document.getElementById('fcImportAll')?.addEventListener('change',e=>{
+            const q=(document.getElementById('fcImportQ')?.value||'').trim().toLowerCase();
+            let list=listImportableStays();
+            if(q)list=list.filter(s=>[s.nom,s.num,s.cin,s.ref,s.id].join(' ').toLowerCase().includes(q));
+            if(e.target.checked)list.forEach(s=>selectedImportKeys.add(stayKey(s)));
+            else list.forEach(s=>selectedImportKeys.delete(stayKey(s)));
+            renderImportList();
+        });
         document.getElementById('fcReset')?.addEventListener('click',()=>{
             ['fcMonth','fcNumQ','fcNomQ','fcMntQ','fcChQ'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
@@ -10578,6 +11017,14 @@ const FACTCLT = (function(){
         document.getElementById('fcAfterClose')?.addEventListener('click',()=>{closeModal('fcAfterModal');afterSaveId=null;});
         document.getElementById('fcPrintGo')?.addEventListener('click',openPreviewFromOpts);
         document.getElementById('fcPrintCancel')?.addEventListener('click',()=>closeModal('fcPrintModal'));
+        document.getElementById('fcOptTva')?.addEventListener('change',()=>syncTvaRateUi());
+        document.getElementById('fcOptTvaRate')?.addEventListener('click',e=>e.stopPropagation());
+        document.getElementById('fcOptTvaRate')?.addEventListener('mousedown',e=>e.stopPropagation());
+        document.getElementById('fcOptTvaRate')?.addEventListener('change',()=>{
+            const r=tvaRateFromUi();
+            lastPrintOpts={...lastPrintOpts,tvaRate:r};
+            syncTvaRateUi(r);
+        });
         document.getElementById('fcViewPrint')?.addEventListener('click',doPrint);
         document.getElementById('fcViewPdf')?.addEventListener('click',doPdf);
         document.getElementById('fcViewOpts')?.addEventListener('click',()=>{
@@ -10598,10 +11045,11 @@ const FACTCLT = (function(){
 
     function init(){
         bind();
+        syncTvaRateUi(TVA_RATE_DEFAULT);
         render();
     }
 
-    return {init,render,add,edit,view,del,askPrint,save,listImportableStays,pickStay};
+    return {init,render,add,edit,view,del,askPrint,save,listImportableStays,confirmImportSelection};
 })();
 window.FACTCLT=FACTCLT;
 FACTCLT.init();
@@ -18606,9 +19054,12 @@ const ARCH=(function(){
         const keys=new Set([r.uid,r.key,r.ref].filter(Boolean).map(v=>String(v)));
         if(!keys.size)return null;
         return facturesList().find(f=>{
-            const su=String(f.stayUid||'');
-            const sr=String(f.stayRef||'');
-            return (su&&keys.has(su))||(sr&&keys.has(sr));
+            const bag=new Set();
+            if(f.stayUid)bag.add(String(f.stayUid));
+            if(f.stayRef)bag.add(String(f.stayRef));
+            if(Array.isArray(f.stayUids))f.stayUids.forEach(k=>{if(k)bag.add(String(k));});
+            for(const k of keys){if(bag.has(k))return true;}
+            return false;
         })||null;
     }
     const PAY_OPTS=[
