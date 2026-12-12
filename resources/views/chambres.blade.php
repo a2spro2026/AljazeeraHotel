@@ -208,7 +208,7 @@
         box-shadow:0 24px 64px rgba(0,0,0,.15),0 0 60px rgba(197,160,89,.1);
         animation:chFadeIn .35s ease;position:relative;
     }
-    .ch-modal.is-form{width:min(640px,100%)}
+    .ch-modal.is-form{width:min(640px,100%);overflow-x:hidden}
     @keyframes chFadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
     .ch-modal-close{
         position:absolute;top:16px;right:18px;z-index:10;
@@ -244,40 +244,163 @@
     .ch-gallery-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
     .ch-gallery-actions{display:flex;gap:10px;flex-wrap:wrap}
     .ch-btn-reserve,.ch-btn-send{
-        background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1304;
-        border:none;padding:14px 18px;border-radius:8px;font-weight:700;font-size:13px;
-        letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;transition:transform .2s,box-shadow .2s;
+        background:linear-gradient(135deg,#d4af37,#f3e4a8 45%,#c5a059);color:#0b2a4a;
+        border:none;padding:15px 22px;border-radius:999px;font-weight:800;font-size:12px;
+        letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;transition:transform .2s,box-shadow .2s;
+        box-shadow:0 10px 24px rgba(212,175,55,.32);
     }
-    .ch-btn-reserve:hover,.ch-btn-send:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(197,160,89,.35)}
+    .ch-btn-reserve:hover,.ch-btn-send:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(212,175,55,.42)}
     .ch-btn-cancel{
         background:#fff;color:var(--navy-mid);border:1px solid rgba(197,160,89,.4);
-        padding:14px 18px;border-radius:8px;font-weight:700;font-size:13px;
+        padding:14px 18px;border-radius:999px;font-weight:700;font-size:12px;
         letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;
     }
     .ch-btn-cancel:hover{background:rgba(197,160,89,.08)}
-    .ch-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .ch-gallery-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .ch-btn-reserve{min-width:180px}
+    .ch-resa-hero{
+        position:relative;overflow:hidden;border-radius:16px 16px 0 0;min-height:132px;
+        background:#001526;
+    }
+    .ch-resa-hero-bg{
+        position:absolute;inset:0;background-size:cover;background-position:center;
+        opacity:.45;filter:saturate(1.05);
+    }
+    .ch-resa-hero::before{
+        content:'';position:absolute;inset:0;z-index:1;
+        background:linear-gradient(105deg,rgba(0,29,56,.92) 0%,rgba(0,29,56,.7) 48%,rgba(0,29,56,.25) 100%);
+    }
+    .ch-resa-hero-inner{
+        position:relative;z-index:2;display:flex;align-items:center;gap:14px;
+        padding:22px 24px 28px;
+    }
+    .ch-resa-logo{
+        width:64px;height:64px;border-radius:50%;object-fit:contain;padding:5px;flex-shrink:0;
+        border:2.5px solid #d4af37;background:#f7f1e4;box-shadow:0 8px 20px rgba(0,0,0,.28);
+    }
+    .ch-resa-hotel{
+        margin:0;font:700 28px/1 'Cormorant Garamond',Georgia,serif;color:#fff;
+        text-shadow:0 2px 12px rgba(0,0,0,.35);text-transform:none;letter-spacing:.02em;
+    }
+    .ch-resa-stars{margin-top:6px;color:#d4af37;letter-spacing:3px;font-size:13px}
+    .ch-resa-wave{margin-top:-18px;height:28px;line-height:0;position:relative;z-index:3}
+    .ch-resa-wave svg{width:100%;height:28px;display:block}
+    .ch-resa-body{padding:8px 24px 24px;overflow-x:hidden}
+    .ch-resa-meta{
+        display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;
+        margin-bottom:14px;
+    }
+    .ch-resa-title{font:700 26px/1.1 'Cormorant Garamond',Georgia,serif;color:#0b2a4a;text-transform:none;margin:0}
+    .ch-resa-badge{
+        display:inline-block;padding:8px 14px;border-radius:999px;
+        background:linear-gradient(145deg,#f8e9b8,#d4af37);color:#0b2a4a;
+        font:800 11px 'Montserrat',sans-serif;letter-spacing:.4px;
+    }
+    .ch-resa-date{margin-top:8px;font:600 12px 'Montserrat',sans-serif;color:#5b6b7c;text-transform:none}
+    .ch-resa-room{margin:0 0 14px;font:600 13px 'Montserrat',sans-serif;color:#5b6b7c;text-transform:none}
+    .ch-resa-room b{color:#0b2a4a}
+    .ch-resa-sec{
+        margin:0 0 8px;font:800 11px 'Montserrat',sans-serif;letter-spacing:1px;
+        text-transform:uppercase;color:#c5a059;
+    }
+    .ch-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:4px}
     @media(max-width:560px){.ch-form{grid-template-columns:1fr}}
-    .ch-form .field{display:flex;flex-direction:column}
+    .ch-form .field{display:flex;flex-direction:column;gap:6px}
     .ch-form .field.span2{grid-column:1/-1}
-    .ch-form label{font-size:10px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
-    .ch-form input,.ch-form select{
-        background:var(--white);border:1px solid rgba(197,160,89,.22);border-radius:8px;
-        padding:11px 13px;color:var(--text-dark);font-family:inherit;font-size:14px;outline:none;height:44px;
+    .ch-form .field.compact{max-width:140px}
+    .ch-form .field.dates{grid-column:1/-1}
+    .ch-form label{font-size:11px;color:#6b5a2e;font-weight:700;letter-spacing:.4px;text-transform:none;margin:0}
+    .ch-form input,.ch-form select,.ch-form textarea{
+        background:linear-gradient(180deg,#fff,#fbfaf7);
+        border:1.5px solid rgba(197,160,89,.32);border-radius:12px;
+        padding:12px 14px;color:var(--text-dark);font-family:inherit;font-size:14px;outline:none;
+        text-transform:none;transition:border-color .2s,box-shadow .2s,background .2s;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(10,23,54,.04);
     }
-    .ch-form input:focus,.ch-form select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,160,89,.12)}
-    .ch-form input[readonly]{opacity:.8;background:rgba(247,245,240,.85)}
-    .ch-form-actions{grid-column:1/-1;display:flex;gap:10px;margin-top:6px}
+    .ch-form input,.ch-form select{height:48px}
+    .ch-form textarea{min-height:96px;resize:vertical;line-height:1.5}
+    .ch-form input:hover,.ch-form select:hover,.ch-form textarea:hover{border-color:rgba(197,160,89,.55)}
+    .ch-form input:focus,.ch-form select:focus,.ch-form textarea:focus{
+        border-color:#c5a059;background:#fff;
+        box-shadow:0 0 0 4px rgba(197,160,89,.16),0 6px 16px rgba(197,160,89,.08);
+    }
+    .ch-form input[readonly]{opacity:.9;background:#f7f5f0}
+    .ch-form input::placeholder,.ch-form textarea::placeholder{color:#9aa3ad;font-weight:500}
+    .ch-stay-row{
+        grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:8px;align-items:flex-end;
+        max-width:100%;overflow:hidden;
+    }
+    .ch-stay-row .field.compact{flex:0 0 84px;max-width:84px}
+    .ch-date-pair{
+        flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-width:0;max-width:100%;
+    }
+    .ch-date-wrap{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+    .ch-date-wrap .ch-date-ico{
+        position:absolute;left:8px;bottom:14px;width:14px;height:14px;pointer-events:none;color:#c5a059;
+    }
+    .ch-date-wrap input[type="date"]{
+        padding:10px 6px 10px 26px;min-width:0;width:100%;max-width:100%;
+        height:44px;font-size:12.5px;box-sizing:border-box;color-scheme:light;
+    }
+    .ch-date-wrap input[type="date"]::-webkit-calendar-picker-indicator{
+        opacity:.45;cursor:pointer;margin:0;width:14px;padding:0;
+    }
+    .ch-form-actions{grid-column:1/-1;display:flex;gap:10px;margin-top:8px}
     .ch-form-actions .ch-btn-send,.ch-form-actions .ch-btn-cancel{flex:1}
-    .ch-thanks{text-align:center;padding:18px 8px 8px}
-    .ch-thanks .ch-thanks-ico{
-        width:64px;height:64px;margin:0 auto 16px;border-radius:50%;
-        display:flex;align-items:center;justify-content:center;
-        background:rgba(197,160,89,.12);border:1px solid rgba(197,160,89,.35);
-        color:var(--gold);font-size:28px;
+    .ch-prefs{
+        grid-column:1/-1;margin-top:4px;padding-top:16px;
+        border-top:1px solid #e8ebef;display:flex;flex-direction:column;gap:16px;
+        text-transform:none;
     }
-    .ch-thanks h2{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--navy-mid);margin:0 0 10px}
-    .ch-thanks p{font-size:14px;color:var(--text-muted);line-height:1.65;margin:0 0 10px}
-    .ch-thanks .ch-ref{font-weight:700;color:var(--navy-mid);letter-spacing:.5px}
+    .ch-check{
+        display:flex;align-items:flex-start;gap:12px;cursor:pointer;user-select:none;
+    }
+    .ch-check input{
+        appearance:none;-webkit-appearance:none;width:18px;height:18px;margin-top:2px;flex:0 0 18px;
+        border:1.5px solid #b8c0cc;border-radius:3px;background:#fff;cursor:pointer;padding:0;
+        box-shadow:none;position:relative;
+    }
+    .ch-check input:checked{
+        background:#0b5fff;border-color:#0b5fff;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' d='M3.5 8.2l2.8 2.8 6.2-6.2'/%3E%3C/svg%3E");
+        background-size:12px 12px;background-position:center;background-repeat:no-repeat;
+    }
+    .ch-check-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+    .ch-check-title{font:600 14px/1.35 'Montserrat',sans-serif;color:#1a2332;text-transform:none}
+    .ch-check-sub{font:500 12px/1.4 'Montserrat',sans-serif;color:#6b7280;text-transform:none}
+    .ch-radio-block{display:flex;flex-direction:column;gap:10px}
+    .ch-radio-q{font:700 14px/1.35 'Montserrat',sans-serif;color:#1a2332;text-transform:none;margin:0}
+    .ch-radio-row{display:flex;flex-wrap:wrap;gap:18px 28px}
+    .ch-radio{
+        display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;
+        font:500 14px/1.3 'Montserrat',sans-serif;color:#1a2332;text-transform:none;
+    }
+    .ch-radio input{
+        appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+        border:1.5px solid #b8c0cc;background:#fff;padding:0;box-shadow:none;cursor:pointer;
+        display:grid;place-content:center;
+    }
+    .ch-radio input::before{
+        content:'';width:8px;height:8px;border-radius:50%;background:#0b5fff;transform:scale(0);
+        transition:transform .12s ease;
+    }
+    .ch-radio input:checked{border-color:#0b5fff}
+    .ch-radio input:checked::before{transform:scale(1)}
+    @media(max-width:560px){
+        .ch-stay-row{flex-wrap:wrap;overflow:visible}
+        .ch-stay-row .field.compact{flex:1 1 100px;max-width:140px}
+        .ch-date-pair{flex:1 1 100%;grid-template-columns:1fr 1fr}
+    }
+    .ch-thanks{text-align:center;padding:28px 18px 18px}
+    .ch-thanks .ch-thanks-ico{
+        width:72px;height:72px;margin:0 auto 16px;border-radius:50%;
+        display:flex;align-items:center;justify-content:center;
+        background:linear-gradient(145deg,#f8e9b8,#d4af37);color:#0b2a4a;font-size:30px;font-weight:700;
+        box-shadow:0 10px 24px rgba(212,175,55,.3);
+    }
+    .ch-thanks h2{font-family:'Cormorant Garamond',serif;font-size:32px;color:#0b2a4a;margin:0 0 10px;text-transform:none}
+    .ch-thanks p{font-size:14px;color:var(--text-muted);line-height:1.65;margin:0 0 10px;text-transform:none}
+    .ch-thanks .ch-ref{font-weight:700;color:#0b2a4a;letter-spacing:.5px}
 </style>
 @endpush
 
@@ -317,7 +440,17 @@
 @endsection
 
 @push('scripts')
-<script>window.AJ_HOTEL_DEFAULTS=@json(config('hotel_rooms'));window.AJ_SERVER_CATALOG=@json(\App\Support\HotelState::publicCatalog());</script>
+@php
+    $cfgHotel = data_get(\App\Support\HotelState::load(), 'keys.aj_cfg_hotel', []);
+    if (!is_array($cfgHotel)) $cfgHotel = [];
+    $publicHotel = [
+        'raison' => $cfgHotel['raison'] ?? 'Al Jazeera Hotel',
+        'statut' => $cfgHotel['statut'] ?? '5',
+        'logo' => asset('images/logo.png'),
+        'hero' => asset('images/hotel-hero.png'),
+    ];
+@endphp
+<script>window.AJ_HOTEL_DEFAULTS=@json(config('hotel_rooms'));window.AJ_SERVER_CATALOG=@json(\App\Support\HotelState::publicCatalog());window.AJ_PUBLIC_HOTEL=@json($publicHotel);</script>
 <script src="{{ asset('js/hotel-content.js') }}?v={{ filemtime(public_path('js/hotel-content.js')) }}"></script>
 <script>
 (function(){
@@ -327,11 +460,31 @@
     const framesBox=document.getElementById('chFrames');
     const gridBox=document.getElementById('chGridSections');
     const statsBox=document.getElementById('chStats');
+    const HOTEL=window.AJ_PUBLIC_HOTEL||{raison:'Al Jazeera Hotel',statut:'5',logo:'/images/logo.png',hero:'/images/hotel-hero.png'};
     let CATEGORIES=[];
     const today=()=>new Date().toISOString().slice(0,10);
     const fmtP=n=>ajMoneyDH(n||0);
 
     function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function hotelBrandHead(){
+        const stars='★'.repeat(Math.max(1,Math.min(5,parseInt(HOTEL.statut,10)||5)));
+        return `<div class="ch-resa-hero">
+            <div class="ch-resa-hero-bg" style="background-image:url('${esc(HOTEL.hero||'/images/hotel-hero.png')}')"></div>
+            <div class="ch-resa-hero-inner">
+                <img class="ch-resa-logo" src="${esc(HOTEL.logo||'/images/logo.png')}" alt="Logo">
+                <div>
+                    <h3 class="ch-resa-hotel">${esc(HOTEL.raison||'Al Jazeera Hotel')}</h3>
+                    <div class="ch-resa-stars">${esc(stars)}</div>
+                </div>
+            </div>
+        </div>
+        <div class="ch-resa-wave" aria-hidden="true">
+            <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+                <path d="M0,18 C200,38 400,2 600,20 C800,38 1000,6 1200,18 L1200,40 L0,40 Z" fill="#fff"/>
+                <path d="M0,14 C200,34 400,0 600,16 C800,34 1000,4 1200,14" fill="none" stroke="#d4af37" stroke-width="5"/>
+            </svg>
+        </div>`;
+    }
 
     function loadCategories(){
         CATEGORIES=window.AJ_HOTEL?window.AJ_HOTEL.categoriesForPublic():[];
@@ -414,7 +567,7 @@
                                 <p>${esc(room.desc)}</p>
                                 <div class="ch-card-foot">
                                     <span class="ch-card-price">${fmtP(room.price)} <small>/ nuit</small></span>
-                                    <button type="button" class="ch-btn-card" data-num="${esc(room.num)}">Réserver</button>
+                                    <button type="button" class="ch-btn-card" data-num="${esc(room.num)}">Voir les détails</button>
                                 </div>
                             </div>
                         </article>
@@ -569,61 +722,114 @@
         const ref=nextPublicRef();
         const arrivee=today();
         const nuits=1;
-        const depart=addDaysIso(arrivee,nuits);
+        const dateLbl=typeof ajDate==='function'?ajDate(dateDemande):dateDemande;
         modalContent.innerHTML=`
-            <div class="ch-modal-info">
-                <div class="ch-num">Chambre ${esc(room.num)} · ${esc(room.title)}</div>
-                <h2 class="serif">Demande de réservation</h2>
-                <p class="ch-desc">Complétez le formulaire. Notre équipe vous recontactera pour confirmer.</p>
-                <form class="ch-form" id="chResaForm" onsubmit="return false" autocomplete="off">
-                    <div class="field"><label>Date</label><input type="text" id="rf_date" value="${esc(typeof ajDate==='function'?ajDate(dateDemande):dateDemande)}" readonly></div>
-                    <div class="field"><label>Réf Réservation</label><input type="text" id="rf_ref" value="${esc(ref)}" readonly></div>
-                    <div class="field span2"><label>Nom complet</label><input type="text" id="rf_nom" placeholder="Nom et prénom" required></div>
-                    <div class="field"><label>Nationalité</label><input type="text" id="rf_nationalite" placeholder="Ex. Marocaine" required></div>
-                    <div class="field"><label>Type Identité</label>
-                        <select id="rf_idType" required>
-                            <option value="CIN">CIN</option>
-                            <option value="Passeport">Passeport</option>
-                            <option value="Carte de séjour">Carte de séjour</option>
-                            <option value="Autre">Autre</option>
-                        </select>
+            ${hotelBrandHead()}
+            <div class="ch-resa-body">
+                <div class="ch-resa-meta">
+                    <div>
+                        <h2 class="ch-resa-title">Demande de réservation</h2>
+                        <p class="ch-resa-date">Date : ${esc(dateLbl)}</p>
                     </div>
-                    <div class="field"><label>N° Identité</label><input type="text" id="rf_cin" placeholder="N° document" required></div>
-                    <div class="field"><label>Nbrs pers</label><input type="number" id="rf_personnes" min="1" value="1" required></div>
-                    <div class="field"><label>Nuités</label><input type="number" id="rf_nuits" min="1" value="${nuits}" required></div>
-                    <div class="field"><label>Date arrivée</label><input type="text" class="js-date" id="rf_arrivee" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" value="${esc(typeof ajDate==='function'?ajDate(arrivee):arrivee)}" required></div>
-                    <div class="field"><label>Date départ</label><input type="text" class="js-date" id="rf_depart" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" value="${esc(typeof ajDate==='function'?ajDate(depart):depart)}" required></div>
+                    <div class="ch-resa-badge">Réf ${esc(ref)}</div>
+                </div>
+                <p class="ch-resa-room">Chambre <b>${esc(room.num)}</b> · ${esc(room.title)} · ${fmtP(room.price)} / nuit</p>
+                <form class="ch-form" id="chResaForm" onsubmit="return false" autocomplete="off">
+                    <div class="field span2"><div class="ch-resa-sec">Informations personnelles</div></div>
+                    <div class="field"><label>Nom complet</label><input type="text" id="rf_nom" placeholder="Nom et prénom" required></div>
+                    <div class="field"><label>Nationalité</label><input type="text" id="rf_nationalite" placeholder="Ex. Marocaine" required></div>
+                    <div class="field"><label>CIN / Identité</label><input type="text" id="rf_cin" placeholder="N° document" required></div>
                     <div class="field"><label>Contact</label><input type="tel" id="rf_tel" placeholder="06 XX XX XX XX" required></div>
-                    <div class="field"><label>E-mail</label><input type="email" id="rf_email" placeholder="vous@email.com" required></div>
+                    <div class="field span2"><div class="ch-resa-sec">Informations hébergement</div></div>
+                    <div class="ch-stay-row">
+                        <div class="field compact"><label>Personnes</label><input type="number" id="rf_personnes" min="1" max="20" value="1" required></div>
+                        <div class="field compact"><label>Nuités</label><input type="number" id="rf_nuits" min="1" max="90" value="${nuits}" required></div>
+                        <div class="ch-date-pair">
+                            <div class="ch-date-wrap">
+                                <label>Du</label>
+                                <svg class="ch-date-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                <input type="date" id="rf_arrivee" value="${arrivee}" required>
+                            </div>
+                            <div class="ch-date-wrap">
+                                <label>Au</label>
+                                <svg class="ch-date-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                <input type="date" id="rf_depart" value="${addDaysIso(arrivee,nuits)}" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field span2"><label>Notes <span style="font-weight:500;color:#9aa3ad">(facultatif)</span></label><textarea id="rf_notes" placeholder="Demandes spéciales, heure d'arrivée, préférences…" maxlength="1000"></textarea></div>
+                    <div class="ch-prefs">
+                        <label class="ch-check">
+                            <input type="checkbox" id="rf_confirm_sms" checked>
+                            <span class="ch-check-body">
+                                <span class="ch-check-title">Oui, je souhaite recevoir une confirmation numérique gratuite (recommandé)</span>
+                                <span class="ch-check-sub">Nous allons vous envoyer une confirmation par SMS.</span>
+                            </span>
+                        </label>
+                        <div class="ch-radio-block">
+                            <p class="ch-radio-q">Pour qui réservez-vous ? <span style="font-weight:500;color:#6b7280">(facultatif)</span></p>
+                            <div class="ch-radio-row">
+                                <label class="ch-radio"><input type="radio" name="rf_pour_qui" value="principal" checked> Je suis le client principal</label>
+                                <label class="ch-radio"><input type="radio" name="rf_pour_qui" value="autre"> Je réserve pour un autre client</label>
+                            </div>
+                        </div>
+                        <div class="ch-radio-block">
+                            <p class="ch-radio-q">Vous voyagez pour le travail ? <span style="font-weight:500;color:#6b7280">(facultatif)</span></p>
+                            <div class="ch-radio-row">
+                                <label class="ch-radio"><input type="radio" name="rf_travail" value="oui"> Oui</label>
+                                <label class="ch-radio"><input type="radio" name="rf_travail" value="non" checked> Non</label>
+                            </div>
+                        </div>
+                    </div>
                     <div class="ch-form-actions">
                         <button type="submit" class="ch-btn-send">Envoyer</button>
                         <button type="button" class="ch-btn-cancel" id="rfAnnuler">Annuler</button>
                     </div>
                 </form>
             </div>`;
-        const syncDepart=()=>{
-            const a=typeof ajIso==='function'?ajIso(document.getElementById('rf_arrivee')?.value):'';
-            const n=Math.max(1,parseInt(document.getElementById('rf_nuits')?.value,10)||1);
-            const d=addDaysIso(a||arrivee,n);
-            const dep=document.getElementById('rf_depart');
-            if(dep)dep.value=typeof ajDate==='function'?ajDate(d):d;
+        const syncNuitsFromDates=()=>{
+            const a=document.getElementById('rf_arrivee')?.value||arrivee;
+            const d=document.getElementById('rf_depart')?.value||'';
+            if(!a||!d)return;
+            const t0=new Date(a+'T00:00:00').getTime();
+            const t1=new Date(d+'T00:00:00').getTime();
+            if(Number.isNaN(t0)||Number.isNaN(t1)||t1<=t0)return;
+            const n=Math.max(1,Math.round((t1-t0)/86400000));
+            const el=document.getElementById('rf_nuits');
+            if(el)el.value=String(n);
         };
-        document.getElementById('rf_nuits')?.addEventListener('input',syncDepart);
-        document.getElementById('rf_arrivee')?.addEventListener('change',syncDepart);
-        document.getElementById('rf_arrivee')?.addEventListener('blur',syncDepart);
+        const syncDepartFromNuits=()=>{
+            const a=document.getElementById('rf_arrivee')?.value||arrivee;
+            const n=Math.max(1,parseInt(document.getElementById('rf_nuits')?.value,10)||1);
+            const dep=document.getElementById('rf_depart');
+            if(dep)dep.value=addDaysIso(a,n);
+        };
+        document.getElementById('rf_arrivee')?.addEventListener('change',()=>{syncDepartFromNuits();});
+        document.getElementById('rf_depart')?.addEventListener('change',syncNuitsFromDates);
+        document.getElementById('rf_nuits')?.addEventListener('input',syncDepartFromNuits);
         document.getElementById('rfAnnuler')?.addEventListener('click',()=>openGallery(room));
         document.getElementById('chResaForm')?.addEventListener('submit',()=>{
             const nom=document.getElementById('rf_nom')?.value.trim()||'';
             const nationalite=document.getElementById('rf_nationalite')?.value.trim()||'';
-            const idType=document.getElementById('rf_idType')?.value||'CIN';
             const cin=document.getElementById('rf_cin')?.value.trim()||'';
             const tel=document.getElementById('rf_tel')?.value.trim()||'';
-            const email=document.getElementById('rf_email')?.value.trim()||'';
+            const notes=document.getElementById('rf_notes')?.value.trim()||'';
+            const confirmSms=!!document.getElementById('rf_confirm_sms')?.checked;
+            const pourQui=document.querySelector('input[name="rf_pour_qui"]:checked')?.value||'principal';
+            const travail=document.querySelector('input[name="rf_travail"]:checked')?.value||'non';
             const personnes=Math.max(1,parseInt(document.getElementById('rf_personnes')?.value,10)||1);
-            const nuitsVal=Math.max(1,parseInt(document.getElementById('rf_nuits')?.value,10)||1);
-            const dateArr=typeof ajIso==='function'?ajIso(document.getElementById('rf_arrivee')?.value):'';
-            const dateDep=typeof ajIso==='function'?ajIso(document.getElementById('rf_depart')?.value):'';
-            if(!nom||!nationalite||!cin||!tel||!email||!dateArr||!dateDep){
+            const dateArr=document.getElementById('rf_arrivee')?.value||arrivee;
+            let dateDep=document.getElementById('rf_depart')?.value||'';
+            let nuitsVal=Math.max(1,parseInt(document.getElementById('rf_nuits')?.value,10)||1);
+            if(dateArr&&dateDep){
+                const t0=new Date(dateArr+'T00:00:00').getTime();
+                const t1=new Date(dateDep+'T00:00:00').getTime();
+                if(!Number.isNaN(t0)&&!Number.isNaN(t1)&&t1>t0)nuitsVal=Math.max(1,Math.round((t1-t0)/86400000));
+                else dateDep=addDaysIso(dateArr,nuitsVal);
+            }else{
+                dateDep=addDaysIso(dateArr,nuitsVal);
+            }
+            if(!nom||!nationalite||!cin||!tel){
                 alert('Veuillez remplir tous les champs obligatoires.');
                 return;
             }
@@ -632,10 +838,11 @@
                 date:dateDemande,
                 num:room.num,
                 title:room.title,
-                nom,nationalite,idType,cin,
+                nom,nationalite,idType:'CIN',cin,
                 personnes,nuits:nuitsVal,
                 arrivee:dateArr,depart:dateDep,
-                tel,email,
+                tel,email:'',notes,
+                confirmSms,pourQui,travail,
                 price:room.price,
                 status:'en_attente',
                 source:'web',
@@ -672,12 +879,13 @@
     function showThanks(room,ref){
         modal.classList.add('is-form');
         modalContent.innerHTML=`
-            <div class="ch-modal-info ch-thanks">
+            ${hotelBrandHead()}
+            <div class="ch-thanks">
                 <div class="ch-thanks-ico">✓</div>
-                <h2 class="serif">Merci pour votre demande</h2>
+                <h2 class="serif">Merci pour votre confiance</h2>
                 <p>Votre demande de réservation pour la <strong>chambre ${esc(room.num)}</strong> a bien été envoyée.</p>
                 <p class="ch-ref">Réf. ${esc(ref)}</p>
-                <p>Notre équipe administrative vous recontactera très bientôt pour confirmer votre séjour.</p>
+                <p>Notre équipe vous recontactera très bientôt pour confirmer votre séjour.</p>
                 <div class="ch-gallery-actions" style="justify-content:center;margin-top:18px">
                     <button type="button" class="ch-btn-reserve" id="chThanksOk">Fermer</button>
                 </div>
@@ -704,10 +912,17 @@
     renderGrid();
 
     try{
-        const focus=new URLSearchParams(window.location.search).get('room');
+        const params=new URLSearchParams(window.location.search);
+        const focus=params.get('room');
+        const wantReserve=params.get('reserve')==='1';
         if(focus){
             const room=roomByNum(focus);
-            if(room)setTimeout(()=>openGallery(room),350);
+            if(room){
+                setTimeout(()=>{
+                    if(wantReserve)openReserveForm(room);
+                    else openGallery(room);
+                },350);
+            }
         }
     }catch(e){}
 })();

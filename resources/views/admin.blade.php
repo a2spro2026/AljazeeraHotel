@@ -597,6 +597,62 @@
             background:#f8f3e8 !important;
             box-shadow:0 1px 0 rgba(197,160,89,.28);
         }
+        /* Réservations : KPI fixes + barre outils figée ; seules les lignes défilent */
+        .content:has(#ch-reservations.active){
+            align-items:stretch;
+            overflow:hidden;
+            padding-left:22px;padding-right:22px;padding-bottom:16px;
+        }
+        #ch-reservations.panel.active{
+            display:flex!important;flex-direction:column;
+            flex:1 1 auto;width:100%;max-width:none;
+            min-height:0;height:100%;
+        }
+        #ch-reservations .resa-lock-top{
+            flex:0 0 auto;
+            margin:0 0 14px;padding:0;
+            background:transparent;
+        }
+        #ch-reservations .resa-lock-top > h2.serif{
+            margin:0 0 6px;text-align:center;
+        }
+        #ch-reservations .resa-lock-top > p.sub{
+            margin:0 0 12px;text-align:center;
+        }
+        #ch-reservations .resa-toolbar{
+            display:flex;align-items:center;justify-content:space-between;gap:12px;
+            margin:0;padding:10px 14px;
+            background:#fff;border:1px solid rgba(197,160,89,.35);border-radius:12px;
+            box-shadow:0 8px 22px rgba(8,20,51,.08);
+        }
+        #ch-reservations .resa-toolbar h3{margin:0}
+        #ch-reservations .resa-table-panel{
+            flex:1 1 auto;min-height:0;
+            display:flex;flex-direction:column;
+            width:100%;margin:0;padding:0;
+            background:#fff;border:1px solid rgba(197,160,89,.4);
+            border-radius:16px;box-shadow:var(--shadow-soft);
+            overflow:auto;
+            overscroll-behavior:contain;
+        }
+        #ch-reservations .resa-table-panel .table-wrap{
+            flex:1 1 auto;min-height:0;max-height:none!important;
+            width:100%;margin:0;padding:0;
+            overflow:visible !important;
+            border:none;border-radius:0;background:transparent;box-shadow:none;
+        }
+        #ch-reservations table.resa-table{
+            width:100%;min-width:1100px;height:auto;
+            table-layout:auto;border-collapse:separate !important;border-spacing:0;
+        }
+        #ch-reservations.panel table.resa-table thead th,
+        #ch-reservations .table-wrap table.resa-table thead th{
+            position:sticky!important;top:0!important;z-index:16!important;
+            background:#f8f3e8 !important;
+            box-shadow:0 1px 0 rgba(197,160,89,.28);
+        }
+        #ch-reservations .resa-cards{display:none}
+
         /* C-Occupées : filtres en haut, séparés ; tableau scrollable en dessous */
         .content:has(#ch-occupees.active){
             align-items:stretch;
@@ -1012,6 +1068,23 @@
         .ibtn:hover{background:transparent;border:0;color:#0a1736;transform:translateY(-1px)}
         .ibtn.del{color:#9b2c2c;background:transparent;border:0}
         .ibtn.del:hover{background:transparent;border:0;color:#7f1d1d}
+        .ibtn.ok{color:#1f7a45;background:transparent;border:0;font-weight:800}
+        .ibtn.ok:hover{background:rgba(31,122,69,.1);border-radius:8px;color:#145c32}
+        .resa-eye-btn{
+            width:38px;height:38px;padding:0;border-radius:10px;cursor:pointer;
+            display:inline-flex;align-items:center;justify-content:center;
+            border:1px solid rgba(197,160,89,.45);background:#fff;color:#8a6a2f;
+            transition:border-color .2s,background .2s,color .2s,box-shadow .2s;
+        }
+        .resa-eye-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+        .resa-eye-btn .eye-off{display:none}
+        .resa-eye-btn:hover{border-color:var(--gold);background:rgba(197,160,89,.1)}
+        .resa-eye-btn.is-on{
+            background:rgba(197,160,89,.16);border-color:var(--gold);color:#0b2a4a;
+            box-shadow:0 0 0 3px rgba(197,160,89,.12);
+        }
+        .resa-eye-btn.is-on .eye-on{display:none}
+        .resa-eye-btn.is-on .eye-off{display:block}
         .ibtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
         .tbl-actions{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap;white-space:nowrap}
         .actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px;justify-content:center;align-items:center}
@@ -3093,7 +3166,7 @@
         .topbar .who > div > span{color:var(--gold-light)}
         .aj-bell,.aj-refresh,.aj-kpi-toggle{background:rgba(255,255,255,.08);border-color:rgba(212,176,106,.35);color:#f3d38a}
         .aj-bell:hover,.aj-refresh:hover,.aj-kpi-toggle:hover{background:rgba(212,176,106,.16);border-color:rgba(240,207,133,.55)}
-        .aj-bell.is-alert{background:rgba(196,84,84,.18);border-color:#e07070;color:#ffb4a8}
+        .aj-bell.is-alert,.aj-web-bell.is-alert{background:rgba(196,84,84,.18);border-color:#e07070;color:#ffb4a8}
         .aj-bell-panel{background:#122a58;border-color:rgba(212,176,106,.3)}
         .aj-bell-head{background:linear-gradient(180deg,#16305f,#0f234c);border-bottom-color:rgba(212,176,106,.25)}
         .aj-bell-head strong{color:#fff}
@@ -4204,7 +4277,7 @@
         #adm-archive .empty-row td{height:180px;vertical-align:middle;text-align:center}
         .bp-filters{grid-template-columns:repeat(5,minmax(0,1fr)) auto}
         #adm-archive .bc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
-        #adm-archive .arch-filters{grid-template-columns:repeat(6,minmax(110px,1fr)) auto}
+        #adm-archive .arch-filters{grid-template-columns:repeat(7,minmax(100px,1fr)) auto}
         #adm-archive .arch-filter-btns{display:flex;align-items:center;gap:8px;align-self:end}
         #adm-archive .arch-print-btn{
             height:42px;padding:0 16px;border-radius:10px;border:none;cursor:pointer;
@@ -4274,7 +4347,7 @@
         }
         @media(max-width:1200px){
             #adm-archive .bc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-            #adm-archive .arch-filters{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+            #adm-archive .arch-filters{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
         }
         @media(max-width:768px){
             #adm-archive .arch-filters{grid-template-columns:1fr}
@@ -5024,7 +5097,8 @@
             .admin-wrap.kpi-mobile-off .content.ch-view{
                 padding-top:16px!important;--kpi-bar-h:0px;--lock-top:0px
             }
-            .content:has(#ch-occupees.active){overflow:auto;-webkit-overflow-scrolling:touch}
+            .content:has(#ch-occupees.active),
+            .content:has(#ch-reservations.active){overflow:auto;-webkit-overflow-scrolling:touch}
             #ch-occupees.panel.active{height:auto;min-height:0}
             #ch-occupees .occ-table-panel{display:none}
             #ch-occupees .occ-cards{
@@ -5032,8 +5106,12 @@
                 flex:1 1 auto;min-height:0
             }
             #ch-occupees .occ-filters-wrap{margin-bottom:10px}
-            #ch-reservations .block > table{display:none}
-            #ch-reservations .resa-cards{display:grid;gap:10px;margin-top:4px}
+            #ch-reservations.panel.active{height:auto;min-height:0}
+            #ch-reservations .resa-table-panel{display:none}
+            #ch-reservations .resa-cards{
+                display:grid;gap:10px;margin-top:4px;padding-bottom:8px;
+                flex:1 1 auto;min-height:0
+            }
             #occResilModal{
                 z-index:220;align-items:flex-end;justify-content:center;padding:0;
             }
@@ -6396,6 +6474,24 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <path d="M21 3v6h-6"/>
                     </svg>
                 </button>
+                <div class="aj-bell-wrap" id="ajWebBellWrap">
+                    <button type="button" class="aj-bell aj-web-bell" id="ajWebBellBtn" aria-label="Réservations en ligne" aria-expanded="false" title="Réservations en ligne">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="aj-bell-dot" id="ajWebBellDot" hidden>0</span>
+                    </button>
+                    <div class="aj-bell-panel" id="ajWebBellPanel" hidden>
+                        <div class="aj-bell-head">
+                            <strong>Réservations en ligne</strong>
+                            <button type="button" class="aj-bell-mark" id="ajWebBellMarkAll">Tout lu</button>
+                        </div>
+                        <div class="aj-bell-list" id="ajWebBellList">
+                            <p class="aj-bell-empty">Aucune demande en ligne.</p>
+                        </div>
+                    </div>
+                </div>
                 <div class="aj-bell-wrap" id="ajBellWrap">
                     <button type="button" class="aj-bell" id="ajBellBtn" aria-label="Notifications" aria-expanded="false" title="Notifications">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -7318,6 +7414,13 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <option value="annulee">Annulée</option>
                         </select>
                     </label>
+                    <label>Facturé
+                        <select id="archFacture">
+                            <option value="">Tous</option>
+                            <option value="oui">Oui</option>
+                            <option value="non">Non</option>
+                        </select>
+                    </label>
                     <div class="arch-filter-btns">
                         <button type="button" class="bc-reset" id="archReset">Effacer</button>
                         <button type="button" class="btn-gold arch-print-btn" id="archPrint" title="Imprimer le tableau affiché">
@@ -7460,18 +7563,28 @@ window.AJ_IS_DEV=@json($isDeveloper);
             </section>
 
             <section class="panel" id="ch-reservations">
-                <h2 class="serif">Gestion des Réservations</h2>
-                <p class="sub">Réservations clients — arrivées, séjours et départs</p>
-                <div class="block">
-                    <div class="row-head"><h3>Liste des réservations</h3></div>
-                    <table>
-                        <thead><tr><th>N° Résa</th><th>Client</th><th>Responsable</th><th>Chambre</th><th>Arrivée</th><th>H. Arr.</th><th>Départ</th><th>H. Dép.</th><th>Nuits</th><th>Montant</th><th>Statut</th><th class="no-print">Actions</th></tr></thead>
-                        <tbody id="resaTbody">
-                            <tr class="empty-row"><td colspan="12">Aucune réservation.</td></tr>
-                        </tbody>
-                    </table>
-                    <div class="resa-cards" id="resaCards" aria-live="polite"></div>
+                <div class="resa-lock-top">
+                    <h2 class="serif">Réservations en attente de validation</h2>
+                    <p class="sub">À l'arrivée du client : Valider → C-Occupées · Supprimer si le client n'arrive pas</p>
+                    <div class="resa-toolbar row-head">
+                        <h3>Liste des réservations</h3>
+                        <button type="button" class="resa-eye-btn" id="resaEyeBtn" aria-pressed="false" title="Afficher les réservations validées" aria-label="Afficher les réservations validées">
+                            <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                        </button>
+                    </div>
                 </div>
+                <div class="resa-table-panel">
+                    <div class="table-wrap" id="resaBodyWrap">
+                        <table class="resa-table">
+                            <thead><tr><th>N° Résa</th><th>Client</th><th>Responsable</th><th>Chambre</th><th>Arrivée</th><th>H. Arr.</th><th>Départ</th><th>H. Dép.</th><th>Nuits</th><th>Montant</th><th>Statut</th><th class="no-print">Actions</th></tr></thead>
+                            <tbody id="resaTbody">
+                                <tr class="empty-row"><td colspan="12">Aucune réservation.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="resa-cards" id="resaCards" aria-live="polite"></div>
             </section>
 
             <section class="panel" id="ch-occupees">
@@ -8746,7 +8859,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
             'ch-etat':'Chambres',
             'ch-etages':'Étages',
             'ch-dispo':'Config Chambres',
-            'ch-reservations':'Réservations',
+            'ch-reservations':'Réservations (attente)',
             'ch-occupees':'C-Occupées',
             'ch-calendrier':'Calendrier'
         };
@@ -13968,26 +14081,19 @@ window.ADMIN_CAN_MANAGE_ROOMS={{ $canManageRooms ? 'true' : 'false' }};
 window.AJ_RESA_API=@json(url('admin/api/reservations'));
 window.AJ_WEB_RESA_API=@json(url('admin/api/web-reservations'));
 window.AJ_BELL=(function(){
-    const API=window.AJ_WEB_RESA_API;
-    const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
     const btn=document.getElementById('ajBellBtn');
     const dot=document.getElementById('ajBellDot');
     const panel=document.getElementById('ajBellPanel');
     const list=document.getElementById('ajBellList');
-    const markAll=document.getElementById('ajBellMarkAll');
-    let items=[];
     let open=false;
-    let lastUnread=-1;
-    let lastWebUnread=null;
     let pollTimer=null;
-    let busy=false;
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     const frDate=iso=>{
         if(typeof ajDate==='function'){const d=ajDate(iso);if(d)return d;}
         const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
         return m?`${m[3]}/${m[2]}/${m[1]}`:(iso||'—');
     };
-    function unread(){return items.filter(i=>!i.read).length;}
+    function readLS(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}}
     function incompleteRooms(){
         const resas=readLS('aj_ch_resa',{});
         const statuses=readLS('aj_ch_status',{});
@@ -14050,10 +14156,7 @@ window.AJ_BELL=(function(){
         });
         return out.sort((a,b)=>a.num.localeCompare(b.num,undefined,{numeric:true}));
     }
-    function alertCount(webUnread){
-        const web=typeof webUnread==='number'?webUnread:(lastWebUnread!=null?lastWebUnread:unread());
-        return web+incompleteRooms().length+checkoutAlerts().length;
-    }
+    function alertCount(){return incompleteRooms().length+checkoutAlerts().length;}
     function paintBell(n){
         const count=typeof n==='number'?n:alertCount();
         if(!btn||!dot)return;
@@ -14066,14 +14169,12 @@ window.AJ_BELL=(function(){
             dot.hidden=true;
             dot.textContent='0';
         }
-        lastUnread=count;
     }
     function paintList(){
         if(!list)return;
         const gaps=incompleteRooms();
         const departs=checkoutAlerts();
-        const pending=items.filter(i=>!i.transferred);
-        if(!gaps.length&&!departs.length&&!pending.length){
+        if(!gaps.length&&!departs.length){
             list.innerHTML='<p class="aj-bell-empty">Aucune alerte.</p>';
             return;
         }
@@ -14091,27 +14192,105 @@ window.AJ_BELL=(function(){
                 <span>Manque : ${esc(i.missing.join(', '))}</span>
                 <span style="margin-top:4px;color:var(--gold);font-weight:700">Ouvrir la fiche</span>
             </article>`).join('');
-        const webHtml=pending.slice(0,40).map(i=>`
-            <article class="aj-bell-item${!i.read?' is-unread':''}" data-kind="web" data-id="${esc(i.id)}" title="Transférer vers Réservations">
-                <b>${esc(i.ref||'Demande web')} · Ch. ${esc(i.num)}</b>
-                <span>${esc(i.nom||'Client')} · ${esc(i.tel||'—')}</span>
-                <span>Arrivée ${esc(frDate(i.arrivee))} · ${esc(String(i.nuits||1))} nuit(s)</span>
-                <span style="margin-top:4px;color:var(--gold);font-weight:700">Transférer → Réservations</span>
-            </article>`).join('');
-        list.innerHTML=outHtml+gapHtml+webHtml;
+        list.innerHTML=outHtml+gapHtml;
         list.querySelectorAll('.aj-bell-item').forEach(el=>{
             el.addEventListener('click',()=>{
-                if(el.dataset.kind==='gap'||el.dataset.kind==='out'){
-                    toggle(false);
-                    window.CHETAT?.openDashRoom?.(el.dataset.num);
-                    return;
-                }
-                transferToResa(el.dataset.id);
+                toggle(false);
+                window.CHETAT?.openDashRoom?.(el.dataset.num);
             });
         });
     }
+    function ping(){
+        paintBell(alertCount());
+        if(open)paintList();
+    }
+    function refresh(){ping();}
+    function toggle(force){
+        open=typeof force==='boolean'?force:!open;
+        if(!panel||!btn)return;
+        panel.hidden=!open;
+        btn.setAttribute('aria-expanded',open?'true':'false');
+        if(open){
+            window.AJ_WEB_BELL?.toggle?.(false);
+            paintList();
+        }
+    }
+    function schedulePoll(){
+        clearInterval(pollTimer);
+        pollTimer=setInterval(ping,document.hidden?10000:4000);
+    }
+    btn?.addEventListener('click',e=>{e.stopPropagation();toggle();});
+    document.getElementById('ajBellMarkAll')?.addEventListener('click',e=>{e.stopPropagation();});
+    document.addEventListener('click',e=>{
+        if(!open)return;
+        if(e.target.closest('#ajBellWrap'))return;
+        toggle(false);
+    });
+    window.addEventListener('storage',e=>{
+        if(e.key==='aj_ch_resa'||e.key==='aj_ch_status')ping();
+    });
+    document.addEventListener('visibilitychange',()=>{
+        schedulePoll();
+        if(!document.hidden)ping();
+    });
+    ping();
+    schedulePoll();
+    return{refresh,toggle,ping};
+})();
+window.AJ_WEB_BELL=(function(){
+    const API=window.AJ_WEB_RESA_API;
+    const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
+    const btn=document.getElementById('ajWebBellBtn');
+    const dot=document.getElementById('ajWebBellDot');
+    const panel=document.getElementById('ajWebBellPanel');
+    const list=document.getElementById('ajWebBellList');
+    const markAll=document.getElementById('ajWebBellMarkAll');
+    let items=[];
+    let open=false;
+    let lastUnread=0;
+    let pollTimer=null;
+    let busy=false;
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const frDate=iso=>{
+        if(typeof ajDate==='function'){const d=ajDate(iso);if(d)return d;}
+        const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+        return m?`${m[3]}/${m[2]}/${m[1]}`:(iso||'—');
+    };
     function readLS(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}}
     function writeLS(k,v){localStorage.setItem(k,JSON.stringify(v));}
+    function unread(){return items.filter(i=>!i.read&&!i.transferred).length;}
+    function paintBell(n){
+        const count=typeof n==='number'?n:unread();
+        lastUnread=count;
+        if(!btn||!dot)return;
+        if(count>0){
+            btn.classList.add('is-alert');
+            dot.hidden=false;
+            dot.textContent=String(count>99?'99+':count);
+        }else{
+            btn.classList.remove('is-alert');
+            dot.hidden=true;
+            dot.textContent='0';
+        }
+    }
+    function paintList(){
+        if(!list)return;
+        const pending=items.filter(i=>!i.transferred);
+        if(!pending.length){
+            list.innerHTML='<p class="aj-bell-empty">Aucune demande en ligne.</p>';
+            return;
+        }
+        list.innerHTML=pending.slice(0,50).map(i=>`
+            <article class="aj-bell-item${!i.read?' is-unread':''}" data-id="${esc(i.id)}" title="Créer en attente de validation">
+                <b>${esc(i.ref||'Demande web')} · Ch. ${esc(i.num)}</b>
+                <span>${esc(i.nom||'Client')} · ${esc(i.tel||'—')}</span>
+                <span>Arrivée ${esc(frDate(i.arrivee))} · ${esc(String(i.nuits||1))} nuit(s)${i.notes?' · Notes':''}</span>
+                <span style="margin-top:4px;color:var(--gold);font-weight:700">Créer → En attente de validation</span>
+            </article>`).join('');
+        list.querySelectorAll('.aj-bell-item').forEach(el=>{
+            el.addEventListener('click',()=>transferToResa(el.dataset.id));
+        });
+    }
     async function transferToResa(id){
         const item=items.find(i=>i.id===id);
         if(!item)return;
@@ -14121,6 +14300,7 @@ window.AJ_BELL=(function(){
         const tarif=Number(item.price)||0;
         const montant=tarif*nuits;
         const arrivee=String(item.arrivee||item.date||'').slice(0,10);
+        const depart=String(item.depart||'').slice(0,10);
         const resas=readLS('aj_ch_resa',{});
         const cur=resas[num];
         if(cur?.validated&&(cur.statusChambre==='occupee'||cur.statusChambre==='reservee')){
@@ -14129,6 +14309,7 @@ window.AJ_BELL=(function(){
         const payload={
             num,
             date:arrivee,
+            checkOut:depart||'',
             nom:item.nom||'',
             nationalite:item.nationalite||'',
             idType:item.idType||'CIN',
@@ -14144,9 +14325,14 @@ window.AJ_BELL=(function(){
             paye:0,
             tel:item.tel||'',
             email:item.email||'',
+            notes:item.notes||'',
             commercial:'Web',
+            canal:'web',
             ref:item.ref||'',
             title:item.title||'',
+            confirmSms:!!item.confirmSms,
+            pourQui:item.pourQui||'',
+            travail:item.travail||'',
             validated:true,
             statusChambre:'reservee',
             source:'web',
@@ -14162,14 +14348,16 @@ window.AJ_BELL=(function(){
         let log=readLS('aj_resa_log',[]);
         if(!Array.isArray(log))log=[];
         const logId=(item.ref&&/^RG\d+$/i.test(String(item.ref).trim()))?String(item.ref).trim().toUpperCase():(window.ajNextResaRef?window.ajNextResaRef(log):'RG0001');
-        const existing=log.findIndex(x=>String(x.num)===num&&!x.cancelled&&(x.ref===item.ref||x.webId===item.id));
+        const existing=log.findIndex(x=>String(x.num)===num&&!x.cancelled&&!x.closed&&(x.ref===item.ref||x.webId===item.id));
         const row={
             id:existing>=0?(log[existing].id||logId):logId,
             ref:item.ref||(existing>=0?(log[existing].ref||logId):logId),
             date:arrivee,
+            checkOut:depart||'',
             num,
             floor:'',
             commercial:'Web',
+            canal:'web',
             nom:payload.nom,
             nationalite:payload.nationalite,
             idType:payload.idType,
@@ -14182,6 +14370,7 @@ window.AJ_BELL=(function(){
             type:'',
             tel:payload.tel,
             email:payload.email,
+            notes:payload.notes,
             statusChambre:'reservee',
             source:'web',
             webId:item.id,
@@ -14196,16 +14385,12 @@ window.AJ_BELL=(function(){
         try{
             await fetch(API+'/remove',{
                 method:'POST',credentials:'same-origin',
-                headers:{
-                    Accept:'application/json',
-                    'Content-Type':'application/json',
-                    'X-CSRF-TOKEN':csrf()
-                },
+                headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':csrf()},
                 body:JSON.stringify({ids:[id]})
             });
         }catch(e){}
         items=items.filter(i=>i.id!==id);
-        paintBell(alertCount(Math.max(0,(lastWebUnread||0)-1)));
+        paintBell(Math.max(0,lastUnread-1));
         paintList();
         toggle(false);
         window.RESA?.render?.();
@@ -14213,6 +14398,7 @@ window.AJ_BELL=(function(){
         window.DASH?.render?.();
         window.CALEND?.render?.();
         window.BCL?.render?.();
+        window.AJ_BELL?.ping?.();
         if(typeof activatePanel==='function')activatePanel('ch-reservations','Réservations');
     }
     async function refresh(){
@@ -14223,28 +14409,18 @@ window.AJ_BELL=(function(){
             if(!res.ok)return;
             const data=await res.json();
             items=Array.isArray(data.items)?data.items:[];
-            if(typeof data.unread==='number')lastWebUnread=data.unread;
-            paintBell(alertCount(lastWebUnread));
+            paintBell(typeof data.unread==='number'?data.unread:unread());
             if(open)paintList();
         }catch(e){
-            paintBell(alertCount());
+            paintBell(unread());
             if(open)paintList();
-        }
-        finally{busy=false;}
-    }
-    function ping(){
-        paintBell(alertCount());
-        if(open)paintList();
+        }finally{busy=false;}
     }
     async function mark(ids){
         try{
             await fetch(API+'/read',{
                 method:'POST',credentials:'same-origin',
-                headers:{
-                    Accept:'application/json',
-                    'Content-Type':'application/json',
-                    'X-CSRF-TOKEN':csrf()
-                },
+                headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':csrf()},
                 body:JSON.stringify(ids?{ids}:{})
             });
         }catch(e){}
@@ -14255,23 +14431,24 @@ window.AJ_BELL=(function(){
         if(!panel||!btn)return;
         panel.hidden=!open;
         btn.setAttribute('aria-expanded',open?'true':'false');
-        if(open)refresh();
+        if(open){
+            window.AJ_BELL?.toggle?.(false);
+            refresh();
+        }
     }
     function schedulePoll(){
         clearInterval(pollTimer);
-        const ms=document.hidden?10000:2500;
-        pollTimer=setInterval(refresh,ms);
+        pollTimer=setInterval(refresh,document.hidden?10000:2500);
     }
     btn?.addEventListener('click',e=>{e.stopPropagation();toggle();});
     markAll?.addEventListener('click',e=>{e.stopPropagation();mark(null);});
     document.addEventListener('click',e=>{
         if(!open)return;
-        if(e.target.closest('#ajBellWrap'))return;
+        if(e.target.closest('#ajWebBellWrap'))return;
         toggle(false);
     });
     window.addEventListener('storage',e=>{
         if(e.key==='aj_web_resa_ping')refresh();
-        if(e.key==='aj_ch_resa'||e.key==='aj_ch_status')ping();
     });
     document.addEventListener('visibilitychange',()=>{
         schedulePoll();
@@ -14284,10 +14461,9 @@ window.AJ_BELL=(function(){
             ch.onmessage=()=>refresh();
         }
     }catch(e){}
-    ping();
     refresh();
     schedulePoll();
-    return{refresh,toggle,ping};
+    return{refresh,toggle};
 })();
 window.AJ_OPS_REFRESH=(function(){
     const btn=document.getElementById('ajRefreshBtn');
@@ -14302,6 +14478,7 @@ window.AJ_OPS_REFRESH=(function(){
             await Promise.all([
                 window.AJ_STATE_SYNC?.pull?.(true),
                 window.AJ_BELL?.refresh?.(),
+                window.AJ_WEB_BELL?.refresh?.(),
                 window.SUIVI?.refreshFromServer?.()
             ]);
             window.AJ_RESA_SYNC?.refreshUi?.();
@@ -17735,8 +17912,51 @@ const RESA=(function(){
 
     function cancelRow(num){
         if(!num)return;
-        if(!confirm('Annuler cette réservation / occupation et libérer la chambre '+num+' ?'))return;
+        if(!confirm('Supprimer cette réservation (client non arrivé) et libérer la chambre '+num+' ?'))return;
         liberateRoom(num,{confirmDone:false});
+    }
+
+    function validateArrival(num){
+        num=String(num||'');
+        if(!num)return;
+        const resas=load('aj_ch_resa',{});
+        const cur=resas[num];
+        if(!cur||(cur.statusChambre!=='reservee'&&!cur.pendingArrival)){
+            alert('Réservation en attente introuvable pour la chambre '+num+'.');
+            return;
+        }
+        if(!confirm('Confirmer l\'arrivée du client et passer la chambre '+num+' en C-Occupée ?'))return;
+        resas[num]={
+            ...cur,
+            statusChambre:'occupee',
+            validated:true,
+            pendingArrival:false,
+            checkInAt:Date.now()
+        };
+        localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
+        const statuses=load('aj_ch_status',{});
+        statuses[num]='occupee';
+        localStorage.setItem('aj_ch_status',JSON.stringify(statuses));
+        let log=load('aj_resa_log',[]);
+        if(!Array.isArray(log))log=[];
+        const isActive=x=>window.AJ_CALC?window.AJ_CALC.isActiveLog(x):(x&&!x.cancelled&&!x.closed&&x.statusChambre!=='terminee');
+        for(let i=log.length-1;i>=0;i--){
+            const x=log[i];
+            if(String(x?.num)===num&&isActive(x)){
+                log[i]={...x,statusChambre:'occupee',pendingArrival:false,validated:true};
+                break;
+            }
+        }
+        localStorage.setItem('aj_resa_log',JSON.stringify(log));
+        window.AJ_RESA_SYNC?.touchLocal?.();
+        window.AJ_RESA_SYNC?.syncToServer?.();
+        render();
+        window.CHETAT?.render?.();
+        window.DASH?.render?.();
+        window.CALEND?.render?.();
+        window.BCL?.render?.();
+        window.AJ_BELL?.ping?.();
+        if(typeof activatePanel==='function')activatePanel('ch-occupees','C-Occupées');
     }
 
     /** Nuités réelles = arrivée → date de fin. Même jour (changement de chambre) = 0. */
@@ -18332,29 +18552,36 @@ const RESA=(function(){
         resil:(window.AJ_ICO||{}).resil||''
     };
 
-    function rowHtml(r){
+    function resaStatusLabel(r){
+        if(!r.active)return 'Terminée';
+        if(r.statut==='reservee')return 'En attente';
+        return STATUS[r.statut]||'Réservée';
+    }
+    function resaActionsHtml(r){
+        if(!r.active)return '';
         const I=window.AJ_ICO||{};
-        const actions=r.active?`<td class="no-print"><span class="tbl-actions">
-                <button type="button" class="ibtn" data-resa-edit="${esc(r.num)}" title="Modifier" aria-label="Modifier">${I.edit||''}</button>
-                <button type="button" class="ibtn del" data-resa-cancel="${esc(r.num)}" title="Annuler" aria-label="Annuler">${I.close||''}</button>
-            </span></td>`:`<td class="no-print">—</td>`;
+        const canValidate=r.statut==='reservee';
+        return`<span class="tbl-actions">
+            ${canValidate?`<button type="button" class="ibtn ok" data-resa-validate="${esc(r.num)}" title="Valider l'arrivée → C-Occupée" aria-label="Valider">✓</button>`:''}
+            <button type="button" class="ibtn" data-resa-edit="${esc(r.num)}" title="Modifier" aria-label="Modifier">${I.edit||''}</button>
+            <button type="button" class="ibtn del" data-resa-cancel="${esc(r.num)}" title="Supprimer (client non arrivé)" aria-label="Supprimer">${I.close||''}</button>
+        </span>`;
+    }
+    function rowHtml(r){
+        const actions=r.active?`<td class="no-print">${resaActionsHtml(r)}</td>`:`<td class="no-print">—</td>`;
         return`<tr class="resa-row" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <td>${esc(r.id)}</td><td>${esc(r.nom||'—')}</td><td>${esc(r.commercial||'—')}</td><td>${esc(r.num)}</td>
             <td>${frDate(r.date)}</td><td>${esc(r.heureArrivee||r.heure||'—')}</td>
             <td>${frDate(r.depart)}</td><td>${esc(r.heureDepart||'—')}</td><td>${r.nuits}</td>
             <td>${fmtDH(r.montant)}</td>
-            <td><span class="resa-st st-${esc(r.statut)}">${r.active?STATUS[r.statut]||'Réservée':'Terminée'}</span></td>
+            <td><span class="resa-st st-${esc(r.statut)}">${esc(resaStatusLabel(r))}</span></td>
             ${actions}
         </tr>`;
     }
 
     function resaCardHtml(r){
-        const st=r.active?(STATUS[r.statut]||'Réservée'):'Terminée';
-        const I=window.AJ_ICO||{};
-        const actions=r.active?`<div class="m-stay-act no-print tbl-actions">
-                <button type="button" class="ibtn" data-resa-edit="${esc(r.num)}" title="Modifier" aria-label="Modifier">${I.edit||''}</button>
-                <button type="button" class="ibtn del" data-resa-cancel="${esc(r.num)}" title="Annuler" aria-label="Annuler">${I.close||''}</button>
-            </div>`:'';
+        const st=resaStatusLabel(r);
+        const actions=r.active?`<div class="m-stay-act no-print">${resaActionsHtml(r)}</div>`:'';
         return`<article class="m-stay-card" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <div class="m-stay-head">
                 <div class="m-stay-room">Ch. ${esc(r.num||'—')} · ${esc(r.id||'—')}</div>
@@ -18486,6 +18713,11 @@ const RESA=(function(){
 
     function bindRows(root){
         if(!root)return;
+        root.querySelectorAll('[data-resa-validate]').forEach(btn=>{
+            if(btn.dataset.bound)return;
+            btn.dataset.bound='1';
+            btn.addEventListener('click',e=>{e.stopPropagation();validateArrival(btn.dataset.resaValidate);});
+        });
         root.querySelectorAll('[data-resa-edit]').forEach(btn=>{
             if(btn.dataset.bound)return;
             btn.dataset.bound='1';
@@ -18518,9 +18750,28 @@ const RESA=(function(){
         });
     }
 
+    let showValidatedResa=false;
+    function syncResaEyeBtn(){
+        const btn=document.getElementById('resaEyeBtn');
+        if(!btn)return;
+        btn.classList.toggle('is-on',showValidatedResa);
+        btn.setAttribute('aria-pressed',showValidatedResa?'true':'false');
+        btn.title=showValidatedResa?'Masquer les réservations validées':'Afficher les réservations validées';
+        btn.setAttribute('aria-label',btn.title);
+        const title=document.querySelector('#ch-reservations .resa-lock-top > h2.serif');
+        const sub=document.querySelector('#ch-reservations .resa-lock-top > p.sub');
+        if(title)title.textContent=showValidatedResa?'Gestion des Réservations':'Réservations en attente de validation';
+        if(sub)sub.textContent=showValidatedResa
+            ?'Réservations clients — arrivées, séjours et départs'
+            :'À l\'arrivée du client : Valider → C-Occupées · Supprimer si le client n\'arrive pas';
+    }
     function render(){
         const all=list();
-        const reserved=all.filter(r=>r.statut==='reservee'||r.statut==='terminee');
+        const reserved=all.filter(r=>{
+            if(r.statut==='reservee')return true;
+            if(showValidatedResa&&r.statut==='terminee')return true;
+            return false;
+        });
         const refNum=r=>{const m=String(r.ref||r.id||'').match(/(\d+)/);return m?parseInt(m[1],10):0;};
         const occupied=all
             .filter(r=>r.statut==='occupee'||r.statut==='terminee')
@@ -18531,12 +18782,13 @@ const RESA=(function(){
         const resaCards=document.getElementById('resaCards');
         const occTb=document.getElementById('occTbody');
         const occCards=document.getElementById('occCards');
+        syncResaEyeBtn();
         if(resaTb){
-            resaTb.innerHTML=reserved.length?reserved.map(rowHtml).join(''):'<tr class="empty-row"><td colspan="12">Aucune réservation.</td></tr>';
+            resaTb.innerHTML=reserved.length?reserved.map(rowHtml).join(''):`<tr class="empty-row"><td colspan="12">${showValidatedResa?'Aucune réservation.':'Aucune réservation en attente.'}</td></tr>`;
             bindRows(resaTb);
         }
         if(resaCards){
-            resaCards.innerHTML=reserved.length?reserved.map(resaCardHtml).join(''):`<div class="m-stay-card"><div class="m-stay-name" style="color:#667085;font-size:13px;text-transform:none">Aucune réservation.</div></div>`;
+            resaCards.innerHTML=reserved.length?reserved.map(resaCardHtml).join(''):`<div class="m-stay-card"><div class="m-stay-name" style="color:#667085;font-size:13px;text-transform:none">${showValidatedResa?'Aucune réservation.':'Aucune réservation en attente.'}</div></div>`;
             bindRows(resaCards);
         }
         if(occTb){
@@ -18593,6 +18845,10 @@ const RESA=(function(){
         });
     }
     initOccFilters();
+    document.getElementById('resaEyeBtn')?.addEventListener('click',()=>{
+        showValidatedResa=!showValidatedResa;
+        render();
+    });
     document.getElementById('occResilModal')?.addEventListener('click',e=>{
         if(e.target.id==='occResilModal')closeOccResilModal();
     });
@@ -19124,6 +19380,7 @@ const ARCH=(function(){
         const cin=(document.getElementById('archCin')?.value||'').trim().toLowerCase();
         const meta=(document.getElementById('archMeta')?.value||'').trim().toLowerCase();
         const st=document.getElementById('archStatut')?.value||'';
+        const fact=document.getElementById('archFacture')?.value||'';
         return allRows().filter(r=>{
             if(month&&String(r.date).slice(0,7)!==month&&String(r.dateRes).slice(0,7)!==month)return false;
             if(chbr&&!r.num.toLowerCase().includes(chbr))return false;
@@ -19131,6 +19388,8 @@ const ARCH=(function(){
             if(cin&&!r.cin.toLowerCase().includes(cin))return false;
             if(meta&&!(r.origine.toLowerCase().includes(meta)||r.treso.toLowerCase().includes(meta)||r.tpaie.toLowerCase().includes(meta)))return false;
             if(st&&r.statut!==st)return false;
+            if(fact==='oui'&&!factureOfStay(r))return false;
+            if(fact==='non'&&factureOfStay(r))return false;
             return true;
         });
     }
@@ -19173,6 +19432,8 @@ const ARCH=(function(){
         if(fv('archCin'))filtres.push('ID CLT : '+fv('archCin'));
         if(fv('archMeta'))filtres.push('Origine/Tréso : '+fv('archMeta'));
         if(fv('archStatut'))filtres.push('Statut : '+(statutLabel[fv('archStatut')]||fv('archStatut')));
+        if(fv('archFacture')==='oui')filtres.push('Facturé : Oui');
+        if(fv('archFacture')==='non')filtres.push('Facturé : Non');
         const filtTxt=filtres.length?filtres.join(' · '):'Tous les séjours';
         const totNuits=list.reduce((s,r)=>s+(Number(r.nuits)||0),0);
         const totMnt=list.reduce((s,r)=>s+(Number(r.montant)||0),0);
@@ -19551,8 +19812,9 @@ const ARCH=(function(){
     function init(){
         ['archMonth','archChbr','archNom','archCin','archMeta'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
         document.getElementById('archStatut')?.addEventListener('change',render);
+        document.getElementById('archFacture')?.addEventListener('change',render);
         document.getElementById('archReset')?.addEventListener('click',()=>{
-            ['archMonth','archChbr','archNom','archCin','archMeta','archStatut'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            ['archMonth','archChbr','archNom','archCin','archMeta','archStatut','archFacture'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
         document.getElementById('archPrint')?.addEventListener('click',printTable);

@@ -25,9 +25,18 @@ class HotelWebReservationController extends Controller
             'arrivee' => ['nullable', 'string', 'max:20'],
             'depart' => ['nullable', 'string', 'max:20'],
             'tel' => ['required', 'string', 'max:40'],
-            'email' => ['required', 'email', 'max:160'],
+            'email' => ['nullable', 'email', 'max:160'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+            'confirmSms' => ['nullable', 'boolean'],
+            'saveCoords' => ['nullable', 'boolean'],
+            'pourQui' => ['nullable', 'string', 'max:40'],
+            'travail' => ['nullable', 'string', 'max:10'],
             'price' => ['nullable', 'numeric', 'min:0'],
         ]);
+
+        if (empty($data['email'])) {
+            $data['email'] = '';
+        }
 
         $item = HotelWebReservations::add($data);
 

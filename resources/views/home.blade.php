@@ -338,11 +338,11 @@
     }
     .btn-room:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(197,160,89,.35)}
     .home-gal{
-        position:fixed;inset:0;z-index:80;display:none;
+        position:fixed;inset:0;z-index:200;display:none;
         background:rgba(10,23,54,.55);backdrop-filter:blur(8px);
         align-items:center;justify-content:center;padding:20px;
     }
-    .home-gal.is-on{display:flex}
+    .home-gal.is-on,.home-gal.is-on[hidden]{display:flex!important}
     .home-gal-card{
         width:min(760px,100%);max-height:92vh;overflow:auto;
         background:#fff;border-radius:16px;padding:22px 22px 18px;
@@ -372,6 +372,159 @@
     }
     .home-gal-thumbs button.is-on{border-color:#c5a059}
     .home-gal-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+    .home-gal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .home-gal-reserve{
+        background:linear-gradient(135deg,#d4af37,#f3e4a8 45%,#c5a059);color:#0b2a4a;border:0;
+        padding:14px 22px;border-radius:999px;font:800 12px 'Montserrat',sans-serif;letter-spacing:1.3px;
+        text-transform:uppercase;cursor:pointer;box-shadow:0 10px 24px rgba(212,175,55,.32);
+        min-width:170px;transition:transform .2s,box-shadow .2s;
+    }
+    .home-gal-reserve:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(212,175,55,.42)}
+    .home-gal-close-btn{
+        background:#fff;color:#0b2a4a;border:1px solid rgba(197,160,89,.4);
+        padding:14px 18px;border-radius:999px;font:700 12px 'Montserrat',sans-serif;letter-spacing:1.2px;
+        text-transform:uppercase;cursor:pointer;
+    }
+    .home-resa{
+        position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;
+        padding:20px;background:rgba(10,23,54,.55);backdrop-filter:blur(8px);overflow-y:auto;
+    }
+    .home-resa.is-on{display:flex}
+    .home-resa-card{
+        width:min(640px,100%);max-height:92vh;overflow-y:auto;overflow-x:hidden;position:relative;
+        background:linear-gradient(165deg,#fff,rgba(247,245,240,.98));
+        border:1px solid rgba(197,160,89,.25);border-radius:18px;
+        box-shadow:0 24px 64px rgba(0,0,0,.15),0 0 60px rgba(197,160,89,.1);
+    }
+    .home-resa-x{
+        position:absolute;top:14px;right:14px;z-index:10;width:38px;height:38px;border-radius:10px;
+        border:1px solid rgba(197,160,89,.2);background:#fff;color:#1a2332;font-size:22px;cursor:pointer;
+    }
+    .home-resa-hero{position:relative;overflow:hidden;border-radius:16px 16px 0 0;min-height:132px;background:#001526}
+    .home-resa-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.45}
+    .home-resa-hero::before{
+        content:'';position:absolute;inset:0;z-index:1;
+        background:linear-gradient(105deg,rgba(0,29,56,.92) 0%,rgba(0,29,56,.7) 48%,rgba(0,29,56,.25) 100%);
+    }
+    .home-resa-hero-inner{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding:22px 24px 28px}
+    .home-resa-logo{
+        width:64px;height:64px;border-radius:50%;object-fit:contain;padding:5px;flex-shrink:0;
+        border:2.5px solid #d4af37;background:#f7f1e4;box-shadow:0 8px 20px rgba(0,0,0,.28);
+    }
+    .home-resa-hotel{margin:0;font:700 28px/1 'Cormorant Garamond',Georgia,serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+    .home-resa-stars{margin-top:6px;color:#d4af37;letter-spacing:3px;font-size:13px}
+    .home-resa-wave{margin-top:-18px;height:28px;line-height:0;position:relative;z-index:3}
+    .home-resa-wave svg{width:100%;height:28px;display:block}
+    .home-resa-body{padding:8px 24px 24px}
+    .home-resa-meta{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+    .home-resa-title{font:700 26px/1.1 'Cormorant Garamond',Georgia,serif;color:#0b2a4a;margin:0}
+    .home-resa-badge{
+        display:inline-block;padding:8px 14px;border-radius:999px;
+        background:linear-gradient(145deg,#f8e9b8,#d4af37);color:#0b2a4a;
+        font:800 11px 'Montserrat',sans-serif;letter-spacing:.4px;
+    }
+    .home-resa-date{margin-top:8px;font:600 12px 'Montserrat',sans-serif;color:#5b6b7c}
+    .home-resa-room{margin:0 0 14px;font:600 13px 'Montserrat',sans-serif;color:#5b6b7c}
+    .home-resa-room b{color:#0b2a4a}
+    .home-resa-sec{margin:0 0 8px;font:800 11px 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#c5a059}
+    .home-resa-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:560px){.home-resa-form{grid-template-columns:1fr}}
+    .home-resa-form .field{display:flex;flex-direction:column;gap:6px}
+    .home-resa-form .field.span2{grid-column:1/-1}
+    .home-resa-form label{font-size:11px;color:#6b5a2e;font-weight:700;letter-spacing:.4px;text-transform:none;margin:0}
+    .home-resa-form input,.home-resa-form textarea{
+        background:linear-gradient(180deg,#fff,#fbfaf7);
+        border:1.5px solid rgba(197,160,89,.32);border-radius:12px;
+        padding:12px 14px;color:#1a2332;font-family:inherit;font-size:14px;outline:none;
+        transition:border-color .2s,box-shadow .2s,background .2s;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(10,23,54,.04);
+    }
+    .home-resa-form input{height:48px}
+    .home-resa-form textarea{min-height:96px;resize:vertical;line-height:1.5}
+    .home-resa-form input:hover,.home-resa-form textarea:hover{border-color:rgba(197,160,89,.55)}
+    .home-resa-form input:focus,.home-resa-form textarea:focus{
+        border-color:#c5a059;background:#fff;
+        box-shadow:0 0 0 4px rgba(197,160,89,.16),0 6px 16px rgba(197,160,89,.08);
+    }
+    .home-resa-form input::placeholder,.home-resa-form textarea::placeholder{color:#9aa3ad;font-weight:500}
+    .home-stay-row{
+        grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:8px;align-items:flex-end;
+        max-width:100%;overflow:hidden;
+    }
+    .home-stay-row .field.compact{flex:0 0 84px;max-width:84px}
+    .home-date-pair{
+        flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-width:0;max-width:100%;
+    }
+    .home-date-wrap{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+    .home-date-wrap .home-date-ico{
+        position:absolute;left:8px;bottom:14px;width:14px;height:14px;pointer-events:none;color:#c5a059;
+    }
+    .home-date-wrap input[type="date"]{
+        padding:10px 6px 10px 26px;min-width:0;width:100%;max-width:100%;
+        height:44px;font-size:12.5px;box-sizing:border-box;color-scheme:light;
+    }
+    .home-date-wrap input[type="date"]::-webkit-calendar-picker-indicator{opacity:.45;cursor:pointer;margin:0;width:14px;padding:0}
+    @media(max-width:560px){
+        .home-stay-row{flex-wrap:wrap;overflow:visible}
+        .home-stay-row .field.compact{flex:1 1 100px;max-width:140px}
+        .home-date-pair{flex:1 1 100%;grid-template-columns:1fr 1fr}
+    }
+    .home-prefs{
+        grid-column:1/-1;margin-top:4px;padding-top:16px;
+        border-top:1px solid #e8ebef;display:flex;flex-direction:column;gap:16px;text-transform:none;
+    }
+    .home-check{display:flex;align-items:flex-start;gap:12px;cursor:pointer;user-select:none}
+    .home-check input{
+        appearance:none;-webkit-appearance:none;width:18px;height:18px;margin-top:2px;flex:0 0 18px;
+        border:1.5px solid #b8c0cc;border-radius:3px;background:#fff;cursor:pointer;padding:0;box-shadow:none;
+    }
+    .home-check input:checked{
+        background:#0b5fff;border-color:#0b5fff;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' d='M3.5 8.2l2.8 2.8 6.2-6.2'/%3E%3C/svg%3E");
+        background-size:12px 12px;background-position:center;background-repeat:no-repeat;
+    }
+    .home-check-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+    .home-check-title{font:600 14px/1.35 'Montserrat',sans-serif;color:#1a2332;text-transform:none}
+    .home-check-sub{font:500 12px/1.4 'Montserrat',sans-serif;color:#6b7280;text-transform:none}
+    .home-radio-block{display:flex;flex-direction:column;gap:10px}
+    .home-radio-q{font:700 14px/1.35 'Montserrat',sans-serif;color:#1a2332;text-transform:none;margin:0}
+    .home-radio-row{display:flex;flex-wrap:wrap;gap:18px 28px}
+    .home-radio{
+        display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;
+        font:500 14px/1.3 'Montserrat',sans-serif;color:#1a2332;text-transform:none;
+    }
+    .home-radio input{
+        appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+        border:1.5px solid #b8c0cc;background:#fff;padding:0;box-shadow:none;cursor:pointer;
+        display:grid;place-content:center;
+    }
+    .home-radio input::before{
+        content:'';width:8px;height:8px;border-radius:50%;background:#0b5fff;transform:scale(0);
+        transition:transform .12s ease;
+    }
+    .home-radio input:checked{border-color:#0b5fff}
+    .home-radio input:checked::before{transform:scale(1)}
+    .home-resa-actions{grid-column:1/-1;display:flex;gap:10px;margin-top:8px}
+    .home-resa-send{
+        flex:1;background:linear-gradient(135deg,#d4af37,#f3e4a8 45%,#c5a059);color:#0b2a4a;border:0;
+        padding:15px 22px;border-radius:999px;font:800 12px 'Montserrat',sans-serif;letter-spacing:1.4px;
+        text-transform:uppercase;cursor:pointer;box-shadow:0 10px 24px rgba(212,175,55,.32);
+    }
+    .home-resa-cancel{
+        flex:1;background:#fff;color:#0b2a4a;border:1px solid rgba(197,160,89,.4);
+        padding:14px 18px;border-radius:999px;font:700 12px 'Montserrat',sans-serif;letter-spacing:1.2px;
+        text-transform:uppercase;cursor:pointer;
+    }
+    .home-thanks{text-align:center;padding:28px 18px 18px}
+    .home-thanks-ico{
+        width:72px;height:72px;margin:0 auto 16px;border-radius:50%;
+        display:flex;align-items:center;justify-content:center;
+        background:linear-gradient(145deg,#f8e9b8,#d4af37);color:#0b2a4a;font-size:30px;font-weight:700;
+        box-shadow:0 10px 24px rgba(212,175,55,.3);
+    }
+    .home-thanks h2{font-family:'Cormorant Garamond',serif;font-size:32px;color:#0b2a4a;margin:0 0 10px}
+    .home-thanks p{font-size:14px;color:#5b6b7c;line-height:1.65;margin:0 0 10px}
+    .home-thanks .home-ref{font-weight:700;color:#0b2a4a}
 
     .home-services{
         background:var(--surface);padding:56px clamp(20px,4vw,48px);
@@ -575,6 +728,16 @@
             </div>
         </div>
         <div class="home-gal-thumbs" id="homeGalThumbs"></div>
+        <div class="home-gal-actions">
+            <button type="button" class="home-gal-reserve" id="homeGalReserve">Réserver</button>
+            <button type="button" class="home-gal-close-btn" id="homeGalCloseBtn">Fermer</button>
+        </div>
+    </div>
+</div>
+<div class="home-resa" id="homeResa" hidden>
+    <div class="home-resa-card" role="dialog" aria-modal="true" aria-label="Demande de réservation">
+        <button type="button" class="home-resa-x" id="homeResaClose" aria-label="Fermer">×</button>
+        <div id="homeResaContent"></div>
     </div>
 </div>
 
@@ -668,7 +831,17 @@
 @endsection
 
 @push('scripts')
-<script>window.AJ_HOTEL_DEFAULTS=@json(config('hotel_rooms'));window.AJ_SERVER_CATALOG=@json(\App\Support\HotelState::publicCatalog());</script>
+@php
+    $cfgHotelHome = data_get(\App\Support\HotelState::load(), 'keys.aj_cfg_hotel', []);
+    if (!is_array($cfgHotelHome)) $cfgHotelHome = [];
+    $publicHotelHome = [
+        'raison' => $cfgHotelHome['raison'] ?? 'Al Jazeera Hotel',
+        'statut' => $cfgHotelHome['statut'] ?? '5',
+        'logo' => asset('images/logo.png'),
+        'hero' => asset('images/hotel-hero.png'),
+    ];
+@endphp
+<script>window.AJ_HOTEL_DEFAULTS=@json(config('hotel_rooms'));window.AJ_SERVER_CATALOG=@json(\App\Support\HotelState::publicCatalog());window.AJ_PUBLIC_HOTEL=@json($publicHotelHome);</script>
 <script src="{{ asset('js/hotel-content.js') }}?v={{ filemtime(public_path('js/hotel-content.js')) }}"></script>
 <script>
 (function(){
@@ -680,6 +853,9 @@
         '302':{label:'Suite Executive',guests:3,size:'50 m²',view:'Vue panoramique'},
         '120':{label:'Familiale Premium',guests:4,size:'45 m²',view:'Vue jardin'}
     };
+    const HOTEL=window.AJ_PUBLIC_HOTEL||{raison:'Al Jazeera Hotel',statut:'5',logo:'/images/logo.png',hero:'/images/hotel-hero.png'};
+    const today=()=>new Date().toISOString().slice(0,10);
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     document.querySelectorAll('.home-room').forEach(card=>{
         const num=card.dataset.num;
         const room=window.AJ_HOTEL.getRoom(num);
@@ -697,7 +873,10 @@
     const galImg=document.getElementById('homeGalImg');
     const galThumbs=document.getElementById('homeGalThumbs');
     const galNav=document.getElementById('homeGalNav');
-    let photos=[],photoIdx=0;
+    const resa=document.getElementById('homeResa');
+    const resaContent=document.getElementById('homeResaContent');
+    let photos=[],photoIdx=0,currentNum='',currentRoom=null;
+
     function roomPhotos(room){
         const skip=window.AJ_HOTEL.PLACEHOLDER||'/images/rooms/default.svg';
         let list=Array.isArray(room.imgs)?room.imgs.map(String).filter(Boolean):[];
@@ -711,10 +890,60 @@
         galImg.src=photos[photoIdx];
         galThumbs?.querySelectorAll('button').forEach((btn,i)=>btn.classList.toggle('is-on',i===photoIdx));
     }
+    function hotelBrandHead(){
+        const stars='★'.repeat(Math.max(1,Math.min(5,parseInt(HOTEL.statut,10)||5)));
+        return `<div class="home-resa-hero">
+            <div class="home-resa-hero-bg" style="background-image:url('${esc(HOTEL.hero||'/images/hotel-hero.png')}')"></div>
+            <div class="home-resa-hero-inner">
+                <img class="home-resa-logo" src="${esc(HOTEL.logo||'/images/logo.png')}" alt="Logo">
+                <div>
+                    <h3 class="home-resa-hotel">${esc(HOTEL.raison||'Al Jazeera Hotel')}</h3>
+                    <div class="home-resa-stars">${esc(stars)}</div>
+                </div>
+            </div>
+        </div>
+        <div class="home-resa-wave" aria-hidden="true">
+            <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+                <path d="M0,18 C200,38 400,2 600,20 C800,38 1000,6 1200,18 L1200,40 L0,40 Z" fill="#fff"/>
+            </svg>
+        </div>`;
+    }
+    function nextPublicRef(){
+        const y=String(new Date().getFullYear());
+        const key='aj_public_resa_seq_'+y;
+        let n=0;
+        try{n=parseInt(localStorage.getItem(key)||'0',10)||0;}catch(e){}
+        n+=1;
+        try{localStorage.setItem(key,String(n));}catch(e){}
+        return 'WEB'+y+'-'+String(n).padStart(4,'0');
+    }
+    function addDaysIso(isoDate,days){
+        const raw=String(isoDate||today()).slice(0,10);
+        const dt=new Date(raw+'T00:00:00');
+        if(Number.isNaN(dt.getTime()))return raw;
+        dt.setDate(dt.getDate()+(Number(days)||0));
+        return dt.toISOString().slice(0,10);
+    }
+    function resolveRoom(num){
+        let room=window.AJ_HOTEL.getRoom(num);
+        if(room)return room;
+        const defs=(window.AJ_HOTEL_DEFAULTS&&window.AJ_HOTEL_DEFAULTS.rooms)||[];
+        const base=defs.find(r=>String(r.num)===String(num))||null;
+        const card=document.querySelector('.home-room[data-num="'+CSS.escape(String(num))+'"]');
+        const img=card?.querySelector('.home-room-img img')?.getAttribute('src')||'';
+        const title=card?.querySelector('h3')?.textContent?.trim()||(base&&base.title)||('Chambre '+num);
+        if(base){
+            return Object.assign({},base,{num:String(num),title:title,img:img||base.img||'',imgs:(base.imgs&&base.imgs.length)?base.imgs:(img?[img]:(base.img?[base.img]:[]))});
+        }
+        if(!card)return null;
+        return {num:String(num),title:title,img:img,imgs:img?[img]:[],price:0,desc:'',longDesc:''};
+    }
     function openDetails(num){
-        const room=window.AJ_HOTEL.getRoom(num);
-        const card=document.querySelector('.home-room[data-num="'+num+'"]');
+        const room=resolveRoom(num);
+        const card=document.querySelector('.home-room[data-num="'+CSS.escape(String(num))+'"]');
         if(!room||!gal)return;
+        currentNum=String(num||'');
+        currentRoom=room;
         photos=roomPhotos(room);
         photoIdx=0;
         const fallback=card?.querySelector('.home-room-img img')?.src||'';
@@ -738,13 +967,191 @@
         if(!gal)return;
         gal.classList.remove('is-on');
         gal.hidden=true;
+        if(!resa||!resa.classList.contains('is-on'))document.body.style.overflow='';
+    }
+    function closeResa(){
+        if(!resa)return;
+        resa.classList.remove('is-on');
+        resa.hidden=true;
         document.body.style.overflow='';
+    }
+    function showThanks(room,ref){
+        if(!resa||!resaContent)return;
+        resaContent.innerHTML=`
+            ${hotelBrandHead()}
+            <div class="home-thanks">
+                <div class="home-thanks-ico">✓</div>
+                <h2>Merci pour votre confiance</h2>
+                <p>Votre demande de réservation pour la <strong>chambre ${esc(room.num)}</strong> a bien été envoyée.</p>
+                <p class="home-ref">Réf. ${esc(ref)}</p>
+                <p>Notre équipe vous recontactera très bientôt pour confirmer votre séjour.</p>
+                <div class="home-gal-actions" style="justify-content:center">
+                    <button type="button" class="home-gal-reserve" id="homeThanksOk">Fermer</button>
+                </div>
+            </div>`;
+        document.getElementById('homeThanksOk')?.addEventListener('click',closeResa);
+    }
+    function openReserveForm(room){
+        if(!room||!resa||!resaContent)return;
+        closeDetails();
+        const dateDemande=today();
+        const ref=nextPublicRef();
+        const arrivee=today();
+        const dateLbl=typeof ajDate==='function'?ajDate(dateDemande):dateDemande;
+        const label=(meta[room.num]&&meta[room.num].label)||room.title||'';
+        resaContent.innerHTML=`
+            ${hotelBrandHead()}
+            <div class="home-resa-body">
+                <div class="home-resa-meta">
+                    <div>
+                        <h2 class="home-resa-title">Demande de réservation</h2>
+                        <p class="home-resa-date">Date : ${esc(dateLbl)}</p>
+                    </div>
+                    <div class="home-resa-badge">Réf ${esc(ref)}</div>
+                </div>
+                <p class="home-resa-room">Chambre <b>${esc(room.num)}</b> · ${esc(label)} · ${ajMoneyDH(room.price||0)} / nuit</p>
+                <form class="home-resa-form" id="homeResaForm" onsubmit="return false" autocomplete="off">
+                    <div class="field span2"><div class="home-resa-sec">Informations personnelles</div></div>
+                    <div class="field"><label>Nom complet</label><input type="text" id="hr_nom" placeholder="Nom et prénom" required></div>
+                    <div class="field"><label>Nationalité</label><input type="text" id="hr_nationalite" placeholder="Ex. Marocaine" required></div>
+                    <div class="field"><label>CIN / Identité</label><input type="text" id="hr_cin" placeholder="N° document" required></div>
+                    <div class="field"><label>Contact</label><input type="tel" id="hr_tel" placeholder="06 XX XX XX XX" required></div>
+                    <div class="field span2"><div class="home-resa-sec">Informations hébergement</div></div>
+                    <div class="home-stay-row">
+                        <div class="field compact"><label>Personnes</label><input type="number" id="hr_personnes" min="1" max="20" value="1" required></div>
+                        <div class="field compact"><label>Nuités</label><input type="number" id="hr_nuits" min="1" max="90" value="1" required></div>
+                        <div class="home-date-pair">
+                            <div class="home-date-wrap">
+                                <label>Du</label>
+                                <svg class="home-date-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                <input type="date" id="hr_arrivee" value="${arrivee}" required>
+                            </div>
+                            <div class="home-date-wrap">
+                                <label>Au</label>
+                                <svg class="home-date-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                <input type="date" id="hr_depart" value="${addDaysIso(arrivee,1)}" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field span2"><label>Notes <span style="font-weight:500;color:#9aa3ad">(facultatif)</span></label><textarea id="hr_notes" placeholder="Demandes spéciales, heure d'arrivée, préférences…" maxlength="1000"></textarea></div>
+                    <div class="home-prefs">
+                        <label class="home-check">
+                            <input type="checkbox" id="hr_confirm_sms" checked>
+                            <span class="home-check-body">
+                                <span class="home-check-title">Oui, je souhaite recevoir une confirmation numérique gratuite (recommandé)</span>
+                                <span class="home-check-sub">Nous allons vous envoyer une confirmation par SMS.</span>
+                            </span>
+                        </label>
+                        <div class="home-radio-block">
+                            <p class="home-radio-q">Pour qui réservez-vous ? <span style="font-weight:500;color:#6b7280">(facultatif)</span></p>
+                            <div class="home-radio-row">
+                                <label class="home-radio"><input type="radio" name="hr_pour_qui" value="principal" checked> Je suis le client principal</label>
+                                <label class="home-radio"><input type="radio" name="hr_pour_qui" value="autre"> Je réserve pour un autre client</label>
+                            </div>
+                        </div>
+                        <div class="home-radio-block">
+                            <p class="home-radio-q">Vous voyagez pour le travail ? <span style="font-weight:500;color:#6b7280">(facultatif)</span></p>
+                            <div class="home-radio-row">
+                                <label class="home-radio"><input type="radio" name="hr_travail" value="oui"> Oui</label>
+                                <label class="home-radio"><input type="radio" name="hr_travail" value="non" checked> Non</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="home-resa-actions">
+                        <button type="submit" class="home-resa-send">Envoyer</button>
+                        <button type="button" class="home-resa-cancel" id="hrAnnuler">Annuler</button>
+                    </div>
+                </form>
+            </div>`;
+        const syncNuitsFromDates=()=>{
+            const a=document.getElementById('hr_arrivee')?.value||arrivee;
+            const d=document.getElementById('hr_depart')?.value||'';
+            if(!a||!d)return;
+            const t0=new Date(a+'T00:00:00').getTime();
+            const t1=new Date(d+'T00:00:00').getTime();
+            if(Number.isNaN(t0)||Number.isNaN(t1)||t1<=t0)return;
+            const n=Math.max(1,Math.round((t1-t0)/86400000));
+            const el=document.getElementById('hr_nuits');
+            if(el)el.value=String(n);
+        };
+        const syncDepartFromNuits=()=>{
+            const a=document.getElementById('hr_arrivee')?.value||arrivee;
+            const n=Math.max(1,parseInt(document.getElementById('hr_nuits')?.value,10)||1);
+            const dep=document.getElementById('hr_depart');
+            if(dep)dep.value=addDaysIso(a,n);
+        };
+        document.getElementById('hr_arrivee')?.addEventListener('change',syncDepartFromNuits);
+        document.getElementById('hr_depart')?.addEventListener('change',syncNuitsFromDates);
+        document.getElementById('hr_nuits')?.addEventListener('input',syncDepartFromNuits);
+        document.getElementById('hrAnnuler')?.addEventListener('click',()=>{closeResa();openDetails(room.num);});
+        document.getElementById('homeResaForm')?.addEventListener('submit',()=>{
+            const nom=document.getElementById('hr_nom')?.value.trim()||'';
+            const nationalite=document.getElementById('hr_nationalite')?.value.trim()||'';
+            const cin=document.getElementById('hr_cin')?.value.trim()||'';
+            const tel=document.getElementById('hr_tel')?.value.trim()||'';
+            const notes=document.getElementById('hr_notes')?.value.trim()||'';
+            const confirmSms=!!document.getElementById('hr_confirm_sms')?.checked;
+            const pourQui=document.querySelector('input[name="hr_pour_qui"]:checked')?.value||'principal';
+            const travail=document.querySelector('input[name="hr_travail"]:checked')?.value||'non';
+            const personnes=Math.max(1,parseInt(document.getElementById('hr_personnes')?.value,10)||1);
+            const dateArr=document.getElementById('hr_arrivee')?.value||arrivee;
+            let dateDep=document.getElementById('hr_depart')?.value||'';
+            let nuitsVal=Math.max(1,parseInt(document.getElementById('hr_nuits')?.value,10)||1);
+            if(dateArr&&dateDep){
+                const t0=new Date(dateArr+'T00:00:00').getTime();
+                const t1=new Date(dateDep+'T00:00:00').getTime();
+                if(!Number.isNaN(t0)&&!Number.isNaN(t1)&&t1>t0)nuitsVal=Math.max(1,Math.round((t1-t0)/86400000));
+                else dateDep=addDaysIso(dateArr,nuitsVal);
+            }else{
+                dateDep=addDaysIso(dateArr,nuitsVal);
+            }
+            if(!nom||!nationalite||!cin||!tel){
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            const data={
+                ref,date:dateDemande,num:room.num,title:room.title||label,
+                nom,nationalite,idType:'CIN',cin,personnes,nuits:nuitsVal,
+                arrivee:dateArr,depart:dateDep,
+                tel,email:'',notes,confirmSms,pourQui,travail,
+                price:room.price,status:'en_attente',source:'web',at:Date.now()
+            };
+            let list=[];
+            try{list=JSON.parse(localStorage.getItem('aj_public_resa')||'[]')||[];}catch(e){list=[];}
+            list.push(data);
+            localStorage.setItem('aj_public_resa',JSON.stringify(list));
+            const csrf=document.querySelector('meta[name="csrf-token"]')?.content||'';
+            const pingAdmin=()=>{
+                try{localStorage.setItem('aj_web_resa_ping',String(Date.now()));}catch(e){}
+                try{
+                    if(typeof BroadcastChannel!=='undefined'){
+                        const ch=new BroadcastChannel('aj_web_resa');
+                        ch.postMessage({type:'new',at:Date.now(),ref:data.ref||''});
+                        ch.close();
+                    }
+                }catch(e){}
+            };
+            fetch(@json(route('web.reservations.store')),{
+                method:'POST',
+                headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':csrf},
+                body:JSON.stringify(data)
+            }).then(()=>pingAdmin()).catch(()=>pingAdmin()).finally(()=>showThanks(room,ref));
+        });
+        resa.hidden=false;
+        resa.classList.add('is-on');
+        document.body.style.overflow='hidden';
     }
     document.querySelectorAll('[data-room-details]').forEach(btn=>{
         btn.addEventListener('click',()=>openDetails(btn.dataset.roomDetails));
     });
     document.getElementById('homeGalClose')?.addEventListener('click',closeDetails);
+    document.getElementById('homeGalCloseBtn')?.addEventListener('click',closeDetails);
+    document.getElementById('homeGalReserve')?.addEventListener('click',()=>{
+        if(currentRoom)openReserveForm(currentRoom);
+    });
+    document.getElementById('homeResaClose')?.addEventListener('click',closeResa);
     gal?.addEventListener('click',e=>{if(e.target===gal)closeDetails();});
+    resa?.addEventListener('click',e=>{if(e.target===resa)closeResa();});
     document.getElementById('homeGalPrev')?.addEventListener('click',()=>{
         if(photos.length<2)return;
         photoIdx=(photoIdx-1+photos.length)%photos.length;
@@ -762,8 +1169,12 @@
         paintPhoto();
     });
     document.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){
+            if(resa?.classList.contains('is-on')){closeResa();return;}
+            if(gal?.classList.contains('is-on'))closeDetails();
+            return;
+        }
         if(!gal||!gal.classList.contains('is-on'))return;
-        if(e.key==='Escape')closeDetails();
         if(e.key==='ArrowLeft')document.getElementById('homeGalPrev')?.click();
         if(e.key==='ArrowRight')document.getElementById('homeGalNext')?.click();
     });
