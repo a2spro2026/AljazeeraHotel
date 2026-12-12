@@ -5585,9 +5585,11 @@ window.AJ_CALC=(function(){
     }
     function kpis(){
         const catalog=window.AJ_HOTEL?.getCatalog?.()||[];
+        const catalogNums=new Set(catalog.map(r=>String(r.num)));
         const stays=allStays({includeCancelled:false});
         const occAndClosed=stays.filter(r=>r.statut==='occupee'||r.statut==='terminee');
-        const occupiedNow=occAndClosed.filter(r=>r.active&&r.statut==='occupee');
+        /* Occupées = uniquement des chambres du catalogue (évite 27 > 26 si résa orpheline) */
+        const occupiedNow=occAndClosed.filter(r=>r.active&&r.statut==='occupee'&&catalogNums.has(String(r.num)));
         // Montants : toutes les fiches (actuelles + anciennes)
         const occTotal=round2(occAndClosed.reduce((s,r)=>s+num(r.montant),0));
         /* Montant payé = tous les encaissements (Esp + Carte/Mobile/Chq/Eff/Vers/Vir/TPE), hors En compte */
