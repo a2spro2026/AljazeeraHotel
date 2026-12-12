@@ -18,6 +18,7 @@ class HotelState
         'aj_frns',
         'aj_bons',
         'aj_regls',
+        'aj_fact_clt',
         'aj_stock_mv',
         'aj_stock_etat',
         'aj_pers',
@@ -336,7 +337,7 @@ class HotelState
 
             $changed = false;
             $nowMs = (int) round(microtime(true) * 1000);
-            $listKeys = ['aj_frns', 'aj_bons', 'aj_regls', 'aj_pers', 'aj_ch_hist', 'aj_stock_mv'];
+            $listKeys = ['aj_frns', 'aj_bons', 'aj_regls', 'aj_fact_clt', 'aj_pers', 'aj_ch_hist', 'aj_stock_mv'];
             $mapKeys = ['aj_bc_meta', 'aj_bp_meta', 'aj_stock_etat'];
 
             foreach (self::ALLOWED_KEYS as $k) {

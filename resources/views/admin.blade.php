@@ -1002,9 +1002,18 @@
         }
         .form-flex{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:4px;justify-content:center}
         .form-flex .field{display:flex;flex-direction:column;margin-bottom:0}
-        .ibtn{background:var(--white);border:1px solid var(--border-gold);color:var(--text-dark);width:32px;height:32px;border-radius:7px;cursor:pointer;font-size:14px;margin-right:5px;transition:all .2s}
-        .ibtn:hover{border-color:var(--gold);color:var(--gold);background:rgba(197,160,89,.08)}
-        .ibtn.del:hover{border-color:#e89;color:#c05050;background:rgba(230,120,120,.08)}
+        .ibtn{
+            background:transparent;border:0;box-shadow:none;color:#334155;
+            width:22px;height:22px;min-width:22px;border-radius:0;cursor:pointer;
+            font-size:11px;margin-right:2px;padding:0;line-height:1;
+            display:inline-flex;align-items:center;justify-content:center;
+            transition:color .15s ease,opacity .15s ease,transform .12s ease;
+        }
+        .ibtn:hover{background:transparent;border:0;color:#0a1736;transform:translateY(-1px)}
+        .ibtn.del{color:#9b2c2c;background:transparent;border:0}
+        .ibtn.del:hover{background:transparent;border:0;color:#7f1d1d}
+        .ibtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+        .tbl-actions{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap;white-space:nowrap}
         .actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px;justify-content:center;align-items:center}
         .actions .ibtn{align-self:center;flex-shrink:0}
         .btn{border:none;cursor:pointer;padding:10px 18px;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:all .2s}
@@ -1941,17 +1950,12 @@
         }
         .panel.frns-panel.frns-compact .actions{gap:10px;margin-top:8px;display:flex;flex-wrap:wrap;align-items:center}
         .panel.frns-panel.frns-compact .actions .btn{padding:10px 18px;font-size:12px;border-radius:8px}
-        .panel.frns-panel.frns-compact .actions .ibtn{width:28px;height:28px;font-size:12px}
+        .panel.frns-panel.frns-compact .actions .ibtn{width:24px;height:24px;font-size:11px}
         .panel.frns-panel.frns-compact .actions{flex-wrap:nowrap}
         .panel.frns-panel.frns-compact .row-head .actions{flex-wrap:nowrap}
-        .panel.frns-panel.frns-compact .row-head .actions .ibtn{width:28px;height:28px;font-size:12px}
-        .panel.frns-panel.frns-compact .tbl-actions{
-            display:inline-flex;align-items:center;justify-content:center;
-            gap:3px;flex-wrap:nowrap;white-space:nowrap;
-        }
+        .panel.frns-panel.frns-compact .row-head .actions .ibtn{width:24px;height:24px;font-size:11px}
         .panel.frns-panel.frns-compact .tbl-actions .ibtn{
-            width:24px;height:24px;min-width:24px;font-size:11px;margin:0;
-            border-radius:5px;padding:0;line-height:1;flex-shrink:0;
+            width:24px;height:24px;min-width:24px;font-size:11px;margin:0;flex-shrink:0;
         }
         #fiche #ff_table{width:100%;table-layout:auto}
         #fiche #ff_table th,#fiche #ff_table td{
@@ -4073,17 +4077,17 @@
         .cu-pill.p-comptabilite{color:#0f766e;background:rgba(45,212,191,.12);border-color:rgba(20,184,166,.3)}
         .cu-pill.p-technique{color:#0e7490;background:rgba(46,183,201,.14);border-color:rgba(46,183,201,.35)}
         .cu-pill.p-default{color:#475569;background:rgba(100,116,139,.1);border-color:rgba(100,116,139,.25)}
-        .cu-actions{display:flex;gap:6px;flex-wrap:wrap}
+        .cu-actions{display:flex;gap:6px;flex-wrap:nowrap}
         .cu-actions .ibtn{
-            width:34px;height:34px;border-radius:9px;margin:0;
+            width:22px;height:22px;min-width:22px;border-radius:0;margin:0;
             display:inline-flex;align-items:center;justify-content:center;
-            border:1px solid rgba(197,160,89,.3);background:#fff;color:#8a6a2c;
+            border:0;background:transparent;color:#334155;font-size:11px;box-shadow:none;
         }
-        .cu-actions .ibtn:hover{background:rgba(197,160,89,.12);border-color:var(--gold);color:var(--navy-mid)}
-        .cu-actions .ibtn.auth{color:#1d4ed8;border-color:rgba(91,141,239,.35)}
-        .cu-actions .ibtn.auth:hover{background:rgba(91,141,239,.12);color:#1e3a8a}
-        .cu-actions .ibtn.del{color:#b45309;border-color:rgba(245,158,11,.35)}
-        .cu-actions .ibtn.del:hover{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.4);color:#b91c1c}
+        .cu-actions .ibtn:hover{background:transparent;border:0;color:#0a1736;transform:translateY(-1px)}
+        .cu-actions .ibtn.auth{color:#1d4ed8;border:0;background:transparent}
+        .cu-actions .ibtn.auth:hover{background:transparent;border:0;color:#1e40af}
+        .cu-actions .ibtn.del{color:#9b2c2c;border:0;background:transparent}
+        .cu-actions .ibtn.del:hover{background:transparent;border:0;color:#7f1d1d}
         .cu-auth-block{
             margin-top:16px;border:1px solid rgba(197,160,89,.22);border-radius:14px;overflow:hidden;
             background:#fff;box-shadow:0 10px 28px rgba(10,23,54,.05);
@@ -4675,7 +4679,7 @@
         #ch-occupees table.occ-table th:nth-child(19),
         #ch-occupees table.occ-table td:nth-child(19){width:148px;text-align:center}
         #ch-occupees table.occ-table td:nth-child(19) .bc-actions{justify-content:center;flex-wrap:nowrap;gap:4px}
-        #ch-occupees table.occ-table td:nth-child(19) .bc-ico{width:28px;height:28px;flex:0 0 28px}
+        #ch-occupees table.occ-table td:nth-child(19) .bc-ico{width:24px;height:24px;flex:0 0 24px}
         @keyframes occ-solde-blink{
             0%,100%{color:#dc2626;opacity:1}
             50%{color:#b91c1c;opacity:.28}
@@ -4740,6 +4744,26 @@
             color:#b45309;border-color:rgba(180,83,9,.45);background:#fff7ed;
         }
         .bc-ico.occ-resil-btn:hover{background:#9b2c2c;border-color:#9b2c2c;color:#fff}
+        #adm-archive .bc-actions.arch-actions{gap:6px;flex-wrap:nowrap;justify-content:center}
+        #adm-archive .bc-ico.arch-act{
+            width:22px;height:22px;min-width:22px;border-radius:0;border:0;background:transparent;color:#334155;
+            box-shadow:none;transition:color .15s ease,transform .12s ease;
+        }
+        #adm-archive .bc-ico.arch-act svg{width:14px;height:14px;stroke-width:1.7}
+        #adm-archive .bc-ico.arch-act:hover{background:transparent;border:0;color:#0a1736;transform:translateY(-1px)}
+        #adm-archive .bc-ico.arch-act.arch-act-edit:hover{background:transparent;color:#1e3a5f}
+        #adm-archive .bc-ico.arch-act.arch-act-pay{color:#1d4ed8;background:transparent;border:0}
+        #adm-archive .bc-ico.arch-act.arch-act-pay:hover{background:transparent;border:0;color:#1e40af}
+        #adm-archive .bc-ico.arch-act.arch-act-resil{color:#b45309;background:transparent;border:0}
+        #adm-archive .bc-ico.arch-act.arch-act-resil:hover{background:transparent;border:0;color:#9b2c2c}
+        #adm-archive .arch-factured-label{
+            display:inline-flex;align-items:center;justify-content:center;gap:5px;
+            min-height:22px;padding:0;border:0;background:transparent;border-radius:0;
+            color:#7a5c1e;font:700 10px 'Montserrat',sans-serif;letter-spacing:.55px;text-transform:uppercase;
+            cursor:pointer;white-space:nowrap;
+        }
+        #adm-archive .arch-factured-label svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        #adm-archive .arch-factured-label:hover{color:#5c4514;filter:none;border:0}
         #occResilModal .occ-pay-form{display:grid;gap:12px;margin-top:8px;text-align:left}
         #occResilModal .occ-pay-form label{
             display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;
@@ -5033,15 +5057,17 @@
             background:rgba(197,160,89,.12);color:#8a6a2f;
         }
         .bc-type.empty{background:rgba(107,114,128,.1);color:var(--muted);font-weight:500}
-        .bc-actions{display:flex;justify-content:center;gap:6px}
+        .bc-actions{display:flex;justify-content:center;gap:6px;flex-wrap:nowrap}
         .bc-ico{
-            width:32px;height:32px;border-radius:9px;border:1px solid rgba(197,160,89,.35);
-            background:#fff;color:var(--navy-mid);cursor:pointer;
+            width:22px;height:22px;min-width:22px;border-radius:0;border:0;
+            background:transparent;box-shadow:none;color:#334155;cursor:pointer;
             display:inline-flex;align-items:center;justify-content:center;
+            transition:color .15s ease,opacity .15s ease,transform .12s ease;
         }
-        .bc-ico svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-        .bc-ico:hover{background:var(--navy-mid);color:#f6efdd;border-color:var(--navy-mid)}
-        .bc-ico.danger:hover{background:#9b2c2c;border-color:#9b2c2c;color:#fff}
+        .bc-ico svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+        .bc-ico:hover{background:transparent;border:0;color:#0a1736;transform:translateY(-1px)}
+        .bc-ico.danger{color:#9b2c2c;border:0;background:transparent}
+        .bc-ico.danger:hover{background:transparent;border:0;color:#7f1d1d}
         .bc-modal{
             position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
             background:rgba(6,15,36,.45);padding:20px;
@@ -5065,6 +5091,264 @@
         }
         .bc-dialog-actions{display:flex;justify-content:center;gap:10px;margin-top:16px}
         #baModal .bc-dialog{width:min(980px,100%);max-height:92vh;overflow:auto}
+        #fact-clt .bc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+        #fact-clt .bc-head h2{margin:0}
+        #fact-clt .bc-add{
+            height:42px;padding:0 16px;border:0;border-radius:10px;cursor:pointer;
+            background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1304;
+            font:700 12px 'Montserrat',sans-serif;letter-spacing:.4px;
+        }
+        #fact-clt.panel.active{display:block;width:100%;max-width:none}
+        #fact-clt .bc-filters{grid-template-columns:repeat(6,minmax(0,1fr));align-items:end}
+        #fact-clt .bc-filters .bc-reset{height:42px}
+        #fact-clt .table-wrap{overflow:auto}
+        #fact-clt #fc_table{min-width:1480px;width:100%;table-layout:auto}
+        #fact-clt #fc_table th,#fact-clt #fc_table td{font-size:11px;padding:8px 6px;white-space:nowrap}
+        #fcModal .fc-dialog,#fcImportModal .fc-import-dialog{width:min(980px,100%);max-height:92vh;overflow:auto}
+        #fcModal .fc-form-grid{
+            display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;margin:12px 0 16px;
+        }
+        #fcModal .fc-form-grid .field{margin:0;min-width:0}
+        #fcModal .fc-form-grid .field label{display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+        #fcModal .fc-form-grid .field input,
+        #fcModal .fc-form-grid .field select{
+            width:100%;height:40px;border:1px solid rgba(197,160,89,.35);border-radius:10px;padding:0 10px;
+            font:inherit;font-size:13px;color:var(--text-dark);background:#fff;box-sizing:border-box;
+        }
+        #fcModal .fc-form-grid .field input.fc-lock,
+        #fcModal .fc-form-grid .field select.fc-lock{
+            background:#f3f1ec;color:#4b5563;cursor:default;opacity:.92;
+        }
+        #fcModal .actions{display:flex;justify-content:center;gap:10px;align-items:center}
+        #fcViewModal{
+            z-index:240;
+        }
+        #fcViewModal .fc-view-dialog{
+            width:min(760px,100%);max-height:92vh;overflow:auto;padding:18px 18px 16px;
+            background:linear-gradient(180deg,#f4f1ea 0%,#ebe6dc 100%);
+            border:1px solid rgba(197,160,89,.28);
+            text-transform:none;
+        }
+        #fcViewModal .fc-view-dialog,
+        #fcViewModal .fc-view-dialog *{
+            text-transform:none!important;
+            letter-spacing:normal;
+        }
+        #fcViewModal .fc-v-badge,
+        #fcViewModal .fc-v-hotel-sub,
+        #fcViewModal .fc-v-box h4,
+        #fcViewModal .fc-v-paybox h4,
+        #fcViewModal .fc-v-table th,
+        #fcViewModal .fc-v-tot-row.is-total span{
+            text-transform:uppercase!important;
+            letter-spacing:1px;
+        }
+        #fcViewModal .fc-view-sheet{
+            background:#fff;border-radius:6px;overflow:hidden;margin-bottom:12px;
+            min-height:min(980px,72vh);
+            display:flex;flex-direction:column;
+            box-shadow:0 18px 40px rgba(10,23,54,.12),0 1px 0 rgba(255,255,255,.7) inset;
+        }
+        #fcViewModal .fc-v-topbar{
+            height:5px;background:linear-gradient(90deg,var(--gold),#e0c07a,var(--gold));flex:0 0 auto;
+        }
+        #fcViewModal .fc-v-head{
+            display:grid;grid-template-columns:1.15fr .95fr;gap:14px;align-items:start;
+            padding:14px 22px 10px;flex:0 0 auto;background:#fff;
+        }
+        #fcViewModal .fc-v-brand{display:flex;gap:10px;align-items:center;min-width:0}
+        #fcViewModal .fc-v-brand img{
+            width:52px;height:52px;object-fit:contain;border-radius:10px;
+            border:1px solid #e8dfcc;padding:3px;background:#fff;flex-shrink:0;
+        }
+        #fcViewModal .fc-v-hotel,
+        #fcViewModal h3.fc-v-hotel{
+            margin:0;font:700 28px/1 'Cormorant Garamond',Georgia,serif;color:#0b1c3f!important;
+            text-transform:none!important;
+        }
+        #fcViewModal .fc-v-coords{
+            margin:6px 0 0;color:#6b7280;font:500 11px/1.45 'Montserrat',sans-serif;
+        }
+        #fcViewModal .fc-v-coords b{color:#1a2332;font-weight:600}
+        #fcViewModal .fc-v-meta{text-align:right}
+        #fcViewModal .fc-v-meta h2{
+            margin:0 0 6px;font:700 18px/1.2 'Cormorant Garamond',Georgia,serif;color:#0b1c3f;
+            text-transform:none!important;
+        }
+        #fcViewModal .fc-v-badge{
+            display:inline-block;padding:4px 9px;border:1px solid var(--gold);color:#0b1c3f;
+            font:700 9px 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase!important;
+            background:#faf7f0;margin-bottom:6px;border-radius:0;
+        }
+        #fcViewModal .fc-v-meta p{
+            margin:5px 0 0;color:#6b7280;font:500 11px 'Montserrat',sans-serif;
+        }
+        #fcViewModal .fc-v-meta p b{color:#1a2332}
+        #fcViewModal .fc-v-banner-lite{
+            padding:14px 22px 10px;background:#fff;border-bottom:1px solid #e8dfcc;flex:0 0 auto;
+        }
+        #fcViewModal .fc-v-banner-lite .fc-v-meta{text-align:left}
+        #fcViewModal .fc-v-body{
+            padding:18px 22px 0;flex:1 1 auto;display:flex;flex-direction:column;min-height:0;
+        }
+        #fcViewModal .fc-v-content{flex:0 0 auto}
+        #fcViewModal .fc-v-parties{
+            display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-bottom:18px;
+        }
+        #fcViewModal .fc-v-box{
+            border:1px solid #e8dfcc;border-radius:0;padding:12px 14px;background:#fff;
+        }
+        #fcViewModal .fc-v-box h4{
+            margin:0 0 10px;padding:6px 0 8px;border-bottom:1px solid #e8dfcc;
+            font:700 10px 'Montserrat',sans-serif;letter-spacing:1.1px;text-transform:uppercase!important;color:var(--gold);
+            background:linear-gradient(90deg,rgba(197,160,89,.16),rgba(197,160,89,.04));
+            margin-left:-14px;margin-right:-14px;margin-top:-12px;padding-left:14px;padding-right:14px;
+        }
+        #fcViewModal .fc-v-line{
+            display:flex;justify-content:space-between;gap:12px;margin:0 0 7px;
+            font:500 12.5px 'Montserrat',sans-serif;color:#6b7280;
+        }
+        #fcViewModal .fc-v-line:last-child{margin-bottom:0}
+        #fcViewModal .fc-v-line b{color:#12233f;font-weight:700;text-align:right}
+        #fcViewModal .fc-v-name{
+            margin:0 0 8px;font:700 16px 'Montserrat',sans-serif;color:#0a1736;
+        }
+        #fcViewModal .fc-v-table-wrap{
+            border:1px solid #e8dfcc;border-radius:0;overflow:hidden;margin-bottom:16px;
+        }
+        #fcViewModal .fc-v-table{width:100%;border-collapse:collapse}
+        #fcViewModal .fc-v-table th{
+            background:#faf7f0;color:#6b7280;padding:10px 12px;
+            font:700 9px 'Montserrat',sans-serif;letter-spacing:.7px;text-transform:uppercase!important;
+            text-align:left;border:0;border-bottom:1px solid #e8dfcc;
+        }
+        #fcViewModal .fc-v-table td{
+            padding:12px;border-bottom:1px solid #e8dfcc;
+            font:500 13px 'Montserrat',sans-serif;color:#1a2332;background:#fff;text-align:left;
+        }
+        #fcViewModal .fc-v-table tbody tr:last-child td{border-bottom:0}
+        #fcViewModal .fc-v-table th.r, #fcViewModal .fc-v-table td.r{text-align:right}
+        #fcViewModal .fc-v-table th.c, #fcViewModal .fc-v-table td.c{text-align:center}
+        #fcViewModal .fc-v-table td.ch{font-weight:700;color:#0a1736}
+        #fcViewModal .fc-v-summary{
+            display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch;margin-bottom:8px;
+        }
+        #fcViewModal .fc-v-paybox{
+            border:1px dashed rgba(197,160,89,.45);border-radius:0;padding:14px 16px;background:#fffdf8;
+        }
+        #fcViewModal .fc-v-paybox h4{
+            margin:0 0 8px;font:700 10px 'Montserrat',sans-serif;letter-spacing:1px;
+            text-transform:uppercase!important;color:var(--gold);
+        }
+        #fcViewModal .fc-v-paybox p{
+            margin:0;font:500 12.5px 'Montserrat',sans-serif;color:#4b5563;line-height:1.55;
+        }
+        #fcViewModal .fc-v-paybox strong{color:#0a1736;font-weight:700}
+        #fcViewModal .fc-v-totals{
+            border-radius:0;overflow:hidden;border:1px solid #e8dfcc;
+            background:#fff;
+        }
+        #fcViewModal .fc-v-tot-row{
+            display:flex;justify-content:space-between;gap:12px;padding:10px 14px;
+            font:500 12.5px 'Montserrat',sans-serif;color:#6b7280;
+            border-bottom:1px solid #eee8dc;
+        }
+        #fcViewModal .fc-v-tot-row b{color:#1a2332;font-weight:700}
+        #fcViewModal .fc-v-tot-row.is-total{
+            background:rgba(197,160,89,.08);color:#0b1c3f;
+            border-bottom:0;padding:14px;
+        }
+        #fcViewModal .fc-v-tot-row.is-total span{
+            font:700 10px 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase!important;color:#0b1c3f;
+        }
+        #fcViewModal .fc-v-tot-row.is-total b{
+            font:700 20px 'Montserrat',sans-serif;color:#0b1c3f;
+        }
+        #fcViewModal .fc-v-footer{
+            margin-top:auto;padding:10px 22px 16px;border-top:1.5px solid var(--gold);
+            text-align:center;flex:0 0 auto;color:#6b7280;
+            font:600 10px/1.55 'Montserrat',sans-serif;
+        }
+        #fcViewModal .fc-v-footer b{color:#0b1c3f;font-weight:700}
+        @media(max-width:700px){
+            #fcViewModal .fc-view-sheet{min-height:0}
+            #fcViewModal .fc-v-head,
+            #fcViewModal .fc-v-parties,
+            #fcViewModal .fc-v-summary{grid-template-columns:1fr;display:grid}
+            #fcViewModal .fc-v-meta{text-align:left}
+            #fcViewModal .fc-v-body{padding:16px 16px 0}
+            #fcViewModal .fc-v-head{padding:12px 16px 8px}
+            #fcViewModal .fc-v-footer{padding:10px 16px 14px}
+        }
+        #fcImportModal .bc-dialog h3{
+            font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;letter-spacing:.02em;
+            color:#0a1736;text-transform:none;margin:0 0 6px;
+        }
+        #fcImportModal .bc-sub{
+            font:500 13px 'Montserrat',sans-serif;color:#6b7280;text-transform:none;letter-spacing:0;margin:0 0 14px;
+        }
+        .fc-import-filters{margin:0 0 12px}
+        .fc-import-filters input{
+            width:100%;height:44px;border:1px solid rgba(197,160,89,.4);border-radius:12px;padding:0 14px;
+            font:500 14px 'Montserrat',sans-serif;color:#1a2332;box-sizing:border-box;background:#fff;
+        }
+        .fc-import-filters input::placeholder{color:#9ca3af;font-weight:500}
+        .fc-import-filters input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,160,89,.18)}
+        .fc-import-wrap{
+            max-height:52vh;overflow:auto;border:1px solid rgba(10,23,54,.12);border-radius:14px;
+            background:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+        }
+        #fcImportModal #fc_import_table{width:100%;border-collapse:separate;border-spacing:0;font-family:'Montserrat',sans-serif}
+        #fcImportModal #fc_import_table thead th{
+            position:sticky;top:0;z-index:3;
+            background:#0a1736 !important;color:#f6efdd !important;
+            font:700 11px 'Montserrat',sans-serif;letter-spacing:.8px;text-transform:uppercase;
+            padding:12px 10px !important;text-align:left;border:0;box-shadow:0 1px 0 rgba(0,0,0,.15);
+        }
+        #fcImportModal #fc_import_table tbody td{
+            padding:12px 10px !important;font:500 13px 'Montserrat',sans-serif;color:#1a2332;
+            border-bottom:1px solid rgba(10,23,54,.08);background:#fff;vertical-align:middle;text-align:left;
+        }
+        #fcImportModal #fc_import_table tbody tr.fc-import-row{cursor:pointer}
+        #fcImportModal #fc_import_table tbody tr.fc-import-row:hover td{background:#f7f1e4}
+        #fcImportModal #fc_import_table tbody tr.fc-import-row:hover .fc-pick{transform:translateY(-1px)}
+        #fcImportModal #fc_import_table .fc-client{font-weight:700;color:#0a1736}
+        #fcImportModal #fc_import_table .fc-cin{font-size:11px;font-weight:500;color:#8a93a3;margin-top:2px}
+        #fcImportModal #fc_import_table .fc-money{font-variant-numeric:tabular-nums;font-weight:600}
+        #fcImportModal #fc_import_table .fc-solde-ok{color:#166534}
+        #fcImportModal #fc_import_table .fc-solde-due{color:#b45309}
+        #fcImportModal #fc_import_table .empty-row td{
+            text-align:center;color:#6b7280;font:500 13px 'Montserrat',sans-serif;padding:28px 16px !important;
+        }
+        #fc_import_table .fc-pick{
+            height:34px;padding:0 14px;border:0;border-radius:9px;cursor:pointer;
+            background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1304;
+            font:700 11px 'Montserrat',sans-serif;letter-spacing:.3px;transition:transform .15s ease;
+        }
+        .fc-print-opts{display:grid;gap:10px;margin:8px 0 4px}
+        .fc-opt{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#f8f5ee;border:1px solid rgba(197,160,89,.25);font-size:14px;font-weight:600;color:var(--navy-mid);cursor:pointer;text-transform:none;letter-spacing:0}
+        .fc-opt input{width:18px;height:18px;accent-color:var(--gold);flex-shrink:0}
+        .fc-opt-group{
+            display:grid;gap:8px;padding:12px 14px;border-radius:12px;
+            background:#f8f5ee;border:1px solid rgba(197,160,89,.25);
+        }
+        .fc-opt-group > span{
+            font:700 10px 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--gold);
+        }
+        .fc-opt-group label{
+            display:flex;align-items:center;gap:10px;font:600 13px 'Montserrat',sans-serif;
+            color:var(--navy-mid);cursor:pointer;text-transform:none;letter-spacing:0;
+        }
+        .fc-opt-group input{width:16px;height:16px;accent-color:var(--gold)}
+        #fcPrintModal .bc-dialog-actions{flex-wrap:wrap}
+        #fcViewModal .bc-dialog-actions{flex-wrap:wrap}
+        @media(max-width:900px){
+            #fact-clt .bc-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+            #fcModal .fc-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+        }
+        @media(max-width:560px){
+            #fact-clt .bc-filters,#fcModal .fc-form-grid{grid-template-columns:1fr}
+        }
         .ba-thumb{width:46px;height:36px;object-fit:cover;border-radius:6px;display:block;margin:0 auto;background:#efe8d8}
         .ba-photo-row{display:flex;align-items:center;gap:10px;margin:0 0 12px}
         .ba-photo-row img{width:72px;height:54px;object-fit:cover;border-radius:8px;border:1px solid rgba(197,160,89,.35)}
@@ -5091,7 +5375,7 @@
         #bon #ba_table th:nth-child(8),#bon #ba_table td:nth-child(8){width:8%}
         #bon #ba_table th:nth-child(9),#bon #ba_table td:nth-child(9){width:8%}
         #bon #ba_table th:nth-child(10),#bon #ba_table td:nth-child(10){width:17%;overflow:visible;text-overflow:clip;padding-left:4px;padding-right:4px}
-        #bon .bc-ico{width:28px;height:28px}
+        #bon .bc-ico{width:24px;height:24px}
         #bon .ba-actions{display:flex;justify-content:center;align-items:center;gap:4px}
         #bon .ba-thumb-empty{
             display:inline-flex;align-items:center;justify-content:center;
@@ -5101,10 +5385,53 @@
             .bc-cards,.bc-filters,.bp-filters{grid-template-columns:1fr}
             .bc-grid{grid-template-columns:1fr}
         }
+        /* Icônes tableaux — traits seuls, sans encadrement */
+        table .ibtn, table .bc-ico,
+        .tbl-actions .ibtn, .bc-actions .bc-ico, .ba-actions .bc-ico,
+        .m-stay-act .ibtn, .cu-actions .ibtn,
+        #adm-archive .bc-ico.arch-act{
+            width:22px!important;height:22px!important;min-width:22px!important;
+            border:0!important;border-radius:0!important;background:transparent!important;
+            box-shadow:none!important;padding:0!important;margin:0!important;
+            font-size:0!important;line-height:1!important;
+        }
+        table .ibtn svg, table .bc-ico svg,
+        .tbl-actions .ibtn svg, .bc-actions .bc-ico svg, .ba-actions .bc-ico svg,
+        .m-stay-act .ibtn svg, .cu-actions .ibtn svg,
+        #adm-archive .bc-ico.arch-act svg{
+            width:14px!important;height:14px!important;display:block;
+        }
+        .bc-ico.occ-close-btn,.bc-ico.occ-pay-btn,.bc-ico.occ-resil-btn,
+        .bc-ico.arch-factured{
+            border:0!important;background:transparent!important;box-shadow:none!important;
+        }
+        .bc-ico.occ-close-btn{color:#166534}
+        .bc-ico.occ-pay-btn{color:#1d4ed8}
+        .bc-ico.occ-resil-btn{color:#b45309}
+        .bc-ico.occ-close-btn:hover,.bc-ico.occ-pay-btn:hover,.bc-ico.occ-resil-btn:hover,
+        .bc-ico.arch-factured:hover{background:transparent!important;border:0!important}
     </style>
     @include('partials.data-center-styles')
 </head>
 <body>
+<script>
+window.AJ_ICO=(function(){
+    const S='viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"';
+    return{
+        voir:`<svg ${S}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`,
+        edit:`<svg ${S}><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>`,
+        print:`<svg ${S}><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>`,
+        del:`<svg ${S}><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/></svg>`,
+        pdf:`<svg ${S}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>`,
+        export:`<svg ${S}><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>`,
+        close:`<svg ${S}><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+        auth:`<svg ${S}><path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"/></svg>`,
+        pay:`<svg ${S}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>`,
+        resil:`<svg ${S}><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M9 8h6"/><path d="M9 16h6"/></svg>`,
+        closeStay:`<svg ${S}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>`
+    };
+})();
+</script>
 <script>
 (function(){
     /* v11 : statuts fantômes (occupee sans résa) → alignés sur les 6 résas actives */
@@ -5145,7 +5472,7 @@ window.AJ_STATE_SYNC=(function(){
     const SHARED_KEYS=new Set([
         'aj_ch_catalog','aj_ch_floors','aj_cfg_carousel','aj_cfg_hotel',
         'aj_ch_contenu','aj_origines','aj_bc_meta','aj_bp_meta',
-        'aj_frns','aj_bons','aj_regls','aj_stock_mv','aj_stock_etat',
+        'aj_frns','aj_bons','aj_regls','aj_fact_clt','aj_stock_mv','aj_stock_etat',
         'aj_pers','aj_ch_hist','aj_ch_status_log'
     ]);
     const origSetItem=Storage.prototype.setItem;
@@ -5331,6 +5658,7 @@ window.AJ_STATE_SYNC=(function(){
         window.FRNS?.renderSelects?.();
         window.FRNS?.renderBalance?.();
         window.FRNS?.renderDashboard?.();
+        window.FACTCLT?.render?.();
         window.STOCK?.render?.();
         window.ETAT?.render?.();
         window.PERS?.render?.();
@@ -5712,12 +6040,13 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 <div class="sb-parent" id="admParent">
                     <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V10M10 21V10M14 21V10M18 21V10"/><path d="M3 10h18"/><path d="M12 3l9 7H3l9-7z"/><path d="M12 10v4"/><circle cx="12" cy="16.5" r="1.2"/></svg></span>
                     <span class="lbl">Administration</span>
-                    <span class="sb-badge">5</span>
+                    <span class="sb-badge">6</span>
                     <span class="caret">&#9662;</span>
                 </div>
                 <div class="sb-sub" id="admSub">
                     <div class="sb-item" data-target="adm-vue"><span class="sb-dot"></span><span class="lbl">Activité générale</span></div>
                     <div class="sb-item" data-target="adm-archive"><span class="sb-dot"></span><span class="lbl">Balance séjours</span></div>
+                    <div class="sb-item" data-target="fact-clt"><span class="sb-dot"></span><span class="lbl">Facture client</span></div>
                     <div class="sb-item" data-target="adm-balance-clients"><span class="sb-dot"></span><span class="lbl">Balance Clients</span></div>
                     <div class="sb-item" data-target="adm-chambres"><span class="sb-dot"></span><span class="lbl">Gestion Chambres</span></div>
                     <div class="sb-item" data-target="adm-balance-paiement"><span class="sb-dot"></span><span class="lbl">Balance Paiement</span></div>
@@ -5774,16 +6103,13 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 <div class="sb-parent" id="factParent">
                     <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>
                     <span class="lbl">Facturation</span>
-                    <span class="sb-badge">6</span>
+                    <span class="sb-badge">3</span>
                     <span class="caret">&#9662;</span>
                 </div>
                 <div class="sb-sub" id="factSub">
                     <div class="sb-item" data-target="fact-frns"><span class="sb-dot"></span><span class="lbl">Facture fournisseur</span></div>
                     <div class="sb-item" data-target="regl-frns"><span class="sb-dot"></span><span class="lbl">Règlement fournisseur</span></div>
                     <div class="sb-item" data-target="releve-frns"><span class="sb-dot"></span><span class="lbl">Relevé compte frns</span></div>
-                    <div class="sb-item" data-target="fact-clt"><span class="sb-dot"></span><span class="lbl">Facture client</span></div>
-                    <div class="sb-item" data-target="regl-clt"><span class="sb-dot"></span><span class="lbl">Règlement client</span></div>
-                    <div class="sb-item" data-target="releve-clt"><span class="sb-dot"></span><span class="lbl">Relevé compte clt</span></div>
                 </div>
             </div>
 
@@ -6069,12 +6395,10 @@ window.AJ_IS_DEV=@json($isDeveloper);
         </div>
 
         {{-- KPI fixes — Facturation client --}}
-        <div class="section-kpi hidden" data-for="fact-clt" aria-hidden="true">
+        <div class="section-kpi hidden" data-for="fact-clt" data-cols="2" aria-hidden="true">
             <div class="cards">
-                <div class="card"><div class="n">284 500.00</div><div class="l">Chiffre du mois</div></div>
-                <div class="card"><div class="n">112</div><div class="l">Factures payées</div></div>
-                <div class="card"><div class="n">9</div><div class="l">Impayées</div></div>
-                <div class="card"><div class="n">18 200.00</div><div class="l">En attente</div></div>
+                <div class="card"><div class="n" id="fcKpiChambres">0</div><div class="l">Chambres facturées</div></div>
+                <div class="card"><div class="n" id="fcKpiMontant">0.00</div><div class="l">Montant total</div></div>
             </div>
         </div>
 
@@ -6187,7 +6511,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="actions ff-form-actions">
                             <button type="button" class="btn gold" onclick="FRNS.saveFiche()">Valider</button>
                             <button type="button" class="btn ghost" onclick="FRNS.newFiche()">Ajouter</button>
-                            <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" onclick="FRNS.closeFiche()">&#10005;</button>
+                            <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" onclick="FRNS.closeFiche()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                         </div>
                     </div>
                     <div class="block">
@@ -6289,7 +6613,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="actions">
                             <button type="button" class="btn gold" id="ba_save_btn" onclick="FRNS.saveBon()">Valider</button>
                             <button type="button" class="btn ghost del" id="ba_del_btn" style="display:none" onclick="FRNS.delBonCurrent()">Supprimer ce bon</button>
-                            <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" onclick="FRNS.closeBon()">&#10005;</button>
+                            <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" onclick="FRNS.closeBon()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                         </div>
                     </div>
                 </div>
@@ -6323,7 +6647,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <button type="button" class="btn ghost" onclick="FRNS.newReglement()">Ajouter Règl</button>
                             <button type="button" class="btn ghost" onclick="FRNS.print('ra_table','Règlements achats')">Imprimer</button>
                             <button type="button" class="btn ghost" onclick="FRNS.csv('ra_table','reglements.csv')">Exporter</button>
-                            <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" onclick="FRNS.closeRegl()">&#10005;</button>
+                            <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" onclick="FRNS.closeRegl()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                         </div>
                     </div>
                     <div class="block">
@@ -6345,9 +6669,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="row-head">
                             <h3>Balance fournisseurs</h3>
                             <div class="actions" style="margin:0">
-                                <button type="button" class="ibtn" title="Imprimer" aria-label="Imprimer" onclick="FRNS.printBalance()">&#128424;</button>
-                                <button type="button" class="ibtn" title="Exporter PDF" aria-label="Exporter PDF" onclick="FRNS.exportBalancePdf()">&#128196;</button>
-                                <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" onclick="FRNS.closeBalance()">&#10005;</button>
+                                <button type="button" class="ibtn" title="Imprimer" aria-label="Imprimer" onclick="FRNS.printBalance()"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+                                <button type="button" class="ibtn" title="Exporter PDF" aria-label="Exporter PDF" onclick="FRNS.exportBalancePdf()"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></button>
+                                <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" onclick="FRNS.closeBalance()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                             </div>
                         </div>
                         <div class="bl-search-bar">
@@ -6371,8 +6695,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="row-head">
                             <h3>Mouvement stock</h3>
                             <div class="actions" style="margin:0">
-                                <button type="button" class="ibtn" title="Imprimer" aria-label="Imprimer" onclick="STOCK.print()">&#128424;</button>
-                                <button type="button" class="ibtn" title="Exporter PDF" aria-label="Exporter PDF" onclick="STOCK.exportPdf()">&#128196;</button>
+                                <button type="button" class="ibtn" title="Imprimer" aria-label="Imprimer" onclick="STOCK.print()"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+                                <button type="button" class="ibtn" title="Exporter PDF" aria-label="Exporter PDF" onclick="STOCK.exportPdf()"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></button>
                             </div>
                         </div>
                         <div class="sm-form-one">
@@ -6501,45 +6825,153 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </section>
 
-            <section class="panel" id="fact-clt">
-                <h2 class="serif">Facture client</h2>
-                <p class="sub">Factures clients et encaissements</p>
-                <div class="block">
-                    <div class="row-head"><h3>Dernières factures clients</h3><button class="btn-gold">+ Nouvelle facture</button></div>
-                    <table>
-                        <thead><tr><th>N°</th><th>Client</th><th>Date</th><th>Montant</th><th>Statut</th></tr></thead>
-                        <tbody>
-                            <tr class="empty-row"><td colspan="6">Aucune donnée.</td></tr>
-                        </tbody>
-                    </table>
+            <section class="panel frns-panel frns-compact ba-panel" id="fact-clt">
+                <div class="bc-head">
+                    <div>
+                        <div class="bc-kicker">Facturation</div>
+                        <h2 class="serif">Facture client</h2>
+                    </div>
+                    <button type="button" class="bc-add" id="fcAdd">Ajouter</button>
                 </div>
-            </section>
-
-            <section class="panel" id="regl-clt">
-                <h2 class="serif">Règl Client</h2>
-                <p class="sub">Règlements des factures clients</p>
-                <div class="block">
-                    <div class="row-head"><h3>Règlements clients</h3><button class="btn-gold">+ Nouveau règlement</button></div>
-                    <table>
-                        <thead><tr><th>Date</th><th>Réf</th><th>Client</th><th>Type</th><th>Montant</th></tr></thead>
-                        <tbody>
-                            <tr class="empty-row"><td colspan="6">Aucune donnée.</td></tr>
-                        </tbody>
-                    </table>
+                <div class="bc-filters" id="fcFilters">
+                    <label>Mois<input type="month" id="fcMonth"></label>
+                    <label>N° facture<input type="search" id="fcNumQ" placeholder="N° facture" autocomplete="off"></label>
+                    <label>Nom client<input type="search" id="fcNomQ" placeholder="Nom client" autocomplete="off"></label>
+                    <label>Montant<input type="search" id="fcMntQ" placeholder="Montant" autocomplete="off" inputmode="decimal"></label>
+                    <label>N° chambre<input type="search" id="fcChQ" placeholder="N° chambre" autocomplete="off"></label>
+                    <button type="button" class="bc-reset" id="fcReset">Effacer</button>
                 </div>
-            </section>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table id="fc_table">
+                            <thead><tr>
+                                <th>Date</th><th>N° facture</th><th>Nom client</th><th>N° Identité</th><th>Nationalité</th>
+                                <th>N° Chambre</th><th>Date arrivée</th><th>Heure arrivée</th><th>Date départ</th><th>Heure départ</th>
+                                <th>Nbrs nuités</th><th>Tarif/nuité</th><th>Total</th><th>Type rég.</th><th>N°</th><th>Bnq</th><th>Tiré</th><th>Date encaissé</th>
+                                <th class="no-print">Action</th>
+                            </tr></thead>
+                            <tbody id="fc_tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
 
-            <section class="panel" id="releve-clt">
-                <h2 class="serif">Relevé Compte Clt</h2>
-                <p class="sub">Relevé de compte clients</p>
-                <div class="block">
-                    <div class="row-head"><h3>Relevés clients</h3><button class="btn-gold">Imprimer</button></div>
-                    <table>
-                        <thead><tr><th>Client</th><th>Facturé</th><th>Réglé</th><th>Solde</th></tr></thead>
-                        <tbody>
-                            <tr class="empty-row"><td colspan="6">Aucune donnée.</td></tr>
-                        </tbody>
-                    </table>
+                <div class="bc-modal" id="fcImportModal" aria-hidden="true">
+                    <div class="bc-dialog fc-import-dialog" role="dialog" aria-modal="true">
+                        <h3>Choisir un séjour terminé</h3>
+                        <p class="bc-sub">Séjours clôturés ou historiques non encore facturés. <span id="fcImportCount"></span></p>
+                        <div class="fc-import-filters">
+                            <input type="search" id="fcImportQ" placeholder="Nom, chambre, CIN…" autocomplete="off">
+                        </div>
+                        <div class="table-wrap fc-import-wrap">
+                            <table id="fc_import_table">
+                                <thead><tr>
+                                    <th>Client</th><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Nuités</th><th>Total</th><th>Solde</th><th></th>
+                                </tr></thead>
+                                <tbody id="fc_import_tbody"></tbody>
+                            </table>
+                        </div>
+                        <div class="bc-dialog-actions">
+                            <button type="button" class="btn ghost" id="fcImportClose">Fermer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bc-modal" id="fcModal" aria-hidden="true">
+                    <div class="bc-dialog fc-dialog" role="dialog" aria-modal="true" aria-labelledby="fcPanelTitle">
+                        <h3 id="fcPanelTitle">Nouvelle facture client</h3>
+                        <p class="bc-sub" id="fcStayLabel">Données importées du séjour — champs client / chambre verrouillés.</p>
+                        <input type="hidden" id="fc_stay_uid" value="">
+                        <div class="fc-form-grid" id="fcForm">
+                            <div class="field"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="fc_date"></div>
+                            <div class="field"><label>N° facture</label><input type="text" id="fc_num" placeholder="Auto"></div>
+                            <div class="field"><label>Nom client</label><input type="text" id="fc_nom" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
+                            <div class="field"><label>N° Identité</label><input type="text" id="fc_cin" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
+                            <div class="field"><label>Nationalité</label><input type="text" id="fc_nat" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
+                            <div class="field"><label>N° Chambre</label><input type="text" id="fc_chambre" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
+                            <div class="field"><label>Date arrivée</label><input type="text" id="fc_arr_date" class="fc-lock" readonly tabindex="-1"></div>
+                            <div class="field"><label>Heure arrivée</label><input type="time" id="fc_arr_heure" class="fc-lock" readonly tabindex="-1"></div>
+                            <div class="field"><label>Date départ</label><input type="text" id="fc_dep_date" class="fc-lock" readonly tabindex="-1"></div>
+                            <div class="field"><label>Heure départ</label><input type="time" id="fc_dep_heure" class="fc-lock" readonly tabindex="-1"></div>
+                            <div class="field"><label>Nbrs nuités</label><input type="number" id="fc_nuits" class="fc-lock" readonly tabindex="-1"></div>
+                            <div class="field"><label>Tarif / nuité</label><input type="number" id="fc_tarif" class="fc-lock" readonly tabindex="-1" step="0.01"></div>
+                            <div class="field"><label>Total</label><input type="number" id="fc_total" class="fc-lock" readonly tabindex="-1" step="0.01"></div>
+                            <div class="field"><label>Type rég.</label>
+                                <select id="fc_type" class="fc-lock" disabled>
+                                    <option value="Esp">Espèces</option>
+                                    <option value="Chq">Chèque</option>
+                                    <option value="Eff">Effet</option>
+                                    <option value="Vir">Virement</option>
+                                    <option value="Vers">Versement</option>
+                                    <option value="TPE">TPE</option>
+                                    <option value="Carte Visa">Carte Visa</option>
+                                    <option value="En compte">En compte</option>
+                                </select>
+                            </div>
+                            <div class="field"><label>N°</label><input type="text" id="fc_nreg" class="fc-lock" readonly tabindex="-1"></div>
+                            <div class="field"><label>Bnq</label>
+                                <select id="fc_bnq" class="fc-lock" disabled>
+                                    <option value="">—</option>
+                                    <option value="AWB">AWB</option>
+                                    <option value="BP">BP</option>
+                                    <option value="BMCE">BMCE</option>
+                                    <option value="BMCI">BMCI</option>
+                                    <option value="CIH">CIH</option>
+                                    <option value="SG">SG</option>
+                                    <option value="AKHDAR BNQ">AKHDAR BNQ</option>
+                                    <option value="OUMNIA">OUMNIA</option>
+                                    <option value="BARID">BARID</option>
+                                </select>
+                            </div>
+                            <div class="field"><label>Tiré</label><input type="text" id="fc_tire" class="fc-lock" readonly tabindex="-1"></div>
+                            <div class="field"><label>Date encaissé</label><input type="text" id="fc_encaisse" class="fc-lock" readonly tabindex="-1"></div>
+                        </div>
+                        <div class="actions">
+                            <button type="button" class="btn gold" id="fc_save_btn">Valider</button>
+                            <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" id="fc_close_btn"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bc-modal" id="fcAfterModal" aria-hidden="true">
+                    <div class="bc-dialog" role="dialog" aria-modal="true">
+                        <h3>Facture enregistrée</h3>
+                        <p class="bc-sub">Imprimer maintenant ou fermer.</p>
+                        <div class="bc-dialog-actions">
+                            <button type="button" class="btn gold" id="fcAfterPrint">Imprimer</button>
+                            <button type="button" class="btn ghost" id="fcAfterClose">Fermer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bc-modal" id="fcPrintModal" aria-hidden="true">
+                    <div class="bc-dialog" role="dialog" aria-modal="true">
+                        <h3>Facture client</h3>
+                        <p class="bc-sub">Choisissez la présentation, puis ouvrez l’aperçu</p>
+                        <div class="fc-print-opts">
+                            <div class="fc-opt-group">
+                                <span>En-tête &amp; pied de page</span>
+                                <label><input type="radio" name="fcOptBrand" id="fcOptHeaderOn" value="1" checked> Avec en-tête et pied de page hôtel</label>
+                                <label><input type="radio" name="fcOptBrand" id="fcOptHeaderOff" value="0"> Sans en-tête ni pied de page</label>
+                            </div>
+                            <label class="fc-opt"><input type="checkbox" id="fcOptTva"> Afficher le détail TVA (HT / TVA / TTC)</label>
+                        </div>
+                        <div class="bc-dialog-actions">
+                            <button type="button" class="btn gold" id="fcPrintGo">Aperçu</button>
+                            <button type="button" class="btn ghost" id="fcPrintCancel">Annuler</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bc-modal no-upper" id="fcViewModal" aria-hidden="true">
+                    <div class="bc-dialog fc-view-dialog no-upper" role="dialog" aria-modal="true">
+                        <div class="fc-view-sheet" id="fcViewGrid"></div>
+                        <div class="bc-dialog-actions">
+                            <button type="button" class="btn gold" id="fcViewPrint">Imprimer</button>
+                            <button type="button" class="btn gold" id="fcViewPdf" style="background:linear-gradient(135deg,#0a1736,#16305f);color:#f6efdd">PDF</button>
+                            <button type="button" class="btn ghost" id="fcViewOpts">Options</button>
+                            <button type="button" class="btn ghost" id="fcViewClose">Fermer</button>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -8143,6 +8575,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
             if(targetId==='regl')FRNS.renderReglBalances();
             if(targetId==='balance')FRNS.renderBalance();
         }
+        if(targetId==='fact-clt'&&window.FACTCLT)window.FACTCLT.render();
         if(targetId==='dashboard'&&window.DASH)window.DASH.render();
         if(targetId==='stock-mouvement'&&typeof STOCK!=='undefined')STOCK.syncFromBons();
         if(targetId==='stock-etat'&&typeof ETAT!=='undefined')ETAT.render();
@@ -8378,10 +8811,10 @@ const FRNS = (function(){
             <td>${cell(f.ville)}</td><td>${cell(f.adresse)}</td><td>${cell(f.reglement)}</td><td>${cell(f.echeance)}</td>
             <td>${fmt(f.solde)}</td>
             <td class="no-print"><span class="tbl-actions">
-                <button class="ibtn" title="Modifier" onclick="FRNS.edit('${id}')">&#9998;</button>
-                <button class="ibtn del" title="Supprimer" onclick="FRNS.del('${id}')">&#128465;</button>
-                <button class="ibtn" title="Imprimer" onclick="FRNS.printRow('${id}')">&#128424;</button>
-                <button class="ibtn" title="Exporter" onclick="FRNS.csvRow('${id}')">&#11015;</button>
+                <button class="ibtn" title="Modifier" onclick="FRNS.edit('${id}')">${(window.AJ_ICO||{}).edit||''}</button>
+                <button class="ibtn del" title="Supprimer" onclick="FRNS.del('${id}')">${(window.AJ_ICO||{}).del||''}</button>
+                <button class="ibtn" title="Imprimer" onclick="FRNS.printRow('${id}')">${(window.AJ_ICO||{}).print||''}</button>
+                <button class="ibtn" title="Exporter" onclick="FRNS.csvRow('${id}')">${(window.AJ_ICO||{}).export||''}</button>
             </span></td>
         </tr>`;
         }).join(''):'<tr class="empty-row"><td colspan="9">Aucun fournisseur enregistré.</td></tr>';
@@ -8742,12 +9175,7 @@ const FRNS = (function(){
         if(countEl)countEl.textContent=String(list.length);
         if(totalEl)totalEl.innerHTML=money(list.reduce((s,b)=>s+num(b.total),0));
         if(soldeEl)soldeEl.innerHTML=money(list.reduce((s,b)=>s+(fig[b.id]?fig[b.id].solde:0),0));
-        const ico={
-            voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-            edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>',
-            print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
-            del:'<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/></svg>'
-        };
+        const ico=window.AJ_ICO||{};
         tb.innerHTML=list.length?list.map(b=>{
             const f=fig[b.id]||{paye:0,solde:num(b.total)};
             const photo=b.photo?`<img class="ba-thumb" src="${String(b.photo).replace(/"/g,'')}" alt="">`:'<span class="ba-thumb-empty">—</span>';
@@ -8765,10 +9193,10 @@ const FRNS = (function(){
                 <td>${fmt(f.solde)}</td>
                 <td class="no-print" onclick="event.stopPropagation()">
                     <div class="ba-actions">
-                        <button type="button" class="bc-ico" title="Voir" onclick="FRNS.editBon('${id}')">${ico.voir}</button>
-                        <button type="button" class="bc-ico" title="Modifier" onclick="FRNS.editBon('${id}')">${ico.edit}</button>
-                        <button type="button" class="bc-ico" title="Imprimer" onclick="FRNS.printBon('${id}')">${ico.print}</button>
-                        <button type="button" class="bc-ico danger" title="Supprimer" onclick="FRNS.delBon('${id}')">${ico.del}</button>
+                        <button type="button" class="bc-ico" title="Voir" onclick="FRNS.editBon('${id}')">${ico.voir||''}</button>
+                        <button type="button" class="bc-ico" title="Modifier" onclick="FRNS.editBon('${id}')">${ico.edit||''}</button>
+                        <button type="button" class="bc-ico" title="Imprimer" onclick="FRNS.printBon('${id}')">${ico.print||''}</button>
+                        <button type="button" class="bc-ico danger" title="Supprimer" onclick="FRNS.delBon('${id}')">${ico.del||''}</button>
                     </div>
                 </td>
             </tr>`;
@@ -9243,6 +9671,884 @@ document.getElementById('ra_frns')?.addEventListener('change',()=>FRNS.renderReg
 document.getElementById('blDetailOverlay')?.addEventListener('click',e=>{if(e.target.id==='blDetailOverlay')FRNS.closeBalanceDetail();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')FRNS.closeBalanceDetail();});
 FRNS.init();
+</script>
+
+<script>
+/* ===== Module Facture client (import séjours terminés) ===== */
+const FACTCLT = (function(){
+    const K='aj_fact_clt';
+    const TVA_RATE=0.20;
+    const LOCK_IDS=['fc_nom','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_type','fc_nreg','fc_bnq','fc_tire','fc_encaisse'];
+    const get=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+    const set=v=>localStorage.setItem(K,JSON.stringify(v));
+    const uid=()=>'fc_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    const num=v=>Number(v)||0;
+    const money=v=>typeof ajMoneyDH==='function'?ajMoneyDH(v):(Number(v||0).toFixed(2)+' DH');
+    const esc=s=>{const t=s==null?'':String(s);return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));};
+    const showDate=v=>{
+        if(typeof ajDate==='function')return ajDate(v||'')||'—';
+        const s=String(v||'');
+        const m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        return m?m[3]+'/'+m[2]+'/'+m[1]:(s||'—');
+    };
+    const toIso=v=>typeof ajIso==='function'?ajIso(v||''):String(v||'');
+    const typeLabel=v=>({Esp:'Espèces',Chq:'Chèque',Eff:'Effet',Vir:'Virement',Vers:'Versement',TPE:'TPE','Carte Visa':'Carte Visa','En compte':'En compte'}[v]||v||'—');
+    const icoOf=()=>({
+        view:(window.AJ_ICO||{}).voir||'<span class="ibtn-txt">Voir</span>',
+        print:(window.AJ_ICO||{}).print||'<span class="ibtn-txt">Imp.</span>'
+    });
+    let editId=null;
+    let printTargetId=null;
+    let afterSaveId=null;
+    let currentStayUid='';
+    let currentStayRef='';
+    let lastPrintOpts={withHeader:true,withTva:false};
+
+    function hotelMeta(){
+        const defaults={raison:'Al Jazeera Hotel',gerant:'',ville:'',adresse:'',contact:'',fixe:'',email:'',siteweb:'',rc:'',patente:'',ifiscal:'',ice:'',statut:'4'};
+        let h={...defaults};
+        try{h={...h,...(JSON.parse(localStorage.getItem('aj_cfg_hotel')||'{}')||{})};}catch(e){}
+        if(window.CFG?.getHotel){
+            try{h={...h,...(window.CFG.getHotel()||{})};}catch(e){}
+        }
+        return h;
+    }
+
+    function nextNum(){
+        const year=String(new Date().getFullYear());
+        const nums=get().map(f=>{
+            const m=String(f.num||'').match(/FC-(\d{4})-(\d+)/i);
+            return m&&m[1]===year?parseInt(m[2],10):0;
+        });
+        const max=nums.length?Math.max(...nums):0;
+        return 'FC-'+year+'-'+String(max+1).padStart(4,'0');
+    }
+
+    function ym(f){
+        const d=String(f.date||'');
+        let m=d.match(/^(\d{4})-(\d{2})/);
+        if(m)return m[1]+'-'+m[2];
+        m=d.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if(m)return m[3]+'-'+m[2];
+        return '';
+    }
+
+    function usedStayKeys(){
+        const used=new Set();
+        get().forEach(f=>{
+            if(editId&&f.id===editId)return;
+            if(f.stayUid)used.add(String(f.stayUid));
+            if(f.stayRef)used.add(String(f.stayRef));
+        });
+        return used;
+    }
+
+    function stayKey(s){
+        return String(s.uid||s.ref||s.id||('num_'+s.num+'_'+s.date));
+    }
+
+    function readJson(key,fallback){
+        try{
+            const v=JSON.parse(localStorage.getItem(key)||'null');
+            return v==null?fallback:v;
+        }catch(e){return fallback;}
+    }
+
+    function normalizeImportStay(raw,extra){
+        const base=raw&&typeof raw==='object'?raw:{};
+        const uid=String(base.uid||base.ref||base.id||('lg_'+String(base.num||'')+'_'+String(base.date||'')+'_'+String(base.nom||'').slice(0,12)));
+        const mapped={
+            ...base,
+            uid,
+            id:base.ref||base.id||uid,
+            ref:base.ref||base.id||uid,
+            num:String(base.num||''),
+            nom:base.nom||'',
+            cin:base.cin||'',
+            nationalite:base.nationalite||base.nat||'',
+            date:String(base.date||'').slice(0,10),
+            depart:String(base.depart||'').slice(0,10),
+            heureArrivee:base.heureArrivee||base.heure||'',
+            heureDepart:base.heureDepart||'',
+            nuits:num(base.nuits||base.jours),
+            tarif:num(base.tarif),
+            total:num(base.total!=null?base.total:(base.montant!=null?base.montant:base.ttc)),
+            montant:num(base.montant!=null?base.montant:(base.total!=null?base.total:base.ttc)),
+            solde:num(base.solde),
+            type:base.type||'Esp',
+            nreg:base.nreg||'',
+            bnq:base.bnq||'',
+            tire:base.tire||'',
+            encaisse:base.encaisse||'',
+            active:false,
+            cancelled:!!base.cancelled,
+            statut:'terminee',
+            ...(extra||{})
+        };
+        if(window.AJ_CALC&&typeof window.AJ_CALC.normalizeStay==='function'){
+            try{return window.AJ_CALC.normalizeStay(mapped,{active:false,statut:'terminee'});}catch(e){}
+        }
+        return mapped;
+    }
+
+    function listImportableStays(){
+        const used=usedStayKeys();
+        const byKey=new Map();
+        const push=s=>{
+            if(!s||s.cancelled)return;
+            if(s.active)return;
+            const st=String(s.statut||'');
+            if(st&&st!=='terminee'&&st!=='annulee'&&st!==''){
+                /* garder seulement les séjours terminés / historiques */
+            }
+            if(st==='occupee'||st==='reservee')return;
+            const k=stayKey(s);
+            if(!k||used.has(k))return;
+            const ref=String(s.ref||s.id||'');
+            if(ref&&used.has(ref))return;
+            if(!byKey.has(k))byKey.set(k,s);
+        };
+
+        if(window.AJ_CALC&&typeof window.AJ_CALC.allStays==='function'){
+            window.AJ_CALC.allStays({includeCancelled:false}).forEach(s=>{
+                if(!s.active&&!s.cancelled)push(s);
+            });
+        }
+
+        const resas=readJson('aj_ch_resa',{})||{};
+        const logRaw=readJson('aj_resa_log',[]);
+        const log=Array.isArray(logRaw)?logRaw:[];
+        const isClosed=x=>!!(x&&(x.closed||x.statusChambre==='terminee'||x.statut==='terminee'));
+        log.forEach((x,idx)=>{
+            if(!x||x.cancelled)return;
+            const room=String(x.num||'');
+            const cur=resas[room];
+            const closed=isClosed(x);
+            const sameCurrent=!!(cur&&cur.validated&&(
+                (x.uid&&cur.uid&&String(x.uid)===String(cur.uid))
+                ||(
+                    String(x.nom||'').trim().toLowerCase()===String(cur.nom||'').trim().toLowerCase()
+                    && String(x.date||'').slice(0,10)===String(cur.date||'').slice(0,10)
+                )
+            ));
+            if(sameCurrent&&!closed)return;
+            const superseded=!!(cur&&cur.validated&&!sameCurrent);
+            const orphan=!cur||!cur.validated;
+            if(closed||superseded||orphan){
+                push(normalizeImportStay(x,{_fromLog:true,_idx:idx}));
+            }
+        });
+
+        return [...byKey.values()].sort((a,b)=>
+            String(b.depart||b.date||'').localeCompare(String(a.depart||a.date||''))
+            ||String(a.num||'').localeCompare(String(b.num||''))
+        );
+    }
+
+    function openModal(id){
+        const el=document.getElementById(id);
+        if(!el)return;
+        // Hors panneau (display:none) → sinon modal invisible depuis Balance / autre onglet
+        if(el.parentElement!==document.body)document.body.appendChild(el);
+        el.classList.add('show');
+        el.setAttribute('aria-hidden','false');
+    }
+    function closeModal(id){
+        const el=document.getElementById(id);
+        if(!el)return;
+        el.classList.remove('show');
+        el.setAttribute('aria-hidden','true');
+    }
+
+    function ensureSelectOption(sel,value){
+        if(!sel||value==null||value==='')return;
+        const v=String(value);
+        if([...sel.options].some(o=>o.value===v)){sel.value=v;return;}
+        const opt=document.createElement('option');
+        opt.value=v;opt.textContent=typeLabel(v);
+        sel.appendChild(opt);
+        sel.value=v;
+    }
+
+    function setLocked(on){
+        LOCK_IDS.forEach(id=>{
+            const el=document.getElementById(id);
+            if(!el)return;
+            if(el.tagName==='SELECT')el.disabled=!!on;
+            else el.readOnly=!!on;
+            el.classList.toggle('fc-lock',!!on);
+        });
+    }
+
+    function clearForm(){
+        editId=null;
+        currentStayUid='';
+        currentStayRef='';
+        const today=new Date().toISOString().slice(0,10);
+        const setVal=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
+        setVal('fc_stay_uid','');
+        setVal('fc_date',typeof ajDate==='function'?ajDate(today):showDate(today));
+        setVal('fc_num',nextNum());
+        ['fc_nom','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_nreg','fc_tire','fc_encaisse'].forEach(id=>setVal(id,''));
+        setVal('fc_type','Esp');
+        setVal('fc_bnq','');
+        setLocked(true);
+        const title=document.getElementById('fcPanelTitle');
+        if(title)title.textContent='Nouvelle facture client';
+        const lbl=document.getElementById('fcStayLabel');
+        if(lbl)lbl.textContent='Données importées du séjour — champs client / chambre verrouillés.';
+    }
+
+    function readForm(){
+        const typeEl=document.getElementById('fc_type');
+        const bnqEl=document.getElementById('fc_bnq');
+        return {
+            stayUid:String(document.getElementById('fc_stay_uid')?.value||currentStayUid||'').trim(),
+            date:toIso(document.getElementById('fc_date')?.value||''),
+            num:String(document.getElementById('fc_num')?.value||'').trim()||nextNum(),
+            nom:String(document.getElementById('fc_nom')?.value||'').trim(),
+            cin:String(document.getElementById('fc_cin')?.value||'').trim(),
+            nat:String(document.getElementById('fc_nat')?.value||'').trim(),
+            chambre:String(document.getElementById('fc_chambre')?.value||'').trim(),
+            arrDate:toIso(document.getElementById('fc_arr_date')?.value||''),
+            arrHeure:String(document.getElementById('fc_arr_heure')?.value||'').trim(),
+            depDate:toIso(document.getElementById('fc_dep_date')?.value||''),
+            depHeure:String(document.getElementById('fc_dep_heure')?.value||'').trim(),
+            nuits:num(document.getElementById('fc_nuits')?.value),
+            tarif:num(document.getElementById('fc_tarif')?.value),
+            total:num(document.getElementById('fc_total')?.value),
+            type:typeEl?.value||'Esp',
+            nreg:String(document.getElementById('fc_nreg')?.value||'').trim(),
+            bnq:bnqEl?.value||'',
+            tire:String(document.getElementById('fc_tire')?.value||'').trim(),
+            encaisse:toIso(document.getElementById('fc_encaisse')?.value||'')
+        };
+    }
+
+    function fillForm(f){
+        const setVal=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
+        currentStayUid=String(f.stayUid||'');
+        currentStayRef=String(f.stayRef||'');
+        setVal('fc_stay_uid',currentStayUid);
+        setVal('fc_date',showDate(f.date)==='—'?'':showDate(f.date));
+        setVal('fc_num',f.num||'');
+        setVal('fc_nom',f.nom||'');
+        setVal('fc_cin',f.cin||'');
+        setVal('fc_nat',f.nat||'');
+        setVal('fc_chambre',f.chambre||'');
+        setVal('fc_arr_date',showDate(f.arrDate)==='—'?'':showDate(f.arrDate));
+        setVal('fc_arr_heure',f.arrHeure||'');
+        setVal('fc_dep_date',showDate(f.depDate)==='—'?'':showDate(f.depDate));
+        setVal('fc_dep_heure',f.depHeure||'');
+        setVal('fc_nuits',f.nuits!=null?String(f.nuits):'');
+        setVal('fc_tarif',f.tarif!=null?String(f.tarif):'');
+        setVal('fc_total',f.total!=null?String(f.total):'');
+        ensureSelectOption(document.getElementById('fc_type'),f.type||'Esp');
+        setVal('fc_nreg',f.nreg||'');
+        ensureSelectOption(document.getElementById('fc_bnq'),f.bnq||'');
+        if(!f.bnq)setVal('fc_bnq','');
+        setVal('fc_tire',f.tire||'');
+        setVal('fc_encaisse',showDate(f.encaisse)==='—'?'':showDate(f.encaisse));
+        setLocked(true);
+    }
+
+    function mapStayToFacture(s){
+        const today=new Date().toISOString().slice(0,10);
+        return {
+            stayUid:stayKey(s),
+            stayRef:String(s.ref||s.id||''),
+            date:today,
+            num:nextNum(),
+            nom:s.nom||'',
+            cin:s.cin||'',
+            nat:s.nationalite||s.nat||'',
+            chambre:String(s.num||''),
+            arrDate:s.date||'',
+            arrHeure:s.heureArrivee||s.heure||'',
+            depDate:s.depart||'',
+            depHeure:s.heureDepart||'',
+            nuits:num(s.nuits),
+            tarif:num(s.tarif),
+            total:num(s.total!=null?s.total:s.montant),
+            type:s.type||'Esp',
+            nreg:s.nreg||'',
+            bnq:s.bnq||'',
+            tire:s.tire||'',
+            encaisse:s.encaisse||''
+        };
+    }
+
+    function renderImportList(){
+        const tb=document.getElementById('fc_import_tbody');
+        if(!tb)return;
+        const q=(document.getElementById('fcImportQ')?.value||'').trim().toLowerCase();
+        let list=listImportableStays();
+        if(q){
+            list=list.filter(s=>{
+                const blob=[s.nom,s.num,s.cin,s.ref,s.id].join(' ').toLowerCase();
+                return blob.includes(q);
+            });
+        }
+        const countEl=document.getElementById('fcImportCount');
+        if(countEl)countEl.textContent=list.length? (list.length+' séjour'+(list.length>1?'s':'')) : '';
+        if(!list.length){
+            tb.innerHTML='<tr class="empty-row"><td colspan="8">Aucun séjour à facturer.<br>Clôturez une occupation dans <b>C-Occupées</b>, puis réessayez.</td></tr>';
+            return;
+        }
+        tb.innerHTML=list.map(s=>{
+            const k=esc(stayKey(s));
+            const solde=num(s.solde);
+            const soldeCls=solde>0.009?'fc-solde-due':'fc-solde-ok';
+            return `<tr class="fc-import-row" data-stay="${k}" tabindex="0">
+                <td><div class="fc-client">${esc(s.nom||'—')}</div>${s.cin?`<div class="fc-cin">${esc(s.cin)}</div>`:''}</td>
+                <td>${esc(s.num||'—')}</td>
+                <td>${esc(showDate(s.date))}</td>
+                <td>${esc(showDate(s.depart))}</td>
+                <td>${esc(s.nuits||0)}</td>
+                <td class="fc-money">${esc(money(s.total!=null?s.total:s.montant))}</td>
+                <td class="fc-money ${soldeCls}">${esc(money(solde))}</td>
+                <td><button type="button" class="fc-pick" data-stay="${k}">Sélectionner</button></td>
+            </tr>`;
+        }).join('');
+        tb.querySelectorAll('.fc-pick').forEach(btn=>{
+            btn.addEventListener('click',e=>{e.stopPropagation();pickStay(btn.getAttribute('data-stay'));});
+        });
+        tb.querySelectorAll('tr.fc-import-row').forEach(tr=>{
+            tr.addEventListener('click',()=>pickStay(tr.getAttribute('data-stay')));
+            tr.addEventListener('keydown',e=>{
+                if(e.key==='Enter'||e.key===' '){e.preventDefault();pickStay(tr.getAttribute('data-stay'));}
+            });
+        });
+    }
+
+    function pickStay(key){
+        const s=listImportableStays().find(x=>stayKey(x)===key);
+        if(!s){alert('Séjour introuvable ou déjà facturé.');renderImportList();return;}
+        clearForm();
+        fillForm(mapStayToFacture(s));
+        const lbl=document.getElementById('fcStayLabel');
+        if(lbl)lbl.textContent='Séjour '+esc(s.ref||s.id||'')+' · Ch. '+esc(s.num||'')+' · '+esc(s.nom||'')+' — verrouillé.';
+        closeModal('fcImportModal');
+        openModal('fcModal');
+    }
+
+    function save(){
+        const data=readForm();
+        if(!data.stayUid&&!editId){
+            alert('Choisissez un séjour terminé via Ajouter. Saisie libre interdite.');
+            return;
+        }
+        if(!data.nom||!data.chambre){
+            alert('Facture incomplète : nom et chambre obligatoires (import séjour).');
+            return;
+        }
+        const list=get();
+        if(data.stayUid){
+            const clash=list.find(x=>x.id!==editId&&String(x.stayUid||'')===String(data.stayUid));
+            if(clash){alert('Ce séjour est déjà facturé ('+(clash.num||clash.id)+').');return;}
+        }
+        const prev=editId?list.find(x=>x.id===editId):null;
+        const row={
+            id:editId||uid(),
+            ...data,
+            stayUid:data.stayUid||(prev&&prev.stayUid)||'',
+            stayRef:currentStayRef||(prev&&prev.stayRef)||'',
+            updatedAt:Date.now()
+        };
+        const i=list.findIndex(x=>x.id===row.id);
+        if(i>-1)list[i]={...prev,...row}; else list.push(row);
+        set(list);
+        afterSaveId=row.id;
+        editId=null;
+        currentStayUid='';
+        currentStayRef='';
+        closeModal('fcModal');
+        render();
+        window.ARCH?.render?.();
+        openModal('fcAfterModal');
+    }
+
+    function add(){
+        const q=document.getElementById('fcImportQ');
+        if(q)q.value='';
+        renderImportList();
+        openModal('fcImportModal');
+    }
+
+    function edit(id){
+        const f=get().find(x=>x.id===id);
+        if(!f)return;
+        if(!f.stayUid){
+            alert('Ancienne facture sans lien séjour : suppression puis nouvel import recommandé.');
+        }
+        editId=id;
+        fillForm(f);
+        const title=document.getElementById('fcPanelTitle');
+        if(title)title.textContent='Modifier facture client';
+        const lbl=document.getElementById('fcStayLabel');
+        if(lbl)lbl.textContent=f.stayUid
+            ?('Séjour lié '+f.stayUid+' — client / chambre verrouillés. Date et N° facture modifiables.')
+            :'Données séjour verrouillées.';
+        openModal('fcModal');
+    }
+
+    function readPrintOpts(){
+        const withHeader=!!document.getElementById('fcOptHeaderOn')?.checked;
+        const withTva=!!document.getElementById('fcOptTva')?.checked;
+        return {withHeader,withTva};
+    }
+
+    function buildFactureSheet(f,opts){
+        const o=opts||{};
+        const withHeader=o.withHeader!==false;
+        const withTva=!!o.withTva;
+        const h=hotelMeta();
+        const arrH=f.arrHeure?(' · '+f.arrHeure):'';
+        const depH=f.depHeure?(' · '+f.depHeure):'';
+        const sousTotal=+(num(f.nuits)*num(f.tarif)).toFixed(2);
+        const total=num(f.total)||sousTotal;
+        const ht=withTva?+(total/(1+TVA_RATE)).toFixed(2):total;
+        const tvaAmt=withTva?+(total-ht).toFixed(2):0;
+        const payRows=[
+            ['Type',typeLabel(f.type)],
+            ['N° règlement',f.nreg||'—'],
+            ['Banque',f.bnq||'—'],
+            ['Tiré',f.tire||'—'],
+            ['Date encaissé',showDate(f.encaisse)]
+        ].filter(r=>r[1]&&r[1]!=='—');
+        const payHtml=payRows.length
+            ?payRows.map(r=>`${esc(r[0])} : <strong>${esc(r[1])}</strong>`).join('<br>')
+            :`<strong>${esc(typeLabel(f.type))}</strong>`;
+        const phone=h.contact||h.fixe||'';
+        const email=h.email||'';
+        const logoUrl=(document.querySelector('.login-logo')?.src)
+            ||(document.querySelector('.top-logo-wrap img')?.src)
+            ||((window.location.origin||'')+'/apple-touch-icon.png');
+        const footBits=[];
+        const pushFoot=(label,val)=>{
+            const v=String(val||'').trim();
+            if(!v)return;
+            footBits.push(label?`${label} : ${v}`:v);
+        };
+        pushFoot('',h.raison||'Al Jazeera Hotel');
+        pushFoot('Ville',h.ville);
+        pushFoot('Adresse',h.adresse);
+        pushFoot('Tél.',h.contact);
+        pushFoot('Fixe',h.fixe);
+        pushFoot('E-mail',h.email);
+        pushFoot('Site web',h.siteweb);
+        pushFoot('RC',h.rc);
+        pushFoot('Patente',h.patente);
+        pushFoot('IF',h.ifiscal);
+        pushFoot('ICE',h.ice);
+        const totRows=withTva
+            ?`<div class="fc-v-tot-row"><span>Total HT</span><b>${esc(money(ht))}</b></div>
+              <div class="fc-v-tot-row"><span>TVA (${Math.round(TVA_RATE*100)} %)</span><b>${esc(money(tvaAmt))}</b></div>
+              <div class="fc-v-tot-row is-total"><span>Total TTC</span><b>${esc(money(total))}</b></div>`
+            :`<div class="fc-v-tot-row"><span>Sous-total</span><b>${esc(money(sousTotal||total))}</b></div>
+              <div class="fc-v-tot-row is-total"><span>Total TTC</span><b>${esc(money(total))}</b></div>`;
+        const banner=withHeader?`
+            <div class="fc-v-topbar"></div>
+            <header class="fc-v-head">
+                <div>
+                    <div class="fc-v-brand">
+                        <img src="${esc(logoUrl)}" alt="Logo">
+                        <div>
+                            <h3 class="fc-v-hotel">${esc(h.raison||'Al Jazeera Hotel')}</h3>
+                        </div>
+                    </div>
+                    <div class="fc-v-coords">
+                        ${phone?`<div><b>Tél.</b> ${esc(phone)}</div>`:''}
+                        ${email?`<div><b>E-mail</b> ${esc(email)}</div>`:''}
+                    </div>
+                </div>
+                <div class="fc-v-meta">
+                    <h2>Facture client</h2>
+                    <div class="fc-v-badge">N° ${esc(f.num||'—')}</div>
+                    <p>Date <b>${esc(showDate(f.date))}</b></p>
+                </div>
+            </header>`:`
+            <div class="fc-v-banner-lite">
+                <div class="fc-v-meta">
+                    <h2>Facture client</h2>
+                    <div class="fc-v-badge">N° ${esc(f.num||'—')}</div>
+                    <p>Date <b>${esc(showDate(f.date))}</b></p>
+                </div>
+            </div>`;
+        const footer=withHeader?`
+            <div class="fc-v-footer">
+                ${footBits.length?footBits.map(x=>esc(x)).join(' &nbsp;·&nbsp; '):esc(h.raison||'Al Jazeera Hotel')}
+            </div>`:`
+            <div class="fc-v-footer">
+                Facture ${esc(f.num||'')} · ${esc(showDate(f.date))}
+            </div>`;
+        return `
+            ${banner}
+            <div class="fc-v-body">
+                <div class="fc-v-content">
+                    <div class="fc-v-parties">
+                        <div class="fc-v-box">
+                            <h4>Facturé à</h4>
+                            <p class="fc-v-name">${esc(f.nom||'—')}</p>
+                            <div class="fc-v-line"><span>N° Identité</span><b>${esc(f.cin||'—')}</b></div>
+                            <div class="fc-v-line"><span>Nationalité</span><b>${esc(f.nat||'—')}</b></div>
+                        </div>
+                        <div class="fc-v-box">
+                            <h4>Séjour</h4>
+                            <div class="fc-v-line"><span>Chambre</span><b>${esc(f.chambre||'—')}</b></div>
+                            <div class="fc-v-line"><span>Arrivée</span><b>${esc(showDate(f.arrDate)+arrH)}</b></div>
+                            <div class="fc-v-line"><span>Départ</span><b>${esc(showDate(f.depDate)+depH)}</b></div>
+                        </div>
+                    </div>
+                    <div class="fc-v-table-wrap">
+                        <table class="fc-v-table">
+                            <thead>
+                                <tr>
+                                    <th>Désignation</th>
+                                    <th class="c">Nuités</th>
+                                    <th class="r">Tarif / nuit</th>
+                                    <th class="r">Montant</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ch">Hébergement · Chambre ${esc(f.chambre||'—')}</td>
+                                    <td class="c">${esc(f.nuits||0)}</td>
+                                    <td class="r">${esc(money(f.tarif))}</td>
+                                    <td class="r">${esc(money(sousTotal||total))}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="fc-v-summary">
+                        <div class="fc-v-paybox">
+                            <h4>Mode de règlement</h4>
+                            <p>${payHtml}</p>
+                        </div>
+                        <div class="fc-v-totals">${totRows}</div>
+                    </div>
+                </div>
+                ${footer}
+            </div>`;
+    }
+
+    function showPreview(opts){
+        const f=currentFacture();
+        if(!f)return;
+        const o={
+            withHeader:opts&&typeof opts.withHeader==='boolean'?opts.withHeader:true,
+            withTva:!!(opts&&opts.withTva)
+        };
+        lastPrintOpts=o;
+        const sheet=document.getElementById('fcViewGrid');
+        if(sheet)sheet.innerHTML=buildFactureSheet(f,o);
+        closeModal('fcPrintModal');
+        openModal('fcViewModal');
+    }
+
+    function view(id){
+        const f=get().find(x=>x.id===id);
+        if(!f){alert('Facture introuvable.');return;}
+        afterSaveId=id;
+        printTargetId=id;
+        showPreview({withHeader:true,withTva:false});
+    }
+
+    function del(id){
+        if(!confirm('Supprimer cette facture client ? Le séjour redeviendra importable.'))return;
+        set(get().filter(x=>x.id!==id));
+        if(editId===id){editId=null;closeModal('fcModal');}
+        if(afterSaveId===id)afterSaveId=null;
+        render();
+        window.ARCH?.render?.();
+    }
+
+    function askPrint(id){
+        printTargetId=id||afterSaveId;
+        if(!printTargetId){alert('Aucune facture à imprimer.');return;}
+        closeModal('fcAfterModal');
+        closeModal('fcViewModal');
+        const on=document.getElementById('fcOptHeaderOn');
+        const off=document.getElementById('fcOptHeaderOff');
+        const tva=document.getElementById('fcOptTva');
+        if(on)on.checked=!!lastPrintOpts.withHeader;
+        if(off)off.checked=!lastPrintOpts.withHeader;
+        if(tva)tva.checked=!!lastPrintOpts.withTva;
+        openModal('fcPrintModal');
+    }
+
+    function currentFacture(){
+        const id=printTargetId||afterSaveId;
+        const f=get().find(x=>x.id===id);
+        if(!f){alert('Facture introuvable.');return null;}
+        return f;
+    }
+
+    function openPreviewFromOpts(){
+        showPreview(readPrintOpts());
+    }
+
+    function doPrint(){
+        const f=currentFacture();
+        if(!f)return;
+        printFacture(f,!!lastPrintOpts.withHeader,!!lastPrintOpts.withTva,false);
+    }
+
+    function doPdf(){
+        const f=currentFacture();
+        if(!f)return;
+        printFacture(f,!!lastPrintOpts.withHeader,!!lastPrintOpts.withTva,true);
+    }
+
+    function buildFactureHtml(f,withHeader,withTva){
+        const css=`*{box-sizing:border-box}
+            html,body{margin:0;padding:0;background:#fff;color:#1a2332;font:500 11px/1.4 Arial,Helvetica,sans-serif;text-transform:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+            .sheet{background:#fff;width:100%;min-height:277mm;display:flex;flex-direction:column;overflow:hidden}
+            .fc-v-topbar{height:5px;background:linear-gradient(90deg,#c5a059,#e0c07a,#c5a059);flex:0 0 auto}
+            .fc-v-head{display:grid;grid-template-columns:1.15fr .95fr;gap:14px;align-items:start;padding:10px 4px 8px;flex:0 0 auto}
+            .fc-v-brand{display:flex;gap:10px;align-items:center}
+            .fc-v-brand img{width:52px;height:52px;object-fit:contain;border-radius:10px;border:1px solid #e8dfcc;padding:3px}
+            .fc-v-hotel,h3.fc-v-hotel{margin:0;font:700 28px/1 Georgia,'Times New Roman',serif;color:#0b1c3f!important}
+            .fc-v-coords{margin:6px 0 0;color:#6b7280;font:500 10px/1.45 Arial,sans-serif}
+            .fc-v-coords b{color:#1a2332;font-weight:600}
+            .fc-v-meta{text-align:right}
+            .fc-v-meta h2{margin:0 0 6px;font:700 16px/1.2 Georgia,'Times New Roman',serif;color:#0b1c3f}
+            .fc-v-badge{display:inline-block;padding:4px 9px;border:1px solid #c5a059;color:#0b1c3f;font:700 9px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;background:#faf7f0;margin-bottom:6px}
+            .fc-v-meta p{margin:5px 0 0;color:#6b7280;font:500 10.5px Arial,sans-serif}
+            .fc-v-meta p b{color:#1a2332}
+            .fc-v-banner-lite{padding:10px 4px 8px;border-bottom:1px solid #e8dfcc;flex:0 0 auto}
+            .fc-v-banner-lite .fc-v-meta{text-align:left}
+            .fc-v-body{padding:12px 4px 0;flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+            .fc-v-content{flex:0 0 auto}
+            .fc-v-parties{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-bottom:12px}
+            .fc-v-box{border:1px solid #e8dfcc;padding:10px 12px;background:#fff}
+            .fc-v-box h4{margin:-10px -12px 8px;padding:6px 12px;border-bottom:1px solid #e8dfcc;background:linear-gradient(90deg,rgba(197,160,89,.16),rgba(197,160,89,.04));font:700 10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#c5a059}
+            .fc-v-line{display:flex;justify-content:space-between;gap:10px;margin:0 0 5px;font:500 11px Arial,sans-serif;color:#6b7280}
+            .fc-v-line:last-child{margin-bottom:0}
+            .fc-v-line b{color:#12233f;font-weight:700;text-align:right}
+            .fc-v-name{margin:0 0 6px;font:700 14px Arial,sans-serif;color:#0a1736}
+            .fc-v-table-wrap{border:1px solid #e8dfcc;overflow:hidden;margin-bottom:12px}
+            .fc-v-table{width:100%;border-collapse:collapse}
+            .fc-v-table th{background:#faf7f0;color:#6b7280;padding:8px 10px;font:700 9px Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase;text-align:left;border-bottom:1px solid #e8dfcc}
+            .fc-v-table td{padding:10px;border-bottom:1px solid #e8dfcc;font:500 11.5px Arial,sans-serif;color:#1a2332;background:#fff;text-align:left}
+            .fc-v-table tbody tr:last-child td{border-bottom:0}
+            .fc-v-table th.r,.fc-v-table td.r{text-align:right}
+            .fc-v-table th.c,.fc-v-table td.c{text-align:center}
+            .fc-v-table td.ch{font-weight:700;color:#0a1736}
+            .fc-v-summary{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;align-items:stretch}
+            .fc-v-paybox{border:1px dashed #d4b56a;padding:12px;background:#fffdf8}
+            .fc-v-paybox h4{margin:0 0 6px;font:700 10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#c5a059}
+            .fc-v-paybox p{margin:0;font:500 11px Arial,sans-serif;color:#4b5563;line-height:1.5}
+            .fc-v-paybox strong{color:#0a1736;font-weight:700}
+            .fc-v-totals{overflow:hidden;border:1px solid #e8dfcc;background:#fff}
+            .fc-v-tot-row{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font:500 11px Arial,sans-serif;color:#6b7280;border-bottom:1px solid #eee8dc}
+            .fc-v-tot-row b{color:#1a2332;font-weight:700}
+            .fc-v-tot-row.is-total{background:rgba(197,160,89,.08);color:#0b1c3f;border-bottom:0;padding:12px}
+            .fc-v-tot-row.is-total span{font:700 10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#0b1c3f}
+            .fc-v-tot-row.is-total b{font:700 18px Arial,sans-serif;color:#0b1c3f}
+            .fc-v-footer{margin-top:auto;padding:8px 4px 4px;border-top:1.5px solid #c5a059;text-align:center;flex:0 0 auto;color:#6b7280;font:600 9.5px/1.55 Arial,sans-serif}
+            .fc-v-footer b{color:#0b1c3f;font-weight:700}
+            @page{size:A4;margin:8mm 10mm 10mm}
+            @media print{
+                .sheet{min-height:277mm;border:0}
+            }`;
+        return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Facture ${esc(f.num||'')}</title><style>${css}</style></head><body>
+            <div class="sheet">${buildFactureSheet(f,{withHeader:!!withHeader,withTva:!!withTva})}</div>
+        </body></html>`;
+    }
+
+    function ensureHtml2Pdf(){
+        if(window.html2pdf)return Promise.resolve(window.html2pdf);
+        return new Promise((resolve,reject)=>{
+            const s=document.createElement('script');
+            s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+            s.onload=()=>window.html2pdf?resolve(window.html2pdf):reject(new Error('html2pdf'));
+            s.onerror=()=>reject(new Error('cdn'));
+            document.head.appendChild(s);
+        });
+    }
+
+    async function exportFacturePdf(html,filename){
+        let host=document.getElementById('fcPdfHost');
+        if(host)host.remove();
+        host=document.createElement('div');
+        host.id='fcPdfHost';
+        host.setAttribute('aria-hidden','true');
+        host.style.cssText='position:fixed;left:-10000px;top:0;width:794px;max-width:210mm;background:#fff;z-index:-1;padding:0;box-sizing:border-box;';
+        const parsed=new DOMParser().parseFromString(html,'text/html');
+        parsed.querySelectorAll('style').forEach(st=>host.appendChild(st.cloneNode(true)));
+        const sheet=parsed.querySelector('.sheet');
+        if(sheet)host.appendChild(sheet.cloneNode(true));
+        else host.appendChild(parsed.body.cloneNode(true));
+        document.body.appendChild(host);
+        try{
+            await ensureHtml2Pdf();
+            if(document.fonts&&document.fonts.ready)await document.fonts.ready.catch(()=>{});
+            await new Promise(r=>setTimeout(r,350));
+            const el=host.querySelector('.sheet')||host;
+            await window.html2pdf().set({
+                margin:[8,8,8,8],
+                filename:(filename||'Facture')+'.pdf',
+                image:{type:'jpeg',quality:.98},
+                html2canvas:{scale:2,useCORS:true,logging:false,backgroundColor:'#ffffff'},
+                jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
+            }).from(el).save();
+        }catch(err){
+            console.error(err);
+            alert('Téléchargement PDF indisponible. Ouverture de l\'impression…');
+            printViaFrame(html);
+        }finally{
+            setTimeout(()=>host?.remove(),1200);
+        }
+    }
+
+    function printViaFrame(html){
+        let frame=document.getElementById('fcPrintFrame');
+        if(!frame){
+            frame=document.createElement('iframe');
+            frame.id='fcPrintFrame';
+            frame.title='Impression facture';
+            frame.setAttribute('aria-hidden','true');
+            frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none';
+            document.body.appendChild(frame);
+        }
+        const win=frame.contentWindow;
+        const doc=win?.document;
+        if(!doc){
+            alert('Impression indisponible sur ce navigateur.');
+            return;
+        }
+        doc.open();
+        doc.write(html);
+        doc.close();
+        const trigger=()=>{
+            try{
+                win.focus();
+                win.print();
+            }catch(err){
+                console.error(err);
+                alert('Impossible d\'ouvrir la boîte d\'impression.');
+            }
+        };
+        // onload + fallback : certains navigateurs n'émettent pas onload après document.write
+        frame.onload=()=>setTimeout(trigger,120);
+        setTimeout(trigger,450);
+    }
+
+    function printFacture(f,withHeader,withTva,asPdf){
+        const html=buildFactureHtml(f,withHeader,withTva);
+        if(asPdf){
+            exportFacturePdf(html,'Facture_'+(f.num||'client').replace(/[^\w\-]+/g,'_'));
+            return;
+        }
+        printViaFrame(html);
+    }
+
+    function filtered(){
+        const month=document.getElementById('fcMonth')?.value||'';
+        const numQ=(document.getElementById('fcNumQ')?.value||'').trim().toLowerCase();
+        const nomQ=(document.getElementById('fcNomQ')?.value||'').trim().toLowerCase();
+        const mntQ=(document.getElementById('fcMntQ')?.value||'').trim().toLowerCase();
+        const chQ=(document.getElementById('fcChQ')?.value||'').trim().toLowerCase();
+        return get().filter(f=>{
+            if(month&&ym(f)!==month)return false;
+            if(numQ&&!String(f.num||'').toLowerCase().includes(numQ))return false;
+            if(nomQ&&!String(f.nom||'').toLowerCase().includes(nomQ))return false;
+            if(chQ&&!String(f.chambre||'').toLowerCase().includes(chQ))return false;
+            if(mntQ&&!String(f.total||'').toLowerCase().includes(mntQ)&&!money(f.total).toLowerCase().includes(mntQ))return false;
+            return true;
+        }).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.num||'').localeCompare(String(a.num||'')));
+    }
+
+    function render(){
+        const tb=document.getElementById('fc_tbody');
+        if(!tb)return;
+        const list=filtered();
+        const total=list.reduce((s,f)=>s+num(f.total),0);
+        const kpiCh=document.getElementById('fcKpiChambres');
+        const kpiMnt=document.getElementById('fcKpiMontant');
+        if(kpiCh)kpiCh.textContent=String(list.length);
+        if(kpiMnt)kpiMnt.innerHTML=typeof ajMoney==='function'?ajMoney(total):Number(total).toFixed(2);
+        if(!list.length){
+            tb.innerHTML='<tr class="empty-row"><td colspan="19">Aucune facture client.</td></tr>';
+            return;
+        }
+        const ico=icoOf();
+        tb.innerHTML=list.map(f=>{
+            const id=esc(f.id);
+            return `<tr data-fc-id="${id}">
+                <td>${esc(showDate(f.date))}</td>
+                <td>${esc(f.num||'—')}</td>
+                <td>${esc(f.nom||'—')}</td>
+                <td>${esc(f.cin||'—')}</td>
+                <td>${esc(f.nat||'—')}</td>
+                <td>${esc(f.chambre||'—')}</td>
+                <td>${esc(showDate(f.arrDate))}</td>
+                <td>${esc(f.arrHeure||'—')}</td>
+                <td>${esc(showDate(f.depDate))}</td>
+                <td>${esc(f.depHeure||'—')}</td>
+                <td>${esc(f.nuits||0)}</td>
+                <td>${esc(money(f.tarif))}</td>
+                <td>${esc(money(f.total))}</td>
+                <td>${esc(typeLabel(f.type))}</td>
+                <td>${esc(f.nreg||'—')}</td>
+                <td>${esc(f.bnq||'—')}</td>
+                <td>${esc(f.tire||'—')}</td>
+                <td>${esc(showDate(f.encaisse))}</td>
+                <td class="no-print"><span class="tbl-actions">
+                    <button type="button" class="ibtn" title="Voir" onclick="FACTCLT.view('${id}')">${ico.view}</button>
+                    <button type="button" class="ibtn" title="Imprimer" onclick="FACTCLT.askPrint('${id}')">${ico.print}</button>
+                </span></td>
+            </tr>`;
+        }).join('');
+    }
+
+    function bind(){
+        if(document.getElementById('fcAdd')?.dataset.bound)return;
+        document.getElementById('fcAdd')?.setAttribute('data-bound','1');
+        document.getElementById('fcAdd')?.addEventListener('click',add);
+        document.getElementById('fc_save_btn')?.addEventListener('click',save);
+        document.getElementById('fc_close_btn')?.addEventListener('click',()=>{editId=null;currentStayUid='';currentStayRef='';closeModal('fcModal');});
+        document.getElementById('fcImportClose')?.addEventListener('click',()=>closeModal('fcImportModal'));
+        document.getElementById('fcImportQ')?.addEventListener('input',renderImportList);
+        document.getElementById('fcReset')?.addEventListener('click',()=>{
+            ['fcMonth','fcNumQ','fcNomQ','fcMntQ','fcChQ'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            render();
+        });
+        ['fcMonth','fcNumQ','fcNomQ','fcMntQ','fcChQ'].forEach(id=>{
+            document.getElementById(id)?.addEventListener('input',render);
+        });
+        document.getElementById('fcAfterPrint')?.addEventListener('click',()=>askPrint(afterSaveId));
+        document.getElementById('fcAfterClose')?.addEventListener('click',()=>{closeModal('fcAfterModal');afterSaveId=null;});
+        document.getElementById('fcPrintGo')?.addEventListener('click',openPreviewFromOpts);
+        document.getElementById('fcPrintCancel')?.addEventListener('click',()=>closeModal('fcPrintModal'));
+        document.getElementById('fcViewPrint')?.addEventListener('click',doPrint);
+        document.getElementById('fcViewPdf')?.addEventListener('click',doPdf);
+        document.getElementById('fcViewOpts')?.addEventListener('click',()=>{
+            closeModal('fcViewModal');
+            askPrint(printTargetId||afterSaveId);
+        });
+        document.getElementById('fcViewClose')?.addEventListener('click',()=>closeModal('fcViewModal'));
+        ['fcImportModal','fcModal','fcAfterModal','fcPrintModal','fcViewModal'].forEach(id=>{
+            document.getElementById(id)?.addEventListener('click',e=>{if(e.target.id===id)closeModal(id);});
+        });
+        document.addEventListener('keydown',e=>{
+            if(e.key!=='Escape')return;
+            ['fcPrintModal','fcAfterModal','fcViewModal','fcModal','fcImportModal'].forEach(id=>{
+                if(document.getElementById(id)?.classList.contains('show'))closeModal(id);
+            });
+        });
+    }
+
+    function init(){
+        bind();
+        render();
+    }
+
+    return {init,render,add,edit,view,del,askPrint,save,listImportableStays,pickStay};
+})();
+window.FACTCLT=FACTCLT;
+FACTCLT.init();
 </script>
 
 <script>
@@ -9832,9 +11138,9 @@ const PERS=(function(){
             <td>${cell(p.profil)}</td><td>${cell(p.contrat)}</td><td>${money(p.remu)}</td>
             <td>${cell(p.debut)}</td><td>${cell(p.fin)}</td>
             <td class="no-print">
-                <button type="button" class="ibtn" title="Voir" data-pe-view="${esc(p.id)}">&#128065;</button>
-                <button type="button" class="ibtn" title="Modifier" data-pe-edit="${esc(p.id)}">&#9998;</button>
-                <button type="button" class="ibtn del" title="Supprimer" data-pe-del="${esc(p.id)}">&#128465;</button>
+                <button type="button" class="ibtn" title="Voir" data-pe-view="${esc(p.id)}">${(window.AJ_ICO||{}).voir||''}</button>
+                <button type="button" class="ibtn" title="Modifier" data-pe-edit="${esc(p.id)}">${(window.AJ_ICO||{}).edit||''}</button>
+                <button type="button" class="ibtn del" title="Supprimer" data-pe-del="${esc(p.id)}">${(window.AJ_ICO||{}).del||''}</button>
             </td>
         </tr>`).join(''):'<tr class="empty-row"><td colspan="15">Aucun employé. Cliquez sur Ajouter.</td></tr>';
     }
@@ -9936,9 +11242,9 @@ const SUIVI=(function(){
     const API=window.AJ_PRESENCE_API;
     const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
     const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    const VIEW_ICO='<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-    const PRINT_ICO='<svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
-    const PDF_ICO='<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M10 13h4M10 17h4"/></svg>';
+    const VIEW_ICO=(window.AJ_ICO||{}).voir||'';
+    const PRINT_ICO=(window.AJ_ICO||{}).print||'';
+    const PDF_ICO=(window.AJ_ICO||{}).pdf||'';
     let entries=Array.isArray(window.AJ_SERVER_PRESENCE?.entries)?window.AJ_SERVER_PRESENCE.entries:[];
 
     const pad=n=>String(n).padStart(2,'0');
@@ -10513,11 +11819,9 @@ const CFG=(function(){
         {id:'fact-frns',label:'Facture Fournisseur',section:'Facturation',hint:'Factures reçues'},
         {id:'regl-frns',label:'Règl Fournisseur',section:'Facturation',hint:'Règlements fournisseurs'},
         {id:'releve-frns',label:'Relevé Compte Frns',section:'Facturation',hint:'Relevé compte fournisseur'},
-        {id:'fact-clt',label:'Facture client',section:'Facturation',hint:'Factures clients'},
-        {id:'regl-clt',label:'Règl Client',section:'Facturation',hint:'Encaissements clients'},
-        {id:'releve-clt',label:'Relevé Compte Clt',section:'Facturation',hint:'Relevé compte client'},
         {id:'adm-vue',label:'Activité générale',section:'Administration',hint:'Vue Direction — activité de l\'hôtel'},
         {id:'adm-archive',label:'Balance séjours',section:'Administration',hint:'Balance des séjours clôturés'},
+        {id:'fact-clt',label:'Facture client',section:'Administration',hint:'Factures clients'},
         {id:'adm-balance-clients',label:'Balance Clients',section:'Administration',hint:'Soldes clients'},
         {id:'adm-chambres',label:'Gestion Chambres',section:'Administration',hint:'Administration du parc'},
         {id:'adm-balance-paiement',label:'Balance Paiement',section:'Administration',hint:'Suivi des encaissements'},
@@ -11413,9 +12717,9 @@ const CFG=(function(){
             <td><span class="cu-login">${esc(u.login)}</span></td>
             <td class="no-print">
                 <div class="cu-actions">
-                    <button type="button" class="ibtn" title="Modifier" onclick="CFG.editUser('${esc(u.id)}')">&#9998;</button>
-                    <button type="button" class="ibtn auth" title="Autorisations" onclick="CFG.openAuth('${esc(u.id)}')">&#128065;</button>
-                    <button type="button" class="ibtn del" title="Supprimer" onclick="CFG.delUser('${esc(u.id)}')">&#128465;</button>
+                    <button type="button" class="ibtn" title="Modifier" onclick="CFG.editUser('${esc(u.id)}')">${(window.AJ_ICO||{}).edit||''}</button>
+                    <button type="button" class="ibtn auth" title="Autorisations" onclick="CFG.openAuth('${esc(u.id)}')">${(window.AJ_ICO||{}).auth||''}</button>
+                    <button type="button" class="ibtn del" title="Supprimer" onclick="CFG.delUser('${esc(u.id)}')">${(window.AJ_ICO||{}).del||''}</button>
                 </div>
             </td>
         </tr>`;
@@ -11707,7 +13011,7 @@ const CFG=(function(){
             <div class="field"><label>Importer image</label><input type="file" data-car-file="${i}" accept="image/*"></div>
             <div class="field"><label>Titre</label><input type="text" id="car_stitle_${i}" value="${esc(s.title||'')}"></div>
             <div class="field"><label>Description</label><textarea id="car_sdesc_${i}" rows="2">${esc(s.desc||'')}</textarea></div>
-            <div class="cfg-car-slide-actions"><button type="button" class="ibtn del" data-car-del="${i}" title="Supprimer">&#128465;</button></div>
+            <div class="cfg-car-slide-actions"><button type="button" class="ibtn del" data-car-del="${i}" title="Supprimer">${(window.AJ_ICO||{}).del||''}</button></div>
         </div>`;
     }
 
@@ -16516,19 +17820,20 @@ const RESA=(function(){
     }
 
     const OCC_ICO={
-        voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-        edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>',
-        print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
-        pay:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>',
-        close:'<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
-        resil:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/><path d="M9 8h6"/><path d="M9 16h6"/></svg>'
+        voir:(window.AJ_ICO||{}).voir||'',
+        edit:(window.AJ_ICO||{}).edit||'',
+        print:(window.AJ_ICO||{}).print||'',
+        pay:(window.AJ_ICO||{}).pay||'',
+        close:(window.AJ_ICO||{}).closeStay||'',
+        resil:(window.AJ_ICO||{}).resil||''
     };
 
     function rowHtml(r){
-        const actions=r.active?`<td class="no-print">
-                <button type="button" class="ibtn" data-resa-edit="${esc(r.num)}" title="Modifier" aria-label="Modifier">&#9998;</button>
-                <button type="button" class="ibtn del" data-resa-cancel="${esc(r.num)}" title="Annuler" aria-label="Annuler">&#10005;</button>
-            </td>`:`<td class="no-print">—</td>`;
+        const I=window.AJ_ICO||{};
+        const actions=r.active?`<td class="no-print"><span class="tbl-actions">
+                <button type="button" class="ibtn" data-resa-edit="${esc(r.num)}" title="Modifier" aria-label="Modifier">${I.edit||''}</button>
+                <button type="button" class="ibtn del" data-resa-cancel="${esc(r.num)}" title="Annuler" aria-label="Annuler">${I.close||''}</button>
+            </span></td>`:`<td class="no-print">—</td>`;
         return`<tr class="resa-row" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <td>${esc(r.id)}</td><td>${esc(r.nom||'—')}</td><td>${esc(r.commercial||'—')}</td><td>${esc(r.num)}</td>
             <td>${frDate(r.date)}</td><td>${esc(r.heureArrivee||r.heure||'—')}</td>
@@ -16541,9 +17846,10 @@ const RESA=(function(){
 
     function resaCardHtml(r){
         const st=r.active?(STATUS[r.statut]||'Réservée'):'Terminée';
-        const actions=r.active?`<div class="m-stay-act no-print">
-                <button type="button" class="ibtn" data-resa-edit="${esc(r.num)}" title="Modifier" aria-label="Modifier">&#9998;</button>
-                <button type="button" class="ibtn del" data-resa-cancel="${esc(r.num)}" title="Annuler" aria-label="Annuler">&#10005;</button>
+        const I=window.AJ_ICO||{};
+        const actions=r.active?`<div class="m-stay-act no-print tbl-actions">
+                <button type="button" class="ibtn" data-resa-edit="${esc(r.num)}" title="Modifier" aria-label="Modifier">${I.edit||''}</button>
+                <button type="button" class="ibtn del" data-resa-cancel="${esc(r.num)}" title="Annuler" aria-label="Annuler">${I.close||''}</button>
             </div>`:'';
         return`<article class="m-stay-card" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <div class="m-stay-head">
@@ -16873,10 +18179,10 @@ const BCL=(function(){
         });
     }
     const ico={
-        voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-        edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>',
-        print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
-        del:'<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/></svg>'
+        voir:(window.AJ_ICO||{}).voir||'',
+        edit:(window.AJ_ICO||{}).edit||'',
+        print:(window.AJ_ICO||{}).print||'',
+        del:(window.AJ_ICO||{}).del||''
     };
     function paintMoney(id,value){
         const el=document.getElementById(id);
@@ -17068,10 +18374,10 @@ const BPY=(function(){
         });
     }
     const ico={
-        voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-        print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
-        pdf:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>',
-        del:'<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/></svg>'
+        voir:(window.AJ_ICO||{}).voir||'',
+        print:(window.AJ_ICO||{}).print||'',
+        pdf:(window.AJ_ICO||{}).pdf||'',
+        del:(window.AJ_ICO||{}).del||''
     };
     function paint(id,value){
         const el=document.getElementById(id);
@@ -17227,12 +18533,28 @@ const ARCH=(function(){
     };
     const statutLabel={occupee:'Occupée',reservee:'Réservée',terminee:'Terminée',annulee:'Annulée'};
     const ico={
-        voir:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-        edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4 11.5-11.5z"/></svg>',
-        print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
-        pay:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>',
-        resil:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/><path d="M9 8h6"/><path d="M9 16h6"/></svg>'
+        voir:(window.AJ_ICO||{}).voir||'',
+        edit:(window.AJ_ICO||{}).edit||'',
+        print:(window.AJ_ICO||{}).print||'',
+        pay:(window.AJ_ICO||{}).pay||'',
+        resil:(window.AJ_ICO||{}).resil||'',
+        facture:(window.AJ_ICO||{}).pdf||''
     };
+    function facturesList(){
+        try{
+            const v=JSON.parse(localStorage.getItem('aj_fact_clt')||'[]');
+            return Array.isArray(v)?v:[];
+        }catch(e){return[];}
+    }
+    function factureOfStay(r){
+        const keys=new Set([r.uid,r.key,r.ref].filter(Boolean).map(v=>String(v)));
+        if(!keys.size)return null;
+        return facturesList().find(f=>{
+            const su=String(f.stayUid||'');
+            const sr=String(f.stayRef||'');
+            return (su&&keys.has(su))||(sr&&keys.has(sr));
+        })||null;
+    }
     const PAY_OPTS=[
         ['Esp','Espèces'],
         ['Carte Visa','Carte'],
@@ -17701,12 +19023,22 @@ const ARCH=(function(){
             <td>${esc(r.repas)}</td>
             <td>${esc(r.commercial)}</td>
             <td><span class="resa-st st-${esc(r.statut)}">${esc(statutLabel[r.statut]||r.statut)}</span></td>
-            <td class="no-print"><div class="bc-actions">
-                <button type="button" class="bc-ico" data-arch="voir" data-idx="${idx}" title="Voir">${ico.voir}</button>
-                <button type="button" class="bc-ico" data-arch="edit" data-idx="${idx}" title="Modifier">${ico.edit}</button>
-                ${window.ajCanResilierBalance?.()&&(r.statut==='occupee'||r.statut==='terminee'||r.statut==='annulee'||r.statut==='reservee')?`<button type="button" class="bc-ico occ-resil-btn" data-arch="resil" data-idx="${idx}" title="Annuler fausse réservation (Direction)">${ico.resil}</button>`:''}
-                ${r.statut==='terminee'&&r.solde>0.009?`<button type="button" class="bc-ico occ-close-btn" data-arch="pay" data-idx="${idx}" title="Payer le solde">${ico.pay}</button>`:''}
-            </div></td>
+            <td class="no-print">${(()=>{
+                const f=factureOfStay(r);
+                if(f){
+                    return `<div class="bc-actions arch-actions">
+                        <button type="button" class="arch-factured-label" data-arch="facture" data-idx="${idx}" title="Voir facture ${esc(f.num||'')}">${ico.facture}<span>Facturé</span></button>
+                    </div>`;
+                }
+                const canResil=window.ajCanResilierBalance?.()&&(r.statut==='occupee'||r.statut==='terminee'||r.statut==='annulee'||r.statut==='reservee');
+                const canPay=r.statut==='terminee'&&r.solde>0.009;
+                return `<div class="bc-actions arch-actions">
+                    <button type="button" class="bc-ico arch-act" data-arch="voir" data-idx="${idx}" title="Voir">${ico.voir}</button>
+                    <button type="button" class="bc-ico arch-act arch-act-edit" data-arch="edit" data-idx="${idx}" title="Modifier">${ico.edit}</button>
+                    ${canResil?`<button type="button" class="bc-ico arch-act arch-act-resil" data-arch="resil" data-idx="${idx}" title="Annuler fausse réservation (Direction)">${ico.resil}</button>`:''}
+                    ${canPay?`<button type="button" class="bc-ico arch-act arch-act-pay" data-arch="pay" data-idx="${idx}" title="Payer le solde">${ico.pay}</button>`:''}
+                </div>`;
+            })()}</td>
         </tr>`).join(''):'<tr class="empty-row"><td colspan="28">Aucun séjour trouvé.</td></tr>';
     }
     function init(){
@@ -17725,6 +19057,11 @@ const ARCH=(function(){
             if(btn.dataset.arch==='voir')openView(r);
             if(btn.dataset.arch==='edit')openEditModal(r);
             if(btn.dataset.arch==='pay')openPayModal(r);
+            if(btn.dataset.arch==='facture'){
+                const f=factureOfStay(r);
+                if(f&&window.FACTCLT?.view)window.FACTCLT.view(f.id);
+                else if(f)alert('Facture '+ (f.num||'') +' enregistrée.');
+            }
             if(btn.dataset.arch==='resil'){
                 if(!window.ajCanResilierBalance?.()){alert('Réservé à la Direction.');return;}
                 if(window.RESA?.resilierStay)window.RESA.resilierStay(r.num,{
