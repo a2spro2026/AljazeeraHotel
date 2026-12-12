@@ -1816,6 +1816,7 @@
         /* ===== FRNS — cadres & tableaux pleine largeur ===== */
         .panel.frns-panel{max-width:100%;width:100%}
         .panel.frns-panel .block{padding:28px 30px 30px;margin-bottom:24px}
+        #fact-clt.panel.frns-panel .bc-table-card.block{padding:0;margin-bottom:0}
         .panel.frns-panel .frns-form-top{
             display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:18px;align-items:end;
             width:100%;margin-bottom:18px;
@@ -5091,19 +5092,80 @@
         }
         .bc-dialog-actions{display:flex;justify-content:center;gap:10px;margin-top:16px}
         #baModal .bc-dialog{width:min(980px,100%);max-height:92vh;overflow:auto}
-        #fact-clt .bc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
-        #fact-clt .bc-head h2{margin:0}
+        /* Facture client — cartes centrées + titre/filtres/en-têtes verrouillés ; données défilent */
+        .content:has(#fact-clt.active){
+            height:calc(100vh - var(--topbar-h));
+            overflow:hidden !important;
+            padding:16px 22px 18px;
+            align-items:stretch;
+        }
+        #fact-clt.panel.active{
+            display:flex !important;flex-direction:column;
+            width:100%;max-width:none;height:100%;min-height:0;overflow:hidden;
+        }
+        #fact-clt .bc-head,
+        #fact-clt .bc-cards,
+        #fact-clt .bc-filters{flex:0 0 auto}
+        #fact-clt .bc-head{
+            position:relative;display:block;text-align:center;margin:0 0 12px;
+        }
+        #fact-clt .bc-kicker{
+            display:inline-flex;align-items:center;gap:8px;
+            font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);
+        }
+        #fact-clt .bc-kicker::before,#fact-clt .bc-kicker::after{
+            content:'';width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));
+        }
+        #fact-clt .bc-kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
+        #fact-clt .bc-head h2{margin:8px 0 0}
         #fact-clt .bc-add{
+            position:absolute;right:0;top:50%;transform:translateY(-50%);
             height:42px;padding:0 16px;border:0;border-radius:10px;cursor:pointer;
             background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1304;
             font:700 12px 'Montserrat',sans-serif;letter-spacing:.4px;
         }
-        #fact-clt.panel.active{display:block;width:100%;max-width:none}
-        #fact-clt .bc-filters{grid-template-columns:repeat(6,minmax(0,1fr));align-items:end}
+        #fact-clt .bc-cards{
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            max-width:720px;margin:0 auto 12px;gap:16px;
+        }
+        #fact-clt .bc-filters{
+            grid-template-columns:repeat(5,minmax(0,1fr)) auto;align-items:end;
+            margin-bottom:12px;
+        }
         #fact-clt .bc-filters .bc-reset{height:42px}
-        #fact-clt .table-wrap{overflow:auto}
-        #fact-clt #fc_table{min-width:1480px;width:100%;table-layout:auto}
-        #fact-clt #fc_table th,#fact-clt #fc_table td{font-size:11px;padding:8px 6px;white-space:nowrap}
+        #fact-clt .bc-table-card{
+            flex:1 1 auto;min-height:0;margin:0;padding:0;overflow:hidden;
+            display:flex;flex-direction:column;
+        }
+        #fact-clt .table-wrap{
+            flex:1 1 auto;min-height:0;max-height:none !important;
+            overflow:auto !important;overscroll-behavior:contain;
+            border-radius:16px;
+        }
+        #fact-clt #fc_table{
+            min-width:1480px;width:100%;height:auto;table-layout:auto;
+            border-collapse:separate;border-spacing:0;
+        }
+        #fact-clt #fc_table thead th{
+            position:sticky !important;top:0 !important;z-index:12 !important;
+            background:#0a1736 !important;color:#f3e6c4 !important;
+            font-size:10px;padding:10px 8px;white-space:nowrap;letter-spacing:.7px;text-transform:uppercase;
+            border-bottom:2px solid var(--gold) !important;
+        }
+        #fact-clt #fc_table td{
+            font-size:11px;padding:8px 6px;white-space:nowrap;
+            border-bottom:1px solid rgba(10,23,54,.07);background:#fff;
+        }
+        #fact-clt #fc_table tbody tr:hover td{background:rgba(197,160,89,.06)}
+        @media(max-width:900px){
+            #fact-clt .bc-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+            #fact-clt .bc-filters .bc-reset{grid-column:1 / -1}
+            #fact-clt .bc-add{position:static;transform:none;margin-top:10px}
+            #fact-clt .bc-cards{max-width:100%}
+        }
+        @media(max-width:560px){
+            #fact-clt .bc-filters,#fact-clt .bc-cards{grid-template-columns:1fr}
+        }
         #fcModal .fc-dialog,#fcImportModal .fc-import-dialog{width:min(980px,100%);max-height:92vh;overflow:auto}
         #fcModal .fc-form-grid{
             display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;margin:12px 0 16px;
@@ -6394,14 +6456,6 @@ window.AJ_IS_DEV=@json($isDeveloper);
             </div>
         </div>
 
-        {{-- KPI fixes — Facturation client --}}
-        <div class="section-kpi hidden" data-for="fact-clt" data-cols="2" aria-hidden="true">
-            <div class="cards">
-                <div class="card"><div class="n" id="fcKpiChambres">0</div><div class="l">Chambres facturées</div></div>
-                <div class="card"><div class="n" id="fcKpiMontant">0.00</div><div class="l">Montant total</div></div>
-            </div>
-        </div>
-
         {{-- KPI fixes — Réservations --}}
         <div class="section-kpi hidden" data-for="ch-reservations" aria-hidden="true">
             <div class="cards">
@@ -6827,11 +6881,13 @@ window.AJ_IS_DEV=@json($isDeveloper);
 
             <section class="panel frns-panel frns-compact ba-panel" id="fact-clt">
                 <div class="bc-head">
-                    <div>
-                        <div class="bc-kicker">Facturation</div>
-                        <h2 class="serif">Facture client</h2>
-                    </div>
+                    <div class="bc-kicker">Facturation</div>
+                    <h2 class="serif">Facture client</h2>
                     <button type="button" class="bc-add" id="fcAdd">Ajouter</button>
+                </div>
+                <div class="bc-cards" id="fcCards">
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Chambres facturées</div><div class="bc-val" id="fcKpiChambres">0</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Montant total</div><div class="bc-val" id="fcKpiMontant">0.00</div></article>
                 </div>
                 <div class="bc-filters" id="fcFilters">
                     <label>Mois<input type="month" id="fcMonth"></label>
