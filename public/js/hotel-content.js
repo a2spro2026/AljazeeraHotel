@@ -9,25 +9,25 @@
         return n === 1 ? '1er étage' : n + 'e étage';
     }
 
-    /** Catalogue serveur = map {num: room} (jamais une liste 0..n). */
+    /** Catalogue serveur = map {num: room} (jamais une liste 0..n). Conserve les tombstones _deleted. */
     function catalogToMap(raw) {
         if (!raw || typeof raw !== 'object') return {};
         const out = {};
         if (Array.isArray(raw)) {
-            raw.forEach((room, idx) => {
+            raw.forEach((room) => {
                 if (!room || typeof room !== 'object') return;
                 const num = String(room.num || '').trim();
-                if (!num || room._deleted) return;
-                out[num] = { ...room, num };
+                if (!num || !/^[A-Za-z0-9_-]+$/.test(num)) return;
+                out[num] = room._deleted ? { num, _deleted: true } : { ...room, num };
             });
             return out;
         }
         Object.keys(raw).forEach((key) => {
             const room = raw[key];
-            if (!room || typeof room !== 'object' || room._deleted) return;
+            if (!room || typeof room !== 'object') return;
             const num = String(room.num || key).trim();
             if (!num || !/^[A-Za-z0-9_-]+$/.test(num)) return;
-            out[num] = { ...room, num };
+            out[num] = room._deleted ? { num, _deleted: true } : { ...room, num };
         });
         return out;
     }
@@ -124,47 +124,59 @@
             }
         } catch (e) {}
 
-        /* Base config + overlays serveur/local. Les _deleted retirent une chambre. */
-        const byNum = {};
-        (base.rooms || []).forEach((room) => {
-            if (!room || room.num == null) return;
-            byNum[String(room.num)] = room;
-        });
+        const storedActive = Object.keys(stored)
+            .filter((num) => stored[num] && typeof stored[num] === 'object' && !stored[num]._deleted)
+            .filter((num) => /^[A-Za-z0-9_-]+$/.test(String(num)));
 
-        Object.keys(stored).forEach((num) => {
-            const row = stored[num];
-            if (!row || typeof row !== 'object') return;
-            if (!/^[A-Za-z0-9_-]+$/.test(String(num))) return;
-            if (row._deleted) {
-                delete byNum[String(num)];
-                return;
-            }
-            const fallback = byNum[String(num)] || null;
-            const override = { ...row };
-            const photosCustom = !!(override.photosCustom || override.clearPhotos);
-            // photosCustom : ne pas réinjecter l'ancienne photo défaut si l'utilisateur l'a retirée
-            if (!photosCustom && (!override.img || override.img === PLACEHOLDER)) delete override.img;
-            byNum[String(num)] = {
-                ...(fallback || {}),
-                ...override,
-                num: String(num),
-                custom: !!(override.custom || (fallback && fallback.custom) || !fallback),
-                photosCustom,
-            };
-        });
-
-        return Object.keys(byNum)
-            .map((num) => {
-                const row = byNum[num] || {};
-                const fallback = (base.rooms || []).find((r) => String(r.num) === String(num)) || null;
-                return normalizeRoom(num, row, fallback || undefined);
-            })
-            .sort((a, b) => {
-                const fa = Number(a.floor) || 0;
-                const fb = Number(b.floor) || 0;
-                if (fa !== fb) return fa - fb;
-                return String(a.num).localeCompare(String(b.num), undefined, { numeric: true });
+        /* Catalogue serveur/local seul : jamais d'union avec les chambres démo du config (évite 34/35 au lieu de 26). */
+        if (storedActive.length) {
+            const byNum = {};
+            (base.rooms || []).forEach((room) => {
+                if (room && room.num != null) byNum[String(room.num)] = room;
             });
+            return storedActive
+                .map((num) => {
+                    const row = stored[num] || {};
+                    const fallback = byNum[String(num)] || null;
+                    const override = { ...row };
+                    const photosCustom = !!(override.photosCustom || override.clearPhotos);
+                    if (!photosCustom && (!override.img || override.img === PLACEHOLDER)) delete override.img;
+                    return normalizeRoom(
+                        num,
+                        {
+                            ...(fallback || {}),
+                            ...override,
+                            num: String(num),
+                            custom: true,
+                            photosCustom,
+                        },
+                        fallback || undefined
+                    );
+                })
+                .sort((a, b) => {
+                    const fa = Number(a.floor) || 0;
+                    const fb = Number(b.floor) || 0;
+                    if (fa !== fb) return fa - fb;
+                    return String(a.num).localeCompare(String(b.num), undefined, { numeric: true });
+                });
+        }
+
+        return (base.rooms || []).map((room) => normalizeRoom(room.num, room, room)).sort((a, b) => {
+            const fa = Number(a.floor) || 0;
+            const fb = Number(b.floor) || 0;
+            if (fa !== fb) return fa - fb;
+            return String(a.num).localeCompare(String(b.num), undefined, { numeric: true });
+        });
+    }
+
+    function removeRoom(num) {
+        const key = String(num || '').trim();
+        if (!key) throw new Error('Numéro de chambre invalide.');
+        if (!getRoom(key)) throw new Error('Chambre introuvable.');
+        const stored = load(K_CATALOG) || {};
+        stored[key] = { ...(stored[key] || {}), num: key, _deleted: true };
+        save(K_CATALOG, stored);
+        return true;
     }
 
     function getRoom(num) {
@@ -428,6 +440,7 @@
         getRoom,
         saveRoom,
         addRoom,
+        removeRoom,
         updateRoomIdentity,
         getFloors,
         addFloor,

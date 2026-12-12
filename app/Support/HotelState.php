@@ -126,11 +126,14 @@ class HotelState
             if (! is_array($room)) {
                 continue;
             }
-            if (! empty($room['_deleted'])) {
-                continue;
-            }
             $num = trim((string) ($room['num'] ?? $key));
             if ($num === '' || ! preg_match('/^[A-Za-z0-9_-]+$/', $num)) {
+                continue;
+            }
+            /* Garder les tombstones : sinon une chambre démo du config peut réapparaître après reload. */
+            if (! empty($room['_deleted'])) {
+                $out[$num] = ['num' => $num, '_deleted' => true];
+
                 continue;
             }
             $room['num'] = $num;
