@@ -84,7 +84,8 @@
 
     function normalizeRoom(num, room, fallback) {
         const base = fallback || {};
-        const primary = room.img || base.img || '';
+        const photosCustom = !!(room.photosCustom || room.clearPhotos);
+        const primary = room.img || (!photosCustom ? (base.img || '') : '');
         const merged = {
             num: String(num),
             title: room.title || base.title || ('Chambre ' + num),
@@ -94,18 +95,21 @@
             desc: room.desc != null ? room.desc : (base.desc || ''),
             longDesc: room.longDesc != null ? room.longDesc : (base.longDesc || base.desc || ''),
             img: primary,
-            imgs: normalizeImgs(room, base, primary),
+            imgs: photosCustom
+                ? normalizeImgs(room, { imgs: Array.isArray(room.imgs) ? room.imgs : [] }, primary)
+                : normalizeImgs(room, base, primary),
             guests: room.guests != null ? room.guests : base.guests,
             size: room.size != null ? room.size : base.size,
             view: room.view != null ? room.view : base.view,
             bed: room.bed != null ? room.bed : base.bed,
             custom: !!(room.custom || base.custom),
-            photosCustom: !!(room.photosCustom || base.photosCustom),
+            photosCustom,
         };
-        const hasPhoto = !!merged.img && merged.img !== PLACEHOLDER;
-        const img = hasPhoto ? merged.img : PLACEHOLDER;
-        const imgs = hasPhoto ? (merged.imgs.length ? merged.imgs : [img]) : [PLACEHOLDER];
-        return { ...merged, img, imgs, hasPhoto };
+        const realImgs = (merged.imgs || []).filter((src) => src && src !== PLACEHOLDER && !String(src).endsWith('/default.svg'));
+        const hasPhoto = realImgs.length > 0 || (!!merged.img && merged.img !== PLACEHOLDER && !String(merged.img).endsWith('/default.svg'));
+        const img = hasPhoto ? (realImgs[0] || merged.img) : PLACEHOLDER;
+        const imgs = hasPhoto ? (realImgs.length ? realImgs : [img]) : [PLACEHOLDER];
+        return { ...merged, img, imgs, hasPhoto, photosCustom };
     }
 
     function getCatalog() {
@@ -135,8 +139,10 @@
                     const row = stored[num] || {};
                     const fallback = byNum[String(num)] || null;
                     const override = { ...row };
-                    if (!override.img || override.img === PLACEHOLDER) delete override.img;
-                    return normalizeRoom(num, { ...(fallback || {}), ...override, custom: true }, fallback || undefined);
+                    const photosCustom = !!(override.photosCustom || override.clearPhotos);
+                    // photosCustom : ne pas réinjecter l'ancienne photo défaut si l'utilisateur l'a retirée
+                    if (!photosCustom && (!override.img || override.img === PLACEHOLDER)) delete override.img;
+                    return normalizeRoom(num, { ...(fallback || {}), ...override, custom: true, photosCustom }, fallback || undefined);
                 })
                 .sort((a, b) => {
                     const fa = Number(a.floor) || 0;
@@ -297,7 +303,9 @@
             bed: pick('bed', room.bed),
             custom: true,
             photosCustom: !!pick('photosCustom', room.photosCustom),
+            clearPhotos: !!pick('clearPhotos', false),
         };
+        if (!payload.clearPhotos) delete payload.clearPhotos;
         delete payload._deleted;
 
         if (newNum !== oldKey) {

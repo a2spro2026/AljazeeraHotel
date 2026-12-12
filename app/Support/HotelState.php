@@ -166,6 +166,87 @@ class HotelState
         return $loaded;
     }
 
+    /**
+     * Convertit les photos data: en fichiers publics (sans toucher aux URLs déjà fichiers).
+     * Dossier : public/images/rooms/uploads/
+     */
+    public static function materializeCatalogPhotos(array $catalog): array
+    {
+        $dir = public_path('images/rooms/uploads');
+        File::ensureDirectoryExists($dir);
+        $out = [];
+        foreach ($catalog as $key => $room) {
+            if (! is_array($room)) {
+                continue;
+            }
+            $num = trim((string) ($room['num'] ?? $key));
+            if ($num === '' || ! preg_match('/^[A-Za-z0-9_-]+$/', $num)) {
+                $out[$key] = $room;
+                continue;
+            }
+            $room['num'] = $num;
+            $imgs = [];
+            $rawList = [];
+            if (! empty($room['imgs']) && is_array($room['imgs'])) {
+                $rawList = $room['imgs'];
+            } elseif (! empty($room['img'])) {
+                $rawList = [$room['img']];
+            }
+            foreach ($rawList as $idx => $src) {
+                if (! is_string($src) || $src === '') {
+                    continue;
+                }
+                if (str_starts_with($src, 'data:image/')) {
+                    $url = self::storeDataImage($src, $num, (int) $idx, $dir);
+                    if ($url) {
+                        $imgs[] = $url;
+                    }
+                    continue;
+                }
+                if (str_starts_with($src, 'data:')) {
+                    continue;
+                }
+                $imgs[] = $src;
+            }
+            $imgs = array_values(array_unique($imgs));
+            if ($imgs !== []) {
+                $room['imgs'] = $imgs;
+                $room['img'] = $imgs[0];
+            } elseif (! empty($room['clearPhotos']) || ! empty($room['photosCustom'])) {
+                $room['imgs'] = [];
+                if (empty($room['img']) || str_starts_with((string) $room['img'], 'data:')) {
+                    $room['img'] = '';
+                }
+            }
+            $out[$num] = $room;
+        }
+
+        return $out;
+    }
+
+    private static function storeDataImage(string $dataUrl, string $num, int $idx, string $dir): ?string
+    {
+        if (! preg_match('#^data:image/(jpeg|jpg|png|webp|gif);base64,#i', $dataUrl, $m)) {
+            return null;
+        }
+        $ext = strtolower($m[1]) === 'jpg' ? 'jpg' : strtolower($m[1]);
+        if ($ext === 'jpeg') {
+            $ext = 'jpg';
+        }
+        $bin = base64_decode(substr($dataUrl, strpos($dataUrl, ',') + 1), true);
+        if ($bin === false || strlen($bin) < 32 || strlen($bin) > 12 * 1024 * 1024) {
+            return null;
+        }
+        $safeNum = preg_replace('/[^A-Za-z0-9_-]/', '', $num) ?: 'room';
+        $name = 'room-'.$safeNum.'-'.substr(sha1($bin), 0, 10).($idx ? '-'.$idx : '').'.'.$ext;
+        $path = $dir.DIRECTORY_SEPARATOR.$name;
+        if (! File::exists($path)) {
+            File::put($path, $bin);
+        }
+
+        return '/images/rooms/uploads/'.$name;
+    }
+
     private static function atomicWrite(string $path, string $json): void
     {
         File::ensureDirectoryExists(dirname($path));
@@ -273,31 +354,58 @@ class HotelState
                 } elseif (in_array($k, ['aj_ch_catalog', 'aj_ch_floors', 'aj_cfg_carousel'], true)
                     && is_array($val) && $val === [] && ! empty($keys[$k])) {
                     continue;
-                } elseif ($k === 'aj_ch_catalog' && is_array($val) && ! empty($keys[$k]) && is_array($keys[$k])) {
-                    // Préserver les photos serveur si le client envoie un catalogue allégé
-                    $prevByNum = [];
-                    foreach ($keys[$k] as $room) {
-                        if (is_array($room) && isset($room['num'])) {
-                            $prevByNum[(string) $room['num']] = $room;
+                } elseif ($k === 'aj_ch_catalog' && is_array($val)) {
+                    // data: → fichiers /images/rooms/uploads (sinon slimCatalog efface les photos)
+                    $val = self::materializeCatalogPhotos($val);
+                    if (! empty($keys[$k]) && is_array($keys[$k])) {
+                        $prevByNum = [];
+                        foreach ($keys[$k] as $pkey => $proom) {
+                            if (! is_array($proom)) {
+                                continue;
+                            }
+                            $pnum = trim((string) ($proom['num'] ?? $pkey));
+                            if ($pnum !== '') {
+                                $prevByNum[$pnum] = $proom;
+                            }
                         }
-                    }
-                    foreach ($val as $i => $room) {
-                        if (! is_array($room) || ! isset($room['num'])) {
-                            continue;
-                        }
-                        $num = (string) $room['num'];
-                        $prev = $prevByNum[$num] ?? null;
-                        if (! $prev) {
-                            continue;
-                        }
-                        $inImg = (string) ($room['img'] ?? '');
-                        $prevImg = (string) ($prev['img'] ?? '');
-                        if (($inImg === '' || str_starts_with($inImg, 'data:') || str_contains($inImg, 'default.svg'))
-                            && $prevImg !== '' && ! str_contains($prevImg, 'default.svg')) {
-                            $val[$i]['img'] = $prevImg;
-                        }
-                        if (empty($room['imgs']) && ! empty($prev['imgs'])) {
-                            $val[$i]['imgs'] = $prev['imgs'];
+                        foreach ($val as $i => $room) {
+                            if (! is_array($room)) {
+                                continue;
+                            }
+                            $num = trim((string) ($room['num'] ?? $i));
+                            if ($num === '') {
+                                continue;
+                            }
+                            $prev = $prevByNum[$num] ?? null;
+                            if (! $prev) {
+                                continue;
+                            }
+                            $clearPhotos = ! empty($room['clearPhotos'])
+                                || (
+                                    ! empty($room['photosCustom'])
+                                    && empty($room['imgs'])
+                                    && trim((string) ($room['img'] ?? '')) === ''
+                                );
+                            if ($clearPhotos) {
+                                $val[$i]['img'] = '/images/rooms/default.svg';
+                                $val[$i]['imgs'] = [];
+                                $val[$i]['photosCustom'] = true;
+                                unset($val[$i]['clearPhotos']);
+                                continue;
+                            }
+                            $inImg = (string) ($room['img'] ?? '');
+                            $prevImg = (string) ($prev['img'] ?? '');
+                            // Ne restaurer l'ancienne photo que si le client n'a rien envoyé d'utile
+                            // (pas de data: : déjà matérialisé ci-dessus)
+                            if (($inImg === '' || str_contains($inImg, 'default.svg'))
+                                && $prevImg !== '' && ! str_contains($prevImg, 'default.svg')
+                                && empty($room['photosCustom'])) {
+                                $val[$i]['img'] = $prevImg;
+                            }
+                            if (empty($room['imgs']) && ! empty($prev['imgs']) && empty($room['photosCustom'])) {
+                                $val[$i]['imgs'] = $prev['imgs'];
+                            }
+                            unset($val[$i]['clearPhotos']);
                         }
                     }
                 } elseif (is_array($val) && $val === [] && ! empty($keys[$k])) {

@@ -12056,7 +12056,8 @@ const CHDISPO=(function(){
                 longDesc:room.longDesc||room.desc||'',
                 img:photos[0]||'',
                 imgs:photos.slice(),
-                photosCustom:photos.length>0
+                photosCustom:true,
+                clearPhotos:photos.length===0
             };
             try{
                 if(window.AJ_HOTEL){
@@ -12083,7 +12084,16 @@ const CHDISPO=(function(){
             window.ARCH?.render?.();
             window.AJ_RESA_SYNC?.touchLocal?.();
             window.AJ_RESA_SYNC?.syncToServer?.();
-            window.AJ_STATE_SYNC?.flush?.();
+            Promise.resolve(window.AJ_STATE_SYNC?.flush?.()).then(async (ok)=>{
+                if(ok===false){
+                    alert('Modification locale OK, mais la synchro serveur a échoué. Réessayez Enregistrer.');
+                    return;
+                }
+                /* Recharge le catalogue serveur (photos = URLs fichiers, plus de base64) */
+                try{await window.AJ_STATE_SYNC?.syncFromServer?.(true);}catch(e){}
+                render();
+                window.CHETAT?.renderEtages?.();
+            });
         });
         document.getElementById('ccCancel')?.addEventListener('click',closeModal);
         openModal();
@@ -15067,13 +15077,23 @@ const CHETAT=(function(){
                 if(!newNum){showErr('Indiquez le numéro de chambre.');return;}
                 if(!(floor>0)){showErr('Indiquez un numéro d\'étage valide.');return;}
                 const updated=window.AJ_HOTEL.updateRoomIdentity(room.num,{num:newNum,floor});
+                if(!updated){showErr('Enregistrement local impossible.');return;}
                 clearEtageSearch();
                 etagesFloorFilter=String(updated?.floor||floor);
                 close();
                 refreshAfterCatalogChange();
                 window.AJ_RESA_SYNC?.touchLocal?.();
                 window.AJ_RESA_SYNC?.syncToServer?.();
-                alert('Chambre '+newNum+' — '+floorLbl(updated?.floor||floor)+' enregistrée.');
+                Promise.resolve(window.AJ_STATE_SYNC?.flush?.()).then(async (ok)=>{
+                    if(ok===false){
+                        refreshAfterCatalogChange();
+                        alert('Chambre modifiée en local, mais synchro serveur échouée. Réessayez.');
+                        return;
+                    }
+                    try{await window.AJ_STATE_SYNC?.syncFromServer?.(true);}catch(e){}
+                    refreshAfterCatalogChange();
+                    alert('Chambre '+newNum+' — '+floorLbl(updated?.floor||floor)+' enregistrée.');
+                });
             }catch(err){
                 console.error(err);
                 showErr(err&&err.message?err.message:'Impossible d\'enregistrer.');
