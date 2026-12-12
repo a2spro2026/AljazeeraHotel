@@ -45,7 +45,7 @@ echo "dest=${DEST}"
 # 1) JSON métier — copie seule (pas de move / truncate)
 mkdir -p "${DEST}/json"
 copied=0
-for f in hotel_reservations.json hotel_state.json hotel_presence.json; do
+for f in hotel_reservations.json hotel_state.json hotel_presence.json hotel_web_reservations.json; do
   src="${APP_DIR}/storage/app/${f}"
   if [[ -f "$src" ]]; then
     # cp puis checksum — ne touche pas au fichier source
@@ -55,7 +55,14 @@ for f in hotel_reservations.json hotel_state.json hotel_presence.json; do
     echo "[backup-hotel] warn: absent ${f}"
   fi
 done
+# Habillage / médias privés (si présents)
+if [[ -f "${APP_DIR}/storage/app/private/habillage.json" ]]; then
+  mkdir -p "${DEST}/json/private"
+  cp -a "${APP_DIR}/storage/app/private/habillage.json" "${DEST}/json/private/habillage.json"
+  copied=$((copied + 1))
+fi
 echo "json_files=${copied}" > "${DEST}/manifest.txt"
+echo "note=read_only_copy_never_mutates_live" >> "${DEST}/manifest.txt"
 
 # 2) Snapshots récents du dossier backups applicatif (échantillon, pas tout l'historique)
 if [[ -d "${APP_DIR}/storage/app/backups" ]]; then
