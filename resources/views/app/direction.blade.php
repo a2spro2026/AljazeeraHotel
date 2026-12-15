@@ -63,14 +63,15 @@
                 radial-gradient(ellipse 80% 40% at 50% 100%,rgba(197,160,89,.14),transparent 55%);
         }
         .open-content{
-            position:relative;z-index:2;width:min(440px,92vw);margin:0 auto;
+            position:relative;z-index:2;width:min(440px,92vw);margin:0 auto 8px;
             text-align:center;
-            padding:8px 20px 10px;
+            padding:8px 20px 6px;
+            transform:translateY(-36px);
             animation:openRise .9s ease .15s both;
         }
         @keyframes openRise{
-            from{opacity:0;transform:translateY(14px)}
-            to{opacity:1;transform:translateY(0)}
+            from{opacity:0;transform:translateY(-22px)}
+            to{opacity:1;transform:translateY(-36px)}
         }
         .open-logo{
             width:72px;height:72px;object-fit:contain;border-radius:18px;
