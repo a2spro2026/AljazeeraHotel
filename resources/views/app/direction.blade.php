@@ -60,8 +60,8 @@
         .open-veil{
             position:absolute;inset:0;
             background:
-                linear-gradient(180deg,rgba(6,15,36,.62) 0%,rgba(6,15,36,.42) 38%,rgba(6,15,36,.88) 100%),
-                radial-gradient(ellipse 80% 45% at 50% 0%,rgba(197,160,89,.16),transparent 58%);
+                linear-gradient(180deg,rgba(6,15,36,.28) 0%,rgba(6,15,36,.35) 45%,rgba(6,15,36,.9) 100%),
+                radial-gradient(ellipse 80% 40% at 50% 100%,rgba(197,160,89,.14),transparent 55%);
         }
         .open-eye{
             position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top,0px));right:14px;
@@ -79,11 +79,11 @@
         .open-content{
             position:relative;z-index:2;width:min(440px,92vw);margin:0 auto;
             text-align:center;
-            padding:calc(22px + env(safe-area-inset-top,0px)) 52px 16px 20px;
+            padding:8px 20px 10px;
             animation:openRise .9s ease .15s both;
         }
         @keyframes openRise{
-            from{opacity:0;transform:translateY(-10px)}
+            from{opacity:0;transform:translateY(14px)}
             to{opacity:1;transform:translateY(0)}
         }
         .open-logo{
@@ -304,12 +304,12 @@
             <circle cx="12" cy="12" r="2.6"/>
         </svg>
     </button>
+    <div class="open-spacer" aria-hidden="true"></div>
     <div class="open-content">
         <img class="open-logo" src="{{ asset('images/logo.png') }}" alt="Al Jazeera Hotel">
         <div class="open-brand">Al Jazeera Hotel</div>
         <p class="open-welcome">Bienvenue. Nous sommes heureux de vous accueillir — prenez un instant, puis ouvrez l’accès Direction.</p>
     </div>
-    <div class="open-spacer" aria-hidden="true"></div>
     <div class="open-foot">
         <button type="button" class="open-install" id="ajPwaInstall" hidden>Installer l'application</button>
         <div class="open-credit">Créé par A2S — 2026. Tous droits réservés.</div>
