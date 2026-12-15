@@ -6344,13 +6344,15 @@ window.AJ_CALC=(function(){
     $canManageRooms = $adminProfil !== null
         ? in_array($adminProfil, ['Direction', 'Administration'], true)
         : in_array($adminLogin, $managerLogins, true);
-    // Profil Direction : accès total. Sinon, toujours recharger les droits depuis la BDD
+    // Direction sans matrice = accès total. Sinon, droits rechargés depuis la BDD
     // (évite une session figée quand la Direction met à jour les autorisations).
-    if ($adminProfil === 'Direction' || ($adminProfil === null && ! $adminUser)) {
+    $authMatrix = is_array($adminUser?->autorisations) ? $adminUser->autorisations : null;
+    $hasAuthMatrix = is_array($authMatrix) && $authMatrix !== [];
+    if (($adminProfil === 'Direction' && ! $hasAuthMatrix) || ($adminProfil === null && ! $adminUser)) {
         $menuAuth = null;
         session(['space_admin_auth' => null]);
     } else {
-        $menuAuth = is_array($adminUser?->autorisations) ? $adminUser->autorisations : [];
+        $menuAuth = $authMatrix ?? [];
         session(['space_admin_auth' => $menuAuth]);
         if ($adminUser) {
             session([
@@ -8920,11 +8922,10 @@ window.AJ_IS_DEV=@json($isDeveloper);
         const auth=window.AJ_MENU_AUTH;
         if(auth==null)return;
         const cfg={hotel:'cfg-hotel',carrousel:'cfg-carrousel',habillage:'cfg-habillage',users:'cfg-users'};
-        const dashParts=['dashboard','dash-cartes','dash-tableaux','dash-rooms'];
         document.querySelectorAll('.sb-item[data-target]').forEach(el=>{
             const id=el.dataset.target==='configuration'?(cfg[el.dataset.cfg]||''):el.dataset.target;
-            const allowed=id==='dashboard'?dashParts.some(window.ajMenuOn):window.ajMenuOn(id);
-            if(!allowed)el.remove();
+            /* Uniquement l’id du menu (pas les sous-cartes dash-*) pour masquer vraiment après retrait */
+            if(!window.ajMenuOn(id))el.remove();
         });
         document.querySelectorAll('.sb-group').forEach(g=>{if(!g.querySelector('.sb-item'))g.remove();});
         document.querySelectorAll('.sb-section-label').forEach(label=>{
@@ -8992,9 +8993,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(window.AJ_MENU_AUTH!=null){
             const cfg={hotel:'cfg-hotel',carrousel:'cfg-carrousel',habillage:'cfg-habillage',users:'cfg-users',auth:'cfg-users'};
             const id=targetId==='configuration'?(cfg[cfgTab]||''):targetId;
-            const dashParts=['dashboard','dash-cartes','dash-tableaux','dash-rooms'];
-            const allowed=id==='dashboard'?dashParts.some(window.ajMenuOn):window.ajMenuOn(id);
-            if(!allowed)return;
+            if(!window.ajMenuOn(id))return;
         }
         items.forEach(x=>x.classList.remove('active'));
         document.querySelectorAll('.sb-parent').forEach(p=>p.classList.remove('active'));
@@ -13403,6 +13402,15 @@ const CFG=(function(){
                 auth[m.id][k]=!!(cb&&cb.checked);
             });
         });
+        /* Tableau de bord retiré ⇒ sous-cartes aussi (évite un menu fantôme) */
+        const dash=auth.dashboard||{};
+        const dashOn=PERMS.some(k=>!!dash[k]);
+        if(!dashOn){
+            ['dash-cartes','dash-tableaux','dash-rooms'].forEach(id=>{
+                if(!auth[id])auth[id]={};
+                PERMS.forEach(k=>{auth[id][k]=false;});
+            });
+        }
         return auth;
     }
 
@@ -13623,7 +13631,10 @@ const CFG=(function(){
             closeUserModal();
             drawUsers();
             const rights=Object.values(authPayload||{}).reduce((n,row)=>n+PERMS.filter(k=>row&&row[k]).length,0);
-            userMsg((editing?'Utilisateur modifié.':'Utilisateur ajouté.')+' '+rights+' droit(s) enregistré(s).','ok');
+            const me=String(window.AJ_SESSION?.login||'').toLowerCase();
+            const isSelf=!!(saved&&String(saved.login||'').toLowerCase()===me);
+            userMsg((editing?'Utilisateur modifié.':'Utilisateur ajouté.')+' '+rights+' droit(s) enregistré(s).'+(isSelf?' Rechargement…':' Reconnexion de l’utilisateur conseillée.'),'ok');
+            if(isSelf){window.setTimeout(()=>location.reload(),600);return;}
         }catch(e){
             userMsg(e.message||'Enregistrement impossible.','err');
         }finally{
@@ -13774,8 +13785,11 @@ const CFG=(function(){
         if(who)who.textContent=u
             ?('Autorisations de '+u.nom+' enregistrées.')
             :'Autorisations enregistrées.';
-        userMsg('Autorisations enregistrées.','ok');
+        const me=String(window.AJ_SESSION?.login||'').toLowerCase();
+        const isSelf=!!(u&&String(u.login||'').toLowerCase()===me);
+        userMsg('Autorisations enregistrées.'+(isSelf?' Rechargement…':' Reconnexion de l’utilisateur conseillée.'),'ok');
         drawUsers();
+        if(isSelf){window.setTimeout(()=>location.reload(),600);}
     }
 
     function getCarouselData(){

@@ -166,9 +166,11 @@ class HotelUserController extends Controller
         }
         $request->session()->put('space_admin_profil', $user->profil);
         $request->session()->put('space_admin_nom', $user->nom);
+        $authMatrix = $user->autorisations;
+        $hasAuthMatrix = is_array($authMatrix) && $authMatrix !== [];
         $request->session()->put(
             'space_admin_auth',
-            $user->profil === 'Direction' ? null : ($user->autorisations ?? [])
+            ($user->profil === 'Direction' && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
         );
     }
 

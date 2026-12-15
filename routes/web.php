@@ -86,10 +86,12 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         if ($gate !== 'admin') {
             $request->session()->put("space_$gate", true);
         }
-        // Direction voit tout ; les autres profils suivent le tableau d'autorisations.
+        // Direction sans matrice = accès total. Sinon on applique les cases cochées.
+        $authMatrix = $user->autorisations;
+        $hasAuthMatrix = is_array($authMatrix) && $authMatrix !== [];
         $request->session()->put(
             'space_admin_auth',
-            $user->profil === 'Direction' ? null : ($user->autorisations ?? [])
+            ($user->profil === 'Direction' && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
         );
 
         $appRedirect = trim((string) $request->input('app_redirect', ''));
