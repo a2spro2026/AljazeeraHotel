@@ -16078,6 +16078,20 @@ const CHETAT=(function(){
     }
 
     function getFormData(){
+        const dateIso=typeof ajIso==='function'?ajIso(document.getElementById('rf_date')?.value):today();
+        const departRaw=(document.getElementById('rf_depart')?.value||'').trim();
+        const departIso=departRaw?(typeof ajIso==='function'?ajIso(departRaw):''):'';
+        const openStay=!departIso;
+        let nuitsVal=Math.max(1,parseMoney(document.getElementById('rf_nuits')?.value)||1);
+        if(dateIso&&departIso){
+            const d1=new Date(dateIso+'T00:00:00'),d2=new Date(departIso+'T00:00:00');
+            if(!Number.isNaN(d1.getTime())&&!Number.isNaN(d2.getTime())){
+                const diff=Math.round((d2-d1)/86400000);
+                if(diff>=0)nuitsVal=Math.max(1,diff||1);
+            }
+            const nuitsEl=document.getElementById('rf_nuits');
+            if(nuitsEl)nuitsEl.value=String(nuitsVal);
+        }
         const totals=calcTotals();
         const type=normalizePayType(document.getElementById('rf_type')?.value||'');
         const inst=payModeOf(type)==='inst';
@@ -16085,11 +16099,6 @@ const CHETAT=(function(){
         const encRaw=document.getElementById('rf_encaisse')?.value||'';
         const mntRaw=(document.getElementById('rf_mnt')?.value??'').toString().trim();
         const mnt=type==='En compte'?0:(mntRaw!==''?parseMoney(mntRaw):totals.ttc);
-        const dateIso=typeof ajIso==='function'?ajIso(document.getElementById('rf_date')?.value):today();
-        const nuitsVal=Math.max(1,parseMoney(document.getElementById('rf_nuits')?.value)||1);
-        const departRaw=(document.getElementById('rf_depart')?.value||'').trim();
-        const departIso=departRaw?(typeof ajIso==='function'?ajIso(departRaw):''):'';
-        const openStay=!departIso;
         return{
             num:document.getElementById('rf_num')?.value,
             floor:document.getElementById('rf_floor')?.value||'',
@@ -16111,7 +16120,6 @@ const CHETAT=(function(){
             tel:document.getElementById('rf_tel')?.value.trim()||'',
             email:document.getElementById('rf_email')?.value.trim()||'',
             personnes:num(document.getElementById('rf_personnes')?.value),
-            nuits:nuitsVal,
             tarif:parseMoney(document.getElementById('rf_tarif')?.value),
             repas:[...document.querySelectorAll('.rf-meal.is-on')].map(b=>b.dataset.meal),
             mnt,
@@ -16124,7 +16132,8 @@ const CHETAT=(function(){
             idDoc:document.getElementById('rf_idDoc')?.value||'',
             idDocName:document.getElementById('rf_idDocName')?.value||'',
             paiements:seedPaiementsFromStay(getResas()[String(document.getElementById('rf_num')?.value||'')]||{}),
-            ...totals
+            ...totals,
+            nuits:nuitsVal
         };
     }
 
@@ -16708,10 +16717,15 @@ const CHETAT=(function(){
         }
         const refreshMoney=()=>{
             calcTotals();
+            updatePaySummary();
             if(document.getElementById('rfPayPanel')?.classList.contains('is-open')){
                 const totalEl=document.getElementById('pp_total');
                 if(totalEl)totalEl.value=fmtAmt(calcTotals().ttc);
                 syncPayPanelSolde();
+            }
+            if(document.getElementById('rfAddPayPanel')){
+                const dueEl=document.querySelector('#rfAddPayPanel .rf-add-solde b');
+                if(dueEl)dueEl.textContent=fmtAmt(calcTotals().solde);
             }
         };
         const syncDepartFromNuits=()=>{
@@ -16729,24 +16743,39 @@ const CHETAT=(function(){
             const depEl=document.getElementById('rf_depart');
             const nuitsEl=document.getElementById('rf_nuits');
             if(!dateEl||!depEl||!nuitsEl)return;
-            const isoIn=typeof ajIso==='function'?ajIso(dateEl.value):'';
-            const isoOut=typeof ajIso==='function'?ajIso(depEl.value):'';
-            if(!isoIn||!isoOut)return;
-            const d1=new Date(isoIn+'T00:00:00'),d2=new Date(isoOut+'T00:00:00');
-            if(Number.isNaN(d1.getTime())||Number.isNaN(d2.getTime()))return;
-            const diff=Math.round((d2-d1)/86400000);
-            if(diff>=1){
-                nuitsEl.value=String(diff);
-            }else if(diff===0){
-                /* Même jour : 1 nuitée minimum si un départ est saisi */
-                nuitsEl.value='1';
+            const rawDep=(depEl.value||'').trim();
+            if(!rawDep){
+                refreshMoney();
+                return false;
             }
+            const isoIn=typeof ajIso==='function'?ajIso(dateEl.value):'';
+            const isoOut=typeof ajIso==='function'?ajIso(rawDep):'';
+            if(!isoIn||!isoOut)return false;
+            const d1=new Date(isoIn+'T00:00:00'),d2=new Date(isoOut+'T00:00:00');
+            if(Number.isNaN(d1.getTime())||Number.isNaN(d2.getTime()))return false;
+            const diff=Math.round((d2-d1)/86400000);
+            if(diff<0){
+                refreshMoney();
+                return false;
+            }
+            /* Départ saisi : nuités = écart arrivée→départ (même jour = 1) */
+            nuitsEl.value=String(Math.max(1,diff||1));
             refreshMoney();
+            return true;
         };
         document.getElementById('rf_date')?.addEventListener('change',()=>{syncDepartFromNuits();refreshMoney();});
         document.getElementById('rf_date')?.addEventListener('blur',()=>{syncDepartFromNuits();refreshMoney();});
-        document.getElementById('rf_depart')?.addEventListener('change',syncNuitsFromDepart);
-        document.getElementById('rf_depart')?.addEventListener('blur',syncNuitsFromDepart);
+        const depElBind=document.getElementById('rf_depart');
+        if(depElBind){
+            const onDepEdit=()=>{
+                const digits=String(depElBind.value||'').replace(/\D/g,'');
+                if(digits.length>=8||(typeof ajIso==='function'&&ajIso(depElBind.value)))syncNuitsFromDepart();
+            };
+            depElBind.addEventListener('input',onDepEdit);
+            depElBind.addEventListener('change',syncNuitsFromDepart);
+            depElBind.addEventListener('blur',syncNuitsFromDepart);
+            depElBind.addEventListener('focusout',syncNuitsFromDepart);
+        }
         ['rf_heureArrivee','rf_heureDepart'].forEach(id=>{
             document.getElementById(id)?.addEventListener('change',refreshMoney);
             document.getElementById(id)?.addEventListener('blur',refreshMoney);
@@ -16763,6 +16792,7 @@ const CHETAT=(function(){
         });
         document.getElementById('rfValider')?.addEventListener('click',()=>{
             if(locked)return;
+            syncNuitsFromDepart();
             if(document.getElementById('rfPayPanel')?.classList.contains('is-open')){
                 if(!validatePayPanel())return;
             }
