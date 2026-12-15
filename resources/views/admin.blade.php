@@ -12,6 +12,10 @@
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <meta name="theme-color" content="#0a1736">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="AJ Hotel">
+    <script src="{{ asset('js/aj-pwa.js') }}" data-sw="{{ asset('sw.js') }}" defer></script>
     <script src="{{ asset('js/aj-dates.js') }}"></script>
     <script src="{{ asset('js/aj-money.js') }}"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1085,6 +1089,75 @@
         }
         .resa-eye-btn.is-on .eye-on{display:none}
         .resa-eye-btn.is-on .eye-off{display:block}
+        .occ-head-row,.bc-head-row,.pers-pro-head,.gc-top-row.gc-pro{
+            display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px
+        }
+        .occ-head-row h2,.pers-pro-head h2,.bc-head-row h2{margin:0}
+        .occ-filters-wrap.is-collapsed,
+        .bc-filters.is-collapsed,
+        .arch-filters.is-collapsed{display:none!important}
+        #ch-reservations .resa-table-panel{display:none}
+        #ch-reservations .resa-cards.resa-frames{
+            display:grid!important;
+            grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+            gap:14px;padding:4px 2px 18px;
+        }
+        #ch-reservations .resa-frames .m-stay-card{
+            border:1px solid rgba(197,160,89,.22);border-radius:16px;
+            box-shadow:0 10px 28px rgba(10,23,54,.07);background:#fff;
+        }
+        .stay-cards-grid{
+            display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+            gap:14px;margin:8px 0 18px;
+        }
+        .stay-info-card{
+            border:1px solid rgba(197,160,89,.2);border-radius:16px;background:#fff;
+            box-shadow:0 10px 28px rgba(10,23,54,.06);padding:14px 14px 12px;
+        }
+        .stay-info-card .si-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+        .stay-info-card .si-room{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+        .stay-info-card .si-name{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--navy);margin-bottom:8px}
+        .stay-info-card .si-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .stay-info-card .si-grid span{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8a8274}
+        .stay-info-card .si-grid b{font-size:13px;color:var(--text-dark)}
+        .stay-info-card .si-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+        .bc-table-legacy{display:none!important}
+        /* Grilles cartes Balance : zone scrollable (évite contenu coupé) */
+        #adm-archive .stay-cards-grid,
+        #adm-balance-clients .stay-cards-grid{
+            flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;
+            align-content:start;margin:0;padding:4px 2px 14px;
+        }
+        #adm-balance-clients.panel.active{
+            height:100%;min-height:0;overflow:hidden;
+        }
+        .content:has(#adm-balance-clients.active){
+            height:calc(100vh - var(--topbar-h));
+            overflow:hidden!important;
+            padding:16px 22px 18px;
+        }
+        #adm-balance-clients .bc-head,
+        #adm-balance-clients .bc-cards,
+        #adm-balance-clients .bc-filters{flex:0 0 auto}
+        #adm-chambres .gc-bar-pro{
+            background:linear-gradient(180deg,#fff,rgba(247,245,240,.9));
+            border:1px solid rgba(197,160,89,.18);border-radius:14px;padding:12px;margin-bottom:14px;
+            box-shadow:0 8px 24px rgba(10,23,54,.04);
+        }
+        #adm-chambres .gc-card{
+            border:1px solid rgba(197,160,89,.18);border-radius:16px;overflow:hidden;
+            box-shadow:0 12px 32px rgba(10,23,54,.06);
+        }
+        .pers-pro-block,.pointage-block{
+            border:1px solid rgba(197,160,89,.16)!important;border-radius:16px!important;
+            box-shadow:0 10px 28px rgba(10,23,54,.05);
+        }
+        #pers-pointage .pointage-block{padding:18px}
+        /* Plus de sous-titres explicatifs sur les panneaux app */
+        .panel > p.sub,
+        .panel .bc-head > p.sub,
+        .panel .resa-lock-top > p.sub,
+        .panel .pers-pro-head + p.sub{display:none!important}
         .ibtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
         .tbl-actions{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap;white-space:nowrap}
         .actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px;justify-content:center;align-items:center}
@@ -3546,34 +3619,23 @@
         .cal-dates b{display:block;font-size:11px;font-weight:700;color:#fff;letter-spacing:.2px}
 
         /* ---- Tableau de bord : afficher/masquer + analyses ---- */
-        .dr-tools{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto}
+        .dr-tools{display:inline-flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto}
         .dr-toggle{
             display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
-            width:40px;height:40px;padding:0;border-radius:12px;flex:0 0 auto;position:relative;
+            width:36px;height:36px;padding:0;border-radius:11px;flex:0 0 auto;position:relative;
             color:#f3d38a;background:linear-gradient(135deg,var(--tw-navy),var(--tw-indigo));
             border:1px solid rgba(240,207,133,.45);box-shadow:0 6px 18px rgba(8,20,51,.2);
             transition:box-shadow .2s ease,border-color .2s ease,transform .15s ease,background .2s ease,color .2s ease;
         }
         .dr-toggle:hover{border-color:#f0cf85;box-shadow:0 8px 22px rgba(8,20,51,.3),0 0 16px rgba(240,207,133,.3)}
         .dr-toggle[aria-pressed="true"]{background:linear-gradient(135deg,#1a2a52,#2a3f78)}
-        .dr-toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-        .dr-toggle-filt{
-            flex:0 0 auto;width:30px;height:30px;border-radius:10px;
-            color:#f3d38a;background:linear-gradient(135deg,var(--tw-navy),var(--tw-indigo));
-            border:1px solid rgba(240,207,133,.45);box-shadow:0 4px 12px rgba(8,20,51,.16);
-        }
-        .dr-toggle-filt:hover{border-color:#f0cf85;box-shadow:0 6px 14px rgba(8,20,51,.22)}
-        .dr-toggle-filt[aria-pressed="true"]{
-            color:#8a6a2c;background:#fff;border-color:rgba(212,176,106,.45);
-            box-shadow:0 2px 8px rgba(212,176,106,.12);
-        }
+        .dr-toggle svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
         .dr-toggle-filt.has-active::after{
             content:'';position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;
-            background:var(--gold);box-shadow:0 0 0 2px #fff;
+            background:var(--gold);box-shadow:0 0 0 2px #0a1736;
         }
         .dr-toggle-filt[aria-pressed="true"].has-active::after{box-shadow:0 0 0 2px #1a2a52}
-        .dr-toggle-filt svg{width:14px;height:14px}
-        .dr-tools .dr-toggle{width:34px;height:34px;border-radius:10px}
+        .dr-tools .dr-toggle{width:36px;height:36px;border-radius:11px}
         .dr-tools .dr-toggle svg{width:16px;height:16px}
         @media(max-width:1100px){
             #dashboard .dr-head{
@@ -3636,7 +3698,7 @@
             display:inline-block;padding:4px 10px;border-radius:20px;font:700 10px 'Montserrat',sans-serif;
             letter-spacing:.6px;text-transform:uppercase;color:#fff;background:#8a93a3;
         }
-        .resa-st.st-reservee{background:#3b7be0}
+        .resa-st.st-reservee{background:#eab308;color:#713f12}
         .resa-st.st-occupee{background:#d9534f}
         .resa-st.st-terminee{background:#aab3c5}
         tr.resa-row:hover td{background:rgba(197,160,89,.06)}
@@ -4181,12 +4243,30 @@
         .content:has(#adm-archive.active){
             align-items:stretch;padding:18px 22px 22px;
         }
+        .content:has(#adm-balance-paiement.active){
+            height:calc(100vh - var(--topbar-h));
+            overflow:hidden!important;
+            padding:16px 22px 18px;
+        }
         #adm-balance-clients.panel.active,
         #adm-balance-paiement.panel.active,
         #adm-archive.panel.active{
             display:flex;flex-direction:column;
             width:100%;max-width:none;
             min-height:calc(100vh - var(--topbar-h) - 40px);
+        }
+        #adm-balance-paiement.panel.active{
+            height:100%;min-height:0;overflow:hidden;
+        }
+        #adm-balance-paiement .bc-head,
+        #adm-balance-paiement .bc-cards,
+        #adm-balance-paiement .bc-filters{flex:0 0 auto}
+        #adm-balance-paiement .bc-table-card{
+            flex:1 1 auto;min-height:0;
+        }
+        #adm-balance-paiement .table-wrap{
+            flex:1 1 auto;min-height:0;max-height:none!important;
+            overflow:auto!important;overscroll-behavior:contain;
         }
         #adm-balance-clients .bc-head,
         #adm-balance-paiement .bc-head,
@@ -4543,10 +4623,9 @@
         #adm-vue .ag-head h2{margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;color:#0a1736;line-height:1.05;text-align:left}
         #adm-vue .ag-who{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px}
         #adm-vue .ag-head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-        #adm-vue .ag-period{display:flex;align-items:flex-end;gap:8px;background:#f7f8fb;border:1px solid rgba(10,23,54,.08);border-radius:12px;padding:8px 10px}
+        #adm-vue .ag-period{display:flex;align-items:flex-end;gap:10px;background:#f7f8fb;border:1px solid rgba(10,23,54,.08);border-radius:12px;padding:8px 12px}
         #adm-vue .ag-period label{display:block;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-        #adm-vue .ag-period input{height:34px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;font:600 12px inherit;color:#0a1736;background:#fff;min-width:128px}
-        #adm-vue .ag-period button{height:34px;border:0;border-radius:9px;padding:0 14px;cursor:pointer;font:800 11.5px inherit;background:linear-gradient(135deg,#0a1736,#1a2a5e);color:#f6e7c1}
+        #adm-vue .ag-period input{height:34px;border:1px solid rgba(197,160,89,.4);border-radius:9px;padding:0 10px;font:600 12px inherit;color:#0a1736;background:#fff;min-width:138px}
         #adm-vue .ag-user{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border-radius:999px;background:#f7f8fb;border:1px solid rgba(10,23,54,.08)}
         #adm-vue .ag-user .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#c5a059,#9a7a2c);color:#fff;font-weight:800;font-size:12px}
         #adm-vue .ag-user b{display:block;font-size:12px;color:#0a1736}
@@ -4605,6 +4684,32 @@
         #adm-vue .ag-svc-foot{margin-top:10px;padding:10px 12px;border-radius:11px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#07122c,#1a2a5e);color:#fff}
         #adm-vue .ag-svc-foot span{font-size:10px;font-weight:700;color:rgba(246,231,193,.85);text-transform:uppercase;letter-spacing:.45px}
         #adm-vue .ag-svc-foot b{font-size:15px;color:#f6e7c1}
+        /* CA par service — layout pro */
+        #adm-vue #agSvc{gap:12px}
+        #adm-vue .ag-svc-pro{display:flex;flex-direction:column;gap:10px;height:100%}
+        #adm-vue .ag-svc-top{display:flex;flex-direction:column;align-items:center;gap:12px}
+        #adm-vue .ag-svc-top .ag-donut{width:148px;height:148px;filter:drop-shadow(0 8px 18px rgba(10,23,54,.12))}
+        #adm-vue .ag-svc-list{display:flex;flex-direction:column;gap:7px;width:100%}
+        #adm-vue .ag-svc-row{
+            display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;
+            padding:9px 11px;border-radius:12px;background:linear-gradient(135deg,#f8fafc,#fff);
+            border:1px solid rgba(10,23,54,.07);
+        }
+        #adm-vue .ag-svc-row.is-live{border-color:rgba(197,160,89,.28);background:linear-gradient(135deg,#fffdf8,#fff)}
+        #adm-vue .ag-svc-row .name{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#0a1736}
+        #adm-vue .ag-svc-row .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 3px rgba(10,23,54,.04)}
+        #adm-vue .ag-svc-row .amt{font-size:12.5px;font-weight:800;color:#0a1736;white-space:nowrap}
+        #adm-vue .ag-svc-row .bar{grid-column:1 / -1;height:7px;border-radius:99px;background:#eef0f4;overflow:hidden}
+        #adm-vue .ag-svc-row .bar i{display:block;height:100%;border-radius:99px;min-width:0}
+        #adm-vue .ag-svc-row .meta{grid-column:1 / -1;display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:var(--muted)}
+        #adm-vue .ag-svc-total{
+            margin-top:auto;padding:12px 14px;border-radius:14px;
+            background:linear-gradient(135deg,#07122c 0%,#0a1736 50%,#1a2a5e 100%);
+            display:flex;justify-content:space-between;align-items:center;gap:10px;
+            box-shadow:0 10px 24px rgba(10,23,54,.18);
+        }
+        #adm-vue .ag-svc-total span{font-size:10px;font-weight:800;letter-spacing:.55px;text-transform:uppercase;color:rgba(246,231,193,.9)}
+        #adm-vue .ag-svc-total b{font-size:16px;color:#f6e7c1;font-weight:800}
         #adm-vue .ag-soon{display:inline-flex;font-size:8.5px;font-weight:800;color:#9a7a2c;background:linear-gradient(135deg,#fff8e6,#f7e7c1);border:1px solid rgba(197,160,89,.28);border-radius:99px;padding:1px 6px;margin-left:3px}
         #adm-vue .ag-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
         #adm-vue .ag-flow-box{border-radius:12px;padding:10px 6px;text-align:center;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2))}
@@ -5055,7 +5160,7 @@
             height:24px;padding:0 10px;border-radius:999px;font:800 10px/24px 'Montserrat',sans-serif;
             background:#fef2f2;color:#b91c1c;border:1px solid #fecaca
         }
-        .m-stay-tag.is-resa{background:#eef6fc;color:#1769aa;border-color:#d7e8f5}
+        .m-stay-tag.is-resa{background:#fef3c7;color:#a16207;border-color:#fde68a}
         .m-stay-tag.is-closed{background:#f3f4f6;color:#6b7280;border-color:#e5e7eb}
         .m-stay-name{margin-top:8px;font:700 15px/1.25 'Montserrat',sans-serif;color:var(--navy-mid);text-transform:uppercase}
         .m-stay-grid{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -5185,7 +5290,7 @@
         #fact-clt .bc-cards,
         #fact-clt .bc-filters{flex:0 0 auto}
         #fact-clt .bc-head{
-            position:relative;display:block;text-align:center;margin:0 0 12px;
+            position:relative;margin:0 0 12px;text-align:left;
         }
         #fact-clt .bc-kicker{
             display:inline-flex;align-items:center;gap:8px;
@@ -5196,8 +5301,9 @@
         }
         #fact-clt .bc-kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
         #fact-clt .bc-head h2{margin:8px 0 0}
+        #fact-clt .fc-head-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
         #fact-clt .bc-add{
-            position:absolute;right:0;top:50%;transform:translateY(-50%);
+            position:static;transform:none;
             height:42px;padding:0 16px;border:0;border-radius:10px;cursor:pointer;
             background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1304;
             font:700 12px 'Montserrat',sans-serif;letter-spacing:.4px;
@@ -5238,8 +5344,8 @@
         @media(max-width:900px){
             #fact-clt .bc-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
             #fact-clt .bc-filters .bc-reset{grid-column:1 / -1}
-            #fact-clt .bc-add{position:static;transform:none;margin-top:10px}
             #fact-clt .bc-cards{max-width:100%}
+            #fact-clt .fc-head-actions{flex-wrap:wrap;justify-content:flex-end}
         }
         @media(max-width:560px){
             #fact-clt .bc-filters,#fact-clt .bc-cards{grid-template-columns:1fr}
@@ -5679,6 +5785,7 @@ window.AJ_ICO=(function(){
         close:`<svg ${S}><path d="M6 6l12 12M18 6L6 18"/></svg>`,
         auth:`<svg ${S}><path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"/></svg>`,
         pay:`<svg ${S}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>`,
+        ok:`<svg ${S}><path d="M20 6L9 17l-5-5"/></svg>`,
         resil:`<svg ${S}><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M9 8h6"/><path d="M9 16h6"/></svg>`,
         closeStay:`<svg ${S}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>`
     };
@@ -5809,7 +5916,11 @@ window.AJ_STATE_SYNC=(function(){
                         map[num]={...room,num};
                     });
                 }
-                if(Object.keys(map).length)safeSet('aj_ch_catalog',map);
+                let localCat={};try{localCat=JSON.parse(localStorage.getItem('aj_ch_catalog')||'{}')||{};}catch(e){}
+                const localN=Object.keys(localCat).filter(n=>localCat[n]&&typeof localCat[n]==='object'&&!localCat[n]._deleted).length;
+                const serverN=Object.keys(map).length;
+                /* Ne pas écraser un catalogue local riche par un catalogue serveur amputé (ex. 18→1). */
+                if(serverN&&(!(localN>=5&&serverN<Math.max(2,Math.floor(localN*0.4)))))safeSet('aj_ch_catalog',map);
             }
             if(pack&&pack.aj_ch_floors!=null)safeSet('aj_ch_floors',pack.aj_ch_floors);
             if(pack&&pack.aj_cfg_carousel!=null)safeSet('aj_cfg_carousel',pack.aj_cfg_carousel);
@@ -6275,7 +6386,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
             </div>
             <div class="sb-item" data-target="ch-reservations">
                 <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-                <span class="lbl">Réservations</span>
+                <span class="lbl">C-Réser</span>
             </div>
             <div class="sb-item" data-target="ch-occupees">
                 <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8h4v13M15 21V8h4v13"/><path d="M9 8V5h6v3"/><path d="M7 12h2M15 12h2M7 16h2M15 16h2"/></svg></span>
@@ -6431,6 +6542,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
             </div>
             <form method="POST" action="{{ route('space.logout', 'admin') }}">
                 @csrf
+                <input type="hidden" name="app_redirect" value="/app/direction">
                 <button type="submit" class="logout-btn">&#10132; Déconnexion</button>
             </form>
         </div>
@@ -7088,16 +7200,24 @@ window.AJ_IS_DEV=@json($isDeveloper);
             </section>
 
             <section class="panel frns-panel frns-compact ba-panel" id="fact-clt">
-                <div class="bc-head">
-                    <div class="bc-kicker">Facturation</div>
-                    <h2 class="serif">Facture client</h2>
-                    <button type="button" class="bc-add" id="fcAdd">Ajouter</button>
+                <div class="bc-head bc-head-row">
+                    <div>
+                        <div class="bc-kicker">Facturation</div>
+                        <h2 class="serif">Facture client</h2>
+                    </div>
+                    <div class="fc-head-actions">
+                        <button type="button" class="resa-eye-btn" id="fcEyeBtn" aria-pressed="false" title="Afficher les filtres" aria-label="Afficher les filtres">
+                            <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                        </button>
+                        <button type="button" class="bc-add" id="fcAdd">Ajouter</button>
+                    </div>
                 </div>
                 <div class="bc-cards" id="fcCards">
                     <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Chambres facturées</div><div class="bc-val" id="fcKpiChambres">0</div></article>
                     <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Montant total</div><div class="bc-val" id="fcKpiMontant">0.00</div></article>
                 </div>
-                <div class="bc-filters" id="fcFilters">
+                <div class="bc-filters is-collapsed" id="fcFilters">
                     <label>Mois<input type="month" id="fcMonth"></label>
                     <label>N° facture<input type="search" id="fcNumQ" placeholder="N° facture" autocomplete="off"></label>
                     <label>Nom client<input type="search" id="fcNomQ" placeholder="Nom client" autocomplete="off"></label>
@@ -7268,7 +7388,6 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="ag-period">
                             <div><label for="agD1">Du</label><input type="date" id="agD1"></div>
                             <div><label for="agD2">Au</label><input type="date" id="agD2"></div>
-                            <button type="button" id="agApply">Appliquer</button>
                         </div>
                         <div class="ag-user">
                             <div class="av" id="agUserAv">AJ</div>
@@ -7315,23 +7434,29 @@ window.AJ_IS_DEV=@json($isDeveloper);
             </section>
 
             <section class="panel" id="adm-balance-clients">
-                <div class="bc-head">
-                    <div class="bc-kicker">Administration</div>
-                    <h2 class="serif">Balance Clients</h2>
-                    <p class="sub">Réservations validées — soldes, paiements et recherches</p>
+                <div class="bc-head bc-head-row">
+                    <div>
+                        <div class="bc-kicker">Administration</div>
+                        <h2 class="serif">Balance Clients</h2>
+                    </div>
+                    <button type="button" class="resa-eye-btn" id="bcEyeBtn" aria-pressed="false" title="Afficher les filtres" aria-label="Afficher les filtres">
+                        <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                    </button>
                 </div>
                 <div class="bc-cards">
                     <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Montant Total</div><div class="bc-val" id="bcTotal">0.00</div></article>
                     <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Montant Payé</div><div class="bc-val" id="bcPaid">0.00</div></article>
                     <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Solde</div><div class="bc-val" id="bcDue">0.00</div></article>
                 </div>
-                <div class="bc-filters">
+                <div class="bc-filters is-collapsed" id="bcFiltersWrap">
                     <label>Mois<input type="month" id="bcMonth"></label>
                     <label>Nom Client<input type="search" id="bcNom" placeholder="Rechercher un client" autocomplete="off"></label>
                     <label>N° Chambre<input type="search" id="bcChambre" placeholder="Ex. 201" autocomplete="off"></label>
                     <button type="button" class="bc-reset" id="bcReset">Effacer</button>
                 </div>
-                <div class="block bc-table-card">
+                <div class="stay-cards-grid" id="bcCards" aria-live="polite"></div>
+                <div class="block bc-table-card bc-table-legacy">
                     <div class="table-wrap">
                         <table>
                             <thead>
@@ -7352,16 +7477,21 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </section>
             <section class="panel" id="adm-balance-paiement">
-                <div class="bc-head">
-                    <div class="bc-kicker">Administration</div>
-                    <h2 class="serif">Balance Paiement</h2>
-                    <p class="sub">Encaissements issus des réservations validées</p>
+                <div class="bc-head bc-head-row">
+                    <div>
+                        <div class="bc-kicker">Administration</div>
+                        <h2 class="serif">Balance Paiement</h2>
+                    </div>
+                    <button type="button" class="resa-eye-btn" id="bpEyeBtn" aria-pressed="false" title="Afficher les filtres" aria-label="Afficher les filtres">
+                        <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                    </button>
                 </div>
                 <div class="bc-cards">
                     <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total Payé</div><div class="bc-val" id="bpPaid">0.00</div></article>
                     <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Total Solde</div><div class="bc-val" id="bpDue">0.00</div></article>
                 </div>
-                <div class="bc-filters bp-filters">
+                <div class="bc-filters bp-filters is-collapsed" id="bpFiltersWrap">
                     <label>Mois<input type="month" id="bpMonth"></label>
                     <label>Mnt<input type="search" id="bpMnt" placeholder="Montant" autocomplete="off"></label>
                     <label>N° Rég<input type="search" id="bpNreg" placeholder="N° de règlement" autocomplete="off"></label>
@@ -7389,10 +7519,15 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </section>
             <section class="panel" id="adm-archive">
-                <div class="bc-head">
-                    <div class="bc-kicker">Administration</div>
-                    <h2 class="serif">Balance séjours</h2>
-                    <p class="sub">Suivi complet des séjours clôturés et annulés</p>
+                <div class="bc-head bc-head-row">
+                    <div>
+                        <div class="bc-kicker">Administration</div>
+                        <h2 class="serif">Balance séjours</h2>
+                    </div>
+                    <button type="button" class="resa-eye-btn" id="archEyeBtn" aria-pressed="false" title="Afficher les filtres" aria-label="Afficher les filtres">
+                        <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                    </button>
                 </div>
                 <div class="bc-cards">
                     <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Réservations</div><div class="bc-val" id="archCount">0</div></article>
@@ -7400,7 +7535,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total Payé</div><div class="bc-val" id="archPaid">0.00</div></article>
                     <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Total Solde</div><div class="bc-val" id="archDue">0.00</div></article>
                 </div>
-                <div class="bc-filters arch-filters">
+                <div class="bc-filters arch-filters is-collapsed" id="archFiltersWrap">
                     <label>Mois<input type="month" id="archMonth"></label>
                     <label>N° Chbr<input type="search" id="archChbr" placeholder="Ex. 201" autocomplete="off"></label>
                     <label>Nom Client<input type="search" id="archNom" placeholder="Client…" autocomplete="off"></label>
@@ -7429,7 +7564,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </button>
                     </div>
                 </div>
-                <div class="block bc-table-card">
+                <div class="stay-cards-grid" id="archCards" aria-live="polite"></div>
+                <div class="block bc-table-card bc-table-legacy">
                     <div class="table-wrap">
                         <table class="arch-table">
                             <thead>
@@ -7475,11 +7611,14 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </section>
             <section class="panel" id="adm-chambres">
-                <div class="gc-top-row">
-                    <h2 class="serif">Gestion Chambres</h2>
+                <div class="gc-top-row gc-pro">
+                    <div>
+                        <div class="bc-kicker">Hébergement</div>
+                        <h2 class="serif">Gestion Chambres</h2>
+                    </div>
                     <div class="gc-kpis" id="gcKpis"></div>
                 </div>
-                <div class="gc-bar">
+                <div class="gc-bar gc-bar-pro">
                     <div class="gc-tabs" id="gcPeriodTabs" role="tablist">
                         <button type="button" class="gc-tab on" data-p="semaine" role="tab" aria-selected="true">Semaine</button>
                         <button type="button" class="gc-tab" data-p="mois" role="tab" aria-selected="false">Mois</button>
@@ -7564,15 +7703,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
 
             <section class="panel" id="ch-reservations">
                 <div class="resa-lock-top">
-                    <h2 class="serif">Réservations en attente de validation</h2>
-                    <p class="sub">À l'arrivée du client : Valider → C-Occupées · Supprimer si le client n'arrive pas</p>
-                    <div class="resa-toolbar row-head">
-                        <h3>Liste des réservations</h3>
-                        <button type="button" class="resa-eye-btn" id="resaEyeBtn" aria-pressed="false" title="Afficher les réservations validées" aria-label="Afficher les réservations validées">
-                            <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                            <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
-                        </button>
-                    </div>
+                    <h2 class="serif">C-Réser</h2>
                 </div>
                 <div class="resa-table-panel">
                     <div class="table-wrap" id="resaBodyWrap">
@@ -7584,12 +7715,18 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </table>
                     </div>
                 </div>
-                <div class="resa-cards" id="resaCards" aria-live="polite"></div>
+                <div class="resa-cards resa-frames" id="resaCards" aria-live="polite"></div>
             </section>
 
             <section class="panel" id="ch-occupees">
-                <h2 class="serif">C-Occupées</h2>
-                <div class="occ-filters-wrap">
+                <div class="occ-head-row">
+                    <h2 class="serif">C-Occupées</h2>
+                    <button type="button" class="resa-eye-btn" id="occEyeBtn" aria-pressed="false" title="Afficher les barres de saisie" aria-label="Afficher les barres de saisie">
+                        <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                    </button>
+                </div>
+                <div class="occ-filters-wrap is-collapsed" id="occFiltersWrap">
                     <div class="occ-filters" role="search" aria-label="Filtres C-Occupées">
                         <label>Mois
                             <select id="occMonth">
@@ -7769,10 +7906,15 @@ window.AJ_IS_DEV=@json($isDeveloper);
 
             {{-- PERSONNELS --}}
             <section class="panel" id="pers-fiche">
-                <h2 class="serif">Fiche Personnel</h2>
-                <p class="sub">Les employés saisis ici alimentent la fiche Utilisateur</p>
-                <div class="block">
-                    <div class="row-head"><h3>Liste du personnel</h3><button type="button" class="btn-gold" id="peAdd">Ajouter</button></div>
+                <div class="pers-pro-head">
+                    <div>
+                        <div class="bc-kicker">Personnel</div>
+                        <h2 class="serif">Fiche Personnel</h2>
+                    </div>
+                    <button type="button" class="btn-gold" id="peAdd">Ajouter</button>
+                </div>
+                <div class="block pers-pro-block">
+                    <div class="row-head"><h3>Équipe</h3></div>
                     <div class="table-wrap">
                         <table>
                             <thead><tr>
@@ -7871,7 +8013,12 @@ window.AJ_IS_DEV=@json($isDeveloper);
             </div>
 
             <section class="panel" id="pers-pointage">
-                <h2 class="serif">Pointage</h2>
+                <div class="pers-pro-head">
+                    <div>
+                        <div class="bc-kicker">Personnel</div>
+                        <h2 class="serif">Pointage</h2>
+                    </div>
+                </div>
                 <p class="sub">Saisie des heures pour tout le personnel (fiche personnel) — affichées dans Suivi journalier</p>
                 <div class="block pointage-block">
                     <h3>Saisie pointage</h3>
@@ -7910,9 +8057,13 @@ window.AJ_IS_DEV=@json($isDeveloper);
             </section>
 
             <section class="panel" id="pers-suivi">
-                <h2 class="serif">Suivi Journalier</h2>
-                <p class="sub">Récapitulatif journalier des pointages — détail personnel via Voir</p>
-                <div class="block suivi-block">
+                <div class="pers-pro-head">
+                    <div>
+                        <div class="bc-kicker">Personnel</div>
+                        <h2 class="serif">Suivi Journalier</h2>
+                    </div>
+                </div>
+                <div class="block suivi-block pers-pro-block">
                     <div class="suivi-toolbar">
                         <h3>Présences journalières</h3>
                         <div class="suivi-filters">
@@ -8859,7 +9010,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
             'ch-etat':'Chambres',
             'ch-etages':'Étages',
             'ch-dispo':'Config Chambres',
-            'ch-reservations':'Réservations (attente)',
+            'ch-reservations':'C-Réser',
             'ch-occupees':'C-Occupées',
             'ch-calendrier':'Calendrier'
         };
@@ -8911,9 +9062,19 @@ window.AJ_IS_DEV=@json($isDeveloper);
         activatePanel(it.dataset.target,lbl,it.dataset.cfg||null);
         if(window.innerWidth>900&&typeof setSidebarCollapsed==='function')setSidebarCollapsed(true);
     }));
+    window.AJ_ACTIVATE_PANEL=activatePanel;
+    try{
+        const go=new URLSearchParams(location.search).get('go');
+        if(go&&document.getElementById(go)){
+            const it=[...items].find(x=>x.dataset.target===go);
+            const lbl=it?((it.querySelector('.lbl')||it).textContent.trim()):go;
+            setTimeout(()=>activatePanel(go,lbl,it?.dataset?.cfg||null),0);
+        }
+    }catch(e){}
     if(window.AJ_MENU_AUTH!=null){
         setTimeout(function(){
-            const first=document.querySelector('#sbNav .sb-item');
+            const first=document.querySelector('#sbNav .sb-item[data-target="dashboard"]')
+                ||document.querySelector('#sbNav .sb-item');
             if(first)first.click();
             else{
                 panels.forEach(p=>p.classList.remove('active'));
@@ -8921,6 +9082,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 if(dashKpiBar)dashKpiBar.classList.add('hidden');
             }
         },0);
+    }else if(!new URLSearchParams(location.search).get('go')){
+        setTimeout(()=>activatePanel('dashboard','Tableau de bord'),0);
     }
     document.getElementById('goDashboard')?.addEventListener('click',()=>activatePanel('dashboard','Tableau de bord'));
     document.querySelector('.sb-brand')?.addEventListener('click',()=>activatePanel('dashboard','Tableau de bord'));
@@ -11126,6 +11289,20 @@ const FACTCLT = (function(){
         ['fcMonth','fcNumQ','fcNomQ','fcMntQ','fcChQ'].forEach(id=>{
             document.getElementById(id)?.addEventListener('input',render);
         });
+        (function initFcEye(){
+            const btn=document.getElementById('fcEyeBtn');
+            const wrap=document.getElementById('fcFilters');
+            if(!btn||!wrap)return;
+            const sync=()=>{
+                const on=!wrap.classList.contains('is-collapsed');
+                btn.classList.toggle('is-on',on);
+                btn.setAttribute('aria-pressed',on?'true':'false');
+                btn.title=on?'Masquer les filtres':'Afficher les filtres';
+                btn.setAttribute('aria-label',btn.title);
+            };
+            btn.addEventListener('click',()=>{wrap.classList.toggle('is-collapsed');sync();});
+            sync();
+        })();
         document.getElementById('fcAfterPrint')?.addEventListener('click',()=>askPrint(afterSaveId));
         document.getElementById('fcAfterClose')?.addEventListener('click',()=>{closeModal('fcAfterModal');afterSaveId=null;});
         document.getElementById('fcPrintGo')?.addEventListener('click',openPreviewFromOpts);
@@ -17630,7 +17807,7 @@ const DASH=(function(){
         const filtActive=!!(filter||catFilter||floorFilter);
         const filtToggle=`<button type="button" class="dr-toggle dr-toggle-filt${filtActive?' has-active':''}" id="drFiltToggle" aria-pressed="${filtersHidden}" title="${filtersHidden?'Afficher les pastilles de recherche':'Masquer les pastilles de recherche'}" aria-label="${filtersHidden?'Afficher les pastilles de recherche':'Masquer les pastilles de recherche'}">${filtersHidden?eyeOn:eyeOff}</button>`;
         const roomsToggle=canRooms&&canAnalytics?`<button type="button" class="dr-toggle" id="drToggle" aria-pressed="${roomsHidden}" title="${roomsHidden?'Afficher les chambres':'Masquer les chambres'}" aria-label="${roomsHidden?'Afficher les chambres':'Masquer les chambres'}">${roomsHidden?eyeOn:eyeOff}</button>`:'';
-        const toggle=roomsToggle;
+        const eyesTogether=`${filtToggle}${roomsToggle}`;
 
         if(!canRooms&&!canAnalytics){
             box.innerHTML='<p class="dr-empty">Aucune partie du tableau de bord n\'est autorisée.</p>';
@@ -17645,7 +17822,7 @@ const DASH=(function(){
                         <span class="dr-eyebrow">Pilotage</span>
                         <h2 class="dr-title">Activité de l'hôtel</h2>
                     </div>
-                    <div class="dr-tools">${toggle}</div>
+                    <div class="dr-tools">${roomsToggle}</div>
                 </div>
                 ${analyticsHtml(hist)}
             </div>`;
@@ -17712,9 +17889,8 @@ const DASH=(function(){
         box.innerHTML=`
             <div class="dash-rooms">
                 <div class="dr-head">
-                    <h2 class="dr-title">Nos chambres</h2>
+                    <h2 class="dr-title">Bienvenus</h2>
                     <div class="dr-filter-bar${filtersHidden?' is-collapsed':''}">
-                        ${filtToggle}
                         <div class="dr-filters${filtersHidden?' is-hidden':''}" role="toolbar" aria-label="Filtres chambres"${filtersHidden?' hidden':''}>
                             ${floorPills}
                             <span class="dr-sep" aria-hidden="true"></span>
@@ -17726,7 +17902,7 @@ const DASH=(function(){
                             </button>
                         </div>
                     </div>
-                    <div class="dr-tools">${toggle||''}</div>
+                    <div class="dr-tools">${eyesTogether}</div>
                 </div>
                 <div class="dr-grid">${cards||'<p class="dr-empty">Aucune chambre pour ce filtre.</p>'}</div>
             </div>`;
@@ -18562,9 +18738,8 @@ const RESA=(function(){
         const I=window.AJ_ICO||{};
         const canValidate=r.statut==='reservee';
         return`<span class="tbl-actions">
-            ${canValidate?`<button type="button" class="ibtn ok" data-resa-validate="${esc(r.num)}" title="Valider l'arrivée → C-Occupée" aria-label="Valider">✓</button>`:''}
-            <button type="button" class="ibtn" data-resa-edit="${esc(r.num)}" title="Modifier" aria-label="Modifier">${I.edit||''}</button>
-            <button type="button" class="ibtn del" data-resa-cancel="${esc(r.num)}" title="Supprimer (client non arrivé)" aria-label="Supprimer">${I.close||''}</button>
+            ${canValidate?`<button type="button" class="ibtn ok" data-resa-validate="${esc(r.num)}" title="Valider l'arrivée → C-Occupée" aria-label="Valider">${I.ok||'✓'}</button>`:''}
+            <button type="button" class="ibtn del" data-resa-cancel="${esc(r.num)}" title="Supprimer (client non arrivé)" aria-label="Supprimer">${I.del||''}</button>
         </span>`;
     }
     function rowHtml(r){
@@ -18587,14 +18762,14 @@ const RESA=(function(){
                 <div class="m-stay-room">Ch. ${esc(r.num||'—')} · ${esc(r.id||'—')}</div>
                 <span class="m-stay-tag is-resa">${esc(st)}</span>
             </div>
-            <div class="m-stay-name">${esc(r.nom||'—')}</div>
             <div class="m-stay-grid">
-                <div class="m-stay-cell"><span>Arrivée</span><b>${esc(frDate(r.date))} · ${esc(r.heureArrivee||r.heure||'—')}</b></div>
-                <div class="m-stay-cell"><span>Départ</span><b>${esc(frDate(r.depart))} · ${esc(r.heureDepart||'—')}</b></div>
-                <div class="m-stay-cell"><span>Nuits</span><b>${esc(r.nuits)}</b></div>
-                <div class="m-stay-cell"><span>Montant</span><b>${fmtDH(r.montant)}</b></div>
+                <div class="m-stay-cell"><span>Nom complet</span><b>${esc(r.nom||'—')}</b></div>
+                <div class="m-stay-cell"><span>Contact</span><b>${esc(r.tel||'—')}</b></div>
+                <div class="m-stay-cell"><span>Date arrivée</span><b>${esc(frDate(r.date))}</b></div>
+                <div class="m-stay-cell"><span>Date départ</span><b>${esc(frDate(r.depart))}</b></div>
+                <div class="m-stay-cell"><span>Nbrs nuités</span><b>${esc(r.nuits??'—')}</b></div>
+                <div class="m-stay-cell"><span>Nbrs personnes</span><b>${esc(r.personnes??'—')}</b></div>
             </div>
-            <div class="m-stay-meta">Resp. ${esc(r.commercial||'—')}</div>
             ${actions}
         </article>`;
     }
@@ -18750,28 +18925,9 @@ const RESA=(function(){
         });
     }
 
-    let showValidatedResa=false;
-    function syncResaEyeBtn(){
-        const btn=document.getElementById('resaEyeBtn');
-        if(!btn)return;
-        btn.classList.toggle('is-on',showValidatedResa);
-        btn.setAttribute('aria-pressed',showValidatedResa?'true':'false');
-        btn.title=showValidatedResa?'Masquer les réservations validées':'Afficher les réservations validées';
-        btn.setAttribute('aria-label',btn.title);
-        const title=document.querySelector('#ch-reservations .resa-lock-top > h2.serif');
-        const sub=document.querySelector('#ch-reservations .resa-lock-top > p.sub');
-        if(title)title.textContent=showValidatedResa?'Gestion des Réservations':'Réservations en attente de validation';
-        if(sub)sub.textContent=showValidatedResa
-            ?'Réservations clients — arrivées, séjours et départs'
-            :'À l\'arrivée du client : Valider → C-Occupées · Supprimer si le client n\'arrive pas';
-    }
     function render(){
         const all=list();
-        const reserved=all.filter(r=>{
-            if(r.statut==='reservee')return true;
-            if(showValidatedResa&&r.statut==='terminee')return true;
-            return false;
-        });
+        const reserved=all.filter(r=>r.statut==='reservee');
         const refNum=r=>{const m=String(r.ref||r.id||'').match(/(\d+)/);return m?parseInt(m[1],10):0;};
         const occupied=all
             .filter(r=>r.statut==='occupee'||r.statut==='terminee')
@@ -18782,13 +18938,12 @@ const RESA=(function(){
         const resaCards=document.getElementById('resaCards');
         const occTb=document.getElementById('occTbody');
         const occCards=document.getElementById('occCards');
-        syncResaEyeBtn();
         if(resaTb){
-            resaTb.innerHTML=reserved.length?reserved.map(rowHtml).join(''):`<tr class="empty-row"><td colspan="12">${showValidatedResa?'Aucune réservation.':'Aucune réservation en attente.'}</td></tr>`;
+            resaTb.innerHTML=reserved.length?reserved.map(rowHtml).join(''):'<tr class="empty-row"><td colspan="12">Aucune réservation en attente.</td></tr>';
             bindRows(resaTb);
         }
         if(resaCards){
-            resaCards.innerHTML=reserved.length?reserved.map(resaCardHtml).join(''):`<div class="m-stay-card"><div class="m-stay-name" style="color:#667085;font-size:13px;text-transform:none">${showValidatedResa?'Aucune réservation.':'Aucune réservation en attente.'}</div></div>`;
+            resaCards.innerHTML=reserved.length?reserved.map(resaCardHtml).join(''):'<div class="m-stay-card"><div class="m-stay-name" style="color:#667085;font-size:13px;text-transform:none">Aucune réservation en attente.</div></div>';
             bindRows(resaCards);
         }
         if(occTb){
@@ -18845,10 +19000,23 @@ const RESA=(function(){
         });
     }
     initOccFilters();
-    document.getElementById('resaEyeBtn')?.addEventListener('click',()=>{
-        showValidatedResa=!showValidatedResa;
-        render();
-    });
+    (function initOccEye(){
+        const btn=document.getElementById('occEyeBtn');
+        const wrap=document.getElementById('occFiltersWrap');
+        if(!btn||!wrap)return;
+        const sync=()=>{
+            const on=!wrap.classList.contains('is-collapsed');
+            btn.classList.toggle('is-on',on);
+            btn.setAttribute('aria-pressed',on?'true':'false');
+            btn.title=on?'Masquer les barres de saisie':'Afficher les barres de saisie';
+            btn.setAttribute('aria-label',btn.title);
+        };
+        btn.addEventListener('click',()=>{
+            wrap.classList.toggle('is-collapsed');
+            sync();
+        });
+        sync();
+    })();
     document.getElementById('occResilModal')?.addEventListener('click',e=>{
         if(e.target.id==='occResilModal')closeOccResilModal();
     });
@@ -19033,30 +19201,54 @@ const BCL=(function(){
     function render(){
         const list=filtered();
         const body=document.getElementById('bcBody');
-        if(!body)return;
+        const cards=document.getElementById('bcCards');
+        if(!body&&!cards)return;
         const total=list.reduce((s,r)=>s+r.total,0);
         const paid=list.reduce((s,r)=>s+r.paye,0);
         paintMoney('bcTotal',total);
         paintMoney('bcPaid',paid);
         paintMoney('bcDue',list.reduce((s,r)=>s+r.solde,0));
-        body.innerHTML=list.length?list.map(r=>`<tr>
-            <td>${esc(showDate(r.date))}</td>
-            <td>${esc(r.cin||'—')}</td>
-            <td>${esc(r.nom||'—')}</td>
-            <td>${esc(r.num)}</td>
-            <td>${r.jours}</td>
-            <td class="bc-money">${money(r.tarif)}</td>
-            <td class="bc-money">${money(r.total)}</td>
-            <td class="bc-money">${money(r.paye)}</td>
-            <td>${r.type?`<span class="bc-type">${esc(r.type)}</span>`:'<span class="bc-type empty">—</span>'}</td>
-            <td class="bc-money bc-solde ${r.solde<=0.009?'ok':'due'}">${money(r.solde)}</td>
-            <td><div class="bc-actions">
-                <button type="button" class="bc-ico" data-bc="voir" data-id="${esc(r.key)}" title="Voir">${ico.voir}</button>
-                <button type="button" class="bc-ico" data-bc="edit" data-id="${esc(r.key)}" title="Modifier">${ico.edit}</button>
-                <button type="button" class="bc-ico" data-bc="print" data-id="${esc(r.key)}" title="Imprimer">${ico.print}</button>
-                <button type="button" class="bc-ico danger" data-bc="del" data-id="${esc(r.key)}" title="Supprimer">${ico.del}</button>
-            </div></td>
-        </tr>`).join(''):'<tr class="empty-row"><td colspan="11">Aucune réservation validée pour cette recherche.</td></tr>';
+        if(body){
+            body.innerHTML=list.length?list.map(r=>`<tr>
+                <td>${esc(showDate(r.date))}</td>
+                <td>${esc(r.cin||'—')}</td>
+                <td>${esc(r.nom||'—')}</td>
+                <td>${esc(r.num)}</td>
+                <td>${r.jours}</td>
+                <td class="bc-money">${money(r.tarif)}</td>
+                <td class="bc-money">${money(r.total)}</td>
+                <td class="bc-money">${money(r.paye)}</td>
+                <td>${r.type?`<span class="bc-type">${esc(r.type)}</span>`:'<span class="bc-type empty">—</span>'}</td>
+                <td class="bc-money bc-solde ${r.solde<=0.009?'ok':'due'}">${money(r.solde)}</td>
+                <td><div class="bc-actions">
+                    <button type="button" class="bc-ico" data-bc="voir" data-id="${esc(r.key)}" title="Voir">${ico.voir}</button>
+                    <button type="button" class="bc-ico" data-bc="edit" data-id="${esc(r.key)}" title="Modifier">${ico.edit}</button>
+                    <button type="button" class="bc-ico" data-bc="print" data-id="${esc(r.key)}" title="Imprimer">${ico.print}</button>
+                    <button type="button" class="bc-ico danger" data-bc="del" data-id="${esc(r.key)}" title="Supprimer">${ico.del}</button>
+                </div></td>
+            </tr>`).join(''):'<tr class="empty-row"><td colspan="11">Aucune réservation validée pour cette recherche.</td></tr>';
+        }
+        if(cards){
+            cards.innerHTML=list.length?list.map(r=>`<article class="stay-info-card">
+                <div class="si-top"><span class="si-room">Ch. ${esc(r.num)} · ${esc(showDate(r.date))}</span>
+                    <span class="bc-type${r.solde<=0.009?'':' '}">${esc(r.type||'—')}</span></div>
+                <div class="si-name">${esc(r.nom||'—')}</div>
+                <div class="si-grid">
+                    <div><span>ID Client</span><b>${esc(r.cin||'—')}</b></div>
+                    <div><span>Jours</span><b>${esc(r.jours)}</b></div>
+                    <div><span>Total</span><b>${money(r.total)}</b></div>
+                    <div><span>Payé</span><b>${money(r.paye)}</b></div>
+                    <div><span>Solde</span><b class="${r.solde<=0.009?'ok':'due'}">${money(r.solde)}</b></div>
+                    <div><span>Paie/Jr</span><b>${money(r.tarif)}</b></div>
+                </div>
+                <div class="si-act">
+                    <button type="button" class="bc-ico" data-bc="voir" data-id="${esc(r.key)}" title="Voir">${ico.voir}</button>
+                    <button type="button" class="bc-ico" data-bc="edit" data-id="${esc(r.key)}" title="Modifier">${ico.edit}</button>
+                    <button type="button" class="bc-ico" data-bc="print" data-id="${esc(r.key)}" title="Imprimer">${ico.print}</button>
+                    <button type="button" class="bc-ico danger" data-bc="del" data-id="${esc(r.key)}" title="Supprimer">${ico.del}</button>
+                </div>
+            </article>`).join(''):'<div class="stay-info-card"><div class="si-name" style="color:#667085;font-size:15px">Aucune réservation validée.</div></div>';
+        }
     }
     function init(){
         ['bcMonth','bcNom','bcChambre'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
@@ -19064,7 +19256,7 @@ const BCL=(function(){
             ['bcMonth','bcNom','bcChambre'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
-        document.getElementById('bcBody')?.addEventListener('click',e=>{
+        const onBcClick=e=>{
             const btn=e.target.closest('[data-bc]');
             if(!btn)return;
             const id=btn.dataset.id;
@@ -19072,8 +19264,24 @@ const BCL=(function(){
             if(btn.dataset.bc==='edit')edit(id);
             if(btn.dataset.bc==='print')printRow(id);
             if(btn.dataset.bc==='del')remove(id);
-        });
+        };
+        document.getElementById('bcBody')?.addEventListener('click',onBcClick);
+        document.getElementById('bcCards')?.addEventListener('click',onBcClick);
         document.getElementById('bcModal')?.addEventListener('click',e=>{if(e.target.id==='bcModal')closeModal();});
+        (function initBcEye(){
+            const btn=document.getElementById('bcEyeBtn');
+            const wrap=document.getElementById('bcFiltersWrap');
+            if(!btn||!wrap)return;
+            const sync=()=>{
+                const on=!wrap.classList.contains('is-collapsed');
+                btn.classList.toggle('is-on',on);
+                btn.setAttribute('aria-pressed',on?'true':'false');
+                btn.title=on?'Masquer les filtres':'Afficher les filtres';
+                btn.setAttribute('aria-label',btn.title);
+            };
+            btn.addEventListener('click',()=>{wrap.classList.toggle('is-collapsed');sync();});
+            sync();
+        })();
         document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
         render();
     }
@@ -19243,6 +19451,20 @@ const BPY=(function(){
             if(btn.dataset.bp==='del')remove(id);
         });
         document.getElementById('bpModal')?.addEventListener('click',e=>{if(e.target.id==='bpModal')closeModal();});
+        (function initBpEye(){
+            const btn=document.getElementById('bpEyeBtn');
+            const wrap=document.getElementById('bpFiltersWrap');
+            if(!btn||!wrap)return;
+            const sync=()=>{
+                const on=!wrap.classList.contains('is-collapsed');
+                btn.classList.toggle('is-on',on);
+                btn.setAttribute('aria-pressed',on?'true':'false');
+                btn.title=on?'Masquer les filtres':'Afficher les filtres';
+                btn.setAttribute('aria-label',btn.title);
+            };
+            btn.addEventListener('click',()=>{wrap.classList.toggle('is-collapsed');sync();});
+            sync();
+        })();
         document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
         render();
     }
@@ -19763,6 +19985,28 @@ const ARCH=(function(){
         setHtml('archTotal',money(list.reduce((s,r)=>s+r.montant,0)));
         setHtml('archPaid',money(list.reduce((s,r)=>s+r.paye,0)));
         setHtml('archDue',money(list.reduce((s,r)=>s+r.solde,0)));
+        const cards=document.getElementById('archCards');
+        if(cards){
+            cards.innerHTML=list.length?list.map((r,idx)=>`<article class="stay-info-card">
+                <div class="si-top"><span class="si-room">Ch. ${esc(r.num)} · ${esc(r.ref)}</span>
+                    <span class="resa-st st-${esc(r.statut)}">${esc(statutLabel[r.statut]||r.statut)}</span></div>
+                <div class="si-name">${esc(r.nom)}</div>
+                <div class="si-grid">
+                    <div><span>Arrivée</span><b>${esc(showDate(r.date))}</b></div>
+                    <div><span>Départ</span><b>${r.openStay?'Ouverte':esc(showDate(r.depart))}</b></div>
+                    <div><span>Nuits</span><b>${esc(r.nuits)}</b></div>
+                    <div><span>Montant</span><b>${money(r.montant)}</b></div>
+                    <div><span>Payé</span><b>${money(r.paye)}</b></div>
+                    <div><span>Solde</span><b>${money(r.solde)}</b></div>
+                    <div><span>Origine</span><b>${esc(r.origine)}</b></div>
+                    <div><span>Resp.</span><b>${esc(r.commercial)}</b></div>
+                </div>
+                <div class="si-act">
+                    <button type="button" class="bc-ico arch-act" data-arch="voir" data-idx="${idx}" title="Voir">${ico.voir}</button>
+                    <button type="button" class="bc-ico arch-act arch-act-edit" data-arch="edit" data-idx="${idx}" title="Modifier">${ico.edit}</button>
+                </div>
+            </article>`).join(''):'<div class="stay-info-card"><div class="si-name" style="color:#667085;font-size:15px">Aucun séjour trouvé.</div></div>';
+        }
         body.innerHTML=list.length?list.map((r,idx)=>`<tr>
             <td>${esc(showDate(r.dateRes))}</td>
             <td><strong>${esc(r.ref)}</strong></td>
@@ -19818,7 +20062,7 @@ const ARCH=(function(){
             render();
         });
         document.getElementById('archPrint')?.addEventListener('click',printTable);
-        document.getElementById('archBody')?.addEventListener('click',e=>{
+        const onArchClick=e=>{
             const btn=e.target.closest('[data-arch]');
             if(!btn)return;
             const r=lastList[Number(btn.dataset.idx)];
@@ -19841,8 +20085,24 @@ const ARCH=(function(){
                 });
                 else alert('Résiliation indisponible.');
             }
-        });
+        };
+        document.getElementById('archBody')?.addEventListener('click',onArchClick);
+        document.getElementById('archCards')?.addEventListener('click',onArchClick);
         document.getElementById('archModal')?.addEventListener('click',e=>{if(e.target.id==='archModal')closeModal();});
+        (function initArchEye(){
+            const btn=document.getElementById('archEyeBtn');
+            const wrap=document.getElementById('archFiltersWrap');
+            if(!btn||!wrap)return;
+            const sync=()=>{
+                const on=!wrap.classList.contains('is-collapsed');
+                btn.classList.toggle('is-on',on);
+                btn.setAttribute('aria-pressed',on?'true':'false');
+                btn.title=on?'Masquer les filtres':'Afficher les filtres';
+                btn.setAttribute('aria-label',btn.title);
+            };
+            btn.addEventListener('click',()=>{wrap.classList.toggle('is-collapsed');sync();});
+            sync();
+        })();
         document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
         render();
     }

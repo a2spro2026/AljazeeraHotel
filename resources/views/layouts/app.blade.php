@@ -10,6 +10,10 @@
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <meta name="theme-color" content="#0a1736">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="AJ Direction">
+    <script src="{{ asset('js/aj-pwa.js') }}" data-sw="{{ asset('sw.js') }}" defer></script>
     <script src="{{ asset('js/aj-dates.js') }}"></script>
     <script src="{{ asset('js/aj-money.js') }}"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,11 +230,6 @@
 <body class="@if(request()->routeIs('home')) page-home @elseif(request()->routeIs('chambres')) page-chambres @endif @if(!empty($habillage['saved'])) hb-on @endif @if(request()->boolean('hb-edit')) hb-edit @endif"@if(!empty($habillage)) style="--hb-image:url('{{ $habillage['image_url'] }}');--hb-color:{{ $habillage['color'] }};--hb-light:{{ $habillage['light_ratio'] }};--hb-veil:{{ $habillage['veil_css'] }};--hb-title:{{ $habillage['title_color'] }};"@endif>
 <script>
 (function(){
-    if(navigator.serviceWorker){
-        navigator.serviceWorker.getRegistrations().then(function(regs){
-            regs.forEach(function(r){r.unregister();});
-        });
-    }
     var V='aj_reset_v5';
     if(localStorage.getItem('aj_data_version')!==V){
         for(var i=localStorage.length-1;i>=0;i--){
@@ -243,7 +242,7 @@
 </script>
 
     <button type="button" class="admin-fab" id="adminToggle" title="Connexion" aria-label="Connexion" aria-expanded="false" aria-controls="adminMega">&#128100;</button>
-    <div class="mega-veil {{ session('login_error') ? 'open' : '' }}" id="adminVeil" @if(!session('login_error')) hidden @endif></div>
+    <div class="mega-veil" id="adminVeil" hidden></div>
     @php
         $loginSpaces = [
             'direction' => ['label' => 'Direction', 'hint' => 'Pilotilotage hôtel', 'space' => 'admin'],
@@ -257,7 +256,7 @@
         $loginSelected = collect($loginSpaces)->search(fn ($s) => $s['space'] === $loginErrorSpace) ?: 'direction';
         $loginAction = route('space.login', $loginSpaces[$loginSelected]['space'] ?? 'admin');
     @endphp
-    <div class="mega {{ session('login_error') ? 'open' : '' }}" id="adminMega" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mega" id="adminMega" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
         <div class="login-panel">
             <img class="login-logo" src="{{ asset('apple-touch-icon.png') }}" alt="Al Jazeera Hotel" width="72" height="72">
             <div class="login-mark">

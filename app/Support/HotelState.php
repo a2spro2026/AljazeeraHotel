@@ -372,6 +372,29 @@ class HotelState
                                 $prevByNum[$pnum] = $proom;
                             }
                         }
+                        // Anti-catastrophe : un patch qui réduit fortement le catalogue
+                        // (ex. 18 → 1) est refusé sauf tombstones explicites _deleted.
+                        $prevActive = 0;
+                        foreach ($prevByNum as $proom) {
+                            if (empty($proom['_deleted'])) {
+                                $prevActive++;
+                            }
+                        }
+                        $nextActive = 0;
+                        $hasTombstone = false;
+                        foreach ($val as $room) {
+                            if (! is_array($room)) {
+                                continue;
+                            }
+                            if (! empty($room['_deleted'])) {
+                                $hasTombstone = true;
+                                continue;
+                            }
+                            $nextActive++;
+                        }
+                        if ($prevActive >= 5 && $nextActive > 0 && $nextActive < (int) max(2, floor($prevActive * 0.4)) && ! $hasTombstone) {
+                            continue;
+                        }
                         foreach ($val as $i => $room) {
                             if (! is_array($room)) {
                                 continue;

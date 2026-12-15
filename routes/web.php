@@ -59,6 +59,11 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         $request->session()->put("space_{$gate}_login", $config['login']);
         $request->session()->forget(["space_{$gate}_profil", "space_{$gate}_nom", "space_{$gate}_auth"]);
 
+        $appRedirect = trim((string) $request->input('app_redirect', ''));
+        if (in_array($appRedirect, ['/app/direction', '/admin'], true) && in_array($gate, ['admin'], true)) {
+            return redirect('/admin');
+        }
+
         return redirect()->route($config['route']);
     }
 
@@ -87,6 +92,11 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
             $user->profil === 'Direction' ? null : ($user->autorisations ?? [])
         );
 
+        $appRedirect = trim((string) $request->input('app_redirect', ''));
+        if (in_array($appRedirect, ['/app/direction', '/admin'], true)) {
+            return redirect('/admin');
+        }
+
         return redirect()->route($config['route'] ?? 'admin');
     }
 
@@ -112,6 +122,19 @@ Route::post('/espace/{space}/logout', function (Request $request, string $space)
             'space_admin_nom',
             'space_admin_auth',
         ]);
+    }
+
+    $appRedirect = trim((string) $request->input('app_redirect', ''));
+    $toDirection = in_array($appRedirect, ['/app/direction', '/admin'], true) || $space === 'admin';
+
+    // Nouvelle session propre : pas de réouverture auto, formulaire login vide
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    if ($toDirection) {
+        return redirect('/app/direction?logout=1')
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache');
     }
 
     return redirect()->route('home');
@@ -152,6 +175,17 @@ Route::prefix('admin/api/web-reservations')->controller(HotelWebReservationContr
     Route::post('/read', 'markRead');
     Route::post('/remove', 'remove');
 });
+
+/* App Direction (PWA locale) — login puis dashboard admin */
+Route::get('/app/direction', function () {
+    if (session('space_admin')) {
+        return redirect('/admin');
+    }
+
+    return response()->view('app.direction')
+        ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+        ->header('Pragma', 'no-cache');
+})->name('app.direction');
 
 // Pages protégées
 $protected = [

@@ -336,23 +336,33 @@
     }
 
     const svcs = [
-      { k: 'Hébergement', v: d.caHeb, c: '#1d4ed8', c2: '#60a5fa', live: true },
-      { k: 'Restauration', v: 0, c: '#b45309', c2: '#fbbf24', live: false },
-      { k: 'Café', v: 0, c: '#0e7490', c2: '#22d3ee', live: false },
-      { k: 'Autre', v: 0, c: '#7c3aed', c2: '#c4b5fd', live: false }
+      { k: 'Hébergement', v: d.caHeb, c: '#0a1736', c2: '#c5a059', live: true },
+      { k: 'Restauration', v: 0, c: '#b45309', c2: '#f0d78c', live: false },
+      { k: 'Café', v: 0, c: '#0e7490', c2: '#67e8f9', live: false },
+      { k: 'Autre', v: 0, c: '#475569', c2: '#94a3b8', live: false }
     ];
     const svcBox = document.getElementById('agSvc');
     if (svcBox) {
+      const caTot = Math.max(0, num(d.caTotal));
       const liveSegs = svcs.filter((s) => s.live && s.v > 0);
       const segs = liveSegs.length ? liveSegs : [{ v: 1, c: '#d1d5db', c2: '#e5e7eb' }];
+      const centerPct = caTot > 0 ? pct(1) + '%' : '—';
       svcBox.innerHTML = `
-        <div class="ag-donut-wrap">${donut(segs.map((s) => ({ v: s.v, c: s.c, c2: s.c2 })), '', '', { pct: liveSegs.length > 1, sw: 28 })}
-          <div class="ag-svc-legend">${svcs.map((s) => `
-            <div><div class="left"><i style="background:linear-gradient(135deg,${s.c2},${s.c})"></i>${s.k}${s.live ? '' : ' <span class="ag-soon">à venir</span>'}</div><b>${money(s.v)}</b></div>`).join('')}
+        <div class="ag-svc-pro">
+          <div class="ag-svc-top">
+            ${donut(segs.map((s) => ({ v: s.v, c: s.c, c2: s.c2 })), centerPct, 'du CA', { pct: liveSegs.length > 1, sw: 30, r: 54 })}
+            <div class="ag-svc-list">${svcs.map((s) => {
+              const share = caTot > 0 ? Math.min(100, (num(s.v) / caTot) * 100) : 0;
+              return `<div class="ag-svc-row${s.live ? ' is-live' : ''}">
+                <div class="name"><span class="dot" style="background:linear-gradient(135deg,${s.c2},${s.c})"></span>${esc(s.k)}${s.live ? '' : ' <span class="ag-soon">à venir</span>'}</div>
+                <div class="amt">${money(s.v)}</div>
+                <div class="bar"><i style="width:${share.toFixed(1)}%;background:linear-gradient(90deg,${s.c2},${s.c})"></i></div>
+                <div class="meta"><span>${s.live ? 'Actif' : 'Prochainement'}</span><span>${share.toFixed(0)}%</span></div>
+              </div>`;
+            }).join('')}</div>
           </div>
-        </div>
-        <div class="ag-svc-foot"><span>CA total</span><b>${money(d.caTotal)}</b></div>
-        <p class="ag-foot">Hébergement = séjours réels. Restauration / Café / Autre seront branchés plus tard.</p>`;
+          <div class="ag-svc-total"><span>CA total période</span><b>${money(d.caTotal)}</b></div>
+        </div>`;
     }
 
     const flowItems = [
@@ -456,8 +466,17 @@
 
     if (!bound) {
       bound = true;
-      document.getElementById('agApply')?.addEventListener('click', render);
-      ['agD1', 'agD2'].forEach((id) => document.getElementById(id)?.addEventListener('change', render));
+      let t = null;
+      const onDates = () => {
+        clearTimeout(t);
+        t = setTimeout(render, 80);
+      };
+      ['agD1', 'agD2'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', onDates);
+        el.addEventListener('input', onDates);
+      });
     }
   }
 
