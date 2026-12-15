@@ -30,7 +30,7 @@
 
         /* —— Ouverture PWA (vidéo / façade + bienvenue + œil) —— */
         .open{
-            position:fixed;inset:0;z-index:1000;display:grid;place-items:end center;
+            position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;
             color:#fff;overflow:hidden;
             transition:opacity .55s ease,visibility .55s;
         }
@@ -49,54 +49,61 @@
         .open-veil{
             position:absolute;inset:0;
             background:
-                linear-gradient(180deg,rgba(6,15,36,.35) 0%,rgba(6,15,36,.55) 42%,rgba(6,15,36,.92) 100%),
-                radial-gradient(ellipse 80% 50% at 50% 0%,rgba(197,160,89,.18),transparent 60%);
-        }
-        .open-content{
-            position:relative;z-index:2;width:min(440px,92vw);
-            text-align:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px));
-            animation:openRise .9s ease .15s both;
-        }
-        @keyframes openRise{
-            from{opacity:0;transform:translateY(18px)}
-            to{opacity:1;transform:translateY(0)}
-        }
-        .open-logo{
-            width:76px;height:76px;object-fit:contain;border-radius:18px;
-            background:rgba(255,255,255,.96);padding:8px;margin:0 auto 16px;
-            box-shadow:0 16px 40px rgba(0,0,0,.35);
-        }
-        .open-brand{
-            font-family:'Cinzel',serif;font-size:clamp(22px,5.5vw,32px);
-            letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;
-        }
-        .open-welcome{
-            font-family:'Cormorant Garamond',serif;font-size:clamp(18px,4.2vw,24px);
-            font-style:italic;line-height:1.35;color:rgba(255,255,255,.88);
-            margin:0 auto 22px;max-width:22em;
+                linear-gradient(180deg,rgba(6,15,36,.62) 0%,rgba(6,15,36,.42) 38%,rgba(6,15,36,.88) 100%),
+                radial-gradient(ellipse 80% 45% at 50% 0%,rgba(197,160,89,.16),transparent 58%);
         }
         .open-eye{
-            width:58px;height:58px;border-radius:50%;cursor:pointer;margin:0 auto;
+            position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top,0px));right:14px;
+            width:48px;height:48px;border-radius:50%;cursor:pointer;margin:0;
             border:1px solid rgba(197,160,89,.55);
-            background:rgba(10,23,54,.45);color:var(--gold-light);
+            background:rgba(10,23,54,.5);color:var(--gold-light);
             display:grid;place-items:center;
-            box-shadow:0 12px 32px rgba(0,0,0,.35);
+            box-shadow:0 10px 28px rgba(0,0,0,.35);
             transition:transform .2s ease,background .2s ease,border-color .2s;
         }
         .open-eye:hover,.open-eye:focus-visible{
             transform:scale(1.06);background:rgba(197,160,89,.22);border-color:var(--gold-light);outline:none;
         }
-        .open-eye svg{width:26px;height:26px;display:block}
-        .open-hint{
-            margin-top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-            color:rgba(255,255,255,.55);
+        .open-eye svg{width:22px;height:22px;display:block}
+        .open-content{
+            position:relative;z-index:2;width:min(440px,92vw);margin:0 auto;
+            text-align:center;
+            padding:calc(22px + env(safe-area-inset-top,0px)) 52px 16px 20px;
+            animation:openRise .9s ease .15s both;
+        }
+        @keyframes openRise{
+            from{opacity:0;transform:translateY(-10px)}
+            to{opacity:1;transform:translateY(0)}
+        }
+        .open-logo{
+            width:72px;height:72px;object-fit:contain;border-radius:18px;
+            background:rgba(255,255,255,.96);padding:8px;margin:0 auto 12px;
+            box-shadow:0 16px 40px rgba(0,0,0,.35);
+        }
+        .open-brand{
+            font-family:'Cinzel',serif;font-size:clamp(20px,5vw,30px);
+            letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;
+        }
+        .open-welcome{
+            font-family:'Cormorant Garamond',serif;font-size:clamp(17px,4vw,22px);
+            font-style:italic;line-height:1.35;color:rgba(255,255,255,.9);
+            margin:0 auto;max-width:22em;
+        }
+        .open-spacer{flex:1;position:relative;z-index:1;min-height:24px}
+        .open-foot{
+            position:relative;z-index:2;text-align:center;
+            padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));
         }
         .open-install{
-            display:block;width:100%;margin-top:18px;padding:12px;border-radius:12px;cursor:pointer;
+            display:block;width:min(440px,92vw);margin:0 auto 14px;padding:12px;border-radius:12px;cursor:pointer;
             border:1px solid rgba(197,160,89,.4);background:rgba(255,255,255,.06);color:#fff;
             font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;
         }
         .open-install[hidden]{display:none!important}
+        .open-credit{
+            font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+            color:rgba(255,255,255,.55);line-height:1.45;
+        }
 
         /* —— Shell —— */
         .app{min-height:100vh;display:none;flex-direction:column}
@@ -277,18 +284,21 @@
         @endif
     </div>
     <div class="open-veil"></div>
+    <button type="button" class="open-eye" id="ajRevealLogin" title="Afficher la connexion" aria-label="Afficher le panneau de connexion">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/>
+            <circle cx="12" cy="12" r="2.6"/>
+        </svg>
+    </button>
     <div class="open-content">
         <img class="open-logo" src="{{ asset('images/logo.png') }}" alt="Al Jazeera Hotel">
         <div class="open-brand">Al Jazeera Hotel</div>
         <p class="open-welcome">Bienvenue. Nous sommes heureux de vous accueillir — prenez un instant, puis ouvrez l’accès Direction.</p>
-        <button type="button" class="open-eye" id="ajRevealLogin" title="Afficher la connexion" aria-label="Afficher le panneau de connexion">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/>
-                <circle cx="12" cy="12" r="2.6"/>
-            </svg>
-        </button>
-        <div class="open-hint">Toucher l’œil pour se connecter</div>
+    </div>
+    <div class="open-spacer" aria-hidden="true"></div>
+    <div class="open-foot">
         <button type="button" class="open-install" id="ajPwaInstall" hidden>Installer l'application</button>
+        <div class="open-credit">Créé par A2S — 2026. Tous droits réservés.</div>
     </div>
 </div>
 
