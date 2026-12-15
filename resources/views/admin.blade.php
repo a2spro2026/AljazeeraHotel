@@ -4876,9 +4876,28 @@
             0%,100%{color:#dc2626;opacity:1}
             50%{color:#b91c1c;opacity:.28}
         }
+        @keyframes room-solde-glow{
+            0%,100%{opacity:1;box-shadow:inset 0 0 0 3px rgba(220,38,38,.95),0 0 0 0 rgba(220,38,38,.35)}
+            50%{opacity:.55;box-shadow:inset 0 0 0 3px rgba(185,28,28,.55),0 0 18px 2px rgba(220,38,38,.55)}
+        }
         #occKpiSolde.is-due{
             color:#dc2626!important;
             animation:occ-solde-blink 1.05s ease-in-out infinite;
+        }
+        #ch-occupees .bc-solde.due,
+        #ch-occupees .m-stay-cell.has-solde-due b{
+            color:#dc2626!important;
+            animation:occ-solde-blink 1.05s ease-in-out infinite;
+        }
+        .dr-card.has-solde-due .dr-img,
+        .ch-room-card.has-solde-due .ch-rc-img{
+            position:relative;
+        }
+        .dr-card.has-solde-due .dr-img::after,
+        .ch-room-card.has-solde-due .ch-rc-img::after{
+            content:'';
+            position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;
+            animation:room-solde-glow 1.05s ease-in-out infinite;
         }
         .section-kpi .card.occ-kpi-treso{
             display:flex;flex-direction:column;gap:6px;
@@ -4997,7 +5016,7 @@
         #adm-balance-clients th{white-space:nowrap}
         .bc-money{font-variant-numeric:tabular-nums;font-weight:600}
         .bc-solde.ok{color:#1f8a4c}
-        .bc-solde.due{color:#b45309}
+        .bc-solde.due{color:#dc2626}
         #pers-suivi .suivi-block{padding:0;overflow:visible}
         #pers-suivi .suivi-toolbar{
             display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;
@@ -14996,6 +15015,14 @@ const CHETAT=(function(){
     const today=()=>window.AJ_CALC?window.AJ_CALC.todayIso():new Date().toISOString().slice(0,10);
     const pct=(n,t)=>t?((n/t)*100).toFixed(1)+'%':'0%';
     const floorLbl=f=>f===1?'1er étage':f+'e étage';
+    const roomHasSoldeDue=roomNum=>{
+        const resa=getResas()[String(roomNum)];
+        if(!resa||resa.statusChambre!=='occupee')return false;
+        const montant=num(resa.montant!=null?resa.montant:(resa.ttc!=null?resa.ttc:resa.total));
+        const paye=String(resa.type||'')==='En compte'?0:num(resa.paye!=null?resa.paye:resa.mnt);
+        const solde=resa.solde!=null?num(resa.solde):Math.max(0,montant-paye);
+        return solde>0.009;
+    };
 
     function loadCatalogRooms(){
         const base=window.AJ_HOTEL?window.AJ_HOTEL.getCatalog():[];
@@ -15205,7 +15232,8 @@ const CHETAT=(function(){
 
     function cardHtml(r,idx){
         const m=metaFor(r);
-        return`<article class="ch-room-card st-${r.status}${selectedNum===r.num?' is-selected':''}" data-num="${r.num}" data-type="${r.type}" data-status="${r.status}" data-floor="${r.floor}" data-slot="${idx}" style="--ch-slot:${idx}" role="button" tabindex="0">
+        const dueCls=roomHasSoldeDue(r.num)?' has-solde-due':'';
+        return`<article class="ch-room-card st-${r.status}${selectedNum===r.num?' is-selected':''}${dueCls}" data-num="${r.num}" data-type="${r.type}" data-status="${r.status}" data-floor="${r.floor}" data-slot="${idx}" style="--ch-slot:${idx}" role="button" tabindex="0">
             <div class="ch-rc-img" title="Ajouter un contenu">
                 <img src="${esc(r.img)}" alt="${esc(r.title)}" loading="eager" decoding="async">
                 ${fileBtnHtml(r.num)}
@@ -15249,7 +15277,8 @@ const CHETAT=(function(){
         card.dataset.status=room.status;
         card.dataset.type=room.type;
         card.dataset.floor=String(room.floor);
-        card.className=`ch-room-card st-${room.status}${selectedNum===room.num?' is-selected':''}${wasHidden?' hidden-filter':''}`;
+        const dueCls=roomHasSoldeDue(room.num)?' has-solde-due':'';
+        card.className=`ch-room-card st-${room.status}${selectedNum===room.num?' is-selected':''}${wasHidden?' hidden-filter':''}${dueCls}`;
         card.dataset.slot=slot;
         card.style.setProperty('--ch-slot',slot);
         card.style.transform='none';
@@ -16520,6 +16549,49 @@ const CHETAT=(function(){
                 }
             }
         }
+        if(occEditOpen&&!locked){
+            const typeNow=normalizePayType(document.getElementById('rf_type')?.value||'');
+            if(typeNow&&typeNow!=='En compte'){
+                openPayPanel(typeNow,{focus:false});
+                const grid=document.getElementById('rfPayPanelGrid');
+                const payeEl=document.getElementById('pp_paye');
+                if(grid&&payeEl&&!document.getElementById('pp_add')){
+                    const basePaye=num(document.getElementById('rf_mnt')?.value);
+                    payeEl.dataset.basePaye=String(basePaye);
+                    const wrap=document.createElement('div');
+                    wrap.className='field';
+                    wrap.id='pp_add_wrap';
+                    wrap.innerHTML='<label>Ajouter un règlement</label><input type="number" id="pp_add" min="0" step="0.01" placeholder="ex. 1500">';
+                    const payeField=payeEl.closest('.field');
+                    if(payeField&&payeField.parentNode)payeField.parentNode.insertBefore(wrap,payeField);
+                    const addEl=document.getElementById('pp_add');
+                    const syncAdd=()=>{
+                        const add=num(addEl?.value);
+                        const base=num(payeEl.dataset.basePaye);
+                        if(add>0)payeEl.value=String(Math.round((base+add)*100)/100);
+                        else payeEl.value=String(base);
+                        syncPayPanelSolde();
+                    };
+                    addEl?.addEventListener('input',syncAdd);
+                    const title=document.getElementById('rfPayPanelTitle');
+                    if(title)title.textContent='Paiement — ajouter un règlement ('+typeNow+')';
+                }
+            }
+            const actions=box.querySelector('.rm-form-actions');
+            if(actions&&!document.getElementById('rfAddReglement')&&window.ajOccPerm?.('payer')){
+                const btn=document.createElement('button');
+                btn.type='button';
+                btn.id='rfAddReglement';
+                btn.className='btn gold';
+                btn.textContent='Ajouter un règlement';
+                btn.addEventListener('click',()=>{
+                    const n=String(room.num);
+                    closeModal();
+                    setTimeout(()=>window.RESA?.openOccPayModal?.(n),60);
+                });
+                actions.insertBefore(btn,actions.firstChild);
+            }
+        }
         const refreshMoney=()=>{
             calcTotals();
             if(document.getElementById('rfPayPanel')?.classList.contains('is-open')){
@@ -16606,6 +16678,10 @@ const CHETAT=(function(){
                 }
                 const finished=d.depart<=todayStr;
                 confirmLateEntry(room,d,finished);
+                return;
+            }
+            if(occEditOpen){
+                confirmReservation(room,d,'occupee');
                 return;
             }
             showStatusChoice(room,d);
@@ -17663,6 +17739,13 @@ const DASH=(function(){
             :(x.depart&&!x.openStay?'Départ : '+esc(x.depart):'Séjour ouvert');
         return `<div class="dr-occ-info" title="${esc(nom)}">${r.status==='reservee'?'Réservée par':'Client :'} ${esc(nom)}${when?'<br>'+when:''}</div>`;
     };
+    const roomSoldeDue=resa=>{
+        if(!resa||resa.statusChambre!=='occupee')return 0;
+        const montant=num(resa.montant!=null?resa.montant:(resa.ttc!=null?resa.ttc:resa.total));
+        const paye=String(resa.type||'')==='En compte'?0:num(resa.paye!=null?resa.paye:resa.mnt);
+        const solde=resa.solde!=null?num(resa.solde):Math.max(0,montant-paye);
+        return solde>0.009?solde:0;
+    };
     const K_HIDDEN='aj_dash_rooms_hidden',K_FILT='aj_dash_filters_hidden',K_HIST='aj_ch_hist',K_LOG='aj_resa_log';
     const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
     const PERIODS=[['jour','Jour'],['mois','Mois'],['annee','Année']];
@@ -17928,8 +18011,9 @@ const DASH=(function(){
             const cat=catOf(r.type);
             let contenuN=0;
             try{const c=JSON.parse(localStorage.getItem('aj_ch_contenu')||'{}');contenuN=Array.isArray(c[r.num])?c[r.num].length:0;}catch(e){}
+            const dueCls=roomSoldeDue(r.resa)?' has-solde-due':'';
             cards+=`
-            <article class="dr-card st-${r.status}" data-num="${esc(r.num)}" data-status="${esc(r.status)}" role="button" tabindex="${r.status==='occupee'&&!window.ajCanViewOccupiedForm?.()?'-1':'0'}">
+            <article class="dr-card st-${r.status}${dueCls}" data-num="${esc(r.num)}" data-status="${esc(r.status)}" role="button" tabindex="${r.status==='occupee'&&!window.ajCanViewOccupiedForm?.()?'-1':'0'}">
                 <div class="dr-img">
                     <img src="${esc(r.img)}" alt="${esc(r.title)}" loading="lazy">
                     <span class="dr-band">${ST_ICO[r.status]||''}${STATUS[r.status]}</span>
@@ -18753,10 +18837,22 @@ const RESA=(function(){
             if(row.ref&&String(x.ref||x.id||'')===String(row.ref)&&String(x.num||'')===roomNum){hit=i;break;}
             if(String(x.num)===roomNum&&String(x.date||'').slice(0,10)===String(row.date||'').slice(0,10)&&String(x.nom||'')===String(row.nom||'')){hit=i;break;}
         }
+        const payPatch={paye:newPaye,mnt:newPaye,solde:newSolde,type:payType,nreg:nreg||'',bnq:bnq||'',tire:tire||'',encaisse:encaisse||''};
         if(hit>=0){
-            log[hit]={...log[hit],paye:newPaye,mnt:newPaye,solde:newSolde,type:payType,nreg:nreg||'',bnq:bnq||'',tire:tire||'',encaisse:encaisse||''};
-            localStorage.setItem('aj_resa_log',JSON.stringify(log));
+            log[hit]={...log[hit],...payPatch};
+        }else{
+            const at=row.at||Date.now();
+            const uid=row.uid||('at_'+at);
+            const ref=row.ref||row.id||'';
+            log.push({
+                uid,at,id:ref,ref,
+                statusChambre:'occupee',validated:true,closed:false,cancelled:false,
+                nom:row.nom||'',num:roomNum,date:row.date||'',depart:row.depart||'',
+                montant:num(row.montant),ttc:num(row.montant),
+                ...payPatch
+            });
         }
+        localStorage.setItem('aj_resa_log',JSON.stringify(log));
 
         try{
             const meta=load('aj_bc_meta',{});
@@ -18774,6 +18870,7 @@ const RESA=(function(){
             window.BCL?.render();
             window.BPY?.render();
             window.ARCH?.render();
+            window.CHETAT?.render?.();
             window.FRNS?.renderDashboard?.();
             window.AJ_RESA_SYNC?.syncToServer();
             window.AJ_BELL?.ping?.();
@@ -18887,7 +18984,7 @@ const RESA=(function(){
                 <div class="m-stay-cell"><span>Arrivée</span><b>${esc(frDate(r.date))} · ${esc(r.heureArrivee||r.heure||'—')}</b></div>
                 <div class="m-stay-cell"><span>Départ</span><b>${esc(dep)} · ${esc(r.heureDepart||'—')}</b></div>
                 <div class="m-stay-cell"><span>Nuits</span><b>${esc(r.nuits)}</b></div>
-                <div class="m-stay-cell"><span>Solde</span><b>${fmtDH(r.solde)}</b></div>
+                <div class="m-stay-cell${num(r.solde)>0.009?' has-solde-due':''}"><span>Solde</span><b>${fmtDH(r.solde)}</b></div>
                 <div class="m-stay-cell"><span>Montant</span><b>${fmtDH(r.montant)}</b></div>
                 <div class="m-stay-cell"><span>Payé</span><b>${fmtDH(r.paye)}</b></div>
             </div>
@@ -19796,6 +19893,75 @@ const ARCH=(function(){
         w.focus();
         setTimeout(()=>w.print(),250);
     }
+    /** Met à jour aj_resa_log + aj_ch_resa (C-Occupées) pour le même séjour. */
+    function upsertStayPatch(r,patch){
+        if(!r||!patch||typeof patch!=='object')return false;
+        let log=read('aj_resa_log',[]);
+        if(!Array.isArray(log))log=[];
+        let hit=-1;
+        for(let i=log.length-1;i>=0;i--){
+            const x=log[i];
+            if(!x||typeof x!=='object')continue;
+            if((r.key&&x.uid&&x.uid===r.key)||(r.uid&&x.uid&&String(x.uid)===String(r.uid))||(x.at&&r.at&&Number(x.at)===Number(r.at))||(String(x.ref||x.id||'')===String(r.ref)&&String(x.num||'')===String(r.num))){
+                hit=i;break;
+            }
+        }
+        if(hit>=0){
+            log[hit]={...log[hit],...patch};
+        }else{
+            const at=r.at||Date.now();
+            const uid=r.uid||r.key||('at_'+at);
+            const ref=r.ref||r.id||'';
+            log.push({
+                uid,at,id:ref,ref,
+                statusChambre:r.statut||r.statusChambre||'occupee',
+                validated:true,closed:false,cancelled:false,
+                nom:r.nom||'',num:r.num,date:r.date||'',depart:r.depart||'',
+                nationalite:r.nationalite||'',cin:r.cin||'',tel:r.tel||'',email:r.email||'',
+                nuits:r.nuits,personnes:r.personnes,tarif:r.tarif,
+                ...patch
+            });
+        }
+        localStorage.setItem('aj_resa_log',JSON.stringify(log));
+
+        const oldNum=String(r.num||'');
+        const newNum=String(patch.num!=null?patch.num:(r.num||''));
+        const resas=read('aj_ch_resa',{});
+        const cur=oldNum&&resas[oldNum]?resas[oldNum]:(newNum&&resas[newNum]?resas[newNum]:null);
+        if(cur&&(cur.statusChambre==='occupee'||cur.statusChambre==='reservee')){
+            const merged={...cur,...patch};
+            if(oldNum&&newNum&&oldNum!==newNum){
+                delete resas[oldNum];
+                try{
+                    const st=read('aj_ch_status',{});
+                    if(st[oldNum]){st[newNum]=st[oldNum];delete st[oldNum];localStorage.setItem('aj_ch_status',JSON.stringify(st));}
+                }catch(e){}
+            }
+            if(newNum)resas[newNum]=merged;
+            localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
+        }
+        try{
+            const meta=read('aj_bc_meta',{});
+            let changed=false;
+            [r.key,r.uid,r.ref,r.id].filter(Boolean).forEach(k=>{
+                if(meta[String(k)]){delete meta[String(k)];changed=true;}
+            });
+            if(changed)localStorage.setItem('aj_bc_meta',JSON.stringify(meta));
+        }catch(e){}
+        return true;
+    }
+    function refreshAfterArchWrite(){
+        window.AJ_RESA_SYNC?.touchLocal?.();
+        render();
+        window.BCL?.render?.();
+        window.BPY?.render?.();
+        window.RESA?.render?.();
+        window.DASH?.render?.();
+        window.CHETAT?.render?.();
+        window.FRNS?.renderDashboard?.();
+        window.AJ_RESA_SYNC?.syncToServer?.();
+        window.AJ_BELL?.ping?.();
+    }
     function openPayModal(r){
         const m=document.getElementById('archModal');
         const box=document.getElementById('archDialog');
@@ -19833,40 +19999,11 @@ const ARCH=(function(){
             const tire=inst?(document.getElementById('archPayTire')?.value||'').trim():'';
             const encaisse=inst?(document.getElementById('archPayEnc')?.value||'').trim():'';
             const round2=v=>window.AJ_CALC?window.AJ_CALC.round2(v):Math.round(v*100)/100;
-            const newPaye=round2(r.paye+addAmt);
-            const newSolde=Math.max(0,round2(r.montant-newPaye));
-
-            let log=read('aj_resa_log',[]);
-            if(!Array.isArray(log))log=[];
-            let hit=-1;
-            for(let i=log.length-1;i>=0;i--){
-                const x=log[i];
-                if(!x||typeof x!=='object')continue;
-                if((x.uid&&x.uid===r.key)||(x.at&&Number(x.at)===Number(r.at))||(String(x.ref||x.id||'')===String(r.ref)&&String(x.num||'')===String(r.num))){
-                    hit=i;break;
-                }
-            }
-            if(hit>=0){
-                log[hit]={...log[hit],paye:newPaye,mnt:newPaye,solde:newSolde,type,nreg,bnq,tire,encaisse};
-                localStorage.setItem('aj_resa_log',JSON.stringify(log));
-            }
-            try{
-                const meta=read('aj_bc_meta',{});
-                if(meta&&(meta[r.key]||meta[r.ref])){
-                    delete meta[r.key];
-                    delete meta[r.ref];
-                    localStorage.setItem('aj_bc_meta',JSON.stringify(meta));
-                }
-            }catch(e){}
-            window.AJ_RESA_SYNC?.touchLocal?.();
+            const newPaye=round2(num(r.paye)+addAmt);
+            const newSolde=Math.max(0,round2(num(r.montant)-newPaye));
+            upsertStayPatch(r,{paye:newPaye,mnt:newPaye,solde:newSolde,type,nreg,bnq,tire,encaisse});
             closeModal();
-            render();
-            window.BCL?.render?.();
-            window.BPY?.render?.();
-            window.RESA?.render?.();
-            window.DASH?.render?.();
-            window.FRNS?.renderDashboard?.();
-            window.AJ_RESA_SYNC?.syncToServer?.();
+            refreshAfterArchWrite();
         });
         m.classList.add('show');
         m.setAttribute('aria-hidden','false');
@@ -20001,37 +20138,9 @@ const ARCH=(function(){
                 tire:inst?(document.getElementById('ae_tire')?.value||'').trim():'',
                 encaisse:inst?(document.getElementById('ae_enc')?.value||'').trim():''
             };
-            let log=read('aj_resa_log',[]);
-            if(!Array.isArray(log))log=[];
-            let hit=-1;
-            for(let i=log.length-1;i>=0;i--){
-                const x=log[i];
-                if(!x||typeof x!=='object')continue;
-                if((x.uid&&x.uid===r.key)||(x.at&&Number(x.at)===Number(r.at))||(String(x.ref||x.id||'')===String(r.ref)&&String(x.num||'')===String(r.num))){
-                    hit=i;break;
-                }
-            }
-            if(hit>=0){
-                log[hit]={...log[hit],...patch};
-                localStorage.setItem('aj_resa_log',JSON.stringify(log));
-            }
-            try{
-                const meta=read('aj_bc_meta',{});
-                if(meta&&(meta[r.key]||meta[r.ref])){
-                    delete meta[r.key];
-                    delete meta[r.ref];
-                    localStorage.setItem('aj_bc_meta',JSON.stringify(meta));
-                }
-            }catch(e){}
-            window.AJ_RESA_SYNC?.touchLocal?.();
+            upsertStayPatch(r,patch);
             closeModal();
-            render();
-            window.RESA?.render?.();
-            window.BCL?.render?.();
-            window.BPY?.render?.();
-            window.DASH?.render?.();
-            window.FRNS?.renderDashboard?.();
-            window.AJ_RESA_SYNC?.syncToServer?.();
+            refreshAfterArchWrite();
         });
         m.classList.add('show');
         m.setAttribute('aria-hidden','false');
