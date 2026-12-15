@@ -36,6 +36,17 @@
         }
         .open.is-done{opacity:0;visibility:hidden;pointer-events:none}
         .open.is-gone{display:none!important}
+        /* Login ouvert : image reste, UI d’accueil masquée */
+        .open.is-login .open-content,
+        .open.is-login .open-eye,
+        .open.is-login .open-foot{
+            opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s;
+        }
+        .open.is-login .open-veil{
+            background:
+                linear-gradient(180deg,rgba(6,15,36,.45) 0%,rgba(6,15,36,.38) 45%,rgba(6,15,36,.55) 100%),
+                radial-gradient(ellipse 80% 45% at 50% 0%,rgba(197,160,89,.12),transparent 58%);
+        }
         .open-media{position:absolute;inset:0;background:#060f24}
         .open-media video,.open-media img{
             width:100%;height:100%;object-fit:cover;display:block;
@@ -206,17 +217,20 @@
         .btn-voir{background:#fff;color:var(--navy)}
         .btn-resa{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#1a1304;border-color:transparent}
 
-        /* Panneau connexion (révélé par l’œil) */
+        /* Panneau connexion transparent au-dessus de l’image */
         .gate{
             display:none;min-height:100vh;place-items:center;padding:24px;color:#fff;
-            background:
-                radial-gradient(ellipse 70% 45% at 50% 0%,rgba(212,176,106,.2),transparent 55%),
-                linear-gradient(160deg,#060f24 0%,#0a1736 48%,#0f2a5c 100%);
+            background:transparent;
         }
-        .gate.is-on{display:grid;position:fixed;inset:0;z-index:1100}
+        .gate.is-on{
+            display:grid;position:fixed;inset:0;z-index:1100;
+            background:rgba(6,15,36,.28);
+        }
         .gate-card{
-            width:min(420px,100%);background:rgba(255,255,255,.97);border-radius:22px;padding:28px 24px;
-            border:1px solid rgba(197,160,89,.35);box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative;
+            width:min(420px,100%);
+            background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+            border-radius:22px;padding:28px 24px;
+            border:1px solid rgba(197,160,89,.4);box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative;
         }
         .gate-card img{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 12px}
         .gate-card h1{text-align:center;font-family:'Cinzel',serif;font-size:22px;letter-spacing:.08em;margin-bottom:6px;color:var(--navy)}
@@ -272,7 +286,7 @@
 @endphp
 
 @unless($authed)
-<div class="open{{ $forceLogin ? ' is-done is-gone' : '' }}" id="ajOpen" aria-live="polite" @if($forceLogin) aria-hidden="true" @endif>
+<div class="open{{ $forceLogin ? ' is-login' : '' }}" id="ajOpen" aria-live="polite">
     <div class="open-media" aria-hidden="true">
         @if($hasOpenVideo)
             <video id="ajOpenVideo" autoplay muted playsinline preload="auto" poster="{{ asset('images/hotel-hero.png') }}">
@@ -498,8 +512,8 @@
 
     function showLogin(){
         if(open){
-            open.classList.add('is-done');
-            window.setTimeout(function(){open.classList.add('is-gone');open.setAttribute('aria-hidden','true');},560);
+            open.classList.add('is-login');
+            open.classList.remove('is-done','is-gone');
         }
         if(gate){
             gate.classList.add('is-on');
@@ -511,7 +525,6 @@
         window.setTimeout(wipeCreds,300);
         window.setTimeout(wipeCreds,900);
         window.setTimeout(function(){try{login&&login.focus();}catch(e){}},200);
-        if(vid){try{vid.pause();}catch(e){}}
     }
 
     if(vid){
