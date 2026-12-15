@@ -1862,6 +1862,13 @@
         }
         .auth-sec-inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
         .auth-sec-title{font:700 11px 'Montserrat',sans-serif;letter-spacing:1px}
+        .auth-sec-all-lbl{
+            display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+            padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.75);
+            border:1px solid rgba(197,160,89,.35);
+            font:600 10px 'Montserrat',sans-serif;letter-spacing:.15px;text-transform:none;color:#6b5a3a;
+        }
+        .auth-sec-all-lbl input{width:16px;height:16px;margin:0;accent-color:var(--gold);cursor:pointer}
         .auth-sec-meta{
             display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap;
             font:600 10px 'Montserrat',sans-serif;letter-spacing:.2px;text-transform:none;color:#6b5a3a;
@@ -13707,6 +13714,12 @@ const CFG=(function(){
             col.checked=list.length>0&&on===list.length;
             col.indeterminate=on>0&&on<list.length;
         });
+        document.querySelectorAll('.auth-sec-all').forEach(secCb=>{
+            const list=[...document.querySelectorAll(`#cfg_auth_tbody tr.auth-row[data-sec="${CSS.escape(secCb.dataset.sec)}"] input[type=checkbox][data-menu]`)];
+            const on=list.filter(b=>b.checked).length;
+            secCb.checked=list.length>0&&on===list.length;
+            secCb.indeterminate=on>0&&on<list.length;
+        });
         syncAuthStats();
     }
     function setAllAuth(on){
@@ -13715,6 +13728,10 @@ const CFG=(function(){
     }
     function setAuthColumn(perm,on){
         authBoxes().filter(b=>b.dataset.perm===perm).forEach(b=>{b.checked=!!on;});
+        syncAuthMasters();
+    }
+    function setAuthSection(sec,on){
+        document.querySelectorAll(`#cfg_auth_tbody tr.auth-row[data-sec="${CSS.escape(sec)}"] input[type=checkbox][data-menu]`).forEach(b=>{b.checked=!!on;});
         syncAuthMasters();
     }
     function renderAuth(stored){
@@ -13726,7 +13743,7 @@ const CFG=(function(){
                 lastSection=m.section;
                 const closed=closedSecs.has(m.section);
                 const count=MENUS.filter(x=>x.section===m.section).length;
-                sectionRow=`<tr class="auth-sec${closed?' is-closed':''}" data-sec="${esc(m.section)}"><td colspan="6"><div class="auth-sec-inner"><button type="button" class="auth-fold" data-sec="${esc(m.section)}" aria-expanded="${closed?'false':'true'}" title="${closed?'Afficher le module':'Masquer le module'}">${eyeOn}${eyeOff}</button><span class="auth-sec-title">${esc(m.section)}</span><span class="auth-sec-meta"><span>${count} écran${count>1?'s':''}</span><span>0/${count*PERMS.length} droits</span></span></div></td></tr>`;
+                sectionRow=`<tr class="auth-sec${closed?' is-closed':''}" data-sec="${esc(m.section)}"><td colspan="6"><div class="auth-sec-inner"><button type="button" class="auth-fold" data-sec="${esc(m.section)}" aria-expanded="${closed?'false':'true'}" title="${closed?'Afficher le module':'Masquer le module'}">${eyeOn}${eyeOff}</button><span class="auth-sec-title">${esc(m.section)}</span><label class="auth-sec-all-lbl" title="Cocher ou décocher tout ${esc(m.section)}"><input type="checkbox" class="auth-sec-all" data-sec="${esc(m.section)}" aria-label="Cocher ou décocher tout ${esc(m.section)}"><span>Cocher / décocher tout</span></label><span class="auth-sec-meta"><span>${count} écran${count>1?'s':''}</span><span>0/${count*PERMS.length} droits</span></span></div></td></tr>`;
             }
             const p=source[m.id]||{};
             const onCount=PERMS.reduce((n,k)=>n+(p[k]?1:0),0);
@@ -13908,6 +13925,10 @@ const CFG=(function(){
             col.addEventListener('change',e=>setAuthColumn(col.dataset.perm,e.target.checked));
         });
         document.getElementById('cfg_auth_tbody')?.addEventListener('change',e=>{
+            if(e.target.matches('.auth-sec-all')){
+                setAuthSection(e.target.dataset.sec,e.target.checked);
+                return;
+            }
             if(e.target.matches('input[type=checkbox][data-menu]'))syncAuthMasters();
         });
         document.getElementById('cfg_auth_tbody')?.addEventListener('click',e=>{
