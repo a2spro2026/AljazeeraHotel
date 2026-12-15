@@ -1899,10 +1899,15 @@
             margin-top:2px;font:600 10px 'Montserrat',sans-serif;color:#6b7280;
         }
         .auth-row-count em{font-style:normal;color:#8a6a2c;font-weight:700}
-        .cfg-auth-table th .perm-hdr{display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1.15}
+        .cfg-auth-table th .perm-hdr{display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1.15;cursor:pointer}
         .cfg-auth-table th .perm-ic{font-size:15px;line-height:1;opacity:.95}
         .cfg-auth-table th .perm-name{font:700 10px 'Montserrat',sans-serif;letter-spacing:.7px;text-transform:uppercase;color:#f3e4a8}
-        .cfg-auth-table th .perm-hint{font:500 9px 'Montserrat',sans-serif;color:rgba(243,228,168,.72);text-transform:none;letter-spacing:0;font-weight:500}
+        .cfg-auth-table th .perm-hint{
+            display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;
+            font:500 8.5px 'Montserrat',sans-serif;color:rgba(243,228,168,.78);text-transform:none;letter-spacing:0;font-weight:500;
+            max-width:9.5em;text-align:center;
+        }
+        .cfg-auth-table th .perm-hint input{margin:0;flex:0 0 auto}
         .cfg-auth-table th .auth-all-lbl{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
         .cfg-auth-table th .auth-all-lbl .auth-all-title{font:700 10px 'Montserrat',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#f3e4a8}
         .cfg-auth-table th .auth-all-lbl .auth-all-sub{font:500 9px 'Montserrat',sans-serif;color:rgba(243,228,168,.7);text-transform:none;letter-spacing:0}
@@ -8559,14 +8564,44 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                         <th>
                                             <label class="auth-all-lbl" title="Cocher ou décocher toutes les cases">
                                                 <span class="auth-all-title">Modules / écrans</span>
-                                                <span class="auth-all-sub">Tout cocher · <input type="checkbox" id="auth_check_all" aria-label="Tout cocher"></span>
+                                                <span class="auth-all-sub">Cocher / décocher tout · <input type="checkbox" id="auth_check_all" aria-label="Cocher ou décocher tout"></span>
                                             </label>
                                         </th>
-                                        <th><span class="perm-hdr"><span class="perm-ic">&#9998;</span><span class="perm-name">Saisir</span><span class="perm-hint">Créer</span><input type="checkbox" class="auth-col-all" data-perm="saisir" title="Tout saisir" aria-label="Tout saisir"></span></th>
-                                        <th><span class="perm-hdr"><span class="perm-ic">&#128394;</span><span class="perm-name">Modifier</span><span class="perm-hint">Éditer</span><input type="checkbox" class="auth-col-all" data-perm="modifier" title="Tout modifier" aria-label="Tout modifier"></span></th>
-                                        <th><span class="perm-hdr"><span class="perm-ic">&#128465;</span><span class="perm-name">Supprimer</span><span class="perm-hint">Effacer</span><input type="checkbox" class="auth-col-all" data-perm="supprimer" title="Tout supprimer" aria-label="Tout supprimer"></span></th>
-                                        <th><span class="perm-hdr"><span class="perm-ic">&#128424;</span><span class="perm-name">Imprimer</span><span class="perm-hint">Export</span><input type="checkbox" class="auth-col-all" data-perm="imprimer" title="Tout imprimer" aria-label="Tout imprimer"></span></th>
-                                        <th><span class="perm-hdr"><span class="perm-ic">&#128065;</span><span class="perm-name">Voir</span><span class="perm-hint">Lecture</span><input type="checkbox" class="auth-col-all" data-perm="voir" title="Tout voir" aria-label="Tout voir"></span></th>
+                                        <th>
+                                            <label class="perm-hdr" title="Cocher ou décocher toute la colonne Saisir">
+                                                <span class="perm-ic">&#9998;</span>
+                                                <span class="perm-name">Saisir</span>
+                                                <span class="perm-hint">Cocher / décocher tout · <input type="checkbox" class="auth-col-all" data-perm="saisir" aria-label="Cocher ou décocher tout Saisir"></span>
+                                            </label>
+                                        </th>
+                                        <th>
+                                            <label class="perm-hdr" title="Cocher ou décocher toute la colonne Modifier">
+                                                <span class="perm-ic">&#128394;</span>
+                                                <span class="perm-name">Modifier</span>
+                                                <span class="perm-hint">Cocher / décocher tout · <input type="checkbox" class="auth-col-all" data-perm="modifier" aria-label="Cocher ou décocher tout Modifier"></span>
+                                            </label>
+                                        </th>
+                                        <th>
+                                            <label class="perm-hdr" title="Cocher ou décocher toute la colonne Supprimer">
+                                                <span class="perm-ic">&#128465;</span>
+                                                <span class="perm-name">Supprimer</span>
+                                                <span class="perm-hint">Cocher / décocher tout · <input type="checkbox" class="auth-col-all" data-perm="supprimer" aria-label="Cocher ou décocher tout Supprimer"></span>
+                                            </label>
+                                        </th>
+                                        <th>
+                                            <label class="perm-hdr" title="Cocher ou décocher toute la colonne Imprimer">
+                                                <span class="perm-ic">&#128424;</span>
+                                                <span class="perm-name">Imprimer</span>
+                                                <span class="perm-hint">Cocher / décocher tout · <input type="checkbox" class="auth-col-all" data-perm="imprimer" aria-label="Cocher ou décocher tout Imprimer"></span>
+                                            </label>
+                                        </th>
+                                        <th>
+                                            <label class="perm-hdr" title="Cocher ou décocher toute la colonne Voir">
+                                                <span class="perm-ic">&#128065;</span>
+                                                <span class="perm-name">Voir</span>
+                                                <span class="perm-hint">Cocher / décocher tout · <input type="checkbox" class="auth-col-all" data-perm="voir" aria-label="Cocher ou décocher tout Voir"></span>
+                                            </label>
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody id="cfg_auth_tbody"></tbody>
