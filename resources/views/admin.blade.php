@@ -1660,6 +1660,35 @@
             display:flex;justify-content:flex-end;gap:8px;margin-top:12px;
         }
         .rf-pay-panel-actions .btn{min-width:110px}
+        .rf-add-pay-panel{margin:12px 0 0}
+        .rf-add-pay-panel .rf-add-solde{
+            margin:0 0 10px;font:600 12px 'Montserrat',sans-serif;color:#8a6a2c;
+        }
+        .rf-add-pay-panel .rf-add-amt{margin-bottom:10px}
+        .rf-add-pay-panel .rf-add-amt label{
+            display:block;margin-bottom:4px;font:700 9.5px 'Montserrat',sans-serif;
+            letter-spacing:.7px;text-transform:uppercase;color:#8a6a2c;
+        }
+        .rf-add-pay-panel .rf-add-amt input{
+            width:100%;max-width:220px;height:38px;border:1px solid rgba(197,160,89,.4);
+            border-radius:9px;padding:0 10px;font:600 14px 'Montserrat',sans-serif;
+        }
+        .rf-add-pay-panel .rf-add-mode-lbl{
+            margin:0 0 8px;font:700 9.5px 'Montserrat',sans-serif;
+            letter-spacing:.7px;text-transform:uppercase;color:#8a6a2c;
+        }
+        .rf-add-pay-panel .rf-add-inst{
+            display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;
+        }
+        .rf-add-pay-panel .rf-add-inst[hidden]{display:none!important}
+        .rf-add-pay-panel .rf-add-inst .field label{
+            display:block;margin-bottom:3px;font:700 9px 'Montserrat',sans-serif;
+            letter-spacing:.6px;text-transform:uppercase;color:#8a6a2c;
+        }
+        .rf-add-pay-panel .rf-add-inst .field input{
+            width:100%;height:36px;border:1px solid rgba(197,160,89,.35);
+            border-radius:8px;padding:0 8px;font:600 13px 'Montserrat',sans-serif;
+        }
         @media(max-width:720px){
             .rf-pay-panel-grid,.rf-pay-panel-grid.is-inst{grid-template-columns:1fr 1fr}
         }
@@ -15823,6 +15852,107 @@ const CHETAT=(function(){
         panel.setAttribute('aria-hidden','true');
     }
 
+    function payModeLabelOf(type){
+        return ({Esp:'Espèces','Carte Visa':'Carte Visa','Vir mobile':'Virement mobile',Chq:'Chèque',Eff:'Effet',Vers:'Versement',Vir:'Vir',TPE:'TPE',Transfert:'TPE','En compte':'En compte'})[type]||(type||'—');
+    }
+
+    function seedPaiementsFromStay(stay){
+        if(!stay||typeof stay!=='object')return [];
+        if(Array.isArray(stay.paiements)&&stay.paiements.length){
+            return stay.paiements.map(p=>({
+                at:p.at||Date.now(),
+                montant:num(p.montant!=null?p.montant:p.mnt),
+                type:normalizePayType(p.type||'')||(p.type||''),
+                nreg:p.nreg||'',bnq:p.bnq||'',tire:p.tire||'',encaisse:p.encaisse||''
+            })).filter(p=>p.montant>0.009||p.type==='En compte');
+        }
+        const paye=String(stay.type||'')==='En compte'?0:num(stay.paye!=null?stay.paye:stay.mnt);
+        const type=normalizePayType(stay.type||'')||(stay.type||'');
+        if(!(paye>0.009)&&type!=='En compte')return [];
+        return [{
+            at:stay.at||Date.now(),
+            montant:paye,
+            type:type||'Esp',
+            nreg:stay.nreg||'',bnq:stay.bnq||'',tire:stay.tire||'',encaisse:stay.encaisse||''
+        }];
+    }
+
+    function openAddReglementPanel(room){
+        if(!room||!occEditOpen)return;
+        closePayPanel();
+        document.getElementById('rfAddPayPanel')?.remove();
+        const actions=document.querySelector('#rmModalContent .rm-form-actions');
+        if(!actions)return;
+        const saved=getResas()[String(room.num)]||{};
+        const totals=calcTotals();
+        const already=num(saved.paye!=null?saved.paye:(saved.mnt!=null?saved.mnt:document.getElementById('rf_mnt')?.value));
+        const due=Math.max(0,Math.round((num(totals.ttc)-already)*100)/100);
+        const panel=document.createElement('div');
+        panel.id='rfAddPayPanel';
+        panel.className='rf-pay-panel is-open rf-add-pay-panel';
+        panel.setAttribute('aria-hidden','false');
+        const pills=PAY_PILLS.filter(p=>p.id!=='En compte').map(p=>
+            `<button type="button" class="rf-pay-pill" data-pay="${esc(p.id)}" data-mode="${p.mode}" title="${esc(p.label)}" aria-label="${esc(p.label)}" aria-pressed="false">${PAY_ICONS[p.id]||''}<span>${esc(p.label)}</span></button>`
+        ).join('');
+        panel.innerHTML=`<p class="rf-pay-panel-title">Ajouter un règlement</p>
+            <p class="rf-add-solde">Solde dû : <b>${esc(fmtAmt(due))}</b> · Déjà payé : ${esc(fmtAmt(already))}</p>
+            <div class="rf-add-amt"><label for="rfAddAmt">Montant</label>
+                <input type="number" id="rfAddAmt" min="0" step="0.01" value="${due>0.009?esc(due):''}" placeholder="ex. 1500">
+            </div>
+            <p class="rf-add-mode-lbl">Mode de paiement</p>
+            <div class="rf-pay-pills" id="rfAddPayPills" role="group" aria-label="Mode de paiement">${pills}</div>
+            <input type="hidden" id="rfAddType" value="">
+            <div class="rf-add-inst" id="rfAddInst" hidden>
+                <div class="field"><label for="rfAddNreg">N° Rég</label><input type="text" id="rfAddNreg" placeholder="N° règlement"></div>
+                <div class="field"><label for="rfAddTire">Nom Tiré</label><input type="text" id="rfAddTire" placeholder="Nom du tiré"></div>
+                <div class="field"><label for="rfAddBnq">Banque</label><input type="text" id="rfAddBnq" placeholder="Banque"></div>
+                <div class="field"><label for="rfAddEnc">Date Encaiss.</label><input type="text" class="js-date" id="rfAddEnc" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>
+            </div>
+            <div class="rf-pay-panel-actions">
+                <button type="button" class="btn ghost" id="rfAddPayClose">Fermer</button>
+                <button type="button" class="btn gold" id="rfAddPayOk">Valider</button>
+            </div>`;
+        actions.parentNode.insertBefore(panel,actions);
+        const typeEl=document.getElementById('rfAddType');
+        const instBox=document.getElementById('rfAddInst');
+        const syncInst=()=>{
+            const t=typeEl?.value||'';
+            const inst=t==='Chq'||t==='Eff'||t==='Vers';
+            if(instBox)instBox.hidden=!inst;
+        };
+        panel.querySelectorAll('#rfAddPayPills .rf-pay-pill').forEach(btn=>{
+            btn.addEventListener('click',()=>{
+                panel.querySelectorAll('#rfAddPayPills .rf-pay-pill').forEach(b=>{
+                    b.classList.remove('is-on');
+                    b.setAttribute('aria-pressed','false');
+                });
+                btn.classList.add('is-on');
+                btn.setAttribute('aria-pressed','true');
+                if(typeEl)typeEl.value=btn.dataset.pay||'';
+                syncInst();
+            });
+        });
+        document.getElementById('rfAddPayClose')?.addEventListener('click',()=>panel.remove());
+        document.getElementById('rfAddPayOk')?.addEventListener('click',()=>{
+            const addAmt=num(document.getElementById('rfAddAmt')?.value);
+            if(!(addAmt>0)){alert('Veuillez saisir un montant supérieur à 0.');return;}
+            const type=normalizePayType(typeEl?.value||'');
+            if(!type){alert('Veuillez cocher le mode de paiement.');return;}
+            const inst=type==='Chq'||type==='Eff'||type==='Vers';
+            const nreg=inst?(document.getElementById('rfAddNreg')?.value||'').trim():'';
+            const bnq=inst?(document.getElementById('rfAddBnq')?.value||'').trim():'';
+            const tire=inst?(document.getElementById('rfAddTire')?.value||'').trim():'';
+            const encRaw=inst?(document.getElementById('rfAddEnc')?.value||'').trim():'';
+            const encaisse=inst?(typeof ajIso==='function'?ajIso(encRaw):encRaw):'';
+            const ok=window.RESA?.applyOccPayment
+                ?window.RESA.applyOccPayment(String(room.num),addAmt,type,nreg,bnq,tire,encaisse)
+                :false;
+            if(ok===false){alert('Impossible d\'enregistrer le règlement.');return;}
+            closeModal();
+        });
+        setTimeout(()=>document.getElementById('rfAddAmt')?.focus(),40);
+    }
+
     function openPayPanel(type,opts){
         const id=normalizePayType(type);
         if(!id)return;
@@ -15993,6 +16123,7 @@ const CHETAT=(function(){
             encaisse:inst?(typeof ajIso==='function'?ajIso(encRaw):encRaw):'',
             idDoc:document.getElementById('rf_idDoc')?.value||'',
             idDocName:document.getElementById('rf_idDocName')?.value||'',
+            paiements:seedPaiementsFromStay(getResas()[String(document.getElementById('rf_num')?.value||'')]||{}),
             ...totals
         };
     }
@@ -16109,6 +16240,16 @@ const CHETAT=(function(){
             sous:num(d.sous||d.ht),montant:num(d.ttc),
             paye:payeVal,mnt:payeVal,solde:Math.max(0,num(d.ttc)-payeVal),type:d.type||'',
             nreg:d.nreg||'',bnq:d.bnq||'',tire:d.tire||'',encaisse:d.encaisse||'',
+            paiements:(function(){
+                const fromForm=Array.isArray(d.paiements)?d.paiements:null;
+                const fromPrev=Array.isArray(prev?.paiements)?prev.paiements:null;
+                if(fromForm&&fromForm.length)return fromForm;
+                if(fromPrev&&fromPrev.length)return fromPrev;
+                if(payeVal>0.009||d.type==='En compte'){
+                    return [{at:keepAt,montant:payeVal,type:d.type||'Esp',nreg:d.nreg||'',bnq:d.bnq||'',tire:d.tire||'',encaisse:d.encaisse||''}];
+                }
+                return [];
+            })(),
             idDoc:d.idDoc||'',idDocName:d.idDocName||'',
             statusChambre:status||d.statusChambre||'reservee',
             closed:false,
@@ -16300,12 +16441,16 @@ const CHETAT=(function(){
     function persistReservation(room,d,status){
         const key=String(room.num);
         const existing=getResas()[key];
+        const paiements=Array.isArray(d.paiements)&&d.paiements.length
+            ?d.paiements
+            :seedPaiementsFromStay(existing||d);
         const base={
             ...d,
             num:key,
             validated:true,
             title:room.title,
             statusChambre:status,
+            paiements,
             at:existing?.at||d.at||Date.now(),
             uid:existing?.uid||d.uid||('at_'+(existing?.at||d.at||Date.now()))
         };
@@ -16550,33 +16695,6 @@ const CHETAT=(function(){
             }
         }
         if(occEditOpen&&!locked){
-            const typeNow=normalizePayType(document.getElementById('rf_type')?.value||'');
-            if(typeNow&&typeNow!=='En compte'){
-                openPayPanel(typeNow,{focus:false});
-                const grid=document.getElementById('rfPayPanelGrid');
-                const payeEl=document.getElementById('pp_paye');
-                if(grid&&payeEl&&!document.getElementById('pp_add')){
-                    const basePaye=num(document.getElementById('rf_mnt')?.value);
-                    payeEl.dataset.basePaye=String(basePaye);
-                    const wrap=document.createElement('div');
-                    wrap.className='field';
-                    wrap.id='pp_add_wrap';
-                    wrap.innerHTML='<label>Ajouter un règlement</label><input type="number" id="pp_add" min="0" step="0.01" placeholder="ex. 1500">';
-                    const payeField=payeEl.closest('.field');
-                    if(payeField&&payeField.parentNode)payeField.parentNode.insertBefore(wrap,payeField);
-                    const addEl=document.getElementById('pp_add');
-                    const syncAdd=()=>{
-                        const add=num(addEl?.value);
-                        const base=num(payeEl.dataset.basePaye);
-                        if(add>0)payeEl.value=String(Math.round((base+add)*100)/100);
-                        else payeEl.value=String(base);
-                        syncPayPanelSolde();
-                    };
-                    addEl?.addEventListener('input',syncAdd);
-                    const title=document.getElementById('rfPayPanelTitle');
-                    if(title)title.textContent='Paiement — ajouter un règlement ('+typeNow+')';
-                }
-            }
             const actions=box.querySelector('.rm-form-actions');
             if(actions&&!document.getElementById('rfAddReglement')&&window.ajOccPerm?.('payer')){
                 const btn=document.createElement('button');
@@ -16584,11 +16702,7 @@ const CHETAT=(function(){
                 btn.id='rfAddReglement';
                 btn.className='btn gold';
                 btn.textContent='Ajouter un règlement';
-                btn.addEventListener('click',()=>{
-                    const n=String(room.num);
-                    closeModal();
-                    setTimeout(()=>window.RESA?.openOccPayModal?.(n),60);
-                });
+                btn.addEventListener('click',()=>openAddReglementPanel(room));
                 actions.insertBefore(btn,actions.firstChild);
             }
         }
@@ -16767,11 +16881,23 @@ const CHETAT=(function(){
         const email=hotel.email||'';
         const qrData=encodeURIComponent(recNo+'|'+String(d.nom||'')+'|CH'+String(room.num));
         const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=110x110&margin=0&data='+qrData;
-        const payModeLabel=({Esp:'Espèces','Carte Visa':'Carte Visa','Vir mobile':'Virement mobile',Chq:'Chèque',Eff:'Effet',Vers:'Versement',Vir:'Vir',TPE:'TPE',Transfert:'TPE','En compte':'En compte'})[d.type]||(d.type||'—');
+        const savedStay=getResas()[String(room.num||d.num)]||{};
+        const paiements=seedPaiementsFromStay({...savedStay,...d,paiements:Array.isArray(savedStay.paiements)&&savedStay.paiements.length?savedStay.paiements:(d.paiements||savedStay.paiements)});
+        const payModeLabel=paiements.length
+            ?[...new Set(paiements.map(p=>payModeLabelOf(p.type)).filter(Boolean))].join(' + ')
+            :payModeLabelOf(d.type);
         const canalLbl=window.ajOrigineLabel?window.ajOrigineLabel(d.canal):'—';
         const mealLbl={'petit-dej':'Petit déjeuner',dej:'Déjeuner',diner:'Dîner'};
         const repasTxt=(Array.isArray(d.repas)?d.repas:[]).map(id=>mealLbl[id]||id).filter(Boolean).join(' · ')||'—';
-        const payExtraRows=cash?'':`
+        const payLinesRows=paiements.length?paiements.map((p,i)=>{
+            const when=p.at?new Date(p.at):null;
+            const dateTxt=when&&!Number.isNaN(when.getTime())
+                ?(dateFr(when.toISOString().slice(0,10))+' '+String(when.getHours()).padStart(2,'0')+':'+String(when.getMinutes()).padStart(2,'0'))
+                :'';
+            const extra=[dateTxt,p.nreg?('N° '+p.nreg):'',p.bnq||'',p.tire||'',p.encaisse?('Enc. '+dateFr(p.encaisse)):''].filter(Boolean).join(' · ');
+            return `<tr><td>Règlement ${i+1}${extra?' — '+esc(extra):''}</td><td colspan="2">${esc(payModeLabelOf(p.type))}</td><td>${esc(fmtAmt(p.montant))}</td></tr>`;
+        }).join(''):'';
+        const payExtraRows=(cash||paiements.length>1)?'':`
             <tr><td>N° règlement</td><td colspan="2">${esc(d.nreg||'—')}</td><td>${esc(d.bnq||'—')}</td></tr>
             <tr><td>Nom tiré / Date encaiss.</td><td colspan="2">${esc(d.tire||'—')}</td><td>${esc(d.encaisse?dateFr(d.encaisse):'—')}</td></tr>`;
         const footBits=[];
@@ -16951,6 +17077,7 @@ const CHETAT=(function(){
                                 <td>${esc(d.nuits||1)}</td>
                                 <td>${esc(fmtAmt(total))}</td>
                             </tr>
+                            ${payLinesRows}
                             ${payExtraRows}
                             <tr class="total"><td colspan="3">Montant Du</td><td>${esc(fmtAmt(total))}</td></tr>
                         </tbody>
@@ -18815,17 +18942,13 @@ const RESA=(function(){
         const newPaye=round2(num(row.paye)+addAmt);
         const newSolde=Math.max(0,round2(num(row.montant)-newPaye));
         const payType=type||'Esp';
-
+        const entry={
+            at:Date.now(),
+            montant:round2(addAmt),
+            type:payType,
+            nreg:nreg||'',bnq:bnq||'',tire:tire||'',encaisse:encaisse||''
+        };
         const resas=load('aj_ch_resa',{});
-        if(resas[roomNum]){
-            resas[roomNum]={
-                ...resas[roomNum],
-                paye:newPaye,mnt:newPaye,solde:newSolde,
-                type:payType,nreg:nreg||'',bnq:bnq||'',tire:tire||'',encaisse:encaisse||''
-            };
-            localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
-        }
-
         let log=load('aj_resa_log',[]);
         if(!Array.isArray(log))log=[];
         let hit=-1;
@@ -18837,7 +18960,30 @@ const RESA=(function(){
             if(row.ref&&String(x.ref||x.id||'')===String(row.ref)&&String(x.num||'')===roomNum){hit=i;break;}
             if(String(x.num)===roomNum&&String(x.date||'').slice(0,10)===String(row.date||'').slice(0,10)&&String(x.nom||'')===String(row.nom||'')){hit=i;break;}
         }
-        const payPatch={paye:newPaye,mnt:newPaye,solde:newSolde,type:payType,nreg:nreg||'',bnq:bnq||'',tire:tire||'',encaisse:encaisse||''};
+        const srcPay=resas[roomNum]||(hit>=0?log[hit]:row);
+        let paiements=[];
+        if(Array.isArray(srcPay?.paiements)&&srcPay.paiements.length){
+            paiements=srcPay.paiements.map(p=>({...p}));
+        }else if(num(row.paye)>0.009||String(row.type||'')==='En compte'){
+            paiements=[{
+                at:row.at||Date.now(),
+                montant:round2(num(row.paye)),
+                type:row.type||'Esp',
+                nreg:row.nreg||'',bnq:row.bnq||'',tire:row.tire||'',encaisse:row.encaisse||''
+            }];
+        }
+        paiements.push(entry);
+
+        if(resas[roomNum]){
+            resas[roomNum]={
+                ...resas[roomNum],
+                paye:newPaye,mnt:newPaye,solde:newSolde,
+                type:payType,nreg:nreg||'',bnq:bnq||'',tire:tire||'',encaisse:encaisse||'',
+                paiements
+            };
+            localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
+        }
+        const payPatch={paye:newPaye,mnt:newPaye,solde:newSolde,type:payType,nreg:nreg||'',bnq:bnq||'',tire:tire||'',encaisse:encaisse||'',paiements};
         if(hit>=0){
             log[hit]={...log[hit],...payPatch};
         }else{
