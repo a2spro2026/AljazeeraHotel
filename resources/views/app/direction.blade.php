@@ -28,24 +28,23 @@
         button,input,select,textarea{font:inherit}
         a{color:inherit;text-decoration:none}
 
-        /* —— Ouverture PWA (vidéo / façade + bienvenue + œil) —— */
+        /* —— Ouverture PWA (tap = login) —— */
         .open{
             position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;
-            color:#fff;overflow:hidden;
+            color:#fff;overflow:hidden;cursor:pointer;
             transition:opacity .55s ease,visibility .55s;
         }
         .open.is-done{opacity:0;visibility:hidden;pointer-events:none}
         .open.is-gone{display:none!important}
         /* Login ouvert : image reste, UI d’accueil masquée */
         .open.is-login .open-content,
-        .open.is-login .open-eye,
         .open.is-login .open-foot{
             opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s;
         }
         .open.is-login .open-veil{
             background:
-                linear-gradient(180deg,rgba(6,15,36,.45) 0%,rgba(6,15,36,.38) 45%,rgba(6,15,36,.55) 100%),
-                radial-gradient(ellipse 80% 45% at 50% 0%,rgba(197,160,89,.12),transparent 58%);
+                linear-gradient(180deg,rgba(6,15,36,.3) 0%,rgba(6,15,36,.25) 45%,rgba(6,15,36,.4) 100%),
+                radial-gradient(ellipse 80% 45% at 50% 0%,rgba(197,160,89,.1),transparent 58%);
         }
         .open-media{position:absolute;inset:0;background:#060f24}
         .open-media video,.open-media img{
@@ -63,19 +62,6 @@
                 linear-gradient(180deg,rgba(6,15,36,.28) 0%,rgba(6,15,36,.35) 45%,rgba(6,15,36,.9) 100%),
                 radial-gradient(ellipse 80% 40% at 50% 100%,rgba(197,160,89,.14),transparent 55%);
         }
-        .open-eye{
-            position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top,0px));right:14px;
-            width:48px;height:48px;border-radius:50%;cursor:pointer;margin:0;
-            border:1px solid rgba(197,160,89,.55);
-            background:rgba(10,23,54,.5);color:var(--gold-light);
-            display:grid;place-items:center;
-            box-shadow:0 10px 28px rgba(0,0,0,.35);
-            transition:transform .2s ease,background .2s ease,border-color .2s;
-        }
-        .open-eye:hover,.open-eye:focus-visible{
-            transform:scale(1.06);background:rgba(197,160,89,.22);border-color:var(--gold-light);outline:none;
-        }
-        .open-eye svg{width:22px;height:22px;display:block}
         .open-content{
             position:relative;z-index:2;width:min(440px,92vw);margin:0 auto;
             text-align:center;
@@ -224,21 +210,21 @@
         }
         .gate.is-on{
             display:grid;position:fixed;inset:0;z-index:1100;
-            background:rgba(6,15,36,.28);
+            background:rgba(6,15,36,.1);cursor:pointer;
         }
         .gate-card{
-            width:min(420px,100%);
-            background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+            width:min(420px,100%);cursor:default;
+            background:rgba(255,255,255,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
             border-radius:22px;padding:28px 24px;
-            border:1px solid rgba(197,160,89,.4);box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative;
+            border:1px solid rgba(197,160,89,.35);box-shadow:0 24px 60px rgba(0,0,0,.28);position:relative;
         }
         .gate-card img{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 12px}
         .gate-card h1{text-align:center;font-family:'Cinzel',serif;font-size:22px;letter-spacing:.08em;margin-bottom:6px;color:var(--navy)}
         .gate-card .hint{text-align:center;color:var(--muted);font-size:13px;margin-bottom:18px}
         .gate-card label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
         .gate-card input{
-            width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(197,160,89,.25);
-            margin-bottom:12px;background:#fff;color:var(--text);
+            width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(197,160,89,.28);
+            margin-bottom:12px;background:rgba(255,255,255,.7);color:var(--text);
         }
         .gate-card button[type=submit]{
             width:100%;margin-top:6px;padding:13px;border:0;border-radius:12px;cursor:pointer;
@@ -298,12 +284,6 @@
         @endif
     </div>
     <div class="open-veil"></div>
-    <button type="button" class="open-eye" id="ajRevealLogin" title="Afficher la connexion" aria-label="Afficher le panneau de connexion">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/>
-            <circle cx="12" cy="12" r="2.6"/>
-        </svg>
-    </button>
     <div class="open-spacer" aria-hidden="true"></div>
     <div class="open-content">
         <img class="open-logo" src="{{ asset('images/logo.png') }}" alt="Al Jazeera Hotel">
@@ -317,7 +297,7 @@
 </div>
 
 <div class="gate{{ $forceLogin ? ' is-on' : '' }}" id="ajGate" @unless($forceLogin) aria-hidden="true" @endunless>
-    <form class="gate-card" method="POST" action="{{ route('space.login', 'admin') }}" autocomplete="off" data-lpignore="true" data-1p-ignore>
+    <form class="gate-card" id="ajGateCard" method="POST" action="{{ route('space.login', 'admin') }}" autocomplete="off" data-lpignore="true" data-1p-ignore>
         @csrf
         <input type="hidden" name="app_redirect" value="/admin">
         <img src="{{ asset('images/logo.png') }}" alt="Logo">
@@ -498,9 +478,9 @@
 (function(){
     const open=document.getElementById('ajOpen');
     const gate=document.getElementById('ajGate');
+    const card=document.getElementById('ajGateCard');
     const login=document.getElementById('aj_dir_login');
     const pass=document.getElementById('aj_dir_password');
-    const reveal=document.getElementById('ajRevealLogin');
     const vid=document.getElementById('ajOpenVideo');
     const still=document.getElementById('ajOpenStill');
     const fromLogout=new URLSearchParams(location.search).get('logout')==='1';
@@ -527,6 +507,16 @@
         window.setTimeout(function(){try{login&&login.focus();}catch(e){}},200);
     }
 
+    function hideLogin(){
+        if(open)open.classList.remove('is-login');
+        if(gate){
+            gate.classList.remove('is-on');
+            gate.setAttribute('aria-hidden','true');
+            gate.style.display='';
+        }
+        wipeCreds();
+    }
+
     if(vid){
         const fallback=function(){
             vid.hidden=true;
@@ -546,7 +536,16 @@
         window.setTimeout(wipeCreds,900);
     }
 
-    reveal?.addEventListener('click',showLogin);
+    /* Tap n’importe où → login ; retap hors carte → masque */
+    open?.addEventListener('click',function(e){
+        if(e.target.closest('#ajPwaInstall'))return;
+        showLogin();
+    });
+    gate?.addEventListener('click',function(e){
+        if(e.target.closest('.gate-card'))return;
+        hideLogin();
+    });
+    card?.addEventListener('click',function(e){e.stopPropagation();});
 
     if(fromLogout){
         if(history.replaceState)history.replaceState({},'',location.pathname);
