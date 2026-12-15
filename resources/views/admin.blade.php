@@ -1461,6 +1461,7 @@
             .cc-doc{max-width:none}
         }
         .pe-photo-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:center;margin:2px 0 18px}
+        .pe-photo-wrap.cu-photo-only{grid-template-columns:240px;justify-content:start}
         .pe-photo{width:100%}
         .pe-photo-side{display:flex;flex-direction:column;gap:14px;justify-content:center}
         .pe-photo-side .field{margin-bottom:0}
@@ -8481,7 +8482,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <h3 id="cuTitle">Nouvel utilisateur</h3>
                         <p id="cuSub">Fiche complète · connexion · autorisations</p>
                     </div>
-                    <div class="pe-photo-wrap">
+                    <div class="pe-photo-wrap cu-photo-only">
                         <div class="pe-copy pe-photo" id="cuPhotoCard">
                             <div class="pe-copy-head">Photo</div>
                             <button type="button" class="pe-copy-zone" id="cuPhotoBtn" title="Importer la photo">
@@ -8490,35 +8491,20 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             </button>
                             <input type="file" id="cuPhotoFile" accept="image/*" hidden>
                         </div>
-                        <div class="pe-photo-side">
+                    </div>
+
+                    <div class="cu-sec">
+                        <datalist id="cu_nom_list"></datalist>
+                        <div class="rm-form-grid rm-edit-simple cols-4">
                             <div class="field"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="cu_date" readonly></div>
                             <div class="field"><label>ID</label><input type="text" id="cu_id" readonly placeholder="Ut0001"></div>
-                        </div>
-                    </div>
-
-                    <div class="cu-sec">
-                        <h4>Infos personnelles &amp; formation</h4>
-                        <div class="rm-form-grid rm-edit-simple">
                             <div class="field"><label>Nom complet</label><input type="text" id="cu_nom" list="cu_nom_list" placeholder="Nom et prénom" autocomplete="off"></div>
-                            <datalist id="cu_nom_list"></datalist>
                             <div class="field"><label>CIN</label><input type="text" id="cu_cin" placeholder="AB123456" autocomplete="off"></div>
+                        </div>
+                        <div class="rm-form-grid rm-edit-simple cols-4" style="margin-top:12px">
                             <div class="field"><label>Contact</label><input type="tel" id="cu_tel" placeholder="06 XX XX XX XX" inputmode="tel" autocomplete="off"></div>
                             <div class="field"><label>Adresse</label><input type="text" id="cu_adresse" placeholder="Adresse" autocomplete="off"></div>
-                            <div class="field span2"><label>Type formation</label><input type="text" id="cu_formation" placeholder="Formation / diplôme" autocomplete="off"></div>
-                        </div>
-                    </div>
-
-                    <div class="cu-sec">
-                        <h4>Infos professionnelles</h4>
-                        <div class="rm-form-grid rm-edit-simple">
-                            <div class="field"><label>Profil</label>
-                                <select id="cu_profil">
-                                    <option value="">— Statut —</option>
-                                    @foreach(\App\Models\HotelUser::USER_PROFILS as $profilOpt)
-                                        <option value="{{ $profilOpt }}">{{ $profilOpt }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+                            <div class="field"><label>Type formation</label><input type="text" id="cu_formation" placeholder="Formation / diplôme" autocomplete="off"></div>
                             <div class="field"><label>Type contrat</label>
                                 <select id="cu_contrat">
                                     <option value="">— Sélectionner —</option>
@@ -8527,6 +8513,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                     @endforeach
                                 </select>
                             </div>
+                        </div>
+                        <div class="rm-form-grid rm-edit-simple cols-4" style="margin-top:12px">
                             <div class="field"><label>Date début</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="cu_debut"></div>
                             <div class="field"><label>Date fin</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="cu_fin"></div>
                             <div class="field"><label>Type rémunération</label>
@@ -8539,11 +8527,15 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             </div>
                             <div class="field"><label>Rémunération</label><input type="number" id="cu_salaire" placeholder="0.00" step="0.01" min="0"></div>
                         </div>
-                    </div>
-
-                    <div class="cu-sec">
-                        <h4>Connexion</h4>
-                        <div class="rm-form-grid rm-edit-simple">
+                        <div class="rm-form-grid rm-edit-simple cols-4" style="margin-top:12px">
+                            <div class="field"><label>Profil</label>
+                                <select id="cu_profil">
+                                    <option value="">— Statut —</option>
+                                    @foreach(\App\Models\HotelUser::USER_PROFILS as $profilOpt)
+                                        <option value="{{ $profilOpt }}">{{ $profilOpt }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                             <div class="field"><label>Login</label><input type="text" id="cu_login" value="" placeholder="Identifiant de connexion" autocomplete="off" data-lpignore="true" data-1p-ignore></div>
                             <div class="field"><label>Mot de passe</label><input type="password" id="cu_password" value="" placeholder="Saisie manuelle" autocomplete="new-password" data-lpignore="true" data-1p-ignore spellcheck="false"></div>
                         </div>
