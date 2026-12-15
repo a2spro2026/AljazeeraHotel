@@ -491,6 +491,17 @@
         if(pass){pass.value='';pass.setAttribute('value','');}
     }
 
+    let loginHideTimer=null;
+    function clearLoginHideTimer(){
+        if(loginHideTimer){window.clearTimeout(loginHideTimer);loginHideTimer=null;}
+    }
+    function armLoginHideTimer(){
+        clearLoginHideTimer();
+        loginHideTimer=window.setTimeout(function(){
+            if(gate&&gate.classList.contains('is-on'))hideLogin();
+        },3000);
+    }
+
     function showLogin(){
         if(open){
             open.classList.add('is-login');
@@ -506,9 +517,11 @@
         window.setTimeout(wipeCreds,300);
         window.setTimeout(wipeCreds,900);
         window.setTimeout(function(){try{login&&login.focus();}catch(e){}},200);
+        armLoginHideTimer();
     }
 
     function hideLogin(){
+        clearLoginHideTimer();
         if(open)open.classList.remove('is-login');
         if(gate){
             gate.classList.remove('is-on');
@@ -535,9 +548,10 @@
         window.setTimeout(wipeCreds,50);
         window.setTimeout(wipeCreds,300);
         window.setTimeout(wipeCreds,900);
+        armLoginHideTimer();
     }
 
-    /* Tap n’importe où → login ; retap hors carte → masque */
+    /* Tap n’importe où → login ; retap hors carte → masque ; 3 s d’inactivité → masque */
     open?.addEventListener('click',function(e){
         if(e.target.closest('#ajPwaInstall'))return;
         showLogin();
@@ -547,6 +561,9 @@
         hideLogin();
     });
     card?.addEventListener('click',function(e){e.stopPropagation();});
+    card?.addEventListener('input',armLoginHideTimer);
+    card?.addEventListener('keydown',armLoginHideTimer);
+    card?.addEventListener('pointerdown',armLoginHideTimer);
 
     if(fromLogout){
         if(history.replaceState)history.replaceState({},'',location.pathname);
