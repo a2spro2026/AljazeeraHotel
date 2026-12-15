@@ -2,7 +2,7 @@
  * Network-only: no offline cache of hotel data (reservations, JSON, APIs).
  * Purpose: allow Chrome "Install app" without Play Store.
  */
-const SW_VERSION = 'aj-pwa-v1';
+const SW_VERSION = 'aj-pwa-v2';
 
 self.addEventListener('install', (event) => {
     self.skipWaiting();

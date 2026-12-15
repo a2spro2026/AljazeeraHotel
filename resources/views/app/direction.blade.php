@@ -28,34 +28,75 @@
         button,input,select,textarea{font:inherit}
         a{color:inherit;text-decoration:none}
 
-        /* —— Splash —— */
-        .splash{
-            position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
+        /* —— Ouverture PWA (vidéo / façade + bienvenue + œil) —— */
+        .open{
+            position:fixed;inset:0;z-index:1000;display:grid;place-items:end center;
+            color:#fff;overflow:hidden;
+            transition:opacity .55s ease,visibility .55s;
+        }
+        .open.is-done{opacity:0;visibility:hidden;pointer-events:none}
+        .open.is-gone{display:none!important}
+        .open-media{position:absolute;inset:0;background:#060f24}
+        .open-media video,.open-media img{
+            width:100%;height:100%;object-fit:cover;display:block;
+            transform:scale(1.06);animation:openKen 14s ease-out forwards;
+        }
+        .open-media video[hidden],.open-media img[hidden]{display:none!important}
+        @keyframes openKen{
+            from{transform:scale(1.06) translate3d(0,0,0)}
+            to{transform:scale(1.16) translate3d(-1.5%,-1%,0)}
+        }
+        .open-veil{
+            position:absolute;inset:0;
             background:
-                radial-gradient(ellipse 70% 50% at 50% 0%,rgba(212,176,106,.22),transparent 55%),
-                linear-gradient(160deg,#060f24 0%,#0a1736 45%,#0f2a5c 100%);
-            color:#fff;transition:opacity .7s ease,visibility .7s;
+                linear-gradient(180deg,rgba(6,15,36,.35) 0%,rgba(6,15,36,.55) 42%,rgba(6,15,36,.92) 100%),
+                radial-gradient(ellipse 80% 50% at 50% 0%,rgba(197,160,89,.18),transparent 60%);
         }
-        .splash.is-done{opacity:0;visibility:hidden;pointer-events:none}
-        .splash-inner{text-align:center;padding:28px}
-        .splash-ring{
-            width:132px;height:132px;margin:0 auto 22px;border-radius:50%;
-            border:1px solid rgba(197,160,89,.45);
-            display:grid;place-items:center;position:relative;
-            animation:splashPulse 2.2s ease-in-out infinite;
+        .open-content{
+            position:relative;z-index:2;width:min(440px,92vw);
+            text-align:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px));
+            animation:openRise .9s ease .15s both;
         }
-        .splash-ring::before{
-            content:'';position:absolute;inset:-10px;border-radius:50%;
-            border:1px solid rgba(212,176,106,.18);
+        @keyframes openRise{
+            from{opacity:0;transform:translateY(18px)}
+            to{opacity:1;transform:translateY(0)}
         }
-        .splash-logo{width:88px;height:88px;object-fit:contain;border-radius:18px;background:rgba(255,255,255,.96);padding:8px}
-        .splash-eyebrow{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-light);margin-bottom:10px}
-        .splash-title{font-family:'Cinzel',serif;font-size:clamp(26px,5vw,38px);letter-spacing:.12em;margin-bottom:8px}
-        .splash-sub{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:rgba(255,255,255,.78)}
-        .splash-bar{width:160px;height:2px;margin:22px auto 0;background:rgba(255,255,255,.12);overflow:hidden;border-radius:99px}
-        .splash-bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-light),var(--gold));animation:splashLoad 2s ease forwards}
-        @keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-        @keyframes splashLoad{to{width:100%}}
+        .open-logo{
+            width:76px;height:76px;object-fit:contain;border-radius:18px;
+            background:rgba(255,255,255,.96);padding:8px;margin:0 auto 16px;
+            box-shadow:0 16px 40px rgba(0,0,0,.35);
+        }
+        .open-brand{
+            font-family:'Cinzel',serif;font-size:clamp(22px,5.5vw,32px);
+            letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;
+        }
+        .open-welcome{
+            font-family:'Cormorant Garamond',serif;font-size:clamp(18px,4.2vw,24px);
+            font-style:italic;line-height:1.35;color:rgba(255,255,255,.88);
+            margin:0 auto 22px;max-width:22em;
+        }
+        .open-eye{
+            width:58px;height:58px;border-radius:50%;cursor:pointer;margin:0 auto;
+            border:1px solid rgba(197,160,89,.55);
+            background:rgba(10,23,54,.45);color:var(--gold-light);
+            display:grid;place-items:center;
+            box-shadow:0 12px 32px rgba(0,0,0,.35);
+            transition:transform .2s ease,background .2s ease,border-color .2s;
+        }
+        .open-eye:hover,.open-eye:focus-visible{
+            transform:scale(1.06);background:rgba(197,160,89,.22);border-color:var(--gold-light);outline:none;
+        }
+        .open-eye svg{width:26px;height:26px;display:block}
+        .open-hint{
+            margin-top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+            color:rgba(255,255,255,.55);
+        }
+        .open-install{
+            display:block;width:100%;margin-top:18px;padding:12px;border-radius:12px;cursor:pointer;
+            border:1px solid rgba(197,160,89,.4);background:rgba(255,255,255,.06);color:#fff;
+            font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;
+        }
+        .open-install[hidden]{display:none!important}
 
         /* —— Shell —— */
         .app{min-height:100vh;display:none;flex-direction:column}
@@ -158,17 +199,14 @@
         .btn-voir{background:#fff;color:var(--navy)}
         .btn-resa{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#1a1304;border-color:transparent}
 
-        /* Écran connexion Direction (au-dessus du splash, panneau toujours visible) */
+        /* Panneau connexion (révélé par l’œil) */
         .gate{
             display:none;min-height:100vh;place-items:center;padding:24px;color:#fff;
             background:
                 radial-gradient(ellipse 70% 45% at 50% 0%,rgba(212,176,106,.2),transparent 55%),
                 linear-gradient(160deg,#060f24 0%,#0a1736 48%,#0f2a5c 100%);
         }
-        .gate.is-on{display:grid}
-        /* Après déconnexion : panneau immédiatement au 1er plan (pas seulement le splash) */
-        .gate.is-on.is-front{position:fixed;inset:0;z-index:1100}
-        .splash.is-gone{display:none!important}
+        .gate.is-on{display:grid;position:fixed;inset:0;z-index:1100}
         .gate-card{
             width:min(420px,100%);background:rgba(255,255,255,.97);border-radius:22px;padding:28px 24px;
             border:1px solid rgba(197,160,89,.35);box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative;
@@ -218,41 +256,59 @@
 @php
     $authed = (bool) session('space_admin');
     $fromLogout = request()->query('logout') === '1';
+    $loginError = session('login_error') && session('login_space') === 'admin';
+    $forceLogin = $fromLogout || $loginError;
+    $openVideoPath = public_path('videos/direction-open.mp4');
+    $hasOpenVideo = is_file($openVideoPath);
     $label = session('space_admin_nom') ?: session('space_admin_login') ?: 'Direction';
     $profil = session('space_admin_profil') ?: 'Direction';
 @endphp
 
-<div class="splash{{ $fromLogout ? ' is-done is-gone' : '' }}" id="ajSplash" aria-live="polite" @if($fromLogout) aria-hidden="true" @endif>
-    <div class="splash-inner">
-        <div class="splash-ring">
-            <img class="splash-logo" src="{{ asset('images/logo.png') }}" alt="Al Jazeera Hotel">
-        </div>
-        <div class="splash-eyebrow">Al Jazeera Hotel</div>
-        <div class="splash-title">DIRECTION</div>
-        <div class="splash-sub">Pilotage &amp; vision de l’établissement</div>
-        <div class="splash-bar"><i></i></div>
+@unless($authed)
+<div class="open{{ $forceLogin ? ' is-done is-gone' : '' }}" id="ajOpen" aria-live="polite" @if($forceLogin) aria-hidden="true" @endif>
+    <div class="open-media" aria-hidden="true">
+        @if($hasOpenVideo)
+            <video id="ajOpenVideo" autoplay muted playsinline preload="auto" poster="{{ asset('images/hotel-hero.png') }}">
+                <source src="{{ asset('videos/direction-open.mp4') }}" type="video/mp4">
+            </video>
+            <img id="ajOpenStill" src="{{ asset('images/hotel-hero.png') }}" alt="" hidden>
+        @else
+            <img id="ajOpenStill" src="{{ asset('images/hotel-hero.png') }}" alt="">
+        @endif
+    </div>
+    <div class="open-veil"></div>
+    <div class="open-content">
+        <img class="open-logo" src="{{ asset('images/logo.png') }}" alt="Al Jazeera Hotel">
+        <div class="open-brand">Al Jazeera Hotel</div>
+        <p class="open-welcome">Bienvenue. Nous sommes heureux de vous accueillir — prenez un instant, puis ouvrez l’accès Direction.</p>
+        <button type="button" class="open-eye" id="ajRevealLogin" title="Afficher la connexion" aria-label="Afficher le panneau de connexion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="2.6"/>
+            </svg>
+        </button>
+        <div class="open-hint">Toucher l’œil pour se connecter</div>
+        <button type="button" class="open-install" id="ajPwaInstall" hidden>Installer l'application</button>
     </div>
 </div>
 
-<div class="gate {{ $authed ? '' : 'is-on' }}{{ $fromLogout ? ' is-front' : '' }}" id="ajGate">
+<div class="gate{{ $forceLogin ? ' is-on' : '' }}" id="ajGate" @unless($forceLogin) aria-hidden="true" @endunless>
     <form class="gate-card" method="POST" action="{{ route('space.login', 'admin') }}" autocomplete="off" data-lpignore="true" data-1p-ignore>
         @csrf
         <input type="hidden" name="app_redirect" value="/admin">
         <img src="{{ asset('images/logo.png') }}" alt="Logo">
         <h1>Direction</h1>
-        @if(session('login_error') && session('login_space') === 'admin')
+        @if($loginError)
             <div class="gate-error">{{ session('login_error') }}</div>
         @endif
         <label for="aj_dir_login">Identifiant</label>
-        <input id="aj_dir_login" name="login" type="text" required value="" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore autofocus>
+        <input id="aj_dir_login" name="login" type="text" required value="" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore @if($forceLogin) autofocus @endif>
         <label for="aj_dir_password">Mot de passe</label>
         <input id="aj_dir_password" name="password" type="password" required value="" autocomplete="new-password" data-lpignore="true" data-1p-ignore>
         <button type="submit">Entrer</button>
-        @unless($authed)
-        <button type="button" class="gate-install" id="ajPwaInstall" hidden>Installer l'application</button>
-        @endunless
     </form>
 </div>
+@endunless
 
 @if($authed)
 <div class="app is-on" id="ajApp">
@@ -416,61 +472,79 @@
 
 <script>
 (function(){
-    const splash=document.getElementById('ajSplash');
+    const open=document.getElementById('ajOpen');
     const gate=document.getElementById('ajGate');
     const login=document.getElementById('aj_dir_login');
     const pass=document.getElementById('aj_dir_password');
+    const reveal=document.getElementById('ajRevealLogin');
+    const vid=document.getElementById('ajOpenVideo');
+    const still=document.getElementById('ajOpenStill');
     const fromLogout=new URLSearchParams(location.search).get('logout')==='1';
 
     function wipeCreds(){
         if(login){login.value='';login.setAttribute('value','');}
         if(pass){pass.value='';pass.setAttribute('value','');}
     }
+
+    function showLogin(){
+        if(open){
+            open.classList.add('is-done');
+            window.setTimeout(function(){open.classList.add('is-gone');open.setAttribute('aria-hidden','true');},560);
+        }
+        if(gate){
+            gate.classList.add('is-on');
+            gate.setAttribute('aria-hidden','false');
+            gate.style.display='grid';
+        }
+        wipeCreds();
+        window.setTimeout(wipeCreds,50);
+        window.setTimeout(wipeCreds,300);
+        window.setTimeout(wipeCreds,900);
+        window.setTimeout(function(){try{login&&login.focus();}catch(e){}},200);
+        if(vid){try{vid.pause();}catch(e){}}
+    }
+
+    if(vid){
+        const fallback=function(){
+            vid.hidden=true;
+            if(still)still.hidden=false;
+        };
+        vid.addEventListener('error',fallback);
+        vid.querySelector('source')?.addEventListener('error',fallback);
+        const p=vid.play();
+        if(p&&typeof p.then==='function')p.catch(fallback);
+        vid.addEventListener('ended',function(){try{vid.currentTime=0;vid.play();}catch(e){}});
+    }
+
     wipeCreds();
     if(gate&&gate.classList.contains('is-on')){
-        gate.style.display='grid';
-        /* Contre autofill navigateur après affichage du panneau */
         window.setTimeout(wipeCreds,50);
         window.setTimeout(wipeCreds,300);
         window.setTimeout(wipeCreds,900);
     }
 
-    const done=()=>{
-        if(!splash)return;
-        splash.classList.add('is-done');
-        if(fromLogout)splash.classList.add('is-gone');
-    };
+    reveal?.addEventListener('click',showLogin);
+
     if(fromLogout){
-        done();
-        /* URL propre sans garder logout=1, panneau déjà affiché */
         if(history.replaceState)history.replaceState({},'',location.pathname);
-    }else if(splash&&!splash.classList.contains('is-done')){
-        window.setTimeout(done,2200);
-    }else{
-        done();
     }
 
-    /* Retour bfcache après déconnexion : forcer panneau login vide */
     window.addEventListener('pageshow',function(e){
-        if(e.persisted&&gate&&gate.classList.contains('is-on')){
-            wipeCreds();
-            gate.style.display='grid';
-            done();
-        }
+        if(e.persisted&&gate&&gate.classList.contains('is-on'))wipeCreds();
     });
 
     const menuBtn=document.getElementById('ajMenuBtn');
     const menuPanel=document.getElementById('ajMenuPanel');
     const menuVeil=document.getElementById('ajMenuVeil');
-    function setMenu(open){
+    function setMenu(openMenu){
         if(!menuPanel)return;
-        menuPanel.classList.toggle('is-on',open);
-        menuPanel.setAttribute('aria-hidden',open?'false':'true');
+        menuPanel.classList.toggle('is-on',openMenu);
+        menuPanel.setAttribute('aria-hidden',openMenu?'false':'true');
         if(menuVeil){
-            menuVeil.hidden=!open;
-            menuVeil.classList.toggle('is-on',open);
+            menuVeil.hidden=!openMenu;
+            menuVeil.classList.toggle('is-on',openMenu);
         }
-        if(menuBtn)menuBtn.setAttribute('aria-expanded',open?'true':'false');
+        if(menuBtn)menuBtn.setAttribute('aria-expanded',openMenu?'true':'false');
     }
     menuBtn?.addEventListener('click',()=>setMenu(!(menuPanel&&menuPanel.classList.contains('is-on'))));
     document.getElementById('ajMenuClose')?.addEventListener('click',()=>setMenu(false));
