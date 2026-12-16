@@ -59,13 +59,26 @@ class HotelUserTest extends TestCase
     {
         $this->asDirection()->postJson('/admin/api/users', $this->payload([
             'profil' => 'Direction', 'contrat' => 'CDD', 'debut' => '2026-01-01', 'formation' => 'BTS',
-            'remu_type' => 'Salaire', 'salaire' => 5000,
+            'remu_type' => 'Salaire', 'salaire' => 5000, 'remu_dest' => 'Vir',
+            'cin_copy' => [
+                'name' => 'cin.pdf',
+                'type' => 'application/pdf',
+                'data' => 'data:application/pdf;base64,JVBERi0xLjQK',
+            ],
         ]))->assertOk()
             ->assertJsonPath('users.0.contrat', 'CDD')
             ->assertJsonPath('users.0.debut', '2026-01-01')
             ->assertJsonPath('users.0.formation', 'BTS')
             ->assertJsonPath('users.0.remu_type', 'Salaire')
-            ->assertJsonPath('users.0.salaire', '5000.00');
+            ->assertJsonPath('users.0.salaire', '5000.00')
+            ->assertJsonPath('users.0.remu_dest', 'Vir')
+            ->assertJsonPath('users.0.has_cin_copy', true)
+            ->assertJsonMissingPath('users.0.cin_copy');
+
+        $this->asDirection()->getJson('/admin/api/users/Ut0001')
+            ->assertOk()
+            ->assertJsonPath('user.cin_copy.name', 'cin.pdf')
+            ->assertJsonPath('user.remu_dest', 'Vir');
     }
 
     public function test_login_must_be_unique(): void

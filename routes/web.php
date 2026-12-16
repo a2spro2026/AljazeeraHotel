@@ -149,6 +149,7 @@ Route::delete('/admin/api/habillage', [HabillageController::class, 'destroy']);
 Route::prefix('admin/api/users')->controller(HotelUserController::class)->group(function () {
     Route::get('/', 'index');
     Route::post('/', 'store');
+    Route::get('/{code}', 'show');
     Route::post('/{code}/auth', 'saveAuth');
     Route::delete('/{code}', 'destroy');
 });

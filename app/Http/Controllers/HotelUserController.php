@@ -16,6 +16,15 @@ class HotelUserController extends Controller
         return response()->json(['users' => $this->list()]);
     }
 
+    public function show(Request $request, string $code): JsonResponse
+    {
+        $this->authorizeManager($request);
+
+        $user = HotelUser::where('code', $code)->firstOrFail();
+
+        return response()->json(['user' => $user->toAdminArray(true)]);
+    }
+
     public function store(Request $request): JsonResponse
     {
         $this->authorizeManager($request);
@@ -50,6 +59,7 @@ class HotelUserController extends Controller
             'formation' => ['nullable', 'string', 'max:255'],
             'remu_type' => ['nullable', Rule::in(HotelUser::REMU_TYPES)],
             'salaire' => ['nullable', 'numeric', 'min:0'],
+            'remu_dest' => ['nullable', Rule::in(HotelUser::REMU_DESTS)],
             'autorisations' => ['nullable', 'array'],
             'login' => [
                 'required', 'string', 'min:3', 'max:60', 'regex:/^[\p{L}0-9._@-]+$/u',
@@ -62,12 +72,14 @@ class HotelUserController extends Controller
             ],
             'password' => [$existing ? 'nullable' : 'required', 'string', 'min:6', 'max:100'],
             'photo' => ['nullable', 'string'],
+            'cin_copy' => ['nullable'],
         ], [
             'nom.required' => 'Le nom est obligatoire.',
             'profil.required' => 'Le profil est obligatoire.',
             'profil.in' => 'Profil invalide.',
             'contrat.in' => 'Type de contrat invalide.',
             'remu_type.in' => 'Type de rémunération invalide.',
+            'remu_dest.in' => 'Destination de rémunération invalide.',
             'debut.date' => 'Date de début invalide.',
             'fin.date' => 'Date de fin invalide.',
             'fin.after_or_equal' => 'La date de fin doit être après la date de début.',
@@ -87,7 +99,7 @@ class HotelUserController extends Controller
         $data['kind'] = $kind;
         $data['fiche_date'] = $data['fiche_date'] ?? now()->toDateString();
         $data = array_merge(
-            array_fill_keys(['cin', 'tel', 'adresse', 'contrat', 'debut', 'fin', 'formation', 'remu_type', 'salaire', 'autorisations'], null),
+            array_fill_keys(['cin', 'tel', 'adresse', 'contrat', 'debut', 'fin', 'formation', 'remu_type', 'salaire', 'remu_dest', 'autorisations'], null),
             $data
         );
 
@@ -99,6 +111,13 @@ class HotelUserController extends Controller
 
         if (! array_key_exists('photo', $data) || $data['photo'] === null || $data['photo'] === '') {
             unset($data['photo']);
+        }
+
+        $cinCopy = $this->normalizeCinCopy($request->input('cin_copy'));
+        if ($cinCopy === null) {
+            unset($data['cin_copy']);
+        } else {
+            $data['cin_copy'] = $cinCopy;
         }
 
         if (! array_key_exists('autorisations', $data) || $data['autorisations'] === null) {
@@ -138,6 +157,48 @@ class HotelUserController extends Controller
         $this->syncSessionAuthIfCurrent($request, $user->fresh());
 
         return response()->json(['users' => $this->list()]);
+    }
+
+    private function normalizeCinCopy(mixed $raw): ?string
+    {
+        if ($raw === null || $raw === '' || $raw === []) {
+            return null;
+        }
+
+        if (is_string($raw)) {
+            $trim = trim($raw);
+            if ($trim === '') {
+                return null;
+            }
+            abort_if(strlen($trim) > 2500000, 422, 'Copie CIN trop volumineuse.');
+            $decoded = json_decode($trim, true);
+            if (is_array($decoded)) {
+                $raw = $decoded;
+            } elseif (str_starts_with($trim, 'data:')) {
+                $raw = [
+                    'name' => 'Copie CIN',
+                    'type' => str_starts_with($trim, 'data:application/pdf') ? 'application/pdf' : 'image/jpeg',
+                    'data' => $trim,
+                ];
+            } else {
+                abort(422, 'Copie CIN invalide.');
+            }
+        }
+
+        abort_unless(is_array($raw) && filled($raw['data'] ?? null) && is_string($raw['data']), 422, 'Copie CIN invalide.');
+        $data = $raw['data'];
+        abort_if(strlen($data) > 2500000, 422, 'Copie CIN trop volumineuse.');
+        abort_unless(
+            str_starts_with($data, 'data:image/') || str_starts_with($data, 'data:application/pdf'),
+            422,
+            'La copie CIN doit être une image ou un PDF.'
+        );
+
+        return json_encode([
+            'name' => mb_substr((string) ($raw['name'] ?? 'Copie CIN'), 0, 180),
+            'type' => (string) ($raw['type'] ?? (str_starts_with($data, 'data:application/pdf') ? 'application/pdf' : 'image/jpeg')),
+            'data' => $data,
+        ], JSON_UNESCAPED_SLASHES);
     }
 
     /** @param  array<string,mixed>  $raw */

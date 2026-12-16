@@ -27,6 +27,8 @@ class HotelUser extends Model
 
     public const REMU_TYPES = ['Salaire', 'Journalier', 'Par/H', 'Forfait'];
 
+    public const REMU_DESTS = ['Esp', 'Vir', 'Chq', 'Eff', 'Vers'];
+
     /** Profils autorisés à ouvrir chaque espace. */
     public const SPACE_PROFILS = [
         'admin' => ['Direction', 'Administration', 'Réception', 'House Keeping', 'Maintenance', 'Restauration'],
@@ -37,7 +39,7 @@ class HotelUser extends Model
 
     protected $fillable = [
         'code', 'kind', 'fiche_date', 'nom', 'cin', 'tel', 'adresse', 'profil', 'contrat',
-        'debut', 'fin', 'formation', 'remu_type', 'salaire', 'login', 'password', 'autorisations', 'photo',
+        'debut', 'fin', 'formation', 'remu_type', 'salaire', 'remu_dest', 'login', 'password', 'autorisations', 'photo', 'cin_copy',
     ];
 
     protected $hidden = ['password'];
@@ -80,15 +82,42 @@ class HotelUser extends Model
             'formation' => $this->formation,
             'remu_type' => $this->remu_type,
             'salaire' => $this->salaire,
+            'remu_dest' => $this->remu_dest,
             'login' => $this->login,
             'autorisations' => $this->autorisations ?? new \stdClass,
             'has_photo' => filled($this->photo),
+            'has_cin_copy' => filled($this->cin_copy),
         ];
 
         if ($withPhoto) {
             $data['photo'] = $this->photo;
+            $data['cin_copy'] = $this->decodedCinCopy();
         }
 
         return $data;
+    }
+
+    /** @return array{name:string,type:string,data:string}|null */
+    public function decodedCinCopy(): ?array
+    {
+        $raw = $this->cin_copy;
+        if (! is_string($raw) || $raw === '') {
+            return null;
+        }
+        $decoded = json_decode($raw, true);
+        if (is_array($decoded) && filled($decoded['data'] ?? null)) {
+            return [
+                'name' => (string) ($decoded['name'] ?? 'Copie CIN'),
+                'type' => (string) ($decoded['type'] ?? 'application/octet-stream'),
+                'data' => (string) $decoded['data'],
+            ];
+        }
+        if (str_starts_with($raw, 'data:')) {
+            $type = str_starts_with($raw, 'data:application/pdf') ? 'application/pdf' : 'image/jpeg';
+
+            return ['name' => 'Copie CIN', 'type' => $type, 'data' => $raw];
+        }
+
+        return null;
     }
 }

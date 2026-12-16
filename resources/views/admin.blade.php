@@ -1872,6 +1872,8 @@
         }
         .cfg-auth-stats b em{font-style:normal;color:#8a6a2c}
         .cfg-auth-table{width:100%;border-collapse:separate;border-spacing:0;min-width:720px}
+        .cfg-auth-table.is-idle{min-width:0}
+        .cfg-auth-table.is-idle thead{display:none}
         .cfg-auth-table th,.cfg-auth-table td{text-align:center;vertical-align:middle;background:#fff;padding:10px 8px}
         .cfg-auth-table thead th{
             position:sticky;top:0;z-index:3;padding:12px 8px;
@@ -1886,11 +1888,12 @@
         .cfg-auth-table thead th:first-child{z-index:4;text-align:left;background:linear-gradient(180deg,#122a58,#0a1736)}
         .cfg-auth-table tr.auth-sec td{
             background:linear-gradient(90deg,#f3ead6,#f8f3e8);color:#8a6a2c;font-weight:700;font-size:11px;
-            letter-spacing:.8px;text-transform:uppercase;text-align:left;padding:10px 14px;
+            letter-spacing:.8px;text-transform:uppercase;text-align:left;padding:12px 14px;
             border-top:1px solid rgba(197,160,89,.28);border-bottom:1px solid rgba(197,160,89,.18);
+            cursor:pointer;
         }
         .auth-sec-inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-        .auth-sec-title{font:700 11px 'Montserrat',sans-serif;letter-spacing:1px}
+        .auth-sec-title{font:700 12px 'Montserrat',sans-serif;letter-spacing:1px;min-width:120px}
         .auth-sec-all-lbl{
             display:inline-flex;align-items:center;gap:6px;cursor:pointer;
             padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.75);
@@ -1898,6 +1901,14 @@
             font:600 10px 'Montserrat',sans-serif;letter-spacing:.15px;text-transform:none;color:#6b5a3a;
         }
         .auth-sec-all-lbl input{width:16px;height:16px;margin:0;accent-color:var(--gold);cursor:pointer}
+        .auth-sec-fill{
+            flex:1 1 140px;min-width:120px;height:10px;border-radius:999px;
+            background:rgba(15,42,92,.08);border:1px solid rgba(197,160,89,.28);overflow:hidden;
+        }
+        .auth-sec-fill i{
+            display:block;height:100%;width:0;border-radius:inherit;
+            background:linear-gradient(90deg,#c5a059,#e0c27a);transition:width .2s ease;
+        }
         .auth-sec-meta{
             display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap;
             font:600 10px 'Montserrat',sans-serif;letter-spacing:.2px;text-transform:none;color:#6b5a3a;
@@ -4159,10 +4170,17 @@
         #cuModal .rm-form-head{margin-bottom:10px;padding-right:36px}
         #cuModal .rm-form-head h3{font-size:22px;margin:0 0 2px}
         #cuModal .rm-form-head p{font-size:12px}
+        #cuModal .cu-top-row{
+            display:grid;grid-template-columns:158px minmax(0,1fr);gap:12px;align-items:stretch;margin:0 0 8px;
+        }
+        #cuModal .cu-id-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+        #cuModal .cu-top-row .cu-sec{margin-top:0;height:100%}
         #cuModal .pe-photo-wrap{
-            grid-template-columns:150px minmax(0,1fr);gap:12px;margin:0 0 8px;align-items:stretch;
+            grid-template-columns:158px;gap:8px;margin:0;align-items:stretch;
         }
         #cuModal .pe-photo .pe-copy-preview{height:96px;border-radius:8px}
+        #cuModal .cu-cin .pe-copy-preview{height:72px;border-radius:8px}
+        #cuModal .cu-cin .pe-copy-zone{min-height:0}
         #cuModal .pe-copy-head{padding:6px 10px;font-size:9px}
         #cuModal .pe-copy-zone{padding:8px;min-height:0}
         #cuModal .pe-copy-name{font-size:10px}
@@ -4186,16 +4204,40 @@
         .cu-sec .rm-form-grid .field.span2{grid-column:span 2}
         @media(max-width:700px){.cu-sec .rm-form-grid .field.span2{grid-column:auto}}
         .cu-auth-sec{padding:0;overflow:hidden;border:1px solid rgba(197,160,89,.28);border-radius:12px;background:#fff;margin-top:10px}
+        #cuModal .cu-auth-sec{margin-top:10px}
         .cu-auth-sec .cu-auth-head{
-            display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
-            padding:10px 12px;background:linear-gradient(135deg,#122a58,#0a1736);color:#fff;
+            display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+            padding:8px 10px;background:linear-gradient(135deg,#122a58,#0a1736);color:#fff;
         }
-        .cu-auth-sec .cu-auth-head h4{margin:0 0 2px;color:#f3e4a8;font:700 11px 'Montserrat',sans-serif;letter-spacing:1.1px;text-transform:uppercase}
-        .cu-auth-sec .cu-auth-head .hint{margin:0;color:rgba(255,255,255,.78);font-size:11px;max-width:560px;line-height:1.35}
+        .cu-auth-sec .cu-auth-head h4{margin:0;color:#f3e4a8;font:700 11px 'Montserrat',sans-serif;letter-spacing:1.1px;text-transform:uppercase}
+        .cu-auth-sec .cu-auth-head .hint{display:none}
+        .cu-auth-head-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .cu-auth-all{
+            display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+            padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.1);
+            border:1px solid rgba(243,228,168,.35);color:#f3e4a8;
+            font:600 10px 'Montserrat',sans-serif;letter-spacing:.2px;
+        }
+        .cu-auth-all input{width:15px;height:15px;margin:0;accent-color:var(--gold);cursor:pointer}
         .cu-auth-sec .cfg-auth-wrap{
             margin:0;border:0;border-radius:0;
-            max-height:min(520px,calc(94vh - 300px));
-            min-height:280px;
+            max-height:min(420px,calc(94vh - 280px));
+            min-height:0;
+        }
+        #cuModal .cfg-auth-table tr.auth-sec td{padding:6px 8px}
+        #cuModal .auth-sec-inner{gap:6px;flex-wrap:nowrap}
+        #cuModal .auth-sec-title{font-size:10px;min-width:92px;letter-spacing:.6px}
+        #cuModal .auth-fold{width:24px;height:24px;border-radius:7px}
+        #cuModal .auth-fold svg{width:13px;height:13px}
+        #cuModal .auth-sec-fill{min-width:70px;height:7px;flex:1 1 70px}
+        #cuModal .auth-sec-all-lbl{padding:2px 6px;font-size:9px}
+        #cuModal .auth-sec-all-lbl input{width:14px;height:14px}
+        #cuModal .auth-sec-meta{gap:4px}
+        #cuModal .auth-sec-meta span{padding:2px 6px;font-size:9px}
+        #cuModal .cfg-auth-stats b{padding:3px 7px;font-size:10px}
+        @media(max-width:760px){
+            #cuModal .cu-top-row{grid-template-columns:1fr}
+            #cuModal .auth-sec-inner{flex-wrap:wrap}
         }
         #cuModal .rm-form-actions{
             display:flex;flex-wrap:wrap;gap:10px;align-items:center;
@@ -4220,9 +4262,9 @@
         .cu-table{width:100%;border-collapse:separate;border-spacing:0;min-width:640px}
         .cu-table thead th{
             position:sticky;top:0;z-index:1;
-            background:linear-gradient(180deg,#0f2a5c,#0a1736);color:#f3e4a8;
+            background:#fff !important;color:#000 !important;
             font:700 10px 'Montserrat',sans-serif;letter-spacing:1.1px;text-transform:uppercase;
-            padding:12px 14px;border:0;text-align:left;white-space:nowrap;
+            padding:12px 14px;border:0;border-bottom:1px solid rgba(0,0,0,.18);text-align:left;white-space:nowrap;
         }
         .cu-table tbody td{
             padding:13px 14px;border-bottom:1px solid rgba(197,160,89,.12);
@@ -8569,6 +8611,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <h3 id="cuTitle">Nouvel utilisateur</h3>
                         <p id="cuSub">Fiche complète · connexion · autorisations</p>
                     </div>
+                    <div class="cu-top-row">
+                    <div class="cu-id-col">
                     <div class="pe-photo-wrap cu-photo-only">
                         <div class="pe-copy pe-photo" id="cuPhotoCard">
                             <div class="pe-copy-head">Photo</div>
@@ -8577,6 +8621,15 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                 <span class="pe-copy-name" id="cuPhotoName">Importer une photo</span>
                             </button>
                             <input type="file" id="cuPhotoFile" accept="image/*" hidden>
+                        </div>
+                    </div>
+                        <div class="pe-copy cu-cin" id="cuCinCard">
+                            <div class="pe-copy-head">Copie CIN</div>
+                            <button type="button" class="pe-copy-zone" id="cuCinBtn" title="Importer la copie CIN">
+                                <span class="pe-copy-preview" id="cuCinPreview"></span>
+                                <span class="pe-copy-name" id="cuCinName">Importer Copie CIN</span>
+                            </button>
+                            <input type="file" id="cuCinFile" accept="image/*,.pdf,application/pdf" hidden>
                         </div>
                     </div>
 
@@ -8625,18 +8678,30 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             </div>
                             <div class="field"><label>Login</label><input type="text" id="cu_login" value="" placeholder="Identifiant de connexion" autocomplete="off" data-lpignore="true" data-1p-ignore></div>
                             <div class="field"><label>Mot de passe</label><input type="password" id="cu_password" value="" placeholder="Saisie manuelle" autocomplete="new-password" data-lpignore="true" data-1p-ignore spellcheck="false"></div>
+                            <div class="field"><label>Dest/Rémuné</label>
+                                <select id="cu_remu_dest">
+                                    <option value="">— Sélectionner —</option>
+                                    @foreach(\App\Models\HotelUser::REMU_DESTS as $destOpt)
+                                        <option value="{{ $destOpt }}">{{ $destOpt }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
+                    </div>
                     </div>
 
                     <div class="cu-sec cu-auth-sec">
                         <div class="cu-auth-head">
-                            <div>
-                                <h4>Matrice des autorisations</h4>
-                                <p class="hint" id="cfg_auth_who">Définissez les droits par module : saisir, modifier, supprimer, imprimer et voir.</p>
-                            </div>
-                            <div class="cfg-auth-stats" id="cfg_auth_stats" aria-live="polite">
-                                <b><em id="cfg_auth_on">0</em> / <span id="cfg_auth_total">0</span> droits</b>
-                                <b><em id="cfg_auth_modules">0</em> modules actifs</b>
+                            <h4>Matrice des autorisations</h4>
+                            <div class="cu-auth-head-tools">
+                                <label class="cu-auth-all" title="Cocher ou décocher toutes les cases">
+                                    <input type="checkbox" id="auth_check_all" aria-label="Cocher ou décocher tout">
+                                    <span>Tout cocher</span>
+                                </label>
+                                <div class="cfg-auth-stats" id="cfg_auth_stats" aria-live="polite">
+                                    <b><em id="cfg_auth_on">0</em> / <span id="cfg_auth_total">0</span> droits</b>
+                                    <b><em id="cfg_auth_modules">0</em> modules actifs</b>
+                                </div>
                             </div>
                         </div>
                         <div class="cfg-auth-wrap">
@@ -8644,9 +8709,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                 <thead>
                                     <tr>
                                         <th>
-                                            <label class="auth-all-lbl" title="Cocher ou décocher toutes les cases">
+                                            <label class="auth-all-lbl" title="Modules / écrans">
                                                 <span class="auth-all-title">Modules / écrans</span>
-                                                <span class="auth-all-sub">Cocher / décocher tout · <input type="checkbox" id="auth_check_all" aria-label="Cocher ou décocher tout"></span>
                                             </label>
                                         </th>
                                         <th>
@@ -8690,6 +8754,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             </table>
                         </div>
                     </div>
+
 
                     <p class="cfg-inline-msg" id="cu_modal_msg" role="status" aria-live="polite"></p>
                     <div class="rm-form-actions" style="margin-top:18px">
@@ -8997,8 +9062,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
         const cfg={hotel:'cfg-hotel',carrousel:'cfg-carrousel',habillage:'cfg-habillage',users:'cfg-users'};
         document.querySelectorAll('.sb-item[data-target]').forEach(el=>{
             const id=el.dataset.target==='configuration'?(cfg[el.dataset.cfg]||''):el.dataset.target;
-            /* Uniquement l’id du menu (pas les sous-cartes dash-*) pour masquer vraiment après retrait */
-            if(!window.ajMenuOn(id))el.remove();
+            const dashOpen=id==='dashboard'&&(window.ajMenuOn('dashboard')||window.ajDashOn('dash-cartes')||window.ajDashOn('dash-tableaux')||window.ajDashOn('dash-rooms'));
+            if(!dashOpen&&!window.ajMenuOn(id))el.remove();
         });
         document.querySelectorAll('.sb-group').forEach(g=>{if(!g.querySelector('.sb-item'))g.remove();});
         document.querySelectorAll('.sb-section-label').forEach(label=>{
@@ -9066,7 +9131,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(window.AJ_MENU_AUTH!=null){
             const cfg={hotel:'cfg-hotel',carrousel:'cfg-carrousel',habillage:'cfg-habillage',users:'cfg-users',auth:'cfg-users'};
             const id=targetId==='configuration'?(cfg[cfgTab]||''):targetId;
-            if(!window.ajMenuOn(id))return;
+            const dashOpen=id==='dashboard'&&(window.ajMenuOn('dashboard')||window.ajDashOn('dash-cartes')||window.ajDashOn('dash-tableaux')||window.ajDashOn('dash-rooms'));
+            if(!dashOpen&&!window.ajMenuOn(id))return;
         }
         items.forEach(x=>x.classList.remove('active'));
         document.querySelectorAll('.sb-parent').forEach(p=>p.classList.remove('active'));
@@ -13423,6 +13489,7 @@ const CFG=(function(){
     }
 
     let cuPhotoData=null;
+    let cuCinData=null;
     function cuOverlay(){return document.getElementById('cuModalOverlay');}
     function openUserModal(){cuOverlay()?.classList.add('show');}
     function closeUserModal(){cuOverlay()?.classList.remove('show');}
@@ -13466,6 +13533,71 @@ const CFG=(function(){
         });
     }
 
+    function setCuCinPreview(file){
+        const preview=document.getElementById('cuCinPreview');
+        const name=document.getElementById('cuCinName');
+        const card=document.getElementById('cuCinCard');
+        if(!preview)return;
+        if(file?.data&&String(file.type||'').startsWith('image/')){
+            preview.innerHTML=`<img src="${file.data}" alt="">`;
+            if(name)name.textContent=file.name||'Copie CIN';
+            card?.classList.add('has-file');
+        }else if(file?.data){
+            preview.innerHTML='<span class="pe-copy-pdf">PDF</span>';
+            if(name)name.textContent=file.name||'Copie CIN';
+            card?.classList.add('has-file');
+        }else{
+            preview.innerHTML='';
+            if(name)name.textContent='Importer Copie CIN';
+            card?.classList.remove('has-file');
+        }
+    }
+
+    function readCuCinFile(file){
+        return new Promise((resolve,reject)=>{
+            if(!file){resolve(null);return;}
+            if(file.size>8*1024*1024){reject(new Error('Fichier trop lourd (8 Mo maximum).'));return;}
+            if(String(file.type||'').startsWith('image/')){
+                const img=new Image();
+                const url=URL.createObjectURL(file);
+                img.onload=()=>{
+                    const max=1400,scale=Math.min(1,max/Math.max(img.width,img.height));
+                    const canvas=document.createElement('canvas');
+                    canvas.width=Math.max(1,Math.round(img.width*scale));
+                    canvas.height=Math.max(1,Math.round(img.height*scale));
+                    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+                    URL.revokeObjectURL(url);
+                    resolve({name:file.name,type:'image/jpeg',data:canvas.toDataURL('image/jpeg',0.72)});
+                };
+                img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Image illisible.'));};
+                img.src=url;
+                return;
+            }
+            const reader=new FileReader();
+            reader.onload=()=>resolve({name:file.name,type:file.type||'application/pdf',data:reader.result});
+            reader.onerror=()=>reject(new Error('Lecture impossible.'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function bindCuCinUpload(){
+        const btn=document.getElementById('cuCinBtn');
+        const file=document.getElementById('cuCinFile');
+        if(!btn||!file||btn.dataset.bound)return;
+        btn.dataset.bound='1';
+        btn.addEventListener('click',()=>{file.value='';file.click();});
+        file.addEventListener('change',async()=>{
+            const f=file.files&&file.files[0];
+            if(!f)return;
+            try{
+                cuCinData=await readCuCinFile(f);
+                setCuCinPreview(cuCinData);
+            }catch(err){
+                userMsg(err.message||'Import de la copie CIN impossible.','err');
+            }
+        });
+    }
+
     function readAuthForm(){
         const auth={};
         MENUS.forEach(m=>{
@@ -13475,15 +13607,6 @@ const CFG=(function(){
                 auth[m.id][k]=!!(cb&&cb.checked);
             });
         });
-        /* Tableau de bord retiré ⇒ sous-cartes aussi (évite un menu fantôme) */
-        const dash=auth.dashboard||{};
-        const dashOn=PERMS.some(k=>!!dash[k]);
-        if(!dashOn){
-            ['dash-cartes','dash-tableaux','dash-rooms'].forEach(id=>{
-                if(!auth[id])auth[id]={};
-                PERMS.forEach(k=>{auth[id][k]=false;});
-            });
-        }
         return auth;
     }
 
@@ -13502,6 +13625,10 @@ const CFG=(function(){
         if(person.debut)set('cu_debut',typeof ajDate==='function'?ajDate(person.debut):person.debut);
         if(person.fin)set('cu_fin',typeof ajDate==='function'?ajDate(person.fin):person.fin);
         if(person.remu!=null&&person.remu!=='')set('cu_salaire',person.remu);
+        if(person.cinCopy?.data){
+            cuCinData=person.cinCopy;
+            setCuCinPreview(cuCinData);
+        }
     }
 
     function readUserForm(){
@@ -13523,11 +13650,13 @@ const CFG=(function(){
             remu_type:document.getElementById('cu_remu_type')?.value||null,
             salaire:document.getElementById('cu_salaire')?.value===''||document.getElementById('cu_salaire')?.value==null
                 ?null:document.getElementById('cu_salaire').value,
+            remu_dest:document.getElementById('cu_remu_dest')?.value||null,
             login:(document.getElementById('cu_login')?.value||'').trim(),
             password:document.getElementById('cu_password')?.value||'',
             autorisations:readAuthForm()
         };
         if(photoData&&photoData.length<=180000)payload.photo=photoData;
+        if(cuCinData?.data)payload.cin_copy=cuCinData;
         return payload;
     }
 
@@ -13563,6 +13692,7 @@ const CFG=(function(){
     function fillUserForm(u){
         refreshUserNameList();
         bindCuPhotoUpload();
+        bindCuCinUpload();
         const set=(id,val)=>{const el=document.getElementById(id);if(el)el.value=val??'';};
         set('cu_id',u?.id||previewUserId());
         set('cu_date',typeof ajDate==='function'?ajDate(u?.date||todayISO()):(u?.date||todayISO()));
@@ -13577,19 +13707,18 @@ const CFG=(function(){
         set('cu_fin',u?.fin?(typeof ajDate==='function'?ajDate(u.fin):u.fin):'');
         set('cu_remu_type',u?.remu_type||'');
         set('cu_salaire',u?.salaire!=null&&u?.salaire!==''?u.salaire:'');
+        set('cu_remu_dest',u?.remu_dest||'');
         set('cu_login',u?.login||'');
         const pwd=document.getElementById('cu_password');
         if(pwd){pwd.value='';pwd.placeholder=u?'Laisser vide pour conserver':'Saisie manuelle';}
         cuPhotoData=u?.photo?{data:u.photo,name:'Photo'}:null;
         setCuPhotoPreview(cuPhotoData);
+        cuCinData=u?.cin_copy?.data?u.cin_copy:null;
+        setCuCinPreview(cuCinData);
         const title=document.getElementById('cuTitle');
         const sub=document.getElementById('cuSub');
         if(title)title.textContent=u?'Modifier utilisateur':'Nouvel utilisateur';
         if(sub)sub.textContent=u?(u.nom+' · '+(u.profil||'')):'Fiche complète · connexion · autorisations';
-        const who=document.getElementById('cfg_auth_who');
-        if(who)who.textContent=u
-            ?('Autorisations de '+u.nom+' ('+(u.profil||'')+').')
-            :'Cochez les droits du nouveau compte.';
         renderAuth(u?.autorisations||{});
     }
 
@@ -13715,7 +13844,7 @@ const CFG=(function(){
         }
     }
 
-    function editUser(id){
+    async function editUser(id){
         const u=usersCache.find(x=>x.id===id);
         if(!u)return;
         editUserId=id;
@@ -13724,6 +13853,10 @@ const CFG=(function(){
         userMsg('');
         openUserModal();
         document.getElementById('cu_nom')?.focus();
+        try{
+            const res=await usersApi('GET','/'+encodeURIComponent(id));
+            if(editUserId===id&&res.user)fillUserForm({...u,...res.user});
+        }catch(e){/* la fiche reste ouverte avec les infos déjà chargées */}
     }
 
     async function delUser(id){
@@ -13740,8 +13873,35 @@ const CFG=(function(){
         userMsg('Utilisateur supprimé.','ok');
     }
 
-    /* Sections ouvertes par défaut pour pouvoir cocher / vérifier avant Valider */
-    const closedSecs=new Set();
+    /* Sections fermées par défaut : titres et cases visibles seulement à l’ouverture */
+    const AUTH_SECTIONS=[...new Set(MENUS.map(m=>m.section))];
+    const closedSecs=new Set(AUTH_SECTIONS);
+    function resetClosedAuthSecs(){
+        closedSecs.clear();
+        AUTH_SECTIONS.forEach(sec=>closedSecs.add(sec));
+    }
+    function syncAuthTableChrome(){
+        const table=document.getElementById('cfg_auth_table');
+        if(!table)return;
+        const open=AUTH_SECTIONS.some(sec=>!closedSecs.has(sec));
+        table.classList.toggle('is-idle',!open);
+        table.classList.toggle('has-open',open);
+    }
+    function toggleAuthSection(sec){
+        if(!sec)return;
+        const closed=closedSecs.has(sec)?(closedSecs.delete(sec),false):(closedSecs.add(sec),true);
+        const head=document.querySelector(`#cfg_auth_tbody tr.auth-sec[data-sec="${CSS.escape(sec)}"]`);
+        const btn=head?.querySelector('.auth-fold');
+        if(head)head.classList.toggle('is-closed',closed);
+        if(btn){
+            btn.setAttribute('aria-expanded',closed?'false':'true');
+            btn.title=closed?'Ouvrir la section':'Masquer la section';
+        }
+        document.querySelectorAll('#cfg_auth_tbody tr.auth-row').forEach(tr=>{
+            if(tr.dataset.sec===sec)tr.classList.toggle('is-hidden',closed);
+        });
+        syncAuthTableChrome();
+    }
     const eyeOn='<svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
     const eyeOff='<svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg>';
     function authBoxes(){
@@ -13781,8 +13941,11 @@ const CFG=(function(){
                 });
             });
             const meta=sec.querySelector('.auth-sec-meta');
-            if(meta)meta.innerHTML=`<span>${rows.length} écran${rows.length>1?'s':''}</span><span>${secOn}/${secTotal} droits</span>`;
+            if(meta)meta.innerHTML=`<span>${rows.length} écran${rows.length>1?'s':''}</span><span>${secOn}/${secTotal}</span>`;
+            const fill=sec.querySelector('.auth-sec-fill i');
+            if(fill)fill.style.width=(secTotal?Math.round(secOn*100/secTotal):0)+'%';
         });
+        syncAuthTableChrome();
     }
     function syncAuthMasters(){
         const boxes=authBoxes();
@@ -13820,20 +13983,20 @@ const CFG=(function(){
     }
     function renderAuth(stored){
         const source=stored&&typeof stored==='object'&&!Array.isArray(stored)?stored:{};
-        let lastSection='';
-        const rows=MENUS.map(m=>{
-            let sectionRow='';
-            if(m.section!==lastSection){
-                lastSection=m.section;
-                const closed=closedSecs.has(m.section);
-                const count=MENUS.filter(x=>x.section===m.section).length;
-                sectionRow=`<tr class="auth-sec${closed?' is-closed':''}" data-sec="${esc(m.section)}"><td colspan="6"><div class="auth-sec-inner"><button type="button" class="auth-fold" data-sec="${esc(m.section)}" aria-expanded="${closed?'false':'true'}" title="${closed?'Afficher le module':'Masquer le module'}">${eyeOn}${eyeOff}</button><span class="auth-sec-title">${esc(m.section)}</span><label class="auth-sec-all-lbl" title="Cocher ou décocher tout ${esc(m.section)}"><input type="checkbox" class="auth-sec-all" data-sec="${esc(m.section)}" aria-label="Cocher ou décocher tout ${esc(m.section)}"><span>Cocher / décocher tout</span></label><span class="auth-sec-meta"><span>${count} écran${count>1?'s':''}</span><span>0/${count*PERMS.length} droits</span></span></div></td></tr>`;
-            }
-            const p=source[m.id]||{};
-            const onCount=PERMS.reduce((n,k)=>n+(p[k]?1:0),0);
-            const cells=PERMS.map(k=>`<td><label class="auth-check" title="${esc(PERM_HINT[k]||k)}"><input type="checkbox" data-menu="${m.id}" data-perm="${k}" ${p[k]?'checked':''} aria-label="${esc(m.label)} — ${esc(k)}"></label></td>`).join('');
-            const hidden=closedSecs.has(m.section)?' is-hidden':'';
-            return sectionRow+`<tr class="auth-row${hidden}" data-sec="${esc(m.section)}" data-menu="${esc(m.id)}"><td><div class="auth-item"><strong>${esc(m.label)}</strong><span class="auth-code">${esc(m.id)}</span>${m.hint?`<small>${esc(m.hint)}</small>`:''}<span class="auth-row-count"><em>${onCount}</em> / ${PERMS.length} droits</span></div></td>${cells}</tr>`;
+        resetClosedAuthSecs();
+        const rows=AUTH_SECTIONS.map(section=>{
+            const items=MENUS.filter(m=>m.section===section);
+            const closed=closedSecs.has(section);
+            const count=items.length;
+            const sectionRow=`<tr class="auth-sec${closed?' is-closed':''}" data-sec="${esc(section)}"><td colspan="6"><div class="auth-sec-inner"><button type="button" class="auth-fold" data-sec="${esc(section)}" aria-expanded="${closed?'false':'true'}" title="${closed?'Ouvrir la section':'Masquer la section'}">${eyeOn}${eyeOff}</button><span class="auth-sec-title">${esc(section)}</span><span class="auth-sec-fill" aria-hidden="true"><i></i></span><label class="auth-sec-all-lbl" title="Cocher ou décocher tout ${esc(section)}"><input type="checkbox" class="auth-sec-all" data-sec="${esc(section)}" aria-label="Cocher ou décocher tout ${esc(section)}"><span>Tout</span></label><span class="auth-sec-meta"><span>${count} écran${count>1?'s':''}</span><span>0/${count*PERMS.length}</span></span></div></td></tr>`;
+            const itemRows=items.map(m=>{
+                const p=source[m.id]||{};
+                const onCount=PERMS.reduce((n,k)=>n+(p[k]?1:0),0);
+                const cells=PERMS.map(k=>`<td><label class="auth-check" title="${esc(PERM_HINT[k]||k)}"><input type="checkbox" data-menu="${m.id}" data-perm="${k}" ${p[k]?'checked':''} aria-label="${esc(m.label)} — ${esc(k)}"></label></td>`).join('');
+                const hidden=closed?' is-hidden':'';
+                return `<tr class="auth-row${hidden}" data-sec="${esc(section)}" data-menu="${esc(m.id)}"><td><div class="auth-item"><strong>${esc(m.label)}</strong><span class="auth-code">${esc(m.id)}</span>${m.hint?`<small>${esc(m.hint)}</small>`:''}<span class="auth-row-count"><em>${onCount}</em> / ${PERMS.length} droits</span></div></td>${cells}</tr>`;
+            }).join('');
+            return sectionRow+itemRows;
         }).join('');
         document.getElementById('cfg_auth_tbody').innerHTML=rows;
         syncAuthMasters();
@@ -13853,11 +14016,7 @@ const CFG=(function(){
         try{
             await usersApi('POST','/'+encodeURIComponent(targetId)+'/auth',{autorisations:auth});
         }catch(e){userMsg(e.message||'Enregistrement des autorisations impossible.','err');return;}
-        const who=document.getElementById('cfg_auth_who');
         const u=usersCache.find(x=>x.id===targetId);
-        if(who)who.textContent=u
-            ?('Autorisations de '+u.nom+' enregistrées.')
-            :'Autorisations enregistrées.';
         const me=String(window.AJ_SESSION?.login||'').toLowerCase();
         const isSelf=!!(u&&String(u.login||'').toLowerCase()===me);
         userMsg('Autorisations enregistrées.'+(isSelf?' Rechargement…':' Reconnexion de l’utilisateur conseillée.'),'ok');
@@ -14019,25 +14178,23 @@ const CFG=(function(){
             if(e.target.matches('input[type=checkbox][data-menu]'))syncAuthMasters();
         });
         document.getElementById('cfg_auth_tbody')?.addEventListener('click',e=>{
-            const btn=e.target.closest('.auth-fold');
-            if(!btn)return;
-            const sec=btn.dataset.sec;
-            const closed=closedSecs.has(sec)?(closedSecs.delete(sec),false):(closedSecs.add(sec),true);
-            const head=btn.closest('tr');
-            head.classList.toggle('is-closed',closed);
-            btn.setAttribute('aria-expanded',closed?'false':'true');
-            btn.title=closed?'Afficher le module':'Masquer le module';
-            document.querySelectorAll('#cfg_auth_tbody tr.auth-row').forEach(tr=>{
-                if(tr.dataset.sec===sec)tr.classList.toggle('is-hidden',closed);
-            });
+            if(e.target.closest('.auth-sec-all-lbl'))return;
+            const head=e.target.closest('tr.auth-sec');
+            if(!head)return;
+            toggleAuthSection(head.dataset.sec);
         });
     }
 
     return{
         init,render,switchTab,
         getHotel,saveHotel,
-        saveUser,newUser,editUser,delUser,openAuth,refreshUserSources:()=>{
-            if(editUserId)fillUserForm(usersCache.find(u=>u.id===editUserId)||null);
+        saveUser,newUser,editUser,delUser,openAuth,        refreshUserSources:()=>{
+            if(!editUserId)return;
+            const cached=usersCache.find(u=>u.id===editUserId)||null;
+            fillUserForm(cached);
+            usersApi('GET','/'+encodeURIComponent(editUserId)).then(res=>{
+                if(editUserId&&res.user)fillUserForm({...(cached||{}),...res.user});
+            }).catch(()=>{});
         },
         users:()=>usersCache.slice(),
         saveAuth,
