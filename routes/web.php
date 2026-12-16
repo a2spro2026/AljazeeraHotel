@@ -160,6 +160,15 @@ Route::prefix('admin/api/presence')->controller(HotelPresenceController::class)-
     Route::post('/update', 'update');
 });
 
+Route::get('/admin/api/session-keepalive', function (Request $request) {
+    abort_unless($request->session()->get('space_admin'), 403, 'Connexion admin requise.');
+
+    return response()->json([
+        'ok' => true,
+        'csrf' => csrf_token(),
+    ])->header('Cache-Control', 'no-store, no-cache, must-revalidate');
+});
+
 Route::prefix('admin/api/reservations')->controller(HotelReservationController::class)->group(function () {
     Route::get('/', 'index');
     Route::post('/', 'store');

@@ -5938,21 +5938,46 @@ window.AJ_STATE_SYNC=(function(){
                 let localResas={}; try{localResas=JSON.parse(localStorage.getItem('aj_ch_resa')||'{}')||{};}catch(e){}
                 const serverEmpty=!serverLog.length&&!Object.keys(serverResas).length&&!Object.keys(serverStatuses).length;
                 const localRich=(Array.isArray(localLog)&&localLog.length>0)||Object.keys(localResas||{}).length>0;
+                const pendingSync=!!localStorage.getItem('aj_resa_pending_sync');
                 if(!(serverEmpty&&localRich)){
-                    Object.keys(serverResas).forEach(n=>{
-                        const stCh=serverResas[n]?.statusChambre;
+                    let nextResas=serverResas;
+                    let nextLog=serverLog;
+                    let nextStatuses=serverStatuses;
+                    /* Saisie locale pas encore acceptée par le serveur : fusionner, ne pas écraser */
+                    if(pendingSync&&localRich){
+                        nextResas={...serverResas};
+                        Object.keys(localResas||{}).forEach(n=>{
+                            nextResas[n]=localResas[n]||nextResas[n];
+                        });
+                        const seen=new Set();
+                        nextLog=[];
+                        (Array.isArray(localLog)?localLog:[]).concat(serverLog).forEach(row=>{
+                            if(!row||typeof row!=='object')return;
+                            const k=row.uid?('u:'+row.uid):('k:'+String(row.date||'')+'|'+String(row.num||'')+'|'+String(row.nom||'').toLowerCase());
+                            if(seen.has(k))return;
+                            seen.add(k);
+                            nextLog.push(row);
+                        });
+                        nextStatuses={...serverStatuses};
+                        Object.keys(nextResas).forEach(n=>{
+                            const st=nextResas[n]?.statusChambre;
+                            if(st==='occupee'||st==='reservee')nextStatuses[n]=st;
+                        });
+                    }
+                    Object.keys(nextResas).forEach(n=>{
+                        const stCh=nextResas[n]?.statusChambre;
                         if(stCh==='occupee'||stCh==='reservee'||stCh==='disponible'||stCh==='nettoyage'||stCh==='maintenance'){
-                            serverStatuses[n]=stCh;
+                            nextStatuses[n]=stCh;
                         }
                     });
-                    Object.keys(serverStatuses).forEach(n=>{
-                        const st=serverStatuses[n];
-                        if((st==='occupee'||st==='reservee')&&!serverResas[n])serverStatuses[n]='disponible';
+                    Object.keys(nextStatuses).forEach(n=>{
+                        const st=nextStatuses[n];
+                        if((st==='occupee'||st==='reservee')&&!nextResas[n])nextStatuses[n]='disponible';
                     });
                     /* Ordre critique : statuts puis occupations puis journal */
-                    safeSet('aj_ch_status',serverStatuses);
-                    safeSet('aj_ch_resa',serverResas);
-                    safeSet('aj_resa_log',serverLog);
+                    safeSet('aj_ch_status',nextStatuses);
+                    safeSet('aj_ch_resa',nextResas);
+                    safeSet('aj_resa_log',nextLog);
                 }
             }catch(e){}
         }
@@ -14367,6 +14392,54 @@ window.CHDISPO=CHDISPO;
 window.ADMIN_CAN_MANAGE_ROOMS={{ $canManageRooms ? 'true' : 'false' }};
 window.AJ_RESA_API=@json(url('admin/api/reservations'));
 window.AJ_WEB_RESA_API=@json(url('admin/api/web-reservations'));
+window.AJ_SESSION_KEEPALIVE=@json(url('admin/api/session-keepalive'));
+window.AJ_KEEPALIVE=(function(){
+    const setCsrf=tok=>{
+        if(!tok)return;
+        const meta=document.querySelector('meta[name="csrf-token"]');
+        if(meta)meta.setAttribute('content',tok);
+    };
+    const banner=(msg,kind)=>{
+        let el=document.getElementById('ajSyncBanner');
+        if(!el){
+            el=document.createElement('div');
+            el.id='ajSyncBanner';
+            el.setAttribute('role','status');
+            el.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;max-width:min(560px,92vw);padding:10px 14px;border-radius:10px;font:600 13px Montserrat,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);display:none';
+            document.body.appendChild(el);
+        }
+        if(!msg){el.style.display='none';el.textContent='';return;}
+        el.style.display='block';
+        el.style.background=kind==='err'?'#7f1d1d':(kind==='ok'?'#14532d':'#1e3a5f');
+        el.style.color='#fff';
+        el.textContent=msg;
+    };
+    async function keepAlive(){
+        try{
+            const res=await fetch(window.AJ_SESSION_KEEPALIVE,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
+            if(res.status===403||res.status===401){
+                banner('Connexion interrompue. Reconnectez-vous : les saisies non envoyées restent sur ce PC.','err');
+                return false;
+            }
+            if(!res.ok)return false;
+            const data=await res.json().catch(()=>null);
+            if(data&&data.csrf)setCsrf(data.csrf);
+            return true;
+        }catch(e){return false;}
+    }
+    setInterval(keepAlive,60000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAlive();});
+    window.addEventListener('focus',()=>keepAlive());
+    keepAlive();
+    return{keepAlive,banner,setCsrf};
+})();
+if(window.AJ_SESSION&&typeof window.AJ_SESSION==='object'){
+    window.AJ_SESSION.keepAlive=window.AJ_KEEPALIVE.keepAlive;
+    window.AJ_SESSION.banner=window.AJ_KEEPALIVE.banner;
+    window.AJ_SESSION.setCsrf=window.AJ_KEEPALIVE.setCsrf;
+}else{
+    window.AJ_SESSION=window.AJ_KEEPALIVE;
+}
 window.AJ_BELL=(function(){
     const btn=document.getElementById('ajBellBtn');
     const dot=document.getElementById('ajBellDot');
@@ -14871,12 +14944,15 @@ window.AJ_RESA_SYNC=(function(){
         let nextLog=Array.isArray(data.log)?data.log:localLog;
         let nextResas=data.resas&&typeof data.resas==='object'?cleanObj(data.resas):localResas;
         let nextStatuses=data.statuses&&typeof data.statuses==='object'?cleanObj(data.statuses):localStatuses;
-        /* Pendant une saisie locale récente : fusionner au lieu d'écraser */
+        /* Saisie locale non synchronisée : fusionner, jamais écraser */
         if(opts.mergeLocal){
             nextLog=mergeLogsLocal(nextLog,localLog);
             nextResas=mergeResasLocal(nextResas,localResas);
-            // Statuts : serveur d'abord, local seulement pour les chambres absentes du serveur
             nextStatuses={...cleanObj(localStatuses),...nextStatuses};
+            Object.keys(nextResas).forEach(n=>{
+                const st=nextResas[n]?.statusChambre;
+                if(st==='occupee'||st==='reservee')nextStatuses[n]=st;
+            });
         }
         Object.keys(nextResas).forEach(n=>{
             const st=nextResas[n]?.statusChambre;
@@ -14906,10 +14982,33 @@ window.AJ_RESA_SYNC=(function(){
     let localWriteAt=0;
     let pulledOnce=!!(window.AJ_SERVER_RESAS&&!window.AJ_SERVER_RESAS.bootstrap);
     let lastUpdatedAt=window.AJ_SERVER_RESAS?.updated_at||null;
-    const touchLocal=()=>{localWriteAt=Date.now();};
+    let retryTimer=null;
+    const PENDING_KEY='aj_resa_pending_sync';
+    const isPending=()=>!!localStorage.getItem(PENDING_KEY);
+    const markPending=()=>{
+        localWriteAt=Date.now();
+        try{localStorage.setItem(PENDING_KEY,String(localWriteAt));}catch(e){}
+    };
+    const clearPending=()=>{try{localStorage.removeItem(PENDING_KEY);}catch(e){}};
+    const touchLocal=()=>{markPending();};
     const isReady=()=>pulledOnce;
     function hasOpenModal(){
         return !!(document.querySelector('#rmModalOverlay.show, #bcModal.show, #bpModal.show, #archModal.show, #occResilModal.show, #chInvOverlay.show, #chInvAddOverlay.show, #blDetailOverlay.show'));
+    }
+    function scheduleRetry(){
+        if(retryTimer)return;
+        retryTimer=setTimeout(async()=>{
+            retryTimer=null;
+            if(!isPending())return;
+            window.AJ_SESSION?.banner?.('Nouvel essai d\'enregistrement en cours…','info');
+            const ok=await push();
+            if(!ok)scheduleRetry();
+            else{
+                window.AJ_SESSION?.banner?.('Enregistrement synchronisé.','ok');
+                setTimeout(()=>window.AJ_SESSION?.banner?.(''),2500);
+                refreshUi();
+            }
+        },8000);
     }
     async function pull(force){
         const startedAt=Date.now();
@@ -14917,8 +15016,7 @@ window.AJ_RESA_SYNC=(function(){
             const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
             if(!res.ok)return{ok:false,changed:false};
             const data=await res.json();
-            /* Actualiser forcé = vérité serveur (alignement mobile/PC). Sinon fusion si saisie récente. */
-            const localDirty=!force&&(localWriteAt>startedAt||(Date.now()-localWriteAt)<4000);
+            const localDirty=isPending()||(!force&&(localWriteAt>startedAt||(Date.now()-localWriteAt)<4000));
             if(localDirty){
                 applyServerBundle(data,{mergeLocal:true});
                 pulledOnce=true;
@@ -14930,7 +15028,7 @@ window.AJ_RESA_SYNC=(function(){
             return{ok:true,changed:!!changed||!!force};
         }catch(e){return{ok:false,changed:false};}
     }
-    async function push(){
+    async function push(retried){
         /* Protection : jamais écraser le serveur avant le 1er pull initial */
         if(!pulledOnce)return false;
         window.AJ_STATE_SYNC?.flush?.();
@@ -14951,13 +15049,42 @@ window.AJ_RESA_SYNC=(function(){
                 },
                 body:JSON.stringify(body)
             });
+            if(res.status===419&&!retried){
+                await window.AJ_SESSION?.keepAlive?.();
+                return push(true);
+            }
             if(res.ok){
                 const saved=await res.json().catch(()=>null);
+                const localResas=cleanObj(read('aj_ch_resa',{}));
+                const savedResas=cleanObj(saved&&saved.resas);
+                const missingActive=Object.keys(localResas).some(n=>{
+                    const r=localResas[n];
+                    if(!r||!r.validated)return false;
+                    const st=String(r.statusChambre||'');
+                    if(st!=='occupee'&&st!=='reservee')return false;
+                    return !savedResas[n];
+                });
+                if(!saved||isEmptyBundle(saved)||missingActive){
+                    markPending();
+                    window.AJ_SESSION?.banner?.('Enregistrement non confirmé par le serveur. La saisie est conservée, nouvel essai automatique.','err');
+                    scheduleRetry();
+                    return false;
+                }
+                clearPending();
                 /* Réinjecte le résultat fusionné serveur (= vérité complète multi-PC) */
-                if(saved&&!isEmptyBundle(saved))applyServerBundle(saved,{mergeLocal:false});
+                applyServerBundle(saved,{mergeLocal:false});
+                return true;
             }
-            return res.ok;
-        }catch(e){return false;}
+            markPending();
+            window.AJ_SESSION?.banner?.('Enregistrement non confirmé par le serveur. La saisie est conservée, nouvel essai automatique.','err');
+            scheduleRetry();
+            return false;
+        }catch(e){
+            markPending();
+            window.AJ_SESSION?.banner?.('Réseau indisponible. La saisie est conservée, nouvel essai automatique.','err');
+            scheduleRetry();
+            return false;
+        }
     }
     function refreshUi(){
         window.CHETAT?.render?.();
@@ -14983,6 +15110,7 @@ window.AJ_RESA_SYNC=(function(){
         return !!(rsRes&&rsRes.ok);
     }
     async function syncToServer(){
+        markPending();
         return push();
     }
     /* Auto-synchro multi-PC : retour sur onglet + toutes les 15 s (hors saisie modale) */
@@ -14991,14 +15119,20 @@ window.AJ_RESA_SYNC=(function(){
         if(autoStarted)return;
         autoStarted=true;
         const tick=()=>{
+            window.AJ_SESSION?.keepAlive?.();
+            if(isPending()){push();return;}
             if(document.hidden||hasOpenModal())return;
             syncFromServer(false);
         };
         document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
         window.addEventListener('focus',tick);
         setInterval(tick,15000);
+        if(isPending()){
+            push();
+            scheduleRetry();
+        }
     }
-    return{pull,push,syncFromServer,syncToServer,refreshUi,touchLocal,isReady,startAutoSync};
+    return{pull,push,syncFromServer,syncToServer,refreshUi,touchLocal,isReady,isPending,startAutoSync};
 })();
 window.ADMIN_ROLE='{{ $adminLogin }}';
 /* ===== Module État Chambres ===== */
@@ -15777,8 +15911,8 @@ const CHETAT=(function(){
         <div class="rm-form-actions">
             <button type="button" class="btn gold" id="rfValider">Valider</button>
             <button type="button" class="btn ghost" id="rfAnnuler">Annuler</button>
-            <button type="button" class="btn ghost" id="rfImprimer">Imprimer</button>
-            <button type="button" class="btn ghost" id="rfPdf">PDF</button>
+            <button type="button" class="btn ghost" id="rfImprimer" disabled title="Validez d'abord et attendez la confirmation serveur pour imprimer">Imprimer</button>
+            <button type="button" class="btn ghost" id="rfPdf" disabled title="Validez d'abord et attendez la confirmation serveur pour imprimer">PDF</button>
         </div>`;
     }
 
@@ -16397,7 +16531,7 @@ const CHETAT=(function(){
         return !!(saved?.validated&&(saved.statusChambre==='occupee'||saved.statusChambre==='reservee'));
     }
 
-    function confirmLateEntry(room,d,finished){
+    async function confirmLateEntry(room,d,finished){
         const box=document.getElementById('rmModalContent');
         box?.querySelectorAll('.rm-st-btn, #rfValider').forEach(btn=>{btn.disabled=true;});
         const stayAt=lateEntryStamp(d.date);
@@ -16428,6 +16562,42 @@ const CHETAT=(function(){
             }else if(roomRef){
                 roomRef.status='occupee';
             }
+            lateEntryOpen=false;
+            render();
+            if(box){
+                box.innerHTML=`<div class="rm-status-ok">
+                    <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(197,160,89,.16);color:#8a6a2c">…</div>
+                    <h4>Enregistrement en cours</h4>
+                    <p>Chambre ${esc(room.num)} — envoi au serveur…</p>
+                </div>`;
+            }
+            const synced=await window.AJ_RESA_SYNC?.syncToServer?.();
+            if(!synced){
+                if(box){
+                    box.innerHTML=`<div class="rm-status-ok">
+                        <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(180,35,24,.12);color:#b42318">!</div>
+                        <h4>Pas encore enregistré en ligne</h4>
+                        <p>Chambre ${esc(room.num)} : saisie conservée sur ce PC. Nouvel essai automatique.</p>
+                        <button type="button" class="btn gold" id="rfRetryLateSync" style="margin-top:14px">Réessayer maintenant</button>
+                    </div>`;
+                    document.getElementById('rfRetryLateSync')?.addEventListener('click',async()=>{
+                        const ok=await window.AJ_RESA_SYNC?.syncToServer?.();
+                        if(!ok){alert('Toujours pas confirmé. La saisie reste conservée.');return;}
+                        if(box){
+                            box.innerHTML=`<div class="rm-status-ok">
+                                <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(69,200,120,.12);color:#2a9d5c">✓</div>
+                                <h4>Saisie tardive enregistrée</h4>
+                                <p>Chambre ${esc(room.num)} — ${finished?'séjour passé recalculé':'occupation active'}${result?.code?' · '+esc(result.code):''}</p>
+                            </div>`;
+                        }
+                        syncResaLists(keepActive?'occupee':(finished?'disponible':'occupee'));
+                        window.GESTCH?.render?.();
+                        setTimeout(()=>closeModal(),900);
+                    });
+                }
+                window.GESTCH?.render?.();
+                return;
+            }
             if(box){
                 box.innerHTML=`<div class="rm-status-ok">
                     <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(69,200,120,.12);color:#2a9d5c">✓</div>
@@ -16435,8 +16605,6 @@ const CHETAT=(function(){
                     <p>Chambre ${esc(room.num)} — ${finished?'séjour passé recalculé':'occupation active'}${result?.code?' · '+esc(result.code):''}${result?.strippedDoc?' · document non stocké (fichier trop lourd)':''}</p>
                 </div>`;
             }
-            lateEntryOpen=false;
-            render();
             syncResaLists(keepActive?'occupee':(finished?'disponible':'occupee'));
             if(typeof activatePanel==='function')activatePanel('adm-chambres','Gestion Chambres');
             window.GESTCH?.render?.();
@@ -16483,7 +16651,7 @@ const CHETAT=(function(){
         return{ok:true,strippedDoc:false,code:lastCode};
     }
 
-    function confirmReservation(room,d,status){
+    async function confirmReservation(room,d,status){
         const savedNow=getResas()[room.num];
         if(stayOccupied(room,savedNow)&&!occEditOpen){
             alert('Chambre occupée. La modification se fait depuis C-Occupées, par la Direction ou un utilisateur autorisé.');
@@ -16501,11 +16669,42 @@ const CHETAT=(function(){
         }
         const roomRef=roomByNum(room.num)||room;
         roomRef.status=status;
+        render();
+        if(box){
+            box.innerHTML=`<div class="rm-status-ok">
+                <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(197,160,89,.16);color:#8a6a2c">…</div>
+                <h4>Enregistrement en cours</h4>
+                <p>Chambre ${esc(room.num)} — envoi au serveur…</p>
+            </div>`;
+        }
+        const synced=await window.AJ_RESA_SYNC?.syncToServer?.();
+        if(!synced){
+            if(box){
+                box.innerHTML=`<div class="rm-status-ok">
+                    <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(180,35,24,.12);color:#b42318">!</div>
+                    <h4>Pas encore enregistré en ligne</h4>
+                    <p>Chambre ${esc(room.num)} : la saisie est conservée sur ce PC. Nouvel essai automatique. N'imprimez pas le reçu tant que ce n'est pas confirmé.</p>
+                    <button type="button" class="btn gold" id="rfRetrySync" style="margin-top:14px">Réessayer maintenant</button>
+                </div>`;
+                document.getElementById('rfRetrySync')?.addEventListener('click',async()=>{
+                    const ok=await window.AJ_RESA_SYNC?.syncToServer?.();
+                    if(ok)confirmReservationDone(room,status,result);
+                    else alert('Toujours pas confirmé. La saisie reste conservée.');
+                });
+            }
+            window.RESA?.render?.();
+            window.DASH?.render?.();
+            return;
+        }
+        confirmReservationDone(room,status,result);
+    }
+    function confirmReservationDone(room,status,result){
+        const box=document.getElementById('rmModalContent');
         if(box){
             box.innerHTML=`<div class="rm-status-ok">
                 <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(69,200,120,.12);color:#2a9d5c">✓</div>
                 <h4>Réservation validée</h4>
-                <p>Chambre ${esc(room.num)} — ${esc(STATUS[status]||status)}${result.strippedDoc?' · document non stocké (fichier trop lourd)':''}</p>
+                <p>Chambre ${esc(room.num)} — ${esc(STATUS[status]||status)}${result?.strippedDoc?' · document non stocké (fichier trop lourd)':''}</p>
             </div>`;
         }
         render();
@@ -16689,6 +16888,13 @@ const CHETAT=(function(){
                 btn.setAttribute('aria-pressed',on?'true':'false');
             });
         });
+        const canPrintNow=!!(getResas()[String(room.num)]?.validated)&&!window.AJ_RESA_SYNC?.isPending?.();
+        ['rfImprimer','rfPdf'].forEach(id=>{
+            const btn=document.getElementById(id);
+            if(!btn)return;
+            btn.disabled=!canPrintNow;
+            btn.title=canPrintNow?'Imprimer le reçu':'Validez d\'abord et attendez la confirmation serveur pour imprimer';
+        });
         if(locked)setFormReadonly(true);
         if(locked){
             const valBtn=document.getElementById('rfValider');
@@ -16831,8 +17037,14 @@ const CHETAT=(function(){
             showStatusChoice(room,d);
         });
         document.getElementById('rfAnnuler')?.addEventListener('click',closeModal);
-        document.getElementById('rfImprimer')?.addEventListener('click',()=>printForm(room,false));
-        document.getElementById('rfPdf')?.addEventListener('click',()=>printForm(room,true));
+        document.getElementById('rfImprimer')?.addEventListener('click',()=>{
+            if(!getResas()[String(room.num)]?.validated||window.AJ_RESA_SYNC?.isPending?.()){alert('Validez d\'abord la réservation et attendez la confirmation serveur avant d\'imprimer.');return;}
+            printForm(room,false);
+        });
+        document.getElementById('rfPdf')?.addEventListener('click',()=>{
+            if(!getResas()[String(room.num)]?.validated||window.AJ_RESA_SYNC?.isPending?.()){alert('Validez d\'abord la réservation et attendez la confirmation serveur avant d\'imprimer.');return;}
+            printForm(room,true);
+        });
         openModal(true);
     }
 
@@ -16889,6 +17101,11 @@ const CHETAT=(function(){
     }
 
     function printForm(room,isPdf){
+        const savedPrint=getResas()[String(room?.num||'')]||{};
+        if(!savedPrint.validated||window.AJ_RESA_SYNC?.isPending?.()){
+            alert('Impression impossible : validez d\'abord la réservation et attendez la confirmation serveur.');
+            return;
+        }
         const d=getFormData();
         const hotel=printHotelMeta();
         const total=num(d.total!=null?d.total:(d.ttc!=null?d.ttc:d.ht));
@@ -17865,7 +18082,11 @@ const CHETAT=(function(){
         const r=roomOrFallback(key,saved);
         if(!r)return;
         if(stayOccupied(r,saved)&&!window.ajOccPerm?.('imprimer'))return;
-        showForm(r,saved||null,stayOccupied(r,saved)?{view:true,print:true,fromOcc:true}:{edit:true});
+        if(!saved?.validated||window.AJ_RESA_SYNC?.isPending?.()){
+            alert('Impression impossible : validez d\'abord la réservation et attendez la confirmation serveur.');
+            return;
+        }
+        showForm(r,saved||null,stayOccupied(r,saved)?{view:true,print:true,fromOcc:true}:{view:true});
         printForm(r,!!isPdf);
     }
 
@@ -21066,6 +21287,7 @@ window.GESTCH=GESTCH;
         window.CHETAT?.render?.();
         window.CHDISPO?.render?.();
         await window.AJ_RESA_SYNC?.syncFromServer?.(true);
+        if(window.AJ_RESA_SYNC?.isPending?.())await window.AJ_RESA_SYNC?.syncToServer?.();
         window.AJ_STATE_SYNC?.refreshAllUi?.();
         window.AJ_RESA_SYNC?.refreshUi?.();
         window.DASH?.render?.();
