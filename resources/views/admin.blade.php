@@ -384,11 +384,26 @@
             display:inline-flex;align-items:center;justify-content:center;line-height:1;
             border:2px solid #fff;
         }
+        #ajBellBtn{border-color:#e07070;color:#b42318;background:#fff5f5}
+        #ajBellBtn .aj-bell-dot{background:#c45454}
+        #ajMsgBellBtn{border-color:#e0b84a;color:#9a7209;background:#fff8e6}
+        #ajMsgBellBtn .aj-bell-dot{background:#d4a017}
+        #ajWebBellBtn{border-color:#3d9a62;color:#1f7a43;background:#f1fbf4}
+        #ajWebBellBtn .aj-bell-dot{background:#2f9e57}
+        .aj-session-clock{
+            min-width:148px;padding:6px 10px;border-radius:12px;
+            border:1px solid rgba(197,160,89,.35);background:rgba(255,255,255,.9);
+            color:var(--navy-mid);text-align:right;line-height:1.2;
+        }
+        .aj-session-clock b{display:block;font-size:12px;letter-spacing:.4px}
+        .aj-session-clock span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase}
         .aj-bell.is-alert{
             animation:ajBellPulse 1s ease-in-out infinite;
-            border-color:#e07070;color:#b45309;background:#fff7f5;
             box-shadow:0 0 0 0 rgba(196,84,84,.45);
         }
+        #ajBellBtn.is-alert{border-color:#e07070;color:#b42318;background:#fff5f5}
+        #ajMsgBellBtn.is-alert{border-color:#e0b84a;color:#9a7209;background:#fff8e6;box-shadow:0 0 0 0 rgba(212,160,23,.45)}
+        #ajWebBellBtn.is-alert{border-color:#3d9a62;color:#1f7a43;background:#f1fbf4;box-shadow:0 0 0 0 rgba(47,158,87,.45)}
         .aj-bell.is-alert .aj-bell-dot{animation:ajBellBlink .8s ease-in-out infinite}
         @keyframes ajBellPulse{
             0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(196,84,84,.35)}
@@ -3292,7 +3307,11 @@
         .topbar .who > div > span{color:var(--gold-light)}
         .aj-bell,.aj-refresh,.aj-kpi-toggle{background:rgba(255,255,255,.08);border-color:rgba(212,176,106,.35);color:#f3d38a}
         .aj-bell:hover,.aj-refresh:hover,.aj-kpi-toggle:hover{background:rgba(212,176,106,.16);border-color:rgba(240,207,133,.55)}
-        .aj-bell.is-alert,.aj-web-bell.is-alert{background:rgba(196,84,84,.18);border-color:#e07070;color:#ffb4a8}
+        #ajBellBtn,#ajBellBtn.is-alert{background:rgba(196,84,84,.18);border-color:#e07070;color:#ffb4a8}
+        #ajMsgBellBtn,#ajMsgBellBtn.is-alert{background:rgba(212,160,23,.2);border-color:#e0b84a;color:#f3d38a}
+        #ajWebBellBtn,#ajWebBellBtn.is-alert{background:rgba(47,158,87,.2);border-color:#5dca86;color:#b7f0c8}
+        .aj-session-clock{background:rgba(255,255,255,.08);border-color:rgba(212,176,106,.35);color:#f3d38a}
+        .aj-session-clock span{color:rgba(255,255,255,.65)}
         .aj-bell-panel{background:#122a58;border-color:rgba(212,176,106,.3)}
         .aj-bell-head{background:linear-gradient(180deg,#16305f,#0f234c);border-bottom-color:rgba(212,176,106,.25)}
         .aj-bell-head strong{color:#fff}
@@ -4449,6 +4468,24 @@
             white-space:nowrap;
         }
         #adm-archive .arch-print-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+        #adm-fiche-archive .arch-print-btn{
+            height:42px;padding:0 16px;border-radius:10px;border:none;cursor:pointer;
+            display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:13px;font-weight:700;
+        }
+        #adm-fiche-archive .fa-sheet-head{
+            display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 10px;
+        }
+        #adm-fiche-archive .fa-sheet-head h3{margin:0}
+        #adm-fiche-archive .fa-print-ico{
+            width:34px;height:34px;border:0;background:transparent;color:#0a1736;cursor:pointer;
+            display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+        }
+        #adm-fiche-archive .fa-print-ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+        @media print{
+            body.fa-print .sidebar, body.fa-print .topbar, body.fa-print .sb-item, body.fa-print #faPrint, body.fa-print .fa-print-ico{display:none!important}
+            body.fa-print .panel{display:none!important}
+            body.fa-print #adm-fiche-archive{display:block!important}
+        }
         #adm-archive .arch-filters select{
             height:42px;border:1px solid rgba(197,160,89,.35);border-radius:10px;padding:0 10px;
             font-family:inherit;font-size:13.5px;color:var(--text-dark);background:#fff;
@@ -6546,6 +6583,22 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </div>
 
+            @if($isDeveloper)
+            <div class="sb-section-label sec-tech">Service Technique</div>
+            <div class="sb-group sec-tech">
+                <div class="sb-parent" id="techParent">
+                    <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></span>
+                    <span class="lbl">Service Technique</span>
+                    <span class="sb-badge">2</span>
+                    <span class="caret">&#9662;</span>
+                </div>
+                <div class="sb-sub" id="techSub">
+                    <div class="sb-item" data-target="adm-fiche-archive"><span class="sb-dot"></span><span class="lbl">Fiche Archive</span></div>
+                    <div class="sb-item" data-target="adm-message-admin"><span class="sb-dot"></span><span class="lbl">Message Admin</span></div>
+                </div>
+            </div>
+            @endif
+
             <div class="sb-section-label sec-heberg">Hébergement</div>
             <div class="sb-group sb-group-flat sec-heberg">
                 <div class="sb-item" data-target="ch-etat">
@@ -6710,6 +6763,10 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19V8"/></svg>
                     <span id="ajKpiToggleLbl">KPI</span>
                 </button>
+                <div class="aj-session-clock" id="ajSessionClock" title="Temps restant avant fermeture de session">
+                    <span>Avant fermeture</span>
+                    <b id="ajSessionClockVal">02:00:00</b>
+                </div>
                 <button type="button" class="aj-bell aj-refresh" id="ajRefreshBtn" aria-label="Actualiser" title="Actualiser la page opérationnelle">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M21 12a9 9 0 11-2.6-6.2"/>
@@ -6731,6 +6788,23 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </div>
                         <div class="aj-bell-list" id="ajWebBellList">
                             <p class="aj-bell-empty">Aucune demande en ligne.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="aj-bell-wrap" id="ajMsgBellWrap">
+                    <button type="button" class="aj-bell aj-msg-bell" id="ajMsgBellBtn" aria-label="Messages admin" aria-expanded="false" title="Messages admin">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 6h16v12H4z"/>
+                            <path d="M4 6l8 7 8-7"/>
+                        </svg>
+                        <span class="aj-bell-dot" id="ajMsgBellDot" hidden>0</span>
+                    </button>
+                    <div class="aj-bell-panel" id="ajMsgBellPanel" hidden>
+                        <div class="aj-bell-head">
+                            <strong>Messages admin</strong>
+                        </div>
+                        <div class="aj-bell-list" id="ajMsgBellList">
+                            <p class="aj-bell-empty">Aucun message.</p>
                         </div>
                     </div>
                 </div>
@@ -7740,6 +7814,63 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <div class="bc-dialog" id="archDialog" role="dialog" aria-modal="true"></div>
                 </div>
             </section>
+            @if($isDeveloper)
+            <section class="panel" id="adm-fiche-archive">
+                <div class="bc-head bc-head-row">
+                    <div>
+                        <div class="bc-kicker">Développeur</div>
+                        <h2 class="serif">Fiche Archive</h2>
+                        <p id="faMeta" style="margin:6px 0 0;font-size:12px;color:#6b7280">Journal des 24 dernières heures, données serveur confirmées.</p>
+                    </div>
+                    <button type="button" class="btn-gold arch-print-btn" id="faPrint" title="Imprimer / PDF">Imprimer / PDF</button>
+                </div>
+                <div class="bc-cards">
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Événements 24h</div><div class="bc-val" id="faCountEvents">0</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">C-Occupées</div><div class="bc-val" id="faCountOcc">0</div></article>
+                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Balance séjours</div><div class="bc-val" id="faCountBal">0</div></article>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="fa-sheet-head" style="margin-top:0">
+                        <h3 class="serif">Réservations et mouvements</h3>
+                        <button type="button" class="fa-print-ico" data-fa-sheet="events" title="Imprimer la fiche Réservations et mouvements" aria-label="Imprimer la fiche Réservations et mouvements"></button>
+                    </div>
+                    <div class="table-wrap"><table class="arch-table" style="min-width:1100px"><thead><tr><th>Réf</th><th>Chambre</th><th>Client</th><th>Responsable</th><th>Origine</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Montant</th><th>Payé</th><th>Solde</th></tr></thead><tbody id="faEventsBody"><tr class="empty-row"><td colspan="11">Chargement…</td></tr></tbody></table></div>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="fa-sheet-head">
+                        <h3 class="serif">C-Occupées actuelles</h3>
+                        <button type="button" class="fa-print-ico" data-fa-sheet="occupees" title="Imprimer la fiche C-Occupées" aria-label="Imprimer la fiche C-Occupées"></button>
+                    </div>
+                    <div class="table-wrap"><table class="arch-table" style="min-width:1100px"><thead><tr><th>Réf</th><th>Chambre</th><th>Client</th><th>Responsable</th><th>Origine</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Montant</th><th>Payé</th><th>Solde</th></tr></thead><tbody id="faOccBody"><tr class="empty-row"><td colspan="11">Chargement…</td></tr></tbody></table></div>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="fa-sheet-head">
+                        <h3 class="serif">Balance séjours clôturés</h3>
+                        <button type="button" class="fa-print-ico" data-fa-sheet="balance" title="Imprimer la fiche Balance séjours" aria-label="Imprimer la fiche Balance séjours"></button>
+                    </div>
+                    <div class="table-wrap"><table class="arch-table" style="min-width:1100px"><thead><tr><th>Réf</th><th>Chambre</th><th>Client</th><th>Responsable</th><th>Origine</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Montant</th><th>Payé</th><th>Solde</th></tr></thead><tbody id="faBalBody"><tr class="empty-row"><td colspan="11">Chargement…</td></tr></tbody></table></div>
+                </div>
+            </section>
+            <section class="panel" id="adm-message-admin">
+                <div class="bc-head">
+                    <div class="bc-kicker">Service Technique</div>
+                    <h2 class="serif">Message Admin</h2>
+                    <p style="margin:8px 0 0;font-size:12px;color:#6b7280">Écrire un message de mise à jour pour le staff. La cloche message clignotera jusqu’à application.</p>
+                </div>
+                <div class="block bc-table-card" style="padding:16px">
+                    <label for="amText" style="display:block;margin-bottom:8px;font-weight:700">Message</label>
+                    <textarea id="amText" class="no-upper" data-keep-case maxlength="2000" rows="6" placeholder="Ex. Avertir le staff : fermeture de session et reconnexion après 2 heures." style="width:100%;min-height:140px;border:1px solid rgba(197,160,89,.35);border-radius:10px;padding:12px;font-family:inherit;font-size:14px;resize:vertical;text-transform:none"></textarea>
+                    <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+                        <button type="button" class="btn-gold" id="amSend">Envoyer au staff</button>
+                        <span id="amMsg" style="font-size:12px;color:#6b7280"></span>
+                    </div>
+                </div>
+                <div class="block bc-table-card">
+                    <h3 class="serif" style="margin:0 0 10px">Messages envoyés</h3>
+                    <div class="table-wrap"><table class="arch-table" style="min-width:700px"><thead><tr><th>Date</th><th>Message</th></tr></thead><tbody id="amBody"><tr class="empty-row"><td colspan="2">Aucun message envoyé.</td></tr></tbody></table></div>
+                </div>
+            </section>
+            @endif
             <section class="panel" id="adm-chambres">
                 <div class="gc-top-row gc-pro">
                     <div>
@@ -8837,6 +8968,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
 
 <script>
     window.ajMenuOn=function(id){
+        if(id==='adm-fiche-archive'||id==='adm-message-admin')return window.AJ_IS_DEV===true;
         const auth=window.AJ_MENU_AUTH;
         if(auth==null)return true;
         const row=auth[id];
@@ -9206,6 +9338,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(targetId==='adm-balance-clients'&&window.BCL)window.BCL.render();
         if(targetId==='adm-balance-paiement'&&window.BPY)window.BPY.render();
         if(targetId==='adm-archive'&&window.ARCH)window.ARCH.render();
+        if(targetId==='adm-fiche-archive'&&window.FICHEARCH)window.FICHEARCH.render();
+        if(targetId==='adm-message-admin'&&window.MSGADMIN)window.MSGADMIN.render();
         if(targetId==='adm-chambres'&&window.GESTCH)window.GESTCH.render();
         if(targetId==='adm-vue'&&window.VUEENS)window.VUEENS.render();
         if(targetId==='pers-suivi'){
@@ -13810,7 +13944,7 @@ const CFG=(function(){
             if(!data.login){userMsg('Le login est obligatoire.','err');return;}
             if(data.login.length<3){userMsg('Le login doit contenir au moins 3 caractères.','err');return;}
             if(!editUserId&&!data.password){userMsg('Le mot de passe est obligatoire.','err');return;}
-            if(data.password&&data.password.length<6){userMsg('Le mot de passe doit contenir au moins 6 caractères.','err');return;}
+            if(data.password&&data.password.length<8){userMsg('Le mot de passe doit contenir au moins 8 caractères.','err');return;}
             const editing=editUserId;
             const authPayload=data.autorisations||readAuthForm();
             const payload={...data,edit:editUserId||undefined,autorisations:authPayload};
@@ -14550,12 +14684,55 @@ window.ADMIN_CAN_MANAGE_ROOMS={{ $canManageRooms ? 'true' : 'false' }};
 window.AJ_RESA_API=@json(url('admin/api/reservations'));
 window.AJ_WEB_RESA_API=@json(url('admin/api/web-reservations'));
 window.AJ_SESSION_KEEPALIVE=@json(url('admin/api/session-keepalive'));
+window.AJ_FICHE_ARCHIVE_API=@json(url('admin/api/fiche-archive'));
+window.AJ_ADMIN_MESSAGES_API=@json(url('admin/api/admin-messages'));
+window.AJ_SESSION_LOGIN=@json(url('app/direction'));
+window.AJ_SESSION_LOGOUT=@json(url('espace/admin/logout'));
+window.AJ_SESSION_LIFETIME_MIN={{ (int) config('session.lifetime', 120) }};
 window.AJ_KEEPALIVE=(function(){
+    const LIFETIME_MS=Math.max(30,Number(window.AJ_SESSION_LIFETIME_MIN)||120)*60*1000;
+    const WARN_BEFORE_MS=60*60*1000;
+    const WARN_AT_MS=Math.max(60*1000,LIFETIME_MS-WARN_BEFORE_MS);
+    const RESPONSE_MS=2*60*1000;
+    const EXPIRED_MSG='Votre session a expiré. Vos modifications sont conservées localement. Veuillez vous reconnecter pour les synchroniser.';
+    const WARN_MSG='Votre session va bientôt expirer. Confirmez votre présence pour continuer.';
+    const hms=ms=>{
+        const total=Math.max(0,Math.ceil(ms/1000));
+        const h=String(Math.floor(total/3600)).padStart(2,'0');
+        const m=String(Math.floor((total%3600)/60)).padStart(2,'0');
+        const s=String(total%60).padStart(2,'0');
+        return h+':'+m+':'+s;
+    };
+    const clockTime=ts=>{
+        const d=new Date(ts);
+        return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');
+    };
+    function paintSessionClock(){
+        const el=document.getElementById('ajSessionClockVal');
+        const box=document.getElementById('ajSessionClock');
+        if(!el)return;
+        if(locked){
+            el.textContent='00:00:00';
+            if(box)box.title='Session fermée. Reconnexion requise.';
+            return;
+        }
+        const left=LIFETIME_MS-(Date.now()-lastActivity);
+        el.textContent=hms(left);
+        if(box)box.title='Fermeture prévue à '+clockTime(lastActivity+LIFETIME_MS)+' si aucune activité.';
+    }
+    let lastActivity=Date.now();
+    let lastCheck={ok:true,reason:'ok'};
+    let locked=false;
+    let lockReason='';
+    let warnOpen=false;
+    let countdownTimer=null;
+    let idleTimer=null;
     const setCsrf=tok=>{
         if(!tok)return;
         const meta=document.querySelector('meta[name="csrf-token"]');
         if(meta)meta.setAttribute('content',tok);
     };
+    const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
     const banner=(msg,kind)=>{
         let el=document.getElementById('ajSyncBanner');
         if(!el){
@@ -14571,29 +14748,169 @@ window.AJ_KEEPALIVE=(function(){
         el.style.color='#fff';
         el.textContent=msg;
     };
+    function ensureLock(){
+        let el=document.getElementById('ajSessionLock');
+        if(el)return el;
+        el=document.createElement('div');
+        el.id='ajSessionLock';
+        el.setAttribute('role','dialog');
+        el.setAttribute('aria-modal','true');
+        el.style.cssText='display:none;position:fixed;inset:0;z-index:100000;background:rgba(6,15,36,.78);align-items:center;justify-content:center;padding:20px';
+        el.innerHTML='<div style="max-width:520px;width:100%;background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:600 14px Montserrat,sans-serif;color:#1a2332;text-align:center">'
+            +'<h3 id="ajSessionLockTitle" style="margin:0 0 10px;font:700 22px Cormorant Garamond,serif;color:#0a1736">Session</h3>'
+            +'<p id="ajSessionLockMsg" style="margin:0 0 16px;line-height:1.45"></p>'
+            +'<p id="ajSessionLockCount" style="margin:0 0 16px;color:#7f1d1d"></p>'
+            +'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
+            +'<button type="button" id="ajSessionStayBtn" class="btn gold" style="display:none">Rester connecté</button>'
+            +'<a id="ajSessionLoginBtn" class="btn gold" href="'+window.AJ_SESSION_LOGIN+'" target="_blank" rel="noopener">Se reconnecter</a>'
+            +'</div>'
+            +'<p style="margin:14px 0 0;font-weight:500;font-size:12px;color:#6b7280">Après reconnexion, revenez sur cet onglet. Les saisies locales seront synchronisées.</p>'
+            +'</div>';
+        document.body.appendChild(el);
+        el.querySelector('#ajSessionStayBtn')?.addEventListener('click',()=>confirmPresence());
+        return el;
+    }
+    function showLock(reason,msg,opts){
+        opts=opts||{};
+        locked=!!opts.lock;
+        lockReason=reason||'';
+        warnOpen=reason==='warn';
+        const el=ensureLock();
+        el.style.display='flex';
+        const title=el.querySelector('#ajSessionLockTitle');
+        const text=el.querySelector('#ajSessionLockMsg');
+        const count=el.querySelector('#ajSessionLockCount');
+        const stay=el.querySelector('#ajSessionStayBtn');
+        const login=el.querySelector('#ajSessionLoginBtn');
+        if(title)title.textContent=reason==='warn'?'Présence requise':'Reconnexion requise';
+        if(text)text.textContent=msg||EXPIRED_MSG;
+        if(count)count.textContent=opts.countText||'';
+        if(stay)stay.style.display=reason==='warn'?'inline-flex':'none';
+        if(login)login.style.display=reason==='warn'?'none':'inline-flex';
+        if(locked)banner(EXPIRED_MSG,'err');
+    }
+    function hideLock(){
+        const el=document.getElementById('ajSessionLock');
+        if(el)el.style.display='none';
+        locked=false;
+        lockReason='';
+        warnOpen=false;
+        if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}
+    }
+    async function closeServerSession(){
+        try{
+            await fetch(window.AJ_SESSION_LOGOUT,{
+                method:'POST',credentials:'same-origin',
+                headers:{Accept:'application/json','X-CSRF-TOKEN':csrf(),'X-Requested-With':'XMLHttpRequest'},
+                body:new URLSearchParams({_token:csrf(),app_redirect:'/app/direction'})
+            });
+        }catch(e){}
+    }
+    async function lockExpired(kind){
+        const idle=kind==='idle';
+        showLock(idle?'idle':'expired', idle
+            ? 'Votre session a été fermée après inactivité. Vos modifications sont conservées localement. Veuillez vous reconnecter pour les synchroniser.'
+            : EXPIRED_MSG, {lock:true});
+        lastCheck={ok:false,reason:'expired'};
+        if(idle)await closeServerSession();
+    }
+    function confirmPresence(){
+        lastActivity=Date.now();
+        hideLock();
+        paintSessionClock();
+        banner('Présence confirmée. Session prolongée.','ok');
+        setTimeout(()=>{if(!locked)banner('');},2000);
+        keepAlive();
+    }
+    function noteActivity(){
+        if(locked)return;
+        if(warnOpen)return;
+        lastActivity=Date.now();
+        paintSessionClock();
+    }
+    function startWarn(){
+        if(locked||warnOpen)return;
+        warnOpen=true;
+        const end=Date.now()+RESPONSE_MS;
+        const tick=()=>{
+            const left=Math.max(0,end-Date.now());
+            const sec=Math.ceil(left/1000);
+            const mm=String(Math.floor(sec/60)).padStart(2,'0');
+            const ss=String(sec%60).padStart(2,'0');
+            const closeAt=clockTime(lastActivity+LIFETIME_MS);
+            showLock('warn',WARN_MSG,{lock:false,countText:'Fermeture prévue à '+closeAt+'. Réponse attendue sous '+mm+':'+ss+'. Temps restant avant fermeture : '+hms(Math.max(0,LIFETIME_MS-(Date.now()-lastActivity)))});
+            if(left<=0){
+                if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}
+                lockExpired('idle');
+            }
+        };
+        tick();
+        countdownTimer=setInterval(tick,250);
+    }
+    function checkIdle(){
+        paintSessionClock();
+        if(locked)return;
+        const idle=Date.now()-lastActivity;
+        if(idle>=LIFETIME_MS){lockExpired('idle');return;}
+        if(!warnOpen&&idle>=WARN_AT_MS)startWarn();
+    }
     async function keepAlive(){
         try{
             const res=await fetch(window.AJ_SESSION_KEEPALIVE,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
             if(res.status===403||res.status===401){
-                banner('Connexion interrompue. Reconnectez-vous : les saisies non envoyées restent sur ce PC.','err');
+                lastCheck={ok:false,reason:'expired'};
+                await lockExpired('expired');
                 return false;
             }
-            if(!res.ok)return false;
+            if(res.status===419){
+                lastCheck={ok:false,reason:'csrf'};
+                return false;
+            }
+            if(!res.ok){
+                lastCheck={ok:false,reason:'error'};
+                return false;
+            }
             const data=await res.json().catch(()=>null);
-            if(data&&data.csrf)setCsrf(data.csrf);
+            if(!data||data.ok!==true){
+                lastCheck={ok:false,reason:'error'};
+                return false;
+            }
+            if(data.csrf)setCsrf(data.csrf);
+            lastCheck={ok:true,reason:'ok'};
+            if(locked){
+                hideLock();
+                lastActivity=Date.now();
+                banner('Session rétablie. Synchronisation en cours…','info');
+                try{
+                    if(window.AJ_RESA_SYNC?.isPending?.())await window.AJ_RESA_SYNC.syncToServer();
+                    else await window.AJ_RESA_SYNC?.syncFromServer?.(true);
+                }catch(e){}
+                if(!window.AJ_RESA_SYNC?.isPending?.())banner('Session rétablie. Les données locales sont synchronisées.','ok');
+            }
             return true;
-        }catch(e){return false;}
+        }catch(e){
+            lastCheck={ok:false,reason:'network'};
+            return false;
+        }
     }
+    function isBlocked(){return locked||lastCheck.reason==='expired';}
+    function lastReason(){return lastCheck.reason;}
+    ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,noteActivity,{passive:true}));
     setInterval(keepAlive,60000);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAlive();});
-    window.addEventListener('focus',()=>keepAlive());
+    idleTimer=setInterval(checkIdle,1000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkIdle();keepAlive();}});
+    window.addEventListener('focus',()=>{checkIdle();keepAlive();});
+    paintSessionClock();
     keepAlive();
-    return{keepAlive,banner,setCsrf};
+    return{keepAlive,banner,setCsrf,isBlocked,lastReason,lockExpired,confirmPresence,checkIdle};
 })();
 if(window.AJ_SESSION&&typeof window.AJ_SESSION==='object'){
     window.AJ_SESSION.keepAlive=window.AJ_KEEPALIVE.keepAlive;
     window.AJ_SESSION.banner=window.AJ_KEEPALIVE.banner;
     window.AJ_SESSION.setCsrf=window.AJ_KEEPALIVE.setCsrf;
+    window.AJ_SESSION.isBlocked=window.AJ_KEEPALIVE.isBlocked;
+    window.AJ_SESSION.lastReason=window.AJ_KEEPALIVE.lastReason;
+    window.AJ_SESSION.lockExpired=window.AJ_KEEPALIVE.lockExpired;
 }else{
     window.AJ_SESSION=window.AJ_KEEPALIVE;
 }
@@ -15157,6 +15474,7 @@ window.AJ_RESA_SYNC=(function(){
         retryTimer=setTimeout(async()=>{
             retryTimer=null;
             if(!isPending())return;
+            if(window.AJ_SESSION?.isBlocked?.())return;
             window.AJ_SESSION?.banner?.('Nouvel essai d\'enregistrement en cours…','info');
             const ok=await push();
             if(!ok)scheduleRetry();
@@ -15171,6 +15489,10 @@ window.AJ_RESA_SYNC=(function(){
         const startedAt=Date.now();
         try{
             const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
+            if(res.status===403||res.status===401){
+                window.AJ_SESSION?.lockExpired?.('expired');
+                return{ok:false,changed:false};
+            }
             if(!res.ok)return{ok:false,changed:false};
             const data=await res.json();
             const localDirty=isPending()||(!force&&(localWriteAt>startedAt||(Date.now()-localWriteAt)<4000));
@@ -15185,9 +15507,40 @@ window.AJ_RESA_SYNC=(function(){
             return{ok:true,changed:!!changed||!!force};
         }catch(e){return{ok:false,changed:false};}
     }
+    let pushInFlight=null;
+    const activeConfirmedOnServer=(localResas,savedResas)=>!Object.keys(localResas).some(n=>{
+        const r=localResas[n];
+        if(!r||!r.validated)return false;
+        const st=String(r.statusChambre||'');
+        if(st!=='occupee'&&st!=='reservee')return false;
+        const srv=savedResas[n];
+        if(!srv)return true;
+        if(r.uid&&srv.uid&&String(r.uid)!==String(srv.uid))return true;
+        return false;
+    });
+    async function verifyAlreadySaved(){
+        try{
+            const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
+            if(!res.ok)return false;
+            const saved=await res.json().catch(()=>null);
+            if(!saved||isEmptyBundle(saved))return false;
+            const localResas=cleanObj(read('aj_ch_resa',{}));
+            const savedResas=cleanObj(saved.resas);
+            if(!activeConfirmedOnServer(localResas,savedResas))return false;
+            applyServerBundle(saved,{mergeLocal:true});
+            clearPending();
+            return true;
+        }catch(e){return false;}
+    }
     async function push(retried){
         /* Protection : jamais écraser le serveur avant le 1er pull initial */
         if(!pulledOnce)return false;
+        if(window.AJ_SESSION?.isBlocked?.()){
+            markPending();
+            return false;
+        }
+        if(pushInFlight&&!retried)return pushInFlight;
+        const run=(async()=>{
         window.AJ_STATE_SYNC?.flush?.();
         try{
             const body={
@@ -15206,21 +15559,27 @@ window.AJ_RESA_SYNC=(function(){
                 },
                 body:JSON.stringify(body)
             });
-            if(res.status===419&&!retried){
-                await window.AJ_SESSION?.keepAlive?.();
-                return push(true);
+            if(res.status===419){
+                const alive=await window.AJ_SESSION?.keepAlive?.();
+                if(!alive){
+                    markPending();
+                    if(window.AJ_SESSION?.lastReason?.()==='expired')return false;
+                    window.AJ_SESSION?.banner?.('Jeton de sécurité à actualiser. La saisie est conservée.','err');
+                    scheduleRetry();
+                    return false;
+                }
+                if(!retried)return push(true);
+            }
+            if(res.status===403||res.status===401){
+                markPending();
+                window.AJ_SESSION?.lockExpired?.('expired');
+                return false;
             }
             if(res.ok){
                 const saved=await res.json().catch(()=>null);
                 const localResas=cleanObj(read('aj_ch_resa',{}));
                 const savedResas=cleanObj(saved&&saved.resas);
-                const missingActive=Object.keys(localResas).some(n=>{
-                    const r=localResas[n];
-                    if(!r||!r.validated)return false;
-                    const st=String(r.statusChambre||'');
-                    if(st!=='occupee'&&st!=='reservee')return false;
-                    return !savedResas[n];
-                });
+                const missingActive=!activeConfirmedOnServer(localResas,savedResas);
                 if(!saved||isEmptyBundle(saved)||missingActive){
                     markPending();
                     window.AJ_SESSION?.banner?.('Enregistrement non confirmé par le serveur. La saisie est conservée, nouvel essai automatique.','err');
@@ -15238,10 +15597,15 @@ window.AJ_RESA_SYNC=(function(){
             return false;
         }catch(e){
             markPending();
+            const already=await verifyAlreadySaved();
+            if(already)return true;
             window.AJ_SESSION?.banner?.('Réseau indisponible. La saisie est conservée, nouvel essai automatique.','err');
             scheduleRetry();
             return false;
         }
+        })();
+        if(!retried)pushInFlight=run.finally(()=>{pushInFlight=null;});
+        return retried?run:pushInFlight;
     }
     function refreshUi(){
         window.CHETAT?.render?.();
@@ -15268,6 +15632,14 @@ window.AJ_RESA_SYNC=(function(){
     }
     async function syncToServer(){
         markPending();
+        if(window.AJ_SESSION?.isBlocked?.())return false;
+        const alive=await window.AJ_SESSION?.keepAlive?.();
+        if(!alive){
+            if(window.AJ_SESSION?.lastReason?.()==='network'){
+                window.AJ_SESSION?.banner?.('Réseau indisponible. La saisie est conservée localement.','err');
+            }
+            return false;
+        }
         return push();
     }
     /* Auto-synchro multi-PC : retour sur onglet + toutes les 15 s (hors saisie modale) */
@@ -15277,6 +15649,7 @@ window.AJ_RESA_SYNC=(function(){
         autoStarted=true;
         const tick=()=>{
             window.AJ_SESSION?.keepAlive?.();
+            if(window.AJ_SESSION?.isBlocked?.())return;
             if(isPending()){push();return;}
             if(document.hidden||hasOpenModal())return;
             syncFromServer(false);
@@ -16691,6 +17064,11 @@ const CHETAT=(function(){
     async function confirmLateEntry(room,d,finished){
         const box=document.getElementById('rmModalContent');
         box?.querySelectorAll('.rm-st-btn, #rfValider').forEach(btn=>{btn.disabled=true;});
+        if(window.AJ_SESSION?.isBlocked?.()){
+            box?.querySelectorAll('.rm-st-btn, #rfValider').forEach(btn=>{btn.disabled=false;});
+            window.AJ_SESSION?.banner?.('Votre session a expiré. Vos modifications sont conservées localement. Veuillez vous reconnecter pour les synchroniser.','err');
+            return;
+        }
         const stayAt=lateEntryStamp(d.date);
         const payload={...d,lateEntry:true,lateEntryAt:Date.now(),at:stayAt,uid:'at_'+stayAt+'_'+Date.now()};
         const keepActive=finished&&hasActiveResa(room.num);
@@ -16808,7 +17186,9 @@ const CHETAT=(function(){
         return{ok:true,strippedDoc:false,code:lastCode};
     }
 
+    let confirmBusy=false;
     async function confirmReservation(room,d,status){
+        if(confirmBusy)return;
         const savedNow=getResas()[room.num];
         if(stayOccupied(room,savedNow)&&!occEditOpen){
             alert('Chambre occupée. La modification se fait depuis C-Occupées, par la Direction ou un utilisateur autorisé.');
@@ -16816,44 +17196,52 @@ const CHETAT=(function(){
         }
         const box=document.getElementById('rmModalContent');
         box?.querySelectorAll('.rm-st-btn').forEach(btn=>{btn.disabled=true;});
+        confirmBusy=true;
         let result;
         try{
-            result=persistReservation(room,d,status);
-        }catch(err){
-            box?.querySelectorAll('.rm-st-btn').forEach(btn=>{btn.disabled=false;});
-            alert('Impossible d\'enregistrer la réservation (stockage plein ou erreur locale). Retirez la photo du document puis réessayez.');
-            return;
-        }
-        const roomRef=roomByNum(room.num)||room;
-        roomRef.status=status;
-        render();
-        if(box){
-            box.innerHTML=`<div class="rm-status-ok">
-                <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(197,160,89,.16);color:#8a6a2c">…</div>
-                <h4>Enregistrement en cours</h4>
-                <p>Chambre ${esc(room.num)} — envoi au serveur…</p>
-            </div>`;
-        }
-        const synced=await window.AJ_RESA_SYNC?.syncToServer?.();
-        if(!synced){
+            try{
+                result=persistReservation(room,d,status);
+            }catch(err){
+                box?.querySelectorAll('.rm-st-btn').forEach(btn=>{btn.disabled=false;});
+                alert('Impossible d\'enregistrer la réservation (stockage plein ou erreur locale). Retirez la photo du document puis réessayez.');
+                return;
+            }
+            const roomRef=roomByNum(room.num)||room;
+            roomRef.status=status;
+            render();
             if(box){
                 box.innerHTML=`<div class="rm-status-ok">
-                    <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(180,35,24,.12);color:#b42318">!</div>
-                    <h4>Pas encore enregistré en ligne</h4>
-                    <p>Chambre ${esc(room.num)} : la saisie est conservée sur ce PC. Nouvel essai automatique. N'imprimez pas le reçu tant que ce n'est pas confirmé.</p>
-                    <button type="button" class="btn gold" id="rfRetrySync" style="margin-top:14px">Réessayer maintenant</button>
+                    <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(197,160,89,.16);color:#8a6a2c">…</div>
+                    <h4>Enregistrement en cours</h4>
+                    <p>Chambre ${esc(room.num)} — envoi au serveur…</p>
                 </div>`;
-                document.getElementById('rfRetrySync')?.addEventListener('click',async()=>{
-                    const ok=await window.AJ_RESA_SYNC?.syncToServer?.();
-                    if(ok)confirmReservationDone(room,status,result);
-                    else alert('Toujours pas confirmé. La saisie reste conservée.');
-                });
             }
-            window.RESA?.render?.();
-            window.DASH?.render?.();
-            return;
+            const synced=await window.AJ_RESA_SYNC?.syncToServer?.();
+            if(!synced){
+                const expired=!!window.AJ_SESSION?.isBlocked?.();
+                if(box){
+                    box.innerHTML=`<div class="rm-status-ok">
+                        <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(180,35,24,.12);color:#b42318">!</div>
+                        <h4>${expired?'En attente de synchronisation':'Pas encore enregistré en ligne'}</h4>
+                        <p>Chambre ${esc(room.num)} : la saisie est conservée sur ce PC. ${expired?'Votre session a expiré. Reconnectez-vous pour synchroniser.':'Nouvel essai automatique.'} N'imprimez pas le reçu tant que ce n'est pas confirmé.</p>
+                        <button type="button" class="btn gold" id="rfRetrySync" style="margin-top:14px">Réessayer maintenant</button>
+                    </div>`;
+                    document.getElementById('rfRetrySync')?.addEventListener('click',async()=>{
+                        const ok=await window.AJ_RESA_SYNC?.syncToServer?.();
+                        if(ok)confirmReservationDone(room,status,result);
+                        else alert(window.AJ_SESSION?.isBlocked?.()
+                            ?'Votre session a expiré. Vos modifications sont conservées localement. Veuillez vous reconnecter pour les synchroniser.'
+                            :'Toujours pas confirmé. La saisie reste conservée.');
+                    });
+                }
+                window.RESA?.render?.();
+                window.DASH?.render?.();
+                return;
+            }
+            confirmReservationDone(room,status,result);
+        }finally{
+            confirmBusy=false;
         }
-        confirmReservationDone(room,status,result);
     }
     function confirmReservationDone(room,status,result){
         const box=document.getElementById('rmModalContent');
@@ -20836,6 +21224,233 @@ const ARCH=(function(){
     return{render};
 })();
 window.ARCH=ARCH;
+
+window.FICHEARCH=(function(){
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money=v=>{
+        if(v==null||v==='')return '—';
+        return typeof ajMoney==='function'?ajMoney(v):String(v);
+    };
+    const showDate=iso=>{
+        if(!iso)return '—';
+        if(typeof ajDate==='function'){const d=ajDate(iso);if(d)return d;}
+        return String(iso);
+    };
+    const origineOf=r=>{
+        const canal=String(r?.origine||'').trim();
+        const label=window.ajOrigineLabel?window.ajOrigineLabel(canal||''):(canal||'—');
+        const nom=String(r?.origine_nom||'').trim();
+        if(canal==='commercial'&&nom)return label+' ('+nom+')';
+        return label||'—';
+    };
+    const printIco=(window.AJ_ICO||{}).print||'Imprimer';
+    const sheets={
+        events:{title:'Réservations et mouvements',key:'events'},
+        occupees:{title:'C-Occupées actuelles',key:'occupees'},
+        balance:{title:'Balance séjours clôturés',key:'balance_sejours'}
+    };
+    let lastData={events:[],occupees:[],balance_sejours:[]};
+    document.querySelectorAll('#adm-fiche-archive [data-fa-sheet]').forEach(btn=>{btn.innerHTML=printIco;});
+    function rowsHtml(list){
+        if(!Array.isArray(list)||!list.length)return '<tr class="empty-row"><td colspan="11">Aucune donnée serveur sur cette période.</td></tr>';
+        return list.map(r=>'<tr>'
+            +'<td>'+esc(r.ref||'—')+'</td>'
+            +'<td>'+esc(r.num||'—')+'</td>'
+            +'<td>'+esc(r.nom||'—')+'</td>'
+            +'<td>'+esc(r.responsable||'—')+'</td>'
+            +'<td>'+esc(origineOf(r))+'</td>'
+            +'<td>'+esc(showDate(r.date))+'</td>'
+            +'<td>'+esc(showDate(r.depart))+'</td>'
+            +'<td>'+esc(r.status||'—')+'</td>'
+            +'<td>'+esc(money(r.montant))+'</td>'
+            +'<td>'+esc(money(r.paye))+'</td>'
+            +'<td>'+esc(money(r.solde))+'</td>'
+            +'</tr>').join('');
+    }
+    function printSheet(id){
+        const sheet=sheets[id];
+        if(!sheet)return;
+        const list=Array.isArray(lastData[sheet.key])?lastData[sheet.key]:[];
+        const w=window.open('','_blank','width=980,height=720');
+        if(!w)return;
+        const body=list.length
+            ? list.map(r=>'<tr>'
+                +'<td>'+esc(r.ref||'—')+'</td>'
+                +'<td>'+esc(r.num||'—')+'</td>'
+                +'<td>'+esc(r.nom||'—')+'</td>'
+                +'<td>'+esc(r.responsable||'—')+'</td>'
+                +'<td>'+esc(origineOf(r))+'</td>'
+                +'<td>'+esc(showDate(r.date))+'</td>'
+                +'<td>'+esc(showDate(r.depart))+'</td>'
+                +'<td>'+esc(r.status||'—')+'</td>'
+                +'<td>'+esc(money(r.montant))+'</td>'
+                +'<td>'+esc(money(r.paye))+'</td>'
+                +'<td>'+esc(money(r.solde))+'</td>'
+                +'</tr>').join('')
+            : '<tr><td colspan="11">Aucune donnée serveur sur cette période.</td></tr>';
+        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Fiche Archive · '+esc(sheet.title)+'</title><style>body{font-family:Georgia,serif;padding:28px;color:#1a2332}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}h2{margin:18px 0 10px;font-size:18px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #d9d0bc;padding:8px 10px;text-align:left;font-size:12px}th{background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Fiche Archive</p><h2>'+esc(sheet.title)+'</h2><table><thead><tr><th>Réf</th><th>Chambre</th><th>Client</th><th>Responsable</th><th>Origine</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Montant</th><th>Payé</th><th>Solde</th></tr></thead><tbody>'+body+'</tbody></table></body></html>');
+        w.document.close();
+        w.focus();
+        w.print();
+    }
+    async function render(){
+        if(window.AJ_IS_DEV!==true)return;
+        const meta=document.getElementById('faMeta');
+        try{
+            const res=await fetch(window.AJ_FICHE_ARCHIVE_API,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
+            if(res.status===403||res.status===401){
+                window.AJ_SESSION?.lockExpired?.('expired');
+                return;
+            }
+            if(!res.ok)throw new Error('archive');
+            const data=await res.json();
+            document.getElementById('faCountEvents').textContent=String(data?.counts?.events||0);
+            document.getElementById('faCountOcc').textContent=String(data?.counts?.occupees||0);
+            document.getElementById('faCountBal').textContent=String(data?.counts?.balance_sejours||0);
+            lastData={
+                events:Array.isArray(data.events)?data.events:[],
+                occupees:Array.isArray(data.occupees)?data.occupees:[],
+                balance_sejours:Array.isArray(data.balance_sejours)?data.balance_sejours:[]
+            };
+            document.getElementById('faEventsBody').innerHTML=rowsHtml(lastData.events);
+            document.getElementById('faOccBody').innerHTML=rowsHtml(lastData.occupees);
+            document.getElementById('faBalBody').innerHTML=rowsHtml(lastData.balance_sejours);
+            if(meta)meta.textContent='Journal serveur des 24 dernières heures. Généré le '+(data.generated_at||'')+'. Les saisies non confirmées n\'y figurent pas.';
+        }catch(e){
+            if(meta)meta.textContent='Impossible de charger la Fiche Archive pour le moment.';
+        }
+    }
+    document.getElementById('faPrint')?.addEventListener('click',()=>{
+        document.body.classList.add('fa-print');
+        window.print();
+        setTimeout(()=>document.body.classList.remove('fa-print'),300);
+    });
+    document.getElementById('adm-fiche-archive')?.addEventListener('click',e=>{
+        const btn=e.target.closest('[data-fa-sheet]');
+        if(btn)printSheet(btn.getAttribute('data-fa-sheet'));
+    });
+    return{render};
+})();
+
+window.MSGBELL=(function(){
+    const btn=document.getElementById('ajMsgBellBtn');
+    const dot=document.getElementById('ajMsgBellDot');
+    const panel=document.getElementById('ajMsgBellPanel');
+    const list=document.getElementById('ajMsgBellList');
+    const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let open=false;
+    function paint(unread){
+        if(!btn||!dot)return;
+        if(unread>0){
+            btn.classList.add('is-alert');
+            dot.hidden=false;
+            dot.textContent=String(unread>99?'99+':unread);
+        }else{
+            btn.classList.remove('is-alert');
+            dot.hidden=true;
+            dot.textContent='0';
+        }
+    }
+    function paintList(items){
+        if(!list)return;
+        if(!Array.isArray(items)||!items.length){
+            list.innerHTML='<p class="aj-bell-empty">Aucun message.</p>';
+            return;
+        }
+        list.innerHTML=items.map(m=>'<div class="aj-bell-item'+(m.applied?'':' is-unread')+'">'
+            +'<b>'+esc(m.text||'')+'</b>'
+            +'<span>'+esc(m.at||'')+(m.applied?' · Appliqué':' · À appliquer')+'</span>'
+            +(m.applied?'':'<button type="button" class="btn-gold" data-msg-apply="'+esc(m.id)+'" style="margin-top:8px;height:32px;padding:0 10px;border:none;border-radius:8px;cursor:pointer">J\'ai appliqué</button>')
+            +'</div>').join('');
+    }
+    async function refresh(){
+        try{
+            const res=await fetch(window.AJ_ADMIN_MESSAGES_API,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
+            if(res.status===403||res.status===401){
+                window.AJ_SESSION?.lockExpired?.('expired');
+                return;
+            }
+            if(!res.ok)return;
+            const data=await res.json();
+            paint(Number(data.unread)||0);
+            paintList(data.items||[]);
+            window.MSGADMIN?.paintHistory?.(data.items||[]);
+        }catch(e){}
+    }
+    async function apply(id){
+        const res=await fetch(window.AJ_ADMIN_MESSAGES_API+'/'+encodeURIComponent(id)+'/apply',{
+            method:'POST',credentials:'same-origin',
+            headers:{Accept:'application/json','X-CSRF-TOKEN':csrf(),'Content-Type':'application/json'},
+            body:'{}'
+        });
+        if(res.ok)await refresh();
+    }
+    btn?.addEventListener('click',e=>{
+        e.stopPropagation();
+        open=!open;
+        if(panel)panel.hidden=!open;
+        btn.setAttribute('aria-expanded',open?'true':'false');
+        if(open)refresh();
+    });
+    document.addEventListener('click',e=>{
+        if(!open)return;
+        if(e.target.closest('#ajMsgBellWrap'))return;
+        open=false;
+        if(panel)panel.hidden=true;
+        btn?.setAttribute('aria-expanded','false');
+    });
+    list?.addEventListener('click',e=>{
+        const b=e.target.closest('[data-msg-apply]');
+        if(b)apply(b.getAttribute('data-msg-apply'));
+    });
+    refresh();
+    setInterval(refresh,20000);
+    return{refresh};
+})();
+
+window.MSGADMIN=(function(){
+    const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function paintHistory(items){
+        const body=document.getElementById('amBody');
+        if(!body)return;
+        if(!Array.isArray(items)||!items.length){
+            body.innerHTML='<tr class="empty-row"><td colspan="2">Aucun message envoyé.</td></tr>';
+            return;
+        }
+        body.innerHTML=items.map(m=>'<tr><td>'+esc(m.at||'—')+'</td><td style="text-align:left;white-space:normal">'+esc(m.text||'')+'</td></tr>').join('');
+    }
+    async function render(){
+        if(window.AJ_IS_DEV!==true)return;
+        await window.MSGBELL?.refresh?.();
+    }
+    document.getElementById('amSend')?.addEventListener('click',async()=>{
+        if(window.AJ_IS_DEV!==true)return;
+        const text=String(document.getElementById('amText')?.value||'').trim();
+        const msg=document.getElementById('amMsg');
+        if(text.length<3){if(msg)msg.textContent='Écrivez un message d\'au moins 3 caractères.';return;}
+        try{
+            const res=await fetch(window.AJ_ADMIN_MESSAGES_API,{
+                method:'POST',credentials:'same-origin',
+                headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':csrf()},
+                body:JSON.stringify({text})
+            });
+            if(res.status===403||res.status===401){
+                window.AJ_SESSION?.lockExpired?.('expired');
+                return;
+            }
+            if(!res.ok)throw new Error('send');
+            const area=document.getElementById('amText');
+            if(area)area.value='';
+            if(msg)msg.textContent='Message envoyé. La cloche staff va clignoter.';
+            await window.MSGBELL?.refresh?.();
+        }catch(e){
+            if(msg)msg.textContent='Envoi impossible pour le moment.';
+        }
+    });
+    return{render,paintHistory};
+})();
 
 /* ===== Calendrier — cadres occupées / réservées ===== */
 const CALEND=(function(){

@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\HabillageController;
+use App\Http\Controllers\HotelAdminMessageController;
+use App\Http\Controllers\HotelDayArchiveController;
 use App\Http\Controllers\HotelPresenceController;
 use App\Http\Controllers\HotelReservationController;
 use App\Http\Controllers\HotelStateController;
@@ -49,7 +51,10 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
 
     $configured = filled($config['login']) && filled($config['password']);
     $loginOk = $configured && strcasecmp(trim($credentials['login']), (string) $config['login']) === 0;
-    $passwordOk = $configured && hash_equals((string) $config['password'], trim($credentials['password']));
+    $passwordOk = $configured && \App\Support\AdminAccess::spacePasswordMatches(
+        (string) $config['password'],
+        trim($credentials['password'])
+    );
 
     $gate = $config['gate'] ?? $space;
 
@@ -143,50 +148,65 @@ Route::post('/espace/{space}/logout', function (Request $request, string $space)
 })->name('space.logout');
 
 // Utilisateurs de l'hôtel (gestion réservée à la Direction)
-Route::post('/admin/api/habillage', [HabillageController::class, 'update']);
-Route::delete('/admin/api/habillage', [HabillageController::class, 'destroy']);
+Route::middleware('admin.api')->group(function () {
+    Route::post('/admin/api/habillage', [HabillageController::class, 'update']);
+    Route::delete('/admin/api/habillage', [HabillageController::class, 'destroy']);
 
-Route::prefix('admin/api/users')->controller(HotelUserController::class)->group(function () {
-    Route::get('/', 'index');
-    Route::post('/', 'store');
-    Route::get('/{code}', 'show');
-    Route::post('/{code}/auth', 'saveAuth');
-    Route::delete('/{code}', 'destroy');
+    Route::prefix('admin/api/users')->controller(HotelUserController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::post('/', 'store');
+        Route::get('/{code}', 'show');
+        Route::post('/{code}/auth', 'saveAuth');
+        Route::delete('/{code}', 'destroy');
+    });
+
+    Route::prefix('admin/api/presence')->controller(HotelPresenceController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::post('/heartbeat', 'heartbeat');
+        Route::post('/pointage', 'pointage');
+        Route::post('/update', 'update');
+    });
+
+    Route::get('/admin/api/session-keepalive', function (Request $request) {
+        abort_unless($request->session()->get('space_admin'), 403, 'Connexion admin requise.');
+
+        return response()->json([
+            'ok' => true,
+            'csrf' => csrf_token(),
+            'lifetime_minutes' => (int) config('session.lifetime', 120),
+            'login' => (string) $request->session()->get('space_admin_login', ''),
+        ])->header('Cache-Control', 'no-store, no-cache, must-revalidate');
+    });
+
+    Route::prefix('admin/api/reservations')->controller(HotelReservationController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::post('/', 'store');
+    });
+
+    Route::get('/admin/api/fiche-archive', [HotelDayArchiveController::class, 'index']);
+
+    Route::prefix('admin/api/admin-messages')->controller(HotelAdminMessageController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::post('/', 'store');
+        Route::post('/{id}/apply', 'apply');
+    });
+
+    Route::prefix('admin/api/state')->controller(HotelStateController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::post('/', 'store');
+    });
+
+    Route::prefix('admin/api/web-reservations')->controller(HotelWebReservationController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::get('/unread', 'unread');
+        Route::post('/read', 'markRead');
+        Route::post('/remove', 'remove');
+    });
 });
 
-Route::prefix('admin/api/presence')->controller(HotelPresenceController::class)->group(function () {
-    Route::get('/', 'index');
-    Route::post('/heartbeat', 'heartbeat');
-    Route::post('/pointage', 'pointage');
-    Route::post('/update', 'update');
-});
-
-Route::get('/admin/api/session-keepalive', function (Request $request) {
-    abort_unless($request->session()->get('space_admin'), 403, 'Connexion admin requise.');
-
-    return response()->json([
-        'ok' => true,
-        'csrf' => csrf_token(),
-    ])->header('Cache-Control', 'no-store, no-cache, must-revalidate');
-});
-
-Route::prefix('admin/api/reservations')->controller(HotelReservationController::class)->group(function () {
-    Route::get('/', 'index');
-    Route::post('/', 'store');
-});
-
-Route::prefix('admin/api/state')->controller(HotelStateController::class)->group(function () {
-    Route::get('/', 'index');
-    Route::post('/', 'store');
-});
-
-Route::post('/api/web-reservations', [HotelWebReservationController::class, 'store'])->name('web.reservations.store');
-Route::prefix('admin/api/web-reservations')->controller(HotelWebReservationController::class)->group(function () {
-    Route::get('/', 'index');
-    Route::get('/unread', 'unread');
-    Route::post('/read', 'markRead');
-    Route::post('/remove', 'remove');
-});
+Route::post('/api/web-reservations', [HotelWebReservationController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('web.reservations.store');
 
 /* App Direction (PWA locale) — login puis dashboard admin */
 Route::get('/app/direction', function () {

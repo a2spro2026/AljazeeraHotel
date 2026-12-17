@@ -70,8 +70,8 @@ class HotelUserController extends Controller
                     }
                 },
             ],
-            'password' => [$existing ? 'nullable' : 'required', 'string', 'min:6', 'max:100'],
-            'photo' => ['nullable', 'string'],
+            'password' => [$existing ? 'nullable' : 'required', 'string', 'min:8', 'max:100'],
+            'photo' => ['nullable', 'string', 'max:400000'],
             'cin_copy' => ['nullable'],
         ], [
             'nom.required' => 'Le nom est obligatoire.',
@@ -92,7 +92,8 @@ class HotelUserController extends Controller
             'fiche_date.date' => 'Date invalide.',
             'login.unique' => 'Ce login est déjà utilisé.',
             'password.required' => 'Le mot de passe est obligatoire.',
-            'password.min' => 'Le mot de passe doit contenir au moins 6 caractères.',
+            'password.min' => 'Le mot de passe doit contenir au moins 8 caractères.',
+            'photo.max' => 'La photo est trop volumineuse.',
             'password.max' => 'Le mot de passe est trop long.',
         ]);
 

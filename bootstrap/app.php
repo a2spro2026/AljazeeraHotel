@@ -14,7 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'admin.api' => \App\Http\Middleware\EnsureAdminApiAccess::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $expired = function (Request $request) {
@@ -34,7 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($request->is('admin/api/*') || $request->expectsJson()) {
                 return response()->json([
                     'ok' => false,
-                    'message' => 'Connexion expirée. Reconnexion automatique en cours.',
+                    'message' => 'Jeton de sécurité expiré. Vérification de la session en cours.',
                 ], 419);
             }
 
