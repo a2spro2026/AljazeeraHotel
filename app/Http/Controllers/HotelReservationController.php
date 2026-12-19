@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\HotelFicheJournal;
 use App\Support\HotelReservations;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -26,11 +27,18 @@ class HotelReservationController extends Controller
             'statuses' => ['nullable', 'array'],
         ]);
 
-        return response()->json(HotelReservations::save([
+        $saved = HotelReservations::save([
             'resas' => $data['resas'] ?? [],
             'log' => $data['log'] ?? [],
             'statuses' => $data['statuses'] ?? [],
-        ]));
+        ]);
+
+        HotelFicheJournal::capture([
+            'resas' => $data['resas'] ?? [],
+            'log' => $data['log'] ?? [],
+        ], trim((string) $request->session()->get('space_admin_login', '')), true);
+
+        return response()->json($saved);
     }
 
     private function authorizeSpace(Request $request): void

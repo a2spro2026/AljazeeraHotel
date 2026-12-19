@@ -45,7 +45,7 @@ echo "dest=${DEST}"
 # 1) JSON métier — copie seule (pas de move / truncate)
 mkdir -p "${DEST}/json"
 copied=0
-for f in hotel_reservations.json hotel_state.json hotel_presence.json hotel_web_reservations.json; do
+for f in hotel_reservations.json hotel_state.json hotel_presence.json hotel_web_reservations.json hotel_fiche_archive.json hotel_appreciations.json; do
   src="${APP_DIR}/storage/app/${f}"
   if [[ -f "$src" ]]; then
     # cp puis checksum — ne touche pas au fichier source

@@ -58,6 +58,19 @@ class HotelAppreciationTest extends TestCase
             ->assertDontSee('Messages des visiteurs', false)
             ->assertDontSee('id="ajGuestVoice"', false)
             ->assertDontSee('la suite était impeccable', false);
+        $this->get('/chambres')
+            ->assertOk()
+            ->assertSee('Messages des visiteurs', false)
+            ->assertSee('WhatsApp', false)
+            ->assertSee('Instagram', false)
+            ->assertSee('SMS', false)
+            ->assertSee('Darija', false)
+            ->assertSee('la suite était impeccable', false)
+            ->assertSee('aj-tone-green', false)
+            ->assertSee('aj-tone-red', false)
+            ->assertSee('aj-tone-orange', false)
+            ->assertSee('aj-tone-blue', false)
+            ->assertSee('aj-soc-ico', false);
 
         $this->postJson('/api/appreciations', [
             'num' => $num,
@@ -86,6 +99,14 @@ class HotelAppreciationTest extends TestCase
 
     public function test_public_site_lists_generated_visitor_message_cards(): void
     {
+        $this->get('/services')
+            ->assertOk()
+            ->assertSee('Messages des visiteurs', false)
+            ->assertSee('id="ajGuestVoice"', false);
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('Messages des visiteurs', false);
+
         $this->getJson('/api/appreciations')
             ->assertOk()
             ->assertJsonFragment(['channel' => 'whatsapp', 'lang' => 'fr'])

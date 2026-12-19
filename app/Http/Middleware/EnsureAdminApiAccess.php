@@ -30,6 +30,16 @@ class EnsureAdminApiAccess
             return $next($request);
         }
 
+        if (str_starts_with($path, '/admin/api/fiche-archive')) {
+            abort_unless(
+                AdminAccess::canWriteMenus($request, ['ch-reservations', 'ch-occupees']),
+                403,
+                'Autorisation insuffisante pour archiver une saisie.'
+            );
+
+            return $next($request);
+        }
+
         if (str_starts_with($path, '/admin/api/reservations')) {
             abort_unless(
                 AdminAccess::canWriteMenus($request, ['ch-reservations', 'ch-occupees']),

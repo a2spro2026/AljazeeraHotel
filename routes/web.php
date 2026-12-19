@@ -194,6 +194,7 @@ Route::middleware('admin.api')->group(function () {
     });
 
     Route::get('/admin/api/fiche-archive', [HotelDayArchiveController::class, 'index']);
+    Route::post('/admin/api/fiche-archive', [HotelDayArchiveController::class, 'capture']);
 
     Route::prefix('admin/api/admin-messages')->controller(HotelAdminMessageController::class)->group(function () {
         Route::get('/', 'index');
