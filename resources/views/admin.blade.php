@@ -36,7 +36,7 @@
         *{margin:0;padding:0;box-sizing:border-box}
         html{height:100%;overflow:hidden;scroll-behavior:smooth}
         body{height:100%;overflow:hidden;font-family:'Montserrat',sans-serif;background:var(--surface);color:var(--text-dark);text-transform:uppercase}
-        input[type="password"],textarea[data-keep-case],.no-upper,.no-upper *{text-transform:none}
+        input[type="password"]{text-transform:none}
         a{text-decoration:none;color:inherit}
         .serif{font-family:'Cormorant Garamond',serif}
         .admin-wrap{display:flex;height:100%;min-height:0;overflow:hidden}
@@ -1062,7 +1062,7 @@
         .hb-color-swatches button.is-on{outline:2px solid #c5a059;outline-offset:2px}
         .hb-check{
             display:flex!important;align-items:center;justify-content:flex-start!important;gap:10px;
-            margin:0!important;cursor:pointer;user-select:none;text-transform:none!important;letter-spacing:0!important;
+            margin:0!important;cursor:pointer;user-select:none;text-transform:uppercase!important;letter-spacing:0!important;
             color:#1a2332!important;font-size:13px!important;font-weight:600!important;
         }
         .hb-check input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
@@ -1249,6 +1249,15 @@
         #adm-balance-clients .bc-head,
         #adm-balance-clients .bc-cards,
         #adm-balance-clients .bc-filters{flex:0 0 auto}
+        #adm-balance-clients .bc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+        #adm-balance-clients .bc-filters{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+        #adm-balance-clients .bc-filters select{
+            height:42px;border:1px solid rgba(197,160,89,.35);border-radius:10px;padding:0 12px;
+            font-family:inherit;font-size:14px;color:var(--text-dark);background:#fff;
+        }
+        #adm-balance-clients .bc-filters select:focus{
+            outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,160,89,.15);
+        }
         #adm-chambres .gc-bar-pro{
             background:linear-gradient(180deg,#fff,rgba(247,245,240,.9));
             border:1px solid rgba(197,160,89,.18);border-radius:14px;padding:12px;margin-bottom:14px;
@@ -4563,7 +4572,7 @@
         #adm-archive .empty-row td{height:180px;vertical-align:middle;text-align:center}
         .bp-filters{grid-template-columns:repeat(5,minmax(0,1fr)) auto}
         #adm-archive .bc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
-        #adm-archive .arch-filters{grid-template-columns:repeat(7,minmax(100px,1fr)) auto}
+        #adm-archive .arch-filters{grid-template-columns:repeat(8,minmax(100px,1fr)) auto}
         #adm-archive .arch-filter-btns{display:flex;align-items:center;gap:8px;align-self:end}
         #adm-archive .arch-print-btn{
             height:42px;padding:0 16px;border-radius:10px;border:none;cursor:pointer;
@@ -4665,6 +4674,7 @@
             #archModal .arch-edit-grid{grid-template-columns:1fr}
         }
         @media(max-width:1200px){
+            #adm-balance-clients .bc-cards,
             #adm-archive .bc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
             #adm-archive .arch-filters{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
         }
@@ -5003,7 +5013,7 @@
         }
         #ch-occupees .occ-filters{
             display:grid;
-            grid-template-columns:repeat(7,minmax(110px,1fr)) auto;
+            grid-template-columns:repeat(8,minmax(110px,1fr)) auto;
             gap:12px;align-items:end;
             width:100%;margin:0;padding:12px 14px;
             background:#fff !important;
@@ -5106,6 +5116,14 @@
             0%,100%{opacity:1;box-shadow:inset 0 0 0 3px rgba(220,38,38,.95),0 0 0 0 rgba(220,38,38,.35)}
             50%{opacity:.55;box-shadow:inset 0 0 0 3px rgba(185,28,28,.55),0 0 18px 2px rgba(220,38,38,.55)}
         }
+        @keyframes occ-du-blink{
+            0%,100%{color:#ca8a04;opacity:1}
+            50%{color:#a16207;opacity:.35}
+        }
+        @keyframes room-du-glow{
+            0%,100%{opacity:1;box-shadow:inset 0 0 0 3px rgba(202,138,4,.95),0 0 0 0 rgba(234,179,8,.35)}
+            50%{opacity:.55;box-shadow:inset 0 0 0 3px rgba(161,98,7,.55),0 0 18px 2px rgba(234,179,8,.55)}
+        }
         #occKpiSolde.is-due{
             color:#dc2626!important;
             animation:occ-solde-blink 1.05s ease-in-out infinite;
@@ -5115,6 +5133,42 @@
             color:#dc2626!important;
             animation:occ-solde-blink 1.05s ease-in-out infinite;
         }
+        #ch-occupees .bc-solde.partial,
+        #ch-occupees .m-stay-cell.has-solde-partial b,
+        #adm-archive .bc-solde.partial,
+        #adm-archive .stay-info-card .si-grid b.partial,
+        #adm-balance-clients .bc-solde.partial{
+            color:#ca8a04!important;
+            font-weight:800;
+        }
+        #ch-occupees .bc-solde.ok,
+        #adm-archive .bc-solde.ok,
+        #adm-balance-clients .bc-solde.ok{
+            color:#1f8a4c!important;
+            font-weight:800;
+        }
+        #adm-balance-clients .stay-info-card.has-solde-due{
+            cursor:pointer;
+            border-color:rgba(220,38,38,.55);
+            animation:room-solde-glow 1.05s ease-in-out infinite;
+        }
+        #adm-balance-clients .stay-info-card.has-solde-due .si-grid b.due{
+            color:#dc2626!important;
+            animation:occ-solde-blink 1.05s ease-in-out infinite;
+        }
+        #adm-balance-clients .stay-info-card.has-solde-partial{
+            cursor:pointer;
+            border-color:rgba(202,138,4,.7);
+            animation:room-du-glow 1.05s ease-in-out infinite;
+        }
+        #adm-balance-clients .stay-info-card.has-solde-partial .si-grid b.partial{
+            color:#ca8a04!important;
+            animation:occ-du-blink 1.05s ease-in-out infinite;
+        }
+        #adm-archive .stay-info-card .si-grid b.due{color:#dc2626!important;font-weight:800}
+        #adm-archive .stay-info-card .si-grid b.ok,
+        #adm-balance-clients .stay-info-card .si-grid b.ok{color:#1f8a4c!important;font-weight:800}
+        .m-stay-tag.is-paid{background:#ecfdf3;color:#166534;border-color:#bbf7d0}
         .dr-card.has-solde-due .dr-img,
         .ch-room-card.has-solde-due .ch-rc-img{
             position:relative;
@@ -5211,6 +5265,66 @@
             height:42px;border-radius:10px;border:1px solid rgba(10,23,54,.14);
             padding:0 12px;font:600 14px 'Montserrat',sans-serif;color:var(--navy-mid);background:#fff;
         }
+        #occResilModal .bc-dialog.occ-pay-dlg,
+        #archModal .bc-dialog.occ-pay-dlg{width:min(780px,100%);max-height:92vh;overflow:auto}
+        #occResilModal .occ-pay-stay,
+        #archModal .occ-pay-stay{
+            display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 14px;
+        }
+        #occResilModal .occ-pay-stay label,
+        #occResilModal .occ-pay-line label,
+        #occResilModal .occ-pay-solde label,
+        #archModal .occ-pay-stay label,
+        #archModal .occ-pay-line label,
+        #archModal .occ-pay-solde label{
+            display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:700;
+            letter-spacing:.6px;text-transform:uppercase;color:var(--muted);
+        }
+        #occResilModal .occ-pay-stay input,
+        #occResilModal .occ-pay-line input,
+        #occResilModal .occ-pay-line select,
+        #occResilModal .occ-pay-solde input,
+        #archModal .occ-pay-stay input,
+        #archModal .occ-pay-line input,
+        #archModal .occ-pay-line select,
+        #archModal .occ-pay-solde input{
+            height:40px;border-radius:10px;border:1px solid rgba(10,23,54,.14);
+            padding:0 10px;font:600 13px 'Montserrat',sans-serif;color:var(--navy-mid);background:#fff;width:100%;
+        }
+        #occResilModal .occ-pay-stay input[readonly],
+        #occResilModal .occ-pay-line input[readonly],
+        #occResilModal .occ-pay-solde input[readonly],
+        #archModal .occ-pay-stay input[readonly],
+        #archModal .occ-pay-line input[readonly],
+        #archModal .occ-pay-solde input[readonly]{background:#f6f3ec}
+        #occResilModal .occ-pay-line,
+        #archModal .occ-pay-line{
+            display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+            padding:12px;border:1px solid rgba(197,160,89,.28);border-radius:14px;background:#fffdf8;margin-bottom:10px;
+        }
+        #occResilModal .occ-pay-line input:disabled,
+        #occResilModal .occ-pay-line select:disabled,
+        #archModal .occ-pay-line input:disabled,
+        #archModal .occ-pay-line select:disabled{
+            background:#eceff3;color:#8a93a3;border-color:#d5dbe3;cursor:not-allowed;
+        }
+        #occResilModal .occ-pay-solde,
+        #archModal .occ-pay-solde{
+            display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:end;margin-top:4px;
+        }
+        #occResilModal .occ-pay-pm,
+        #archModal .occ-pay-pm{
+            width:42px;height:42px;border-radius:10px;border:1px solid rgba(197,160,89,.45);
+            background:#fff;color:var(--navy);font:700 22px/1 'Montserrat',sans-serif;cursor:pointer;
+        }
+        #occResilModal .occ-pay-pm:hover,
+        #archModal .occ-pay-pm:hover{background:#f8f1df}
+        @media(max-width:720px){
+            #occResilModal .occ-pay-stay,
+            #occResilModal .occ-pay-line,
+            #archModal .occ-pay-stay,
+            #archModal .occ-pay-line{grid-template-columns:1fr 1fr}
+        }
         #occResilModal .occ-resil-form{display:grid;gap:14px;margin-top:8px;text-align:left}
         #occResilModal .occ-resil-form .occ-resil-dates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
         #occResilModal .occ-resil-form .field{display:flex;flex-direction:column;gap:6px}
@@ -5235,10 +5349,109 @@
         }
         #ch-occupees table.occ-table tbody tr.is-closed:hover td{background:#e9edf2}
         #ch-occupees table.occ-table tbody tr.is-closed td.bc-solde{color:#7b8494!important}
+        #ch-occupees table.occ-table tbody tr.pay-due td,
+        #ch-occupees table.occ-table tbody tr.pay-due.is-closed td,
+        #adm-archive table.arch-table tbody tr.pay-due td{
+            background:#fee2e2!important;
+            color:#b91c1c!important;
+        }
+        #ch-occupees table.occ-table tbody tr.pay-due:hover td,
+        #ch-occupees table.occ-table tbody tr.pay-due.is-closed:hover td,
+        #adm-archive table.arch-table tbody tr.pay-due:hover td{background:#fecaca!important}
+        #ch-occupees table.occ-table tbody tr.pay-partial td,
+        #ch-occupees table.occ-table tbody tr.pay-partial.is-closed td,
+        #adm-archive table.arch-table tbody tr.pay-partial td{
+            background:#fef9c3!important;
+            color:#a16207!important;
+        }
+        #ch-occupees table.occ-table tbody tr.pay-partial:hover td,
+        #ch-occupees table.occ-table tbody tr.pay-partial.is-closed:hover td,
+        #adm-archive table.arch-table tbody tr.pay-partial:hover td{background:#fde68a!important}
+        #ch-occupees table.occ-table tbody tr.pay-paid td,
+        #ch-occupees table.occ-table tbody tr.pay-paid.is-closed td{
+            background:#dcfce7!important;
+            color:#166534!important;
+        }
+        #ch-occupees table.occ-table tbody tr.pay-paid:hover td,
+        #ch-occupees table.occ-table tbody tr.pay-paid.is-closed:hover td{background:#bbf7d0!important}
+        #ch-occupees table.occ-table tbody tr.pay-paid td .occ-open-tag,
+        #ch-occupees table.occ-table tbody tr.pay-paid td .bc-solde,
+        #ch-occupees table.occ-table tbody tr.pay-paid td strong,
+        #ch-occupees table.occ-table tbody tr.pay-paid.is-closed td.bc-solde{
+            color:#166534!important;
+        }
+        #ch-occupees table.occ-table tbody tr.pay-paid .occ-closed-tag{
+            background:#bbf7d0;color:#166534;
+        }
+        #ch-occupees table.occ-table tbody tr.pay-due td .occ-open-tag,
+        #ch-occupees table.occ-table tbody tr.pay-due td .bc-solde,
+        #ch-occupees table.occ-table tbody tr.pay-due td strong,
+        #adm-archive table.arch-table tbody tr.pay-due td .occ-open-tag,
+        #adm-archive table.arch-table tbody tr.pay-due td .bc-solde,
+        #adm-archive table.arch-table tbody tr.pay-due td strong,
+        #adm-archive table.arch-table tbody tr.pay-due td .resa-st{
+            color:#b91c1c!important;
+        }
+        #ch-occupees table.occ-table tbody tr.pay-partial td .occ-open-tag,
+        #ch-occupees table.occ-table tbody tr.pay-partial td .bc-solde,
+        #ch-occupees table.occ-table tbody tr.pay-partial td strong,
+        #adm-archive table.arch-table tbody tr.pay-partial td .occ-open-tag,
+        #adm-archive table.arch-table tbody tr.pay-partial td .bc-solde,
+        #adm-archive table.arch-table tbody tr.pay-partial td strong,
+        #adm-archive table.arch-table tbody tr.pay-partial td .resa-st{
+            color:#a16207!important;
+        }
+        #ch-occupees .m-stay-card.pay-due,
+        #adm-archive .stay-info-card.pay-due{
+            background:#fee2e2;
+            border-color:#f87171;
+        }
+        #ch-occupees .m-stay-card.pay-partial,
+        #adm-archive .stay-info-card.pay-partial{
+            background:#fef9c3;
+            border-color:#facc15;
+        }
+        #ch-occupees .m-stay-card.pay-paid{
+            background:#dcfce7;
+            border-color:#4ade80;
+        }
+        #ch-occupees .m-stay-card.pay-due .m-stay-room,
+        #ch-occupees .m-stay-card.pay-due .m-stay-name,
+        #ch-occupees .m-stay-card.pay-due .m-stay-cell span,
+        #ch-occupees .m-stay-card.pay-due .m-stay-cell b,
+        #ch-occupees .m-stay-card.pay-due .m-stay-meta,
+        #adm-archive .stay-info-card.pay-due .si-room,
+        #adm-archive .stay-info-card.pay-due .si-name,
+        #adm-archive .stay-info-card.pay-due .si-grid span,
+        #adm-archive .stay-info-card.pay-due .si-grid b{
+            color:#b91c1c!important;
+        }
+        #ch-occupees .m-stay-card.pay-partial .m-stay-room,
+        #ch-occupees .m-stay-card.pay-partial .m-stay-name,
+        #ch-occupees .m-stay-card.pay-partial .m-stay-cell span,
+        #ch-occupees .m-stay-card.pay-partial .m-stay-cell b,
+        #ch-occupees .m-stay-card.pay-partial .m-stay-meta,
+        #adm-archive .stay-info-card.pay-partial .si-room,
+        #adm-archive .stay-info-card.pay-partial .si-name,
+        #adm-archive .stay-info-card.pay-partial .si-grid span,
+        #adm-archive .stay-info-card.pay-partial .si-grid b{
+            color:#a16207!important;
+        }
+        #ch-occupees .m-stay-card.pay-due .m-stay-cell,
+        #adm-archive .stay-info-card.pay-due .si-grid > div{background:rgba(254,202,202,.55)}
+        #ch-occupees .m-stay-card.pay-partial .m-stay-cell,
+        #adm-archive .stay-info-card.pay-partial .si-grid > div{background:rgba(253,230,138,.45)}
+        #ch-occupees .m-stay-card.pay-paid .m-stay-room,
+        #ch-occupees .m-stay-card.pay-paid .m-stay-name,
+        #ch-occupees .m-stay-card.pay-paid .m-stay-cell span,
+        #ch-occupees .m-stay-card.pay-paid .m-stay-cell b,
+        #ch-occupees .m-stay-card.pay-paid .m-stay-meta{color:#166534!important}
+        #ch-occupees .m-stay-card.pay-paid .m-stay-cell{background:rgba(187,247,208,.55)}
         .occ-closed-tag{
             display:inline-block;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:700;
             background:#e2e6ec;color:#5c6575;letter-spacing:.4px;text-transform:uppercase;
         }
+        #ch-occupees .bc-actions:has(.occ-closed-tag){display:inline-flex;align-items:center;gap:8px}
         #adm-balance-clients th{white-space:nowrap}
         .bc-money{font-variant-numeric:tabular-nums;font-weight:600}
         .bc-solde.ok{color:#1f8a4c}
@@ -5510,6 +5723,30 @@
         .bc-ico:hover{background:transparent;border:0;color:#0a1736;transform:translateY(-1px)}
         .bc-ico.danger{color:#9b2c2c;border:0;background:transparent}
         .bc-ico.danger:hover{background:transparent;border:0;color:#7f1d1d}
+        #ajReceiptPreview{
+            display:none;position:fixed;inset:0;z-index:100050;
+            background:rgba(6,15,36,.78);padding:16px 16px 18px;
+            flex-direction:column;align-items:center;gap:12px;
+        }
+        #ajReceiptPreview.show{display:flex}
+        #ajReceiptPreview .aj-recu-bar{
+            width:min(860px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;
+            background:#0b1c3f;color:#f6efdd;border-radius:14px;padding:10px 12px 10px 16px;
+            border:1px solid rgba(197,160,89,.45);
+        }
+        #ajReceiptPreview .aj-recu-bar strong{font:700 15px 'Montserrat',sans-serif;letter-spacing:.3px}
+        #ajReceiptPreview .aj-recu-bar span{display:block;margin-top:2px;font:600 11px 'Montserrat',sans-serif;color:#e0c07a}
+        #ajReceiptPreview .aj-recu-actions{display:flex;gap:8px;flex-shrink:0}
+        #ajReceiptPreview .aj-recu-actions button{
+            height:38px;border-radius:10px;padding:0 14px;cursor:pointer;
+            font:700 12px 'Montserrat',sans-serif;letter-spacing:.3px;
+        }
+        #ajReceiptPreview .aj-recu-close{border:1px solid rgba(246,239,221,.35);background:transparent;color:#f6efdd}
+        #ajReceiptPreview .aj-recu-print{border:0;background:#c5a059;color:#0b1c3f}
+        #ajReceiptPreview iframe{
+            width:min(860px,100%);flex:1;min-height:0;background:#fff;border:0;border-radius:12px;
+            box-shadow:0 18px 40px rgba(0,0,0,.28);
+        }
         .bc-modal{
             position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
             background:rgba(6,15,36,.45);padding:20px;
@@ -5627,11 +5864,11 @@
         #fcViewModal{z-index:240}
         #fcViewModal .fc-view-dialog{
             width:min(860px,100%);max-height:95vh;overflow:auto;padding:10px;
-            background:#d5dde8;border:1px solid rgba(0,45,80,.12);text-transform:none;
+            background:#d5dde8;border:1px solid rgba(0,45,80,.12);text-transform:uppercase;
             scrollbar-width:none;-ms-overflow-style:none;
         }
         #fcViewModal .fc-view-dialog::-webkit-scrollbar{width:0;height:0;display:none}
-        #fcViewModal .fc-view-dialog,#fcViewModal .fc-view-dialog *{text-transform:none!important;letter-spacing:normal}
+        #fcViewModal .fc-view-dialog,#fcViewModal .fc-view-dialog *{text-transform:uppercase!important;letter-spacing:normal}
         #fcViewModal .fc-view-sheet{
             background:#fff;border-radius:10px;overflow:hidden;margin-bottom:10px;
             min-height:min(1120px,82vh);display:flex;flex-direction:column;
@@ -5731,7 +5968,7 @@
         }
         #fcViewModal .fc-v-box h4{
             margin:0;padding:10px 14px;display:flex;align-items:center;gap:8px;
-            font:700 12px 'Montserrat',sans-serif;letter-spacing:.2px;text-transform:none!important;color:#0b2a4a;
+            font:700 12px 'Montserrat',sans-serif;letter-spacing:.2px;text-transform:uppercase!important;color:#0b2a4a;
             background:#fff;border-bottom:1px solid #eef2f7;
         }
         #fcViewModal .fc-v-box h4 .fc-hico{
@@ -5790,7 +6027,7 @@
         }
         #fcViewModal .fc-v-paybox h4{
             position:relative;z-index:1;margin:0 0 12px;display:flex;align-items:center;gap:10px;
-            font:700 14px 'Montserrat',sans-serif;color:#0b2a4a;text-transform:none!important;letter-spacing:0;
+            font:700 14px 'Montserrat',sans-serif;color:#0b2a4a;text-transform:uppercase!important;letter-spacing:0;
         }
         #fcViewModal .fc-v-paybox h4 .fc-pay-ico{
             width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
@@ -6028,6 +6265,7 @@
         .bc-ico.arch-factured:hover{background:transparent!important;border:0!important}
     </style>
     @include('partials.data-center-styles')
+    <link rel="stylesheet" href="{{ asset('css/aj-upper.css') }}?v={{ filemtime(public_path('css/aj-upper.css')) }}">
 </head>
 <body>
 @include('partials.staff-welcome')
@@ -6064,13 +6302,9 @@ window.AJ_ICO=(function(){
 </script>
 <script>
 (function(){
-    /* v11 : statuts fantômes (occupee sans résa) → alignés sur les 6 résas actives */
+    /* v11 : version locale, sans vider les réservations déjà hydratées */
     var V='aj_reset_v11';
     if(localStorage.getItem('aj_data_version')!==V){
-        for(var i=localStorage.length-1;i>=0;i--){
-            var k=localStorage.key(i);
-            if(k&&k.indexOf('aj_')===0)localStorage.removeItem(k);
-        }
         localStorage.setItem('aj_data_version',V);
     }
 })();
@@ -6332,6 +6566,44 @@ window.AJ_STATE_SYNC=(function(){
     return{SHARED_KEYS,markDirty,flush,pull,syncFromServer,refreshAllUi,rawSet};
 })();
 
+window.AJ_RESTORE_RESAS=(function(){
+    function slimLog(list){
+        if(!Array.isArray(list))return[];
+        return list.map(r=>{
+            if(!r||typeof r!=='object')return r;
+            if(typeof r.idDoc==='string'&&r.idDoc.length>400)return{...r,idDoc:'',idDocStored:true};
+            return r;
+        });
+    }
+    function cleanMap(o){
+        if(!o||typeof o!=='object'||Array.isArray(o))return{};
+        const out={};
+        Object.keys(o).forEach(k=>{if(o[k]!=null&&o[k]!=='')out[k]=o[k];});
+        return out;
+    }
+    return function(){
+        const rs=window.AJ_SERVER_RESAS;
+        if(!rs||typeof rs!=='object')return false;
+        try{if(localStorage.getItem('aj_resa_pending_sync'))return false;}catch(e){}
+        let localResas={},localLog=[];
+        try{localResas=JSON.parse(localStorage.getItem('aj_ch_resa')||'{}')||{};}catch(e){localResas={};}
+        try{localLog=JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[];}catch(e){localLog=[];}
+        const localEmpty=(!Array.isArray(localLog)||!localLog.length)&&!Object.keys(localResas||{}).length;
+        if(!localEmpty)return false;
+        const serverResas=cleanMap(rs.resas&&typeof rs.resas==='object'?rs.resas:{});
+        const serverLog=slimLog(Array.isArray(rs.log)?rs.log:[]);
+        const serverStatuses=cleanMap(rs.statuses&&typeof rs.statuses==='object'?rs.statuses:{});
+        if(!Object.keys(serverResas).length&&!serverLog.length)return false;
+        try{
+            localStorage.setItem('aj_ch_status',JSON.stringify(serverStatuses));
+            localStorage.setItem('aj_ch_resa',JSON.stringify(serverResas));
+            localStorage.setItem('aj_resa_log',JSON.stringify(serverLog));
+            return true;
+        }catch(e){return false;}
+    };
+})();
+window.AJ_RESTORE_RESAS();
+
 /* ===== Moteur de calcul unique (source de vérité pour tous les modules) ===== */
 window.AJ_CALC=(function(){
     const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}};
@@ -6431,19 +6703,19 @@ window.AJ_CALC=(function(){
         const openStay=!cancelled&&active&&!!(src.openStay||!rawDepart);
         const nowIso=todayIso();
         const hasNuits=src.nuits!=null&&src.nuits!=='';
-        const storedNuits=hasNuits?Math.max(0,num(src.nuits)):null;
+        const storedNuits=hasNuits?Math.max(1,num(src.nuits)||1):null;
         const baseNuits=storedNuits!=null?storedNuits:1;
-        let nuits=baseNuits;
+        let nuits=Math.max(1,baseNuits||1);
         let depart=openStay?'':rawDepart;
         if(openStay&&dateIn){
             const elapsed=Math.max(1,diffDays(dateIn,nowIso));
             nuits=Math.max(Math.max(1,baseNuits||1),elapsed);
         }else if(!cancelled&&dateIn&&depart){
-            const d=diffDays(dateIn,depart);
-            if(d>=1)nuits=d;
+            nuits=Math.max(1,diffDays(dateIn,depart));
         }else if(!cancelled&&!openStay&&dateIn&&!depart){
             depart=addDays(dateIn,Math.max(1,nuits||1));
         }
+        if(!cancelled)nuits=Math.max(1,nuits||1);
         const rawMontant=num(src.montant!=null?src.montant:(src.ttc!=null?src.ttc:src.total));
         const tarif=src.tarif!=null&&src.tarif!==''?num(src.tarif):(nuits?round2(rawMontant/nuits):0);
         /* Fausse résa / annulation : respecter montant/payé/solde stockés (ne pas recalculer tarif×nuités). */
@@ -6605,6 +6877,14 @@ window.AJ_CALC=(function(){
         logKeyOf,dedupLog,normalizeStay,allStays,kpis,tresoLabel,tresoAmount
     };
 })();
+window.ajPayView=function(paye,solde,moneyFn){
+    const p=Number(paye)||0;
+    const s=Number(solde)||0;
+    const money=typeof moneyFn==='function'?moneyFn:v=>String(v);
+    if(s<=0.009)return{kind:'paid',cls:'ok',label:'Réglée',text:'Réglée',amount:money(0),due:false};
+    if(p<=0.009)return{kind:'unpaid',cls:'due',label:'Solde',text:money(s),amount:money(s),due:true};
+    return{kind:'partial',cls:'partial',label:'Dû',text:'Dû '+money(s),amount:money(s),due:true};
+};
 </script>
 @php
     $adminLogin = session('space_admin_login', 'Direction');
@@ -7696,8 +7976,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     </div>
                 </div>
 
-                <div class="bc-modal no-upper" id="fcViewModal" aria-hidden="true">
-                    <div class="bc-dialog fc-view-dialog no-upper" role="dialog" aria-modal="true">
+                <div class="bc-modal" id="fcViewModal" aria-hidden="true">
+                    <div class="bc-dialog fc-view-dialog" role="dialog" aria-modal="true">
                         <div class="fc-view-sheet" id="fcViewGrid"></div>
                         <div class="bc-dialog-actions">
                             <button type="button" class="btn gold" id="fcViewPrint">Imprimer</button>
@@ -7780,6 +8060,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     </button>
                 </div>
                 <div class="bc-cards">
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Nbrs Réservations</div><div class="bc-val" id="bcCount">0</div></article>
                     <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Montant Total</div><div class="bc-val" id="bcTotal">0.00</div></article>
                     <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Montant Payé</div><div class="bc-val" id="bcPaid">0.00</div></article>
                     <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Solde</div><div class="bc-val" id="bcDue">0.00</div></article>
@@ -7788,6 +8069,13 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <label>Mois<input type="month" id="bcMonth"></label>
                     <label>Nom Client<input type="search" id="bcNom" placeholder="Rechercher un client" autocomplete="off"></label>
                     <label>N° Chambre<input type="search" id="bcChambre" placeholder="Ex. 201" autocomplete="off"></label>
+                    <label>Statut
+                        <select id="bcPayStatut">
+                            <option value="">Tous</option>
+                            <option value="solde">Soldé</option>
+                            <option value="nonsolde">Non soldé</option>
+                        </select>
+                    </label>
                     <button type="button" class="bc-reset" id="bcReset">Effacer</button>
                 </div>
                 <div class="stay-cards-grid" id="bcCards" aria-live="polite"></div>
@@ -7889,6 +8177,13 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <option value="">Tous</option>
                             <option value="oui">Oui</option>
                             <option value="non">Non</option>
+                        </select>
+                    </label>
+                    <label>Statut solde
+                        <select id="archPayStatut">
+                            <option value="">Tous</option>
+                            <option value="solde">Soldé</option>
+                            <option value="nonsolde">Non soldé</option>
                         </select>
                     </label>
                     <div class="arch-filter-btns">
@@ -7999,7 +8294,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
                 <div class="block bc-table-card" style="padding:16px">
                     <label for="amText" style="display:block;margin-bottom:8px;font-weight:700">Message</label>
-                    <textarea id="amText" class="no-upper" data-keep-case maxlength="2000" rows="6" placeholder="Ex. Avertir le staff : fermeture de session et reconnexion après 2 heures." style="width:100%;min-height:140px;border:1px solid rgba(197,160,89,.35);border-radius:10px;padding:12px;font-family:inherit;font-size:14px;resize:vertical;text-transform:none"></textarea>
+                    <textarea id="amText" maxlength="2000" rows="6" placeholder="Ex. Avertir le staff : fermeture de session et reconnexion après 2 heures." style="width:100%;min-height:140px;border:1px solid rgba(197,160,89,.35);border-radius:10px;padding:12px;font-family:inherit;font-size:14px;resize:vertical;text-transform:uppercase"></textarea>
                     <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
                         <button type="button" class="btn-gold" id="amSend">Envoyer au staff</button>
                         <span id="amMsg" style="font-size:12px;color:#6b7280"></span>
@@ -8144,6 +8439,13 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </label>
                         <label>Origine<input type="search" id="occOrigine" placeholder="Commercial, Booking…" autocomplete="off"></label>
                         <label>Trésorerie<input type="search" id="occTreso" placeholder="Caisse, Trésorerie…" autocomplete="off"></label>
+                        <label>Statut
+                            <select id="occPayStatut">
+                                <option value="">Tous</option>
+                                <option value="solde">Soldé</option>
+                                <option value="nonsolde">Non soldé</option>
+                            </select>
+                        </label>
                         <button type="button" class="bc-reset" id="occReset">Effacer</button>
                     </div>
                 </div>
@@ -8165,7 +8467,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                     <th scope="col">Tarifs</th>
                                     <th scope="col">Montant</th>
                                     <th scope="col">Payé</th>
-                                    <th scope="col">Solde</th>
+                                    <th scope="col">Règlement</th>
                                     <th scope="col">T/paie</th>
                                     <th scope="col">Tréso</th>
                                     <th scope="col">Origine</th>
@@ -8627,7 +8929,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                 <div class="hb-live-veil" id="hbLiveVeil"></div>
                                 <div class="hb-live-layer" id="hbLiveLayer"></div>
                             </div>
-                            <iframe class="hb-frame" id="hbFrame" title="Aperçu de l'accueil" src="/?hb-edit=1"></iframe>
+                            <iframe class="hb-frame" id="hbFrame" title="Aperçu de l'accueil" data-src="/?hb-edit=1"></iframe>
                             <div class="hb-tools">
                             <div class="hb-tools-scroll">
                                 <div class="hb-part-panel is-on" data-hb-panel="photo">
@@ -9455,6 +9757,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
             title.textContent=label||(match?(match.querySelector('.lbl')||match).textContent.trim():'');
             title.classList.remove('is-slogan');
         }
+        window.AJ_RESTORE_RESAS?.();
         if(dashKpiBar)dashKpiBar.classList.toggle('hidden',targetId!=='dashboard'||!window.ajDashOn('dash-cartes'));
         if(chKpiBar){
             const showCh=targetId==='ch-etat';
@@ -9753,7 +10056,7 @@ const FRNS = (function(){
         const f=frnsById(id); if(!f)return;
         const rows=[['ID',f.id],['Nom',f.nom],['Date',f.date],['Contact',f.contact],['Ville',f.ville],['Adresse',f.adresse],['Règlement',f.reglement],['Echéance',f.echeance],['Solde Initial',fmt(f.solde)]];
         const w=window.open('','','width=700,height=600');
-        w.document.write('<html><head><title>Fournisseur '+esc(f.nom)+'</title><style>body{font-family:Arial;padding:24px}h2{font-family:Georgia}table{border-collapse:collapse;margin-top:14px}td{border:1px solid #888;padding:9px 12px;font-size:13px}td:first-child{font-weight:bold;background:#0a1736;color:#fff}</style></head><body><h2>Fiche fournisseur</h2><table>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table></body></html>');
+        w.document.write('<html><head><title>Fournisseur '+esc(f.nom)+'</title><style>body{font-family:Arial;padding:24px;text-transform:uppercase}h2{font-family:Georgia}table{border-collapse:collapse;margin-top:14px}td{border:1px solid #888;padding:9px 12px;font-size:13px}td:first-child{font-weight:bold;background:#0a1736;color:#fff}</style></head><body><h2>Fiche fournisseur</h2><table>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table></body></html>');
         w.document.close();w.focus();setTimeout(()=>w.print(),250);
     }
     function csvRow(id){
@@ -10401,7 +10704,7 @@ const FRNS = (function(){
         const clone=t.cloneNode(true);
         clone.querySelectorAll('.no-print').forEach(e=>e.remove());
         const w=window.open('','','width=1000,height=700');
-        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Balance fournisseurs</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111}h1{font-family:Georgia,serif;font-size:22px;text-align:center;margin:0 0 6px}p.sub{text-align:center;color:#555;margin:0 0 20px;font-size:13px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:8px;font-size:12px;text-align:center;vertical-align:middle}th{background:#0a1736;color:#fff}@media print{body{padding:12px}}</style></head><body><h1>Balance fournisseurs</h1><p class="sub">Al Jazeera Hotel</p>'+clone.outerHTML+'</body></html>');
+        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Balance fournisseurs</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:22px;text-align:center;margin:0 0 6px}p.sub{text-align:center;color:#555;margin:0 0 20px;font-size:13px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:8px;font-size:12px;text-align:center;vertical-align:middle}th{background:#0a1736;color:#fff}@media print{body{padding:12px}}</style></head><body><h1>Balance fournisseurs</h1><p class="sub">Al Jazeera Hotel</p>'+clone.outerHTML+'</body></html>');
         w.document.close();w.focus();setTimeout(()=>w.print(),300);
     }
 
@@ -10541,7 +10844,7 @@ const FRNS = (function(){
             ['Type Règlement',b.typeRegl||'—'],['Échéance',b.echeance||'30jrs']
         ];
         const infoHtml='<table class="info">'+info.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')+'</table>';
-        const css='body{font-family:Arial,sans-serif;padding:28px;color:#111}h1{font-family:Georgia,serif;font-size:22px;text-align:center;margin:0 0 4px}.sub{text-align:center;color:#555;margin:0 0 22px;font-size:13px}.info{border-collapse:collapse;margin:0 auto 22px;width:100%;max-width:560px}.info td{border:1px solid #bbb;padding:8px 12px;font-size:13px;text-align:center}.info td:first-child{font-weight:bold;background:#0a1736;color:#fff;width:40%}table.lines{width:100%;border-collapse:collapse}table.lines th,table.lines td{border:1px solid #888;padding:9px 10px;font-size:12px;text-align:center}table.lines th{background:#0a1736;color:#fff}.total{margin-top:16px;text-align:center;font-size:16px;font-weight:bold}@media print{body{padding:12px}}';
+        const css='body{font-family:Arial,sans-serif;padding:28px;color:#111;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:22px;text-align:center;margin:0 0 4px}.sub{text-align:center;color:#555;margin:0 0 22px;font-size:13px}.info{border-collapse:collapse;margin:0 auto 22px;width:100%;max-width:560px}.info td{border:1px solid #bbb;padding:8px 12px;font-size:13px;text-align:center}.info td:first-child{font-weight:bold;background:#0a1736;color:#fff;width:40%}table.lines{width:100%;border-collapse:collapse}table.lines th,table.lines td{border:1px solid #888;padding:9px 10px;font-size:12px;text-align:center}table.lines th{background:#0a1736;color:#fff}.total{margin-top:16px;text-align:center;font-size:16px;font-weight:bold}@media print{body{padding:12px}}';
         const w=window.open('','','width=860,height=760');
         w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bon d\'achat '+(b.num||'')+'</title><style>'+css+'</style></head><body><h1>Bon d\'achat</h1><p class="sub">Al Jazeera Hotel</p>'+infoHtml+'<table class="lines"><thead><tr><th>Réf</th><th>Désignation</th><th>Qté</th><th>Destination</th><th>Prix/u</th><th>Sous-total</th></tr></thead><tbody>'+rows+'</tbody></table><p class="total">Total bon : '+fmt(total)+'</p></body></html>');
         w.document.close();w.focus();setTimeout(()=>w.print(),300);
@@ -10551,7 +10854,7 @@ const FRNS = (function(){
         const t=document.getElementById(tableId).cloneNode(true);
         t.querySelectorAll('.no-print').forEach(e=>e.remove());
         const w=window.open('','','width=1000,height=700');
-        w.document.write('<html><head><title>'+title+'</title><style>body{font-family:Arial;padding:24px}h2{font-family:Georgia;text-align:center}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{border:1px solid #888;padding:8px;font-size:12px;text-align:center;vertical-align:middle}th{background:#0a1736;color:#fff}</style></head><body><h2>'+title+'</h2>'+t.outerHTML+'</body></html>');
+        w.document.write('<html><head><title>'+title+'</title><style>body{font-family:Arial;padding:24px;text-transform:uppercase}h2{font-family:Georgia;text-align:center}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{border:1px solid #888;padding:8px;font-size:12px;text-align:center;vertical-align:middle}th{background:#0a1736;color:#fff}</style></head><body><h2>'+title+'</h2>'+t.outerHTML+'</body></html>');
         w.document.close();w.focus();setTimeout(()=>w.print(),250);
     }
     function csv(tableId,filename){
@@ -11505,7 +11808,7 @@ const FACTCLT = (function(){
         const withTva=!!(opts&&opts.withTva);
         const tvaRate=normalizeTvaRate(opts&&opts.tvaRate!=null?opts.tvaRate:TVA_RATE_DEFAULT);
         const css=`*{box-sizing:border-box}
-            html,body{margin:0;padding:0;background:#fff;color:#1a2332;font:500 11px/1.4 Arial,Helvetica,sans-serif;text-transform:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+            html,body{margin:0;padding:0;background:#fff;color:#1a2332;font:500 11px/1.4 Arial,Helvetica,sans-serif;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}
             .sheet{background:#fff;width:100%;min-height:277mm;display:flex;flex-direction:column;overflow:hidden}
             .fc-v-sheet{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:277mm;background:#f7f9fc}
             .fc-v-wm{position:absolute;inset:18% 4% 22%;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -11532,7 +11835,7 @@ const FACTCLT = (function(){
             .fc-v-content{flex:0 0 auto;position:relative;z-index:1}
             .fc-v-parties{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
             .fc-v-box{border:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 18px rgba(11,42,74,.07)}
-            .fc-v-box h4{margin:0;padding:11px 12px;display:flex;align-items:center;gap:8px;font:700 12px Arial,sans-serif;color:#0b2a4a;background:#fff;border-bottom:1px solid #eef2f7;text-transform:none}
+            .fc-v-box h4{margin:0;padding:11px 12px;display:flex;align-items:center;gap:8px;font:700 12px Arial,sans-serif;color:#0b2a4a;background:#fff;border-bottom:1px solid #eef2f7;text-transform:uppercase}
             .fc-hico{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f7e7b4,#d4af37);color:#0b2a4a}
             .fc-v-box-body{padding:6px 12px 10px}
             .fc-v-fields{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
@@ -11552,7 +11855,7 @@ const FACTCLT = (function(){
             .fc-v-summary{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;align-items:stretch}
             .fc-v-paybox{position:relative;overflow:hidden;border:0;border-radius:14px;padding:12px;background:#fff;box-shadow:0 8px 18px rgba(11,42,74,.07)}
             .fc-v-pay-bell{position:absolute;right:-16px;bottom:-24px;width:120px;height:120px;object-fit:cover;opacity:.16;pointer-events:none;transform:rotate(-8deg)}
-            .fc-v-paybox h4{position:relative;z-index:1;margin:0 0 8px;display:flex;align-items:center;gap:8px;font:700 12px Arial,sans-serif;color:#0b2a4a;text-transform:none}
+            .fc-v-paybox h4{position:relative;z-index:1;margin:0 0 8px;display:flex;align-items:center;gap:8px;font:700 12px Arial,sans-serif;color:#0b2a4a;text-transform:uppercase}
             .fc-pay-ico{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f7e7b4,#d4af37);color:#0b2a4a}
             .fc-v-paybox p{position:relative;z-index:1;margin:0;font:500 11.5px Arial,sans-serif;color:#5b6b7c;line-height:1.5}
             .fc-v-paybox strong{color:#0b2a4a;font-weight:800}
@@ -12049,7 +12352,7 @@ const STOCK=(function(){
         const clone=t.cloneNode(true);
         clone.querySelectorAll('.no-print').forEach(e=>e.remove());
         const w=window.open('','','width=1100,height=760');
-        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Mouvement stock</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111}h1{font-family:Georgia,serif;font-size:22px;text-align:center;margin:0 0 6px}p.sub{text-align:center;color:#555;margin:0 0 20px;font-size:13px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:8px;font-size:11px;text-align:center;vertical-align:middle}th{background:#0a1736;color:#fff}.st-etat.dispo{color:#1a7a3a;font-weight:bold}.st-etat.faible{color:#b8860b;font-weight:bold}.st-etat.rupture{color:#c0392b;font-weight:bold}@media print{body{padding:12px}}</style></head><body><h1>Mouvement stock</h1><p class="sub">Al Jazeera Hotel — issu des bons d\'achat</p>'+clone.outerHTML+'</body></html>');
+        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Mouvement stock</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:22px;text-align:center;margin:0 0 6px}p.sub{text-align:center;color:#555;margin:0 0 20px;font-size:13px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:8px;font-size:11px;text-align:center;vertical-align:middle}th{background:#0a1736;color:#fff}.st-etat.dispo{color:#1a7a3a;font-weight:bold}.st-etat.faible{color:#b8860b;font-weight:bold}.st-etat.rupture{color:#c0392b;font-weight:bold}@media print{body{padding:12px}}</style></head><body><h1>Mouvement stock</h1><p class="sub">Al Jazeera Hotel — issu des bons d\'achat</p>'+clone.outerHTML+'</body></html>');
         w.document.close();w.focus();setTimeout(()=>w.print(),300);
     }
     function exportPdf(){printDoc();}
@@ -12253,7 +12556,7 @@ const ETAT=(function(){
     function printRow(id){
         const r=get().find(x=>x.id===id);
         if(!r)return;
-        const css='body{font-family:Arial,sans-serif;padding:28px;color:#111}h1{font-family:Georgia,serif;font-size:22px;text-align:center;margin:0 0 4px}.sub{text-align:center;color:#555;margin:0 0 22px;font-size:13px}.info{width:100%;max-width:560px;margin:0 auto;border-collapse:collapse}.info td{border:1px solid #bbb;padding:9px 12px;font-size:13px;text-align:center}.info td:first-child{font-weight:bold;background:#0a1736;color:#fff;width:40%}@media print{body{padding:12px}}';
+        const css='body{font-family:Arial,sans-serif;padding:28px;color:#111;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:22px;text-align:center;margin:0 0 4px}.sub{text-align:center;color:#555;margin:0 0 22px;font-size:13px}.info{width:100%;max-width:560px;margin:0 auto;border-collapse:collapse}.info td{border:1px solid #bbb;padding:9px 12px;font-size:13px;text-align:center}.info td:first-child{font-weight:bold;background:#0a1736;color:#fff;width:40%}@media print{body{padding:12px}}';
         const w=window.open('','','width=720,height=640');
         w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>État produit '+esc(r.numEtat)+'</title><style>'+css+'</style></head><body><h1>État produit</h1><p class="sub">Al Jazeera Hotel</p>'+rowPrintHtml(r)+'</body></html>');
         w.document.close();w.focus();setTimeout(()=>w.print(),300);
@@ -12717,7 +13020,7 @@ const SUIVI=(function(){
         if(!day)return;
         const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Suivi ${esc(day.dateLbl)}</title>
             <style>
-                body{font-family:Montserrat,Arial,sans-serif;color:#0a1736;padding:24px}
+                body{font-family:Montserrat,Arial,sans-serif;color:#0a1736;padding:24px;text-transform:uppercase}
                 h2{font-family:Georgia,serif;margin:0 0 8px}
                 p{margin:0 0 16px;color:#667085}
                 table{width:100%;border-collapse:collapse}
@@ -12735,7 +13038,7 @@ const SUIVI=(function(){
         if(!day)return;
         const html=`<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
             <style>
-                .sheet{font-family:Montserrat,Arial,sans-serif;color:#0a1736;padding:8px}
+                .sheet{font-family:Montserrat,Arial,sans-serif;color:#0a1736;padding:8px;text-transform:uppercase}
                 .sheet h2{font-family:Georgia,serif;margin:0 0 8px;font-size:22px}
                 .sheet p{margin:0 0 14px;color:#667085;font-size:13px}
                 .sheet table{width:100%;border-collapse:collapse}
@@ -12998,7 +13301,7 @@ const POINTAGE=(function(){
         const arr=(document.getElementById('pt_arr')?.value||'').trim();
         const dep=(document.getElementById('pt_dep')?.value||'').trim();
         const remarque=(document.getElementById('pt_rem')?.value||'').trim();
-        if(!peId||!nom||nom==='— Sélectionner —'){msg('Sélectionnez un responsable (fiche personnel).','err');return;}
+        if(!peId||!nom||nom.toLocaleUpperCase('fr-FR')==='— SÉLECTIONNER —'){msg('Sélectionnez un responsable (fiche personnel).','err');return;}
         if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)){msg('Date invalide.','err');return;}
         const arrLocked=!!document.getElementById('pt_arr')?.classList.contains('is-locked');
         if(!arr){msg('Heure d\'arrivée obligatoire.','err');return;}
@@ -13296,8 +13599,15 @@ const CFG=(function(){
         const cur=(w.color||'#e2b65a').toLowerCase();
         document.querySelectorAll('#hbColorSwatches button').forEach(b=>b.classList.toggle('is-on', (b.dataset.hbSwatch||'').toLowerCase()===cur));
     }
-    function pushHbFrame(){
+    function ensureHbFrame(){
         const frame=document.getElementById('hbFrame');
+        if(!frame)return null;
+        const src=frame.getAttribute('data-src')||'/?hb-edit=1';
+        if(frame.getAttribute('src')!==src)frame.setAttribute('src',src);
+        return frame;
+    }
+    function pushHbFrame(){
+        const frame=ensureHbFrame();
         if(!frame||!frame.classList.contains('is-on')||!frame.contentWindow)return;
         const part=HB_PARTS[hbPart]||HB_PARTS.photo;
         const d=hbRead();
@@ -15899,6 +16209,7 @@ window.AJ_RESA_SYNC=(function(){
         return retried?run:pushInFlight;
     }
     function refreshUi(){
+        window.AJ_RESTORE_RESAS?.();
         window.CHETAT?.render?.();
         window.CHDISPO?.render?.();
         window.DASH?.render?.();
@@ -15961,6 +16272,10 @@ const CHETAT=(function(){
     const CAN_MANAGE=window.ADMIN_CAN_MANAGE_ROOMS===true;
     let occEditOpen=false;
     let lateEntryOpen=false;
+    let closedPrintStay=null;
+    function isClosedStay(stay){
+        return !!(stay&&(stay.statut==='terminee'||stay.statusChambre==='terminee'));
+    }
     const STATUS={occupee:'Occupée',disponible:'Disponible',reservee:'Réservée',nettoyage:'Nettoyage',maintenance:'Maintenance'};
     const ALL_STATUS=['disponible','occupee','reservee','nettoyage','maintenance'];
     const MSG={
@@ -15999,8 +16314,8 @@ const CHETAT=(function(){
     const today=()=>window.AJ_CALC?window.AJ_CALC.todayIso():new Date().toISOString().slice(0,10);
     const pct=(n,t)=>t?((n/t)*100).toFixed(1)+'%':'0%';
     const floorLbl=f=>f===1?'1er étage':f+'e étage';
-    const roomHasSoldeDue=roomNum=>{
-        const resa=getResas()[String(roomNum)];
+        const roomHasSoldeDue=roomNum=>{
+        const resa=resaByNum(roomNum);
         if(!resa||resa.statusChambre!=='occupee')return false;
         const montant=num(resa.montant!=null?resa.montant:(resa.ttc!=null?resa.ttc:resa.total));
         const paye=String(resa.type||'')==='En compte'?0:num(resa.paye!=null?resa.paye:resa.mnt);
@@ -16013,6 +16328,14 @@ const CHETAT=(function(){
         return base.map(r=>({...r,status:r.status||'disponible',longDesc:r.longDesc||r.desc}));
     }
     const getResas=()=>{try{return JSON.parse(localStorage.getItem(K_RESA)||'{}')||{};}catch(e){return{};}};
+    const resaByNum=n=>{
+        const all=getResas();
+        const key=String(n||'').trim();
+        if(!key)return null;
+        if(all[key])return all[key];
+        const hit=Object.entries(all).find(([k,v])=>String(k).trim()===key||String(v?.num||'').trim()===key);
+        return hit?hit[1]:null;
+    };
     const setResas=o=>{
         const r=window.ajLs?.setJson?window.ajLs.setJson(K_RESA,o):null;
         if(r&&!r.ok){
@@ -16072,7 +16395,7 @@ const CHETAT=(function(){
         ROOMS=loadCatalogRooms();
         ROOMS.forEach(r=>{
             const key=String(r.num);
-            const resa=resas[key]||resas[r.num];
+            const resa=resas[key]||resas[r.num]||resaByNum(key);
             const st=statuses[key]||statuses[r.num];
             if(resa?.validated)r.status=resa.statusChambre||'reservee';
             else if(st==='occupee'||st==='reservee')r.status='disponible';
@@ -16326,6 +16649,7 @@ const CHETAT=(function(){
         currentRoom=null;
         occEditOpen=false;
         lateEntryOpen=false;
+        closedPrintStay=null;
     }
     function stayOccupied(room,saved){
         if(saved?.validated&&(saved.statusChambre||room?.status)==='occupee')return true;
@@ -16689,7 +17013,7 @@ const CHETAT=(function(){
                     <div class="field rf-sous-field"><label>Sous-total (nuités × tarif)</label><input type="text" id="rf_sous" readonly tabindex="-1"></div>
                 </div>
             </div>
-            <div class="rm-form-sec">
+            <div class="rm-form-sec"${(occEditOpen||lateEntryOpen||d.validated)?'':' hidden'}>
                 <h4 class="rm-form-sec-title">Paiement</h4>
                 <div class="rf-pay-pills" id="rfPayPills" role="group" aria-label="Type de paiement">
                     ${PAY_PILLS.map(p=>`<button type="button" class="rf-pay-pill${typeVal===p.id?' is-on':''}" data-pay="${esc(p.id)}" data-mode="${p.mode}" title="${esc(p.label)}" aria-label="${esc(p.label)}">${PAY_ICONS[p.id]||''}<span>${esc(p.label)}</span></button>`).join('')}
@@ -16732,8 +17056,6 @@ const CHETAT=(function(){
         <div class="rm-form-actions">
             <button type="button" class="btn gold" id="rfValider">Valider</button>
             <button type="button" class="btn ghost" id="rfAnnuler">Annuler</button>
-            <button type="button" class="btn ghost" id="rfImprimer" disabled title="Validez d'abord et attendez la confirmation serveur pour imprimer">Imprimer</button>
-            <button type="button" class="btn ghost" id="rfPdf" disabled title="Validez d'abord et attendez la confirmation serveur pour imprimer">PDF</button>
         </div>`;
     }
 
@@ -16747,9 +17069,7 @@ const CHETAT=(function(){
     function calcTotals(){
         const nuitsEl=document.getElementById('rf_nuits');
         const tarifEl=document.getElementById('rf_tarif');
-        let nuits=Math.max(0,Math.round(parseMoney(nuitsEl?.value)));
-        if(nuitsEl&&nuitsEl.value!==''&&nuits<1)nuits=1;
-        if(nuitsEl&&(nuitsEl.value===''||nuitsEl.value==null))nuits=0;
+        let nuits=Math.max(1,Math.round(parseMoney(nuitsEl?.value))||1);
         const tarif=Math.round(parseMoney(tarifEl?.value)*100)/100;
         const sous=Math.round(nuits*tarif*100)/100;
         const total=sous;
@@ -17048,12 +17368,13 @@ const CHETAT=(function(){
             if(nuitsEl)nuitsEl.value=String(nuitsVal);
         }
         const totals=calcTotals();
-        const type=normalizePayType(document.getElementById('rf_type')?.value||'');
+        const keepPay=!!occEditOpen||!!lateEntryOpen;
+        const type=keepPay?normalizePayType(document.getElementById('rf_type')?.value||''):'En compte';
         const inst=payModeOf(type)==='inst';
         const canal=document.getElementById('rf_canal')?.value||'comptoir';
         const encRaw=document.getElementById('rf_encaisse')?.value||'';
         const mntRaw=(document.getElementById('rf_mnt')?.value??'').toString().trim();
-        const mnt=type==='En compte'?0:(mntRaw!==''?parseMoney(mntRaw):totals.ttc);
+        const mnt=keepPay?(type==='En compte'?0:(mntRaw!==''?parseMoney(mntRaw):totals.ttc)):0;
         return{
             num:document.getElementById('rf_num')?.value,
             floor:document.getElementById('rf_floor')?.value||'',
@@ -17080,13 +17401,13 @@ const CHETAT=(function(){
             mnt,
             type,
             ref:document.getElementById('rf_ref')?.value.trim()||'',
-            nreg:inst?(document.getElementById('rf_nreg')?.value.trim()||''):'',
-            bnq:inst?(document.getElementById('rf_bnq')?.value.trim()||''):'',
-            tire:inst?(document.getElementById('rf_tire')?.value.trim()||''):'',
-            encaisse:inst?(typeof ajIso==='function'?ajIso(encRaw):encRaw):'',
+            nreg:keepPay&&inst?(document.getElementById('rf_nreg')?.value.trim()||''):'',
+            bnq:keepPay&&inst?(document.getElementById('rf_bnq')?.value.trim()||''):'',
+            tire:keepPay&&inst?(document.getElementById('rf_tire')?.value.trim()||''):'',
+            encaisse:keepPay&&inst?(typeof ajIso==='function'?ajIso(encRaw):encRaw):'',
             idDoc:document.getElementById('rf_idDoc')?.value||'',
             idDocName:document.getElementById('rf_idDocName')?.value||'',
-            paiements:seedPaiementsFromStay(getResas()[String(document.getElementById('rf_num')?.value||'')]||{}),
+            paiements:keepPay?seedPaiementsFromStay(getResas()[String(document.getElementById('rf_num')?.value||'')]||{}):[],
             ...totals,
             nuits:nuitsVal
         };
@@ -17536,6 +17857,8 @@ const CHETAT=(function(){
     }
     function confirmReservationDone(room,status,result){
         const box=document.getElementById('rmModalContent');
+        const askPay=status==='occupee'&&!occEditOpen;
+        const roomNum=String(room.num||'');
         if(box){
             box.innerHTML=`<div class="rm-status-ok">
                 <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(69,200,120,.12);color:#2a9d5c">✓</div>
@@ -17545,7 +17868,10 @@ const CHETAT=(function(){
         }
         render();
         syncResaLists(status);
-        setTimeout(()=>closeModal(),900);
+        setTimeout(()=>{
+            closeModal();
+            if(askPay)setTimeout(()=>window.RESA?.openOccPayIfDue?.(roomNum),120);
+        },900);
     }
 
     function changeRoomStatus(room,newStatus){
@@ -17692,7 +18018,7 @@ const CHETAT=(function(){
 
     function showForm(room,prefill,opts){
         currentRoom=room;
-        const saved=getResas()[String(room.num)],data=prefill||saved;
+        const saved=resaByNum(room.num),data=prefill||saved;
         const occupied=stayOccupied(room,saved);
         const isLate=!!(opts&&opts.lateEntry);
         const canOpenOcc=!!(opts&&opts.fromOcc&&(
@@ -17724,13 +18050,7 @@ const CHETAT=(function(){
                 btn.setAttribute('aria-pressed',on?'true':'false');
             });
         });
-        const canPrintNow=!!(getResas()[String(room.num)]?.validated)&&!window.AJ_RESA_SYNC?.isPending?.();
-        ['rfImprimer','rfPdf'].forEach(id=>{
-            const btn=document.getElementById(id);
-            if(!btn)return;
-            btn.disabled=!canPrintNow;
-            btn.title=canPrintNow?'Imprimer le reçu':'Validez d\'abord et attendez la confirmation serveur pour imprimer';
-        });
+        closedPrintStay=isClosedStay(prefill)?prefill:null;
         if(locked)setFormReadonly(true);
         if(locked){
             const valBtn=document.getElementById('rfValider');
@@ -17746,16 +18066,7 @@ const CHETAT=(function(){
             }
         }
         if(occEditOpen&&!locked){
-            const actions=box.querySelector('.rm-form-actions');
-            if(actions&&!document.getElementById('rfAddReglement')&&window.ajOccPerm?.('payer')){
-                const btn=document.createElement('button');
-                btn.type='button';
-                btn.id='rfAddReglement';
-                btn.className='btn gold';
-                btn.textContent='Ajouter un règlement';
-                btn.addEventListener('click',()=>openAddReglementPanel(room));
-                actions.insertBefore(btn,actions.firstChild);
-            }
+            document.querySelectorAll('.rf-pay-pill').forEach(btn=>{btn.disabled=true;});
         }
         const refreshMoney=()=>{
             calcTotals();
@@ -17845,7 +18156,7 @@ const CHETAT=(function(){
             if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){alert('E-mail invalide.');return;}
             if(d.canal==='commercial'&&!d.commercialNom){alert('Veuillez saisir le nom du commercial.');return;}
             if(d.nuits<1){alert('Le nombre de nuités doit être au moins 1.');return;}
-            if(!d.type){alert('Veuillez choisir le type de paiement.');return;}
+            if((occEditOpen||lateEntryOpen)&&!d.type){alert('Veuillez choisir le type de paiement.');return;}
             if(lateEntryOpen){
                 if(!window.ajCanLateEntry?.()){alert('Saisie tardive réservée à la Direction.');return;}
                 if(hasActiveResa(room.num)){alert('Saisie tardive uniquement sur une chambre disponible.');return;}
@@ -17873,14 +18184,6 @@ const CHETAT=(function(){
             showStatusChoice(room,d);
         });
         document.getElementById('rfAnnuler')?.addEventListener('click',closeModal);
-        document.getElementById('rfImprimer')?.addEventListener('click',()=>{
-            if(!getResas()[String(room.num)]?.validated||window.AJ_RESA_SYNC?.isPending?.()){alert('Validez d\'abord la réservation et attendez la confirmation serveur avant d\'imprimer.');return;}
-            printForm(room,false);
-        });
-        document.getElementById('rfPdf')?.addEventListener('click',()=>{
-            if(!getResas()[String(room.num)]?.validated||window.AJ_RESA_SYNC?.isPending?.()){alert('Validez d\'abord la réservation et attendez la confirmation serveur avant d\'imprimer.');return;}
-            printForm(room,true);
-        });
         openModal(true);
     }
 
@@ -17936,18 +18239,37 @@ const CHETAT=(function(){
         return y+'-'+m+'-'+day;
     }
 
-    function printForm(room,isPdf){
-        const savedPrint=getResas()[String(room?.num||'')]||{};
-        if(!savedPrint.validated||window.AJ_RESA_SYNC?.isPending?.()){
-            alert('Impression impossible : validez d\'abord la réservation et attendez la confirmation serveur.');
+    function printForm(room,isPdf,stay){
+        const savedPrint=stay||closedPrintStay||{};
+        if(!isClosedStay(savedPrint)){
+            alert('Impression possible après la clôture de la chambre.');
             return;
         }
-        const d=getFormData();
+        if(window.AJ_RESA_SYNC?.isPending?.()){
+            alert('Impression impossible : attendez la confirmation serveur.');
+            return;
+        }
+        const form=stay?{}:getFormData();
+        const d={
+            ...savedPrint,
+            ...form,
+            nom:form.nom||savedPrint.nom||'',
+            cin:form.cin||savedPrint.cin||'',
+            tel:form.tel||savedPrint.tel||'',
+            date:form.date||savedPrint.date||'',
+            depart:form.depart||savedPrint.depart||'',
+            nuits:form.nuits||savedPrint.nuits||1,
+            tarif:form.tarif!=null&&form.tarif!==''?form.tarif:(savedPrint.tarif||0),
+            num:form.num||savedPrint.num||room.num,
+            ref:form.ref||savedPrint.ref||savedPrint.id||'',
+            personnes:form.personnes||savedPrint.personnes||1,
+            repas:(Array.isArray(savedPrint.repas)&&savedPrint.repas.length)?savedPrint.repas:(form.repas||[])
+        };
         const hotel=printHotelMeta();
-        const total=num(d.total!=null?d.total:(d.ttc!=null?d.ttc:d.ht));
-        const paye=num(d.mnt!=null?d.mnt:d.paye);
-        const solde=Math.max(0,total-paye);
-        const ficheNo=d.ficheNo||nextFicheNo();
+        const total=num(savedPrint.montant!=null?savedPrint.montant:(d.total!=null?d.total:d.montant));
+        const paye=num(savedPrint.paye!=null?savedPrint.paye:(d.mnt!=null?d.mnt:d.paye));
+        const solde=Math.max(0,Math.round((total-paye)*100)/100);
+        const ficheNo=d.ficheNo||d.ref||nextFicheNo();
         const year=String(new Date().getFullYear());
         const seq=String(ficheNo).split('/')[0]||'0001';
         const recNo=d.ref||('REC-'+year+'-'+seq);
@@ -17959,16 +18281,37 @@ const CHETAT=(function(){
         const timeStr=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
         const logoUrl=(document.querySelector('.login-logo')?.src)
             ||(document.querySelector('.top-logo-wrap img')?.src)
-            ||((window.location.origin||'')+'/apple-touch-icon.png');
+            ||((window.location.origin||'')+'/images/logo.png');
+        const facadeUrl=(window.location.origin||'')+'/images/hotel-facade.png';
         const phone=hotel.contact||hotel.fixe||'';
         const email=hotel.email||'';
+        const city=hotel.ville||'Laâyoune, Maroc';
+        const site=hotel.siteweb||'';
         const qrData=encodeURIComponent(recNo+'|'+String(d.nom||'')+'|CH'+String(room.num));
         const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=110x110&margin=0&data='+qrData;
-        const savedStay=getResas()[String(room.num||d.num)]||{};
+        const savedStay=savedPrint;
         const paiements=seedPaiementsFromStay({...savedStay,...d,paiements:Array.isArray(savedStay.paiements)&&savedStay.paiements.length?savedStay.paiements:(d.paiements||savedStay.paiements)});
         const payModeLabel=paiements.length
             ?[...new Set(paiements.map(p=>payModeLabelOf(p.type)).filter(Boolean))].join(' + ')
             :payModeLabelOf(d.type);
+        const payModesUsed=paiements.length?paiements.map(p=>p.type):[d.type];
+        const modeChecked=pred=>payModesUsed.some(t=>pred(String(t||'')));
+        const modeBoxes=[
+            ['Espèces',modeChecked(t=>/^esp/i.test(t)||t==='Esp')],
+            ['Carte bancaire',modeChecked(t=>/carte|tpe/i.test(t))],
+            ['Virement',modeChecked(t=>/vir|vers/i.test(t))],
+            ['Chèque',modeChecked(t=>t==='Chq')],
+            ['Effet',modeChecked(t=>t==='Eff')]
+        ];
+        const mealLblRecu={'petit-dej':'Petit-déjeuner',dej:'Déjeuner',diner:'Dîner'};
+        const mealRows=(Array.isArray(d.repas)?d.repas:[]).map((id,i)=>`<tr>
+                <td>${i+2}</td>
+                <td>${esc(mealLblRecu[id]||id)}</td>
+                <td>${esc(d.personnes||1)} pers.</td>
+                <td>—</td>
+                <td>—</td>
+            </tr>`).join('');
+        const paidDone=solde<=0.009;
         const canalLbl=window.ajOrigineLabel?window.ajOrigineLabel(d.canal):'—';
         const mealLbl={'petit-dej':'Petit déjeuner',dej:'Déjeuner',diner:'Dîner'};
         const repasTxt=(Array.isArray(d.repas)?d.repas:[]).map(id=>mealLbl[id]||id).filter(Boolean).join(' · ')||'—';
@@ -18006,191 +18349,176 @@ const CHETAT=(function(){
         const sealBottom=(sealBits.length>1?sealBits[sealBits.length-1]:'HOTEL').toUpperCase();
         const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
         <title>&nbsp;</title>
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
         <style>
-            @page{size:A4;margin:8mm 10mm 10mm}
-            :root{--navy:#0b1c3f;--gold:#c5a059;--gold2:#e0c07a;--ink:#1a2332;--muted:#6b7280;--line:#e8dfcc;--soft:#faf7f0;--ok:#1f7a45;--due:#b42318}
+            @page{size:A4;margin:6mm 7mm 7mm}
             *{box-sizing:border-box}
-            html,body{margin:0;padding:0;background:#fff;color:var(--ink);font:500 11px/1.4 'Montserrat',Arial,sans-serif;min-height:100%}
-            .sheet{
-                max-width:190mm;margin:0 auto;padding:2mm;
-                min-height:277mm;display:flex;flex-direction:column;
-            }
-            .sheet-end{margin-top:auto;padding-top:10px}
-            .topbar{height:5px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));margin-bottom:10px}
-            .head{display:grid;grid-template-columns:1.15fr .95fr;gap:14px;align-items:start;margin-bottom:10px}
-            .brand{display:flex;gap:10px;align-items:center}
-            .brand img{width:52px;height:52px;object-fit:contain;border-radius:10px;border:1px solid var(--line);padding:3px}
-            .brand h1{margin:0;font:700 28px/1 'Cormorant Garamond',Georgia,serif;color:var(--navy)}
-            .stars{margin:2px 0 0;color:var(--gold);font-size:12px;letter-spacing:1px}
-            .coords{margin:6px 0 0;color:var(--muted);font-size:10px;line-height:1.45}
-            .coords b{color:var(--ink);font-weight:600}
-            .meta{text-align:right}
-            .meta h2{margin:0 0 6px;font:700 16px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--navy)}
-            .meta .pill{display:inline-block;padding:4px 9px;border:1px solid var(--gold);color:var(--navy);
-                font:700 9px 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase;background:var(--soft)}
-            .meta p{margin:5px 0 0;color:var(--muted);font-size:10.5px}
-            .meta p b{color:var(--ink)}
-            .sec{margin:0 0 9px;border:1px solid var(--line);background:#fff}
-            .sec-h{display:flex;justify-content:space-between;align-items:center;gap:10px;
-                padding:6px 10px;background:linear-gradient(90deg,rgba(197,160,89,.16),rgba(197,160,89,.04));
-                border-bottom:1px solid var(--line)}
-            .sec-h h3{margin:0;font:700 10px 'Montserrat',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold)}
-            .sec-h .tag{font:700 10px 'Montserrat',sans-serif;color:var(--navy)}
-            .sec-b{padding:8px 10px}
-            .client{display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:center}
-            .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
-            .kv{display:flex;gap:8px;padding:3px 0;border-bottom:1px dotted #eee}
-            .kv:last-child{border-bottom:0}
-            .kv span{min-width:108px;color:var(--muted);font:600 9.5px 'Montserrat',sans-serif}
-            .kv b{font:700 11.5px 'Montserrat',sans-serif;color:var(--ink)}
-            .qr{width:88px;height:88px;border:1px solid var(--line);padding:4px;background:#fff}
-            .qr img{width:100%;height:100%;display:block}
-            .stay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 14px}
-            table.pay{width:100%;border-collapse:collapse}
-            table.pay th,table.pay td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:10.5px}
-            table.pay th{background:var(--soft);color:var(--muted);font:700 9px 'Montserrat',sans-serif;letter-spacing:.7px;text-transform:uppercase}
-            table.pay td:nth-child(2),table.pay td:nth-child(3),table.pay td:nth-child(4),
-            table.pay th:nth-child(2),table.pay th:nth-child(3),table.pay th:nth-child(4){text-align:right}
-            table.pay tr.total td{border-bottom:0;background:rgba(197,160,89,.08);font-weight:700;color:var(--navy)}
-            .sums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
-            .sum{padding:8px 9px;border:1px solid var(--line);background:var(--soft);text-align:center}
-            .sum span{display:block;margin-bottom:3px;font:700 8.5px 'Montserrat',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
-            .sum b{font:700 16px/1.1 'Cormorant Garamond',Georgia,serif}
-            .sum.ok{border-color:rgba(31,122,69,.35);background:rgba(31,122,69,.06)}
-            .sum.ok b{color:var(--ok)}
-            .sum.due{border-color:rgba(180,35,24,.3);background:rgba(180,35,24,.05)}
-            .sum.due b{color:var(--due)}
-            .mode{margin-top:7px;font-size:10.5px;color:var(--muted)}
-            .mode b{color:var(--ink)}
-            .foot{display:grid;grid-template-columns:1.4fr auto;gap:14px;align-items:center;margin:0 0 10px}
-            .thanks{font:600 22px/1.1 'Great Vibes',cursive;color:var(--navy)}
-            .thanks small{display:block;margin-top:4px;font:600 9.5px 'Montserrat',sans-serif;color:var(--muted)}
-            .seal{
-                width:72px;height:72px;margin:0;border:2px solid #2f5fad;border-radius:50%;
-                display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-                color:#2f5fad;transform:rotate(-8deg);opacity:.9;
-            }
-            .seal b{font:700 8px 'Montserrat',sans-serif;letter-spacing:.6px}
-            .seal span{font:700 14px/1 'Cormorant Garamond',Georgia,serif;margin:2px 0}
-            .seal i{font-style:normal;font-size:9px;color:var(--gold)}
-            .signs{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:0 0 12px}
-            .signs .sig{
-                min-height:52px;border-top:1px solid var(--navy);padding-top:7px;text-align:center;
-                font:700 9px 'Montserrat',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);
-            }
-            .page-foot{
-                margin:0;padding-top:8px;border-top:1.5px solid var(--gold);
-                text-align:center;color:var(--muted);font:600 9.5px/1.55 'Montserrat',sans-serif;
-            }
-            .page-foot b{color:var(--navy);font-weight:700}
-            .print-hint{
-                margin:0 0 8px;padding:7px 10px;border:1px dashed var(--gold);background:#fff8e8;
-                font:600 10px 'Montserrat',sans-serif;color:#7a5a18;text-align:center;
-            }
-            @media print{
-                .sheet{padding:0;max-width:none;min-height:277mm}
-                .print-hint{display:none!important}
-                .sec,.head,.sums,.foot,.signs,.page-foot,.sheet-end{break-inside:avoid;page-break-inside:avoid}
-            }
-        </style></head><body>
+            html,body{margin:0;padding:0;background:#fff;color:#1a2332;font:500 11px/1.4 'Montserrat',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+            .sheet{max-width:190mm;margin:0 auto;min-height:277mm;display:flex;flex-direction:column;background:#fff;position:relative;overflow:hidden}
+            .hero{display:grid;grid-template-columns:44% 56%;min-height:126px;position:relative;background:#fff}
+            .hero-left{background:#0b1c3f;color:#fff;display:flex;align-items:center;gap:12px;padding:16px 34px 24px 16px;clip-path:polygon(0 0,86% 0,100% 100%,0 100%);position:relative;z-index:1}
+            .hero-left:after{content:'';position:absolute;top:0;right:-10px;width:18px;height:140%;background:linear-gradient(#e0c07a,#c5a059);transform:skewX(-16deg)}
+            .mark{width:62px;height:62px;flex:0 0 62px}
+            .brand-name{font:700 26px/0.9 'Cormorant Garamond',Georgia,serif;letter-spacing:.6px;color:#f6efdd}
+            .brand-name span{display:block;color:#e0c07a;font-size:22px;letter-spacing:3px}
+            .stars{margin-top:5px;color:#e0c07a;letter-spacing:3px;font-size:12px}
+            .hero-right{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:10px;align-items:center;padding:14px 12px 22px 18px}
+            .coords{display:grid;gap:5px;font:600 10.5px/1.35 'Montserrat',sans-serif;color:#0b1c3f}
+            .coords div{display:flex;align-items:center;gap:7px;min-width:0}
+            .coords svg{width:13px;height:13px;flex:0 0 13px;stroke:#0b1c3f;fill:none;stroke-width:1.8}
+            .coords span{overflow-wrap:anywhere}
+            .facade{width:112px;height:78px;object-fit:cover;border-radius:8px;border:1px solid #e4dccb}
+            .wave{height:14px;margin-top:-8px;background:
+                radial-gradient(120% 18px at 20% 0,#c5a059 58%,transparent 60%),
+                linear-gradient(#0b1c3f,#0b1c3f);background-size:100% 10px,100% 8px;background-repeat:no-repeat;background-position:0 0,0 6px}
+            .titlebox{margin:12px auto 10px;width:min(430px,92%);border:1.6px solid #c5a059;border-radius:12px;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:10px;color:#0b1c3f}
+            .titlebox svg{width:28px;height:28px;stroke:#0b1c3f;fill:none;stroke-width:1.7}
+            .titlebox h2{margin:0;font:700 22px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.8px}
+            .titlebox p{margin:2px 0 0;font:600 12px 'Montserrat',sans-serif;color:#4b5563}
+            .meta-row{display:flex;justify-content:space-between;gap:10px;margin:0 0 10px}
+            .pill{background:#eef1f5;border-radius:999px;padding:5px 12px;font:700 10.5px 'Montserrat',sans-serif;color:#0b1c3f}
+            .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+            .card{border:1px solid #d9dee7;border-radius:12px;overflow:hidden}
+            .card h3{margin:0;padding:8px 10px;background:#eef2f7;color:#0b1c3f;font:700 12px 'Montserrat',sans-serif;display:flex;align-items:center;gap:7px}
+            .card h3 svg{width:16px;height:16px;stroke:#0b1c3f;fill:none;stroke-width:1.8}
+            .card .kv{display:grid;grid-template-columns:118px 1fr;gap:8px;padding:6px 10px;border-top:1px solid #eef1f5}
+            .card .kv span{color:#0b1c3f;font-weight:700}
+            .card .kv b{color:#1f2937;font-weight:600}
+            table.pay{width:100%;border-collapse:collapse;margin:4px 0 10px;border:1px solid #d9dee7;border-radius:10px;overflow:hidden}
+            table.pay th{background:#0b1c3f;color:#fff;font:700 9.5px 'Montserrat',sans-serif;letter-spacing:.4px;padding:8px;text-align:left}
+            table.pay td{padding:8px;border-bottom:1px solid #eceff3;font-size:11px}
+            table.pay th:nth-child(n+3),table.pay td:nth-child(n+3){text-align:right}
+            .bottom{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;align-items:start}
+            .modes{border:1px solid #d9dee7;border-radius:12px;padding:10px 12px}
+            .modes h3{margin:0 0 10px;font:700 12px 'Montserrat',sans-serif;color:#0b1c3f;display:flex;align-items:center;gap:7px}
+            .modes h3 svg{width:16px;height:16px;stroke:#0b1c3f;fill:none;stroke-width:1.8}
+            .mode-list{display:flex;flex-wrap:wrap;gap:10px 16px}
+            .mode-list label{display:flex;align-items:center;gap:7px;font-weight:600;color:#0b1c3f}
+            .box{width:16px;height:16px;border:1.6px solid #0b1c3f;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font:700 12px/1 Arial,sans-serif;color:#fff;background:#fff}
+            .box.on{background:#0b1c3f;border-color:#0b1c3f}
+            .sums{border:1px solid #d9dee7;border-radius:12px;overflow:hidden}
+            .sums div{display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #eef1f5}
+            .sums .total{background:#f6e7b8;font-weight:700}
+            .sums .paid{font-weight:700}
+            .sums .due{background:#e7f6ec;color:#1f7a45;font-weight:700;border-bottom:0}
+            .sums .due.open{background:#fdecec;color:#b42318}
+            .badge-wrap{text-align:center;margin:14px 0 8px}
+            .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#e7f6ec;color:#1f7a45;font-weight:700}
+            .badge i{width:18px;height:18px;border-radius:50%;background:#1f7a45;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+            .badge.open{background:#fdecec;color:#b42318}
+            .badge.open i{background:#b42318}
+            .foot{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:end;margin-top:auto;padding:8px 4px 18px}
+            .thanks{display:flex;align-items:center;gap:10px;color:#0b1c3f}
+            .thanks svg{width:28px;height:28px;stroke:#c5a059;fill:none;stroke-width:1.7;flex:0 0 28px}
+            .thanks p{margin:0;font:italic 600 15px/1.25 'Cormorant Garamond',Georgia,serif}
+            .seal-wrap{text-align:center}
+            .seal-wrap span{display:block;margin-bottom:6px;font:700 11px 'Montserrat',sans-serif;color:#0b1c3f}
+            .seal{width:92px;height:92px;margin:0 auto;border:2.4px solid #2f5fad;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2f5fad;transform:rotate(-8deg);position:relative}
+            .seal svg{width:28px;height:18px;margin-bottom:2px}
+            .seal b{font:700 8.5px 'Montserrat',sans-serif;letter-spacing:.4px}
+            .seal em{font:700 13px/1 'Cormorant Garamond',Georgia,serif;font-style:normal}
+            .sign{position:absolute;right:-18px;bottom:18px;font:700 28px/1 'Great Vibes',cursive;color:#2f5fad;transform:rotate(-18deg)}
+            .footbar{height:16px;margin:0 -2px;background:linear-gradient(#c5a059,#c5a059) 0 0/100% 4px no-repeat,#0b1c3f}
+            .print-hint{margin:0 0 8px;padding:6px 8px;border:1px dashed #c5a059;background:#fff8e8;font:600 10px 'Montserrat',sans-serif;color:#7a5a18;text-align:center}
+            @media print{.print-hint{display:none!important}.sheet{min-height:auto}}
+        </style></head><body class="recu-paiement">
         <div class="sheet">
-            <div class="topbar"></div>
-            <header class="head">
-                <div>
-                    <div class="brand">
-                        <img src="${esc(logoUrl)}" alt="Logo">
-                        <div>
-                            <h1>${esc(hotel.raison||'Al Jazeera Hotel')}</h1>
-                        </div>
-                    </div>
-                    <div class="coords">
-                        ${phone?`<div><b>Tél.</b> ${esc(phone)}</div>`:''}
-                        ${email?`<div><b>E-mail</b> ${esc(email)}</div>`:''}
+            <header class="hero">
+                <div class="hero-left">
+                    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M10 46h44v4H10z" fill="#e0c07a"/>
+                        <path d="M16 46V28l16-12 16 12v18" fill="none" stroke="#e0c07a" stroke-width="2.2"/>
+                        <path d="M24 46V34h6v12M34 46V34h6v12" fill="none" stroke="#e0c07a" stroke-width="2"/>
+                        <path d="M32 16V10" stroke="#e0c07a" stroke-width="2"/>
+                        <path d="M29 12h6" stroke="#e0c07a" stroke-width="2"/>
+                    </svg>
+                    <div>
+                        <div class="brand-name">ALJAZEERA<span>HOTEL</span></div>
+                        <div class="stars">★★★</div>
                     </div>
                 </div>
-                <div class="meta">
-                    <h2>Reçu d’Enregistrement<br>et de Paiement</h2>
-                    <div class="pill">Fiche client N° ${esc(ficheNo)}</div>
-                    <p>N° Reçu <b>${esc(recNo)}</b></p>
-                    <p>Date <b>${esc(dateFr(today()))} – ${esc(timeStr)}</b></p>
+                <div class="hero-right">
+                    <div class="coords">
+                        <div><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span>${esc(city)}</span></div>
+                        ${phone?`<div><svg viewBox="0 0 24 24"><path d="M7 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L17 13l4 1.5V18a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>${esc(phone)}</span></div>`:''}
+                        ${email?`<div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>${esc(email)}</span></div>`:''}
+                        ${site?`<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>${esc(site)}</span></div>`:''}
+                    </div>
+                    <img class="facade" src="${esc(facadeUrl)}" alt="">
                 </div>
             </header>
-
-            <section class="sec">
-                <div class="sec-h"><h3>Informations du Client</h3><span class="tag">Dossier ${esc(dossier)}</span></div>
-                <div class="sec-b client">
-                    <div class="grid2">
-                        <div class="kv"><span>Nom complet</span><b>${esc(d.nom||'—')}</b></div>
-                        <div class="kv"><span>${esc(d.idType||'CIN')}</span><b>${esc(d.cin||'—')}</b></div>
-                        <div class="kv"><span>Nationalité</span><b>${esc(d.nationalite||'—')}</b></div>
-                        <div class="kv"><span>N° contact</span><b>${esc(d.tel||'—')}</b></div>
-                        <div class="kv"><span>E-mail</span><b>${esc(d.email||'—')}</b></div>
-                        <div class="kv"><span>Responsable</span><b>${esc(d.commercial||'—')}</b></div>
-                    </div>
-                    <div class="qr"><img src="${qrUrl}" alt="QR" crossorigin="anonymous"></div>
-                </div>
-            </section>
-
-            <section class="sec">
-                <div class="sec-h"><h3>Détails du Séjour</h3></div>
-                <div class="sec-b stay">
-                    <div class="kv"><span>Chambre</span><b>${esc(d.num||room.num)}</b></div>
-                    <div class="kv"><span>Type</span><b>${esc(room.title||'—')}</b></div>
-                    <div class="kv"><span>Nuitées</span><b>${esc(d.nuits||1)}</b></div>
-                    <div class="kv"><span>Date Check-IN</span><b>${esc(dateFr(checkIn))}</b></div>
-                    <div class="kv"><span>Date Check-OUT</span><b>${esc(dateFr(checkOut))}</b></div>
-                    <div class="kv"><span>Personnes</span><b>${esc(d.personnes||1)}</b></div>
-                    <div class="kv"><span>Origine</span><b>${esc(canalLbl)}${d.canal==='commercial'&&d.commercialNom?' · '+esc(d.commercialNom):''}</b></div>
-                    <div class="kv"><span>Formules</span><b>${esc(repasTxt)}</b></div>
-                </div>
-            </section>
-
-            <section class="sec">
-                <div class="sec-h"><h3>Détail du Paiement</h3></div>
-                <div class="sec-b">
-                    <table class="pay">
-                        <thead>
-                            <tr><th>Désignation</th><th>Tarif / Nuité</th><th>Nuits</th><th>Montant</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Hébergement — ${esc(room.title||('Chambre '+room.num))}</td>
-                                <td>${esc(fmtAmt(d.tarif))}</td>
-                                <td>${esc(d.nuits||1)}</td>
-                                <td>${esc(fmtAmt(total))}</td>
-                            </tr>
-                            ${payLinesRows}
-                            ${payExtraRows}
-                            <tr class="total"><td colspan="3">Montant Du</td><td>${esc(fmtAmt(total))}</td></tr>
-                        </tbody>
-                    </table>
-                    <div class="sums">
-                        <div class="sum ok"><span>Montant payé</span><b>${esc(fmtAmt(paye))}</b></div>
-                        <div class="sum due"><span>Reste à payer</span><b>${esc(fmtAmt(solde))}</b></div>
-                        <div class="sum"><span>Mode de paiement</span><b>${esc(payModeLabel)}${d.type==='En compte'?' · dû au départ':''}</b></div>
-                    </div>
-                </div>
-            </section>
-
-            <div class="sheet-end">
-                <footer class="foot">
-                    <div class="thanks">Merci pour votre confiance !
-                        <small>Nous serons heureux de vous accueillir à nouveau.</small>
-                    </div>
-                    <div class="seal">
-                        <b>${esc(sealTop)}</b>
-                        <span>${esc(sealBottom)}</span>
-                    </div>
-                </footer>
-                <div class="signs">
-                    <div class="sig">Signature client</div>
-                    <div class="sig">Signature Responsable</div>
-                </div>
-                <div class="page-foot">
-                    ${footBits.length?footBits.map(x=>esc(x)).join(' &nbsp;·&nbsp; '):esc(hotel.raison||'Al Jazeera Hotel')}
+            <div class="wave"></div>
+            <div class="titlebox">
+                <svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M9 13l2 2 4-4"/></svg>
+                <div>
+                    <h2>REÇU DE PAIEMENT</h2>
+                    <p>Hôtel Aljazeera</p>
                 </div>
             </div>
+            <div class="meta-row">
+                <div class="pill">Reçu N° : ${esc(recNo)}</div>
+                <div class="pill">Date : ${esc(dateFr(today()))}</div>
+            </div>
+            <div class="cards">
+                <section class="card">
+                    <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 19c1.4-3 4-4.5 7-4.5S17.6 16 19 19"/></svg>Informations du client</h3>
+                    <div class="kv"><span>Nom et prénom :</span><b>${esc(d.nom||'—')}</b></div>
+                    <div class="kv"><span>CIN / Passeport :</span><b>${esc(d.cin||'—')}</b></div>
+                    <div class="kv"><span>Téléphone :</span><b>${esc(d.tel||'—')}</b></div>
+                </section>
+                <section class="card">
+                    <h3><svg viewBox="0 0 24 24"><path d="M3 18V9l9-5 9 5v9"/><path d="M7 18v-5h4v5M13 18v-5h4v5"/></svg>Détails du séjour</h3>
+                    <div class="kv"><span>N° de chambre :</span><b>${esc(d.num||room.num)}</b></div>
+                    <div class="kv"><span>Date d'arrivée :</span><b>${esc(dateFr(checkIn))}</b></div>
+                    <div class="kv"><span>Date de départ :</span><b>${esc(dateFr(checkOut))}</b></div>
+                    <div class="kv"><span>Nombre de nuits :</span><b>${esc(d.nuits||1)}</b></div>
+                </section>
+            </div>
+            <table class="pay">
+                <thead><tr><th>#</th><th>Désignation</th><th>Quantité</th><th>Prix unitaire (DH)</th><th>Montant (DH)</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Hébergement (${esc(room.title||('Chambre '+ (d.num||room.num)))})</td>
+                        <td>${esc(d.nuits||1)} nuit(s)</td>
+                        <td>${esc(fmtAmt(d.tarif))}</td>
+                        <td>${esc(fmtAmt(total))}</td>
+                    </tr>
+                    ${mealRows}
+                </tbody>
+            </table>
+            <div class="bottom">
+                <div class="modes">
+                    <h3><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Mode de paiement :</h3>
+                    <div class="mode-list">
+                        ${modeBoxes.map(([label,on])=>`<label><span class="box${on?' on':''}">${on?'✓':''}</span>${esc(label)}</label>`).join('')}
+                    </div>
+                    ${paiements.length>1?`<p style="margin:8px 0 0;font-size:10px;color:#6b7280">${paiements.map((p,i)=>esc((i+1)+'. '+payModeLabelOf(p.type)+' '+fmtAmt(p.montant))).join(' · ')}</p>`:''}
+                </div>
+                <div class="sums">
+                    <div><span>Sous-total :</span><b>${esc(fmtAmt(total))} DH</b></div>
+                    <div><span>Remise :</span><b>0,00 DH</b></div>
+                    <div class="total"><span>Montant total :</span><b>${esc(fmtAmt(total))} DH</b></div>
+                    <div class="paid"><span>Montant payé :</span><b>${esc(fmtAmt(paye))} DH</b></div>
+                    <div class="due${paidDone?'':' open'}"><span>Reste à payer :</span><b>${esc(fmtAmt(solde))} DH</b></div>
+                </div>
+            </div>
+            <div class="badge-wrap"><div class="badge${paidDone?'':' open'}"><i>${paidDone?'✓':'!'}</i>${paidDone?'Paiement effectué':'Reste à payer '+esc(fmtAmt(solde))+' DH'}</div></div>
+            <footer class="foot">
+                <div class="thanks">
+                    <svg viewBox="0 0 24 24"><path d="M6 16h12l-1.2-6.2A4.8 4.8 0 0 0 12 6a4.8 4.8 0 0 0-4.8 3.8L6 16z"/><path d="M10 16v1a2 2 0 0 0 4 0v-1"/><path d="M12 4v2"/></svg>
+                    <p>Merci pour votre confiance et votre séjour<br>à ALJAZEERA HOTEL.</p>
+                </div>
+                <div class="seal-wrap">
+                    <span>Cachet et signature</span>
+                    <div class="seal">
+                        <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M8 30h48v4H8z" fill="#2f5fad"/><path d="M14 30V18l18-12 18 12v12" fill="none" stroke="#2f5fad" stroke-width="2.2"/><path d="M24 30V22h6v8M34 30V22h6v8" fill="none" stroke="#2f5fad" stroke-width="2"/></svg>
+                        <b>ALJAZEERA</b><em>HOTEL</em><b>★★★</b>
+                        <i class="sign">Aj</i>
+                    </div>
+                </div>
+            </footer>
+            <div class="footbar"></div>
         </div>
         </body></html>`;
         const fileBase='Recu-'+recNo.replace(/[^\w.-]+/g,'_');
@@ -18198,32 +18526,75 @@ const CHETAT=(function(){
         else printReceiptHtml(html);
     }
 
+    function closeReceiptPreview(){
+        const ov=document.getElementById('ajReceiptPreview');
+        if(!ov)return;
+        ov.classList.remove('show');
+        ov.setAttribute('aria-hidden','true');
+    }
+
     function printReceiptHtml(html){
-        /* iframe même origine : pas de blob:... dans le pied Chrome */
-        let frame=document.getElementById('rfPrintFrame');
-        if(!frame){
-            frame=document.createElement('iframe');
-            frame.id='rfPrintFrame';
-            frame.setAttribute('aria-hidden','true');
-            frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none';
-            document.body.appendChild(frame);
+        let ov=document.getElementById('ajReceiptPreview');
+        if(!ov){
+            ov=document.createElement('div');
+            ov.id='ajReceiptPreview';
+            ov.setAttribute('aria-hidden','true');
+            ov.innerHTML=`<div class="aj-recu-bar">
+                <div><strong>Aperçu du reçu</strong><span>Vérifiez le reçu, puis lancez l’impression.</span></div>
+                <div class="aj-recu-actions">
+                    <button type="button" class="aj-recu-close" id="ajReceiptPreviewClose">Fermer</button>
+                    <button type="button" class="aj-recu-print" id="ajReceiptPreviewPrint">Imprimer</button>
+                </div>
+            </div>
+            <iframe id="ajReceiptPreviewFrame" title="Aperçu du reçu de paiement"></iframe>`;
+            document.body.appendChild(ov);
+            ov.querySelector('#ajReceiptPreviewClose')?.addEventListener('click',closeReceiptPreview);
+            ov.addEventListener('click',e=>{if(e.target===ov)closeReceiptPreview();});
+            ov.querySelector('#ajReceiptPreviewPrint')?.addEventListener('click',()=>{
+                const frame=document.getElementById('ajReceiptPreviewFrame');
+                const win=frame?.contentWindow;
+                const doc=frame?.contentDocument||win?.document;
+                if(!win||!doc){alert('Impression impossible.');return;}
+                try{
+                    if(doc.body&&!doc.getElementById('ajPrintHint')){
+                        const hint=doc.createElement('div');
+                        hint.id='ajPrintHint';
+                        hint.className='print-hint';
+                        hint.textContent='Dans la fenêtre d’impression : décochez « En-têtes et pieds de page » pour retirer l’URL et 1/1.';
+                        doc.body.insertBefore(hint,doc.body.firstChild);
+                    }
+                }catch(e){}
+                const go=()=>{
+                    try{win.focus();}catch(e){}
+                    setTimeout(()=>{
+                        try{win.print();}catch(e){alert('Impression impossible.');}
+                    },200);
+                };
+                if(doc.fonts&&doc.fonts.ready)doc.fonts.ready.then(go).catch(go);
+                else go();
+            });
+            document.addEventListener('keydown',e=>{
+                if(e.key==='Escape'&&document.getElementById('ajReceiptPreview')?.classList.contains('show'))closeReceiptPreview();
+            });
         }
-        const doc=frame.contentDocument||frame.contentWindow?.document;
+        const frame=document.getElementById('ajReceiptPreviewFrame');
+        const doc=frame?.contentDocument||frame?.contentWindow?.document;
         if(!doc){alert('Impression impossible.');return;}
-        const hinted=html.replace('<div class="sheet">','<div class="sheet"><div class="print-hint">Dans la fenêtre d’impression : décochez « En-têtes et pieds de page » pour retirer l’URL et 1/1.</div>');
+        const keepCase=html.includes('recu-paiement');
         doc.open();
-        doc.write(hinted);
+        doc.write(html);
         doc.close();
-        try{doc.title=' ';}catch(e){}
-        const win=frame.contentWindow;
-        const go=()=>{
-            try{win.focus();}catch(e){}
-            setTimeout(()=>{
-                try{win.print();}catch(e){alert('Impression impossible.');}
-            },350);
-        };
-        if(doc.fonts&&doc.fonts.ready)doc.fonts.ready.then(go).catch(go);
-        else go();
+        try{
+            if(doc.head&&!keepCase&&!doc.getElementById('ajUpperPrint')){
+                const st=doc.createElement('style');
+                st.id='ajUpperPrint';
+                st.textContent='html,body,body *{text-transform:uppercase!important}';
+                doc.head.appendChild(st);
+            }
+        }catch(e){}
+        try{doc.title='Reçu de paiement';}catch(e){}
+        ov.classList.add('show');
+        ov.setAttribute('aria-hidden','false');
     }
 
     function loadHtml2Pdf(){
@@ -18904,29 +19275,57 @@ const CHETAT=(function(){
     function viewRoom(num){
         syncFromStorage();
         const key=String(num||'');
-        const saved=getResas()[key];
+        const saved=resaByNum(key);
         const r=roomOrFallback(key,saved);
         if(!r)return;
         if(stayOccupied(r,saved)&&!(window.ajOccPerm?.('voir')||window.ajCanViewOccupiedForm?.()))return;
         showForm(r,saved||null,stayOccupied(r,saved)?{view:true,fromOcc:true}:{view:true});
     }
 
-    function printRoom(num,isPdf){
+    function viewStay(num,stay){
         syncFromStorage();
         const key=String(num||'');
-        const saved=getResas()[key];
-        const r=roomOrFallback(key,saved);
+        const saved=resaByNum(key);
+        const liveMatch=!!(saved&&stay&&(
+            (stay.uid&&saved.uid&&String(stay.uid)===String(saved.uid))||
+            (stay.ref&&(saved.ref||saved.id)&&String(stay.ref)===String(saved.ref||saved.id))||
+            (stay.at&&saved.at&&Number(stay.at)===Number(saved.at))
+        ));
+        if(!stay||liveMatch){viewRoom(key);return;}
+        if(!(window.ajOccPerm?.('voir')||window.ajCanViewOccupiedForm?.()))return;
+        const data={...stay,validated:true,statusChambre:stay.statusChambre||stay.statut||'terminee'};
+        const r=roomOrFallback(key,data);
         if(!r)return;
-        if(stayOccupied(r,saved)&&!window.ajOccPerm?.('imprimer'))return;
-        if(!saved?.validated||window.AJ_RESA_SYNC?.isPending?.()){
-            alert('Impression impossible : validez d\'abord la réservation et attendez la confirmation serveur.');
-            return;
-        }
-        showForm(r,saved||null,stayOccupied(r,saved)?{view:true,print:true,fromOcc:true}:{view:true});
-        printForm(r,!!isPdf);
+        showForm(r,data,{view:true,fromOcc:true});
     }
 
-    return{render,renderEtages,select,reserve,lateEntry,openDashRoom,editOccupiedRoom,viewRoom,printRoom,showAddModal,showEditRoomModal,openContenu,openRoomFiche};
+    function printStay(stay,isPdf){
+        syncFromStorage();
+        if(!stay||!window.ajOccPerm?.('imprimer'))return;
+        if(!isClosedStay(stay)){
+            alert('Impression possible après la clôture de la chambre.');
+            return;
+        }
+        if(window.AJ_RESA_SYNC?.isPending?.()){
+            alert('Impression impossible : attendez la confirmation serveur.');
+            return;
+        }
+        const key=String(stay.num||'');
+        const data={...stay,validated:true,statut:'terminee',statusChambre:'terminee'};
+        const r=roomOrFallback(key,data);
+        if(!r)return;
+        printForm(r,!!isPdf,data);
+    }
+
+    function printRoom(num,isPdf){
+        const key=String(num||'');
+        const stays=window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:false}):[];
+        const closed=stays.filter(s=>String(s.num||'')===key&&isClosedStay(s));
+        if(closed.length===1)printStay(closed[0],isPdf);
+        else alert('Impression possible après la clôture de la chambre.');
+    }
+
+    return{render,renderEtages,select,reserve,lateEntry,openDashRoom,editOccupiedRoom,viewRoom,viewStay,printRoom,printStay,showAddModal,showEditRoomModal,openContenu,openRoomFiche};
 })();
 window.CHETAT=CHETAT;
 
@@ -19441,8 +19840,16 @@ const RESA=(function(){
         else editRow(num);
     }
 
-    function printRow(num){
-        if(num&&window.CHETAT?.printRoom)window.CHETAT.printRoom(num,false);
+    function printRow(btn){
+        const uid=String(btn?.dataset?.uid||'');
+        const ref=String(btn?.dataset?.ref||'');
+        const num=String(btn?.dataset?.num||'');
+        const stay=list().find(r=>{
+            if(uid&&String(r.uid||'')===uid)return true;
+            if(ref&&String(r.ref||r.id||'')===ref&&(!num||String(r.num||'')===num))return true;
+            return false;
+        });
+        if(stay&&window.CHETAT?.printStay)window.CHETAT.printStay(stay,false);
     }
 
     function cancelRow(num){
@@ -19492,16 +19899,17 @@ const RESA=(function(){
         window.BCL?.render?.();
         window.AJ_BELL?.ping?.();
         if(typeof activatePanel==='function')activatePanel('ch-occupees','C-Occupées');
+        setTimeout(()=>openOccPayIfDue(num),120);
     }
 
-    /** Nuités réelles = arrivée → date de fin. Même jour (changement de chambre) = 0. */
+    /** Nuités réelles = arrivée → date de fin. Même jour = 1 nuitée minimum. */
     function nightsFromTo(arriveIso,endIso){
         const a=String(arriveIso||'').slice(0,10);
         const b=String(endIso||'').slice(0,10);
-        if(!/^\d{4}-\d{2}-\d{2}$/.test(a)||!/^\d{4}-\d{2}-\d{2}$/.test(b))return 0;
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(a)||!/^\d{4}-\d{2}-\d{2}$/.test(b))return 1;
         const d1=new Date(a+'T00:00:00'),d2=new Date(b+'T00:00:00');
-        if(Number.isNaN(d1.getTime())||Number.isNaN(d2.getTime())||d2<d1)return 0;
-        return Math.max(0,Math.round((d2-d1)/86400000));
+        if(Number.isNaN(d1.getTime())||Number.isNaN(d2.getTime())||d2<d1)return 1;
+        return Math.max(1,Math.round((d2-d1)/86400000));
     }
 
     function closeOccResilModal(){
@@ -19509,6 +19917,7 @@ const RESA=(function(){
         if(!m)return;
         m.classList.remove('show');
         m.setAttribute('aria-hidden','true');
+        document.getElementById('occResilDialog')?.classList.remove('occ-pay-dlg');
     }
 
     /** Libère / annule un séjour. wipeFinance (Balance) : montant/payé/solde/tarif → 0. */
@@ -19593,8 +20002,8 @@ const RESA=(function(){
             const nuits=nightsFromTo(arrive,endIso);
             const tarifPrev=num(prev.tarif!=null?prev.tarif:cur?.tarif);
             let montant=0,paye=0,solde=0,tarif=tarifPrev,type='',nreg='',bnq='',tire='',encaisse='';
-            if(wipe||nuits===0){
-                // Fausse résa (Balance) ou même jour : tout à 0 (y compris tarif pour bloquer tout recalcul)
+            if(wipe){
+                // Fausse résa (Balance) : tout à 0 (y compris tarif pour bloquer tout recalcul)
                 montant=0;paye=0;solde=0;tarif=0;
             }else{
                 // C-Occupées : départ / changement — nuités recalculées, paiement conservé
@@ -19769,7 +20178,7 @@ const RESA=(function(){
                         <label for="occResilA">Date de libération</label>
                         <input type="text" class="js-date" id="occResilA" value="${esc(aDefault==='—'?'':aDefault)}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off">
                     </div>
-                    <p class="occ-resil-meta" id="occResilMeta">Nuités = arrivée → date. Même jour = 0 nuit (changement de chambre).</p>
+                    <p class="occ-resil-meta" id="occResilMeta">Nuités = arrivée → date. Même jour = 1 nuitée minimum.</p>
                 </div>
                 <div class="bc-dialog-actions">
                     <button type="button" class="btn ghost" id="occResilCancel">Annuler</button>
@@ -19791,9 +20200,9 @@ const RESA=(function(){
                 if(!endIso){el.textContent='Saisissez la date de libération.';return;}
                 if(endIso<startIso){el.textContent='La date ne peut pas être avant l\'arrivée.';return;}
                 const n=nightsFromTo(startIso,endIso);
-                el.textContent=n===0
-                    ?'Même jour : 0 nuit — changement de chambre. Chambre disponible.'
-                    :('Départ anticipé : '+n+' nuit(s) · chambre libérée.');
+                el.textContent=n===1&&endIso===startIso
+                    ?'Même jour : 1 nuitée · chambre libérée.'
+                    :('Départ : '+n+' nuit(s) · chambre libérée.');
             }
         };
         document.getElementById('occResilDe')?.addEventListener('input',syncMeta);
@@ -19844,16 +20253,16 @@ const RESA=(function(){
             return true;
         });
         if(!row){alert('Aucune occupation active pour la chambre '+roomNum+'.');return false;}
-        // Date de clôture = aujourd'hui — nuités = arrivée → clôture (même jour = 0)
+        // Date de clôture = aujourd'hui — nuités = arrivée → clôture (même jour = 1)
         const closeDate=iso(new Date());
-        const finalNuits=nightsFromTo(row.date,closeDate);
-        const finalMontant=row.tarif>0?(window.AJ_CALC?window.AJ_CALC.round2(row.tarif*finalNuits):Math.round(row.tarif*finalNuits*100)/100):(finalNuits===0?0:row.montant);
+        const finalNuits=Math.max(1,nightsFromTo(row.date,closeDate));
+        const finalMontant=row.tarif>0?(window.AJ_CALC?window.AJ_CALC.round2(row.tarif*finalNuits):Math.round(row.tarif*finalNuits*100)/100):row.montant;
         const finalSolde=Math.max(0,window.AJ_CALC?window.AJ_CALC.round2(finalMontant-row.paye):Math.round((finalMontant-row.paye)*100)/100);
-        const prevNuits=Math.max(0,num(row.nuits)||0);
+        const prevNuits=Math.max(1,num(row.nuits)||1);
         const msg='Clôturer le séjour de '+(row.nom||'Client')+' (Chambre '+roomNum+') ?\n'
             +'Arrivée : '+frDate(row.date)+' → Clôture : '+frDate(closeDate)+'\n'
             +'Nuités : '+(prevNuits!==finalNuits?prevNuits+' prévues → '+finalNuits+' réelles':finalNuits+' nuit(s)')
-            +(finalNuits===0?' (même jour)':'')
+            +(finalNuits===1&&closeDate===String(row.date||'').slice(0,10)?' (même jour)':'')
             +' · Total : '+fmtDH(finalMontant)
             +(finalSolde>0.009
                 ?'\nSolde dû : '+fmtDH(finalSolde)+' — vous pouvez clôturer sans solder (reste en Balance séjours).\nOu utilisez l\'icône Payer avant de clôturer.'
@@ -19958,7 +20367,8 @@ const RESA=(function(){
         ['Eff','Effet'],
         ['Vers','Versement'],
         ['Vir','Vir'],
-        ['TPE','TPE']
+        ['TPE','TPE'],
+        ['En compte','En compte']
     ];
 
     function openOccPayModal(roomNum){
@@ -19970,7 +20380,7 @@ const RESA=(function(){
         }
         const row=list().find(x=>x.active&&String(x.num)===roomNum&&x.statut==='occupee');
         if(!row){alert('Aucune occupation active pour la chambre '+roomNum+'.');return;}
-        if(!(num(row.solde)>0.009)){alert('Aucun solde à régler pour cette chambre.');return;}
+        if(!(num(row.solde)>0.009))return;
         const m=document.getElementById('occResilModal');
         const box=document.getElementById('occResilDialog');
         if(!m||!box){
@@ -19980,45 +20390,128 @@ const RESA=(function(){
             return;
         }
         const curType=OCC_PAY_OPTS.some(o=>o[0]===row.type)?row.type:'Esp';
-        box.innerHTML=`<h3 id="occResilTitle">Régler — Ch. ${esc(row.num)}</h3>
-            <p class="bc-sub">${esc(row.nom||'Client')} · Total ${esc(fmtDH(row.montant))} · Payé ${esc(fmtDH(row.paye))} · Solde ${esc(fmtDH(row.solde))}</p>
-            <div class="occ-pay-form">
-                <label for="occPayAmt">Montant encaissé
-                    <input type="number" id="occPayAmt" min="0" step="0.01" value="${esc(row.solde)}">
-                </label>
-                <label for="occPayType">Type de paiement
-                    <select id="occPayType">${OCC_PAY_OPTS.map(([v,l])=>`<option value="${esc(v)}"${v===curType?' selected':''}>${esc(l)}</option>`).join('')}</select>
-                </label>
-                <label data-occ-inst hidden for="occPayNreg">N° Rég<input type="text" id="occPayNreg" value="${esc(row.nreg||'')}"></label>
-                <label data-occ-inst hidden for="occPayBnq">Banque<input type="text" id="occPayBnq" value="${esc(row.bnq||'')}"></label>
-                <label data-occ-inst hidden for="occPayTire">Nom Tiré<input type="text" id="occPayTire" value="${esc(row.tire||'')}"></label>
-                <label data-occ-inst hidden for="occPayEnc">Date Encaiss.<input type="text" class="js-date" id="occPayEnc" value="${esc(row.encaisse&&String(row.encaisse).includes('-')?frDate(row.encaisse):(row.encaisse||''))}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></label>
+        const todayPay=frDate(iso(new Date()));
+        const departTxt=(!row.depart||row.openStay)?'Ouverte':frDate(row.depart);
+        const modeOpts=sel=>OCC_PAY_OPTS.map(([v,l])=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`).join('');
+        const lineHtml=(amount)=>`<div class="occ-pay-line">
+                <label>Mnt Payé<input type="number" class="occ-pay-amt" min="0" step="0.01" value="${esc(amount)}"></label>
+                <label>Mode<select class="occ-pay-mode">${modeOpts(curType)}</select></label>
+                <label>N°<input type="text" class="occ-pay-nreg" autocomplete="off"></label>
+                <label>Banque<input type="text" class="occ-pay-bnq" autocomplete="off"></label>
+                <label>Nom tiré<input type="text" class="occ-pay-tire" autocomplete="off"></label>
+                <label>Trésorerie<input type="text" class="occ-pay-treso" readonly></label>
+            </div>`;
+        box.classList.add('occ-pay-dlg');
+        box.innerHTML=`<h3 id="occResilTitle">Paiement — Ch. ${esc(row.num)}</h3>
+            <p class="bc-sub">${esc(row.nom||'Client')} · Déjà payé ${esc(fmtDH(row.paye))}</p>
+            <div class="occ-pay-stay">
+                <label>Date<input type="text" id="occPayDate" class="js-date" value="${esc(todayPay)}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></label>
+                <label>N° Chambre<input type="text" value="${esc(row.num)}" readonly></label>
+                <label>Nom Client<input type="text" value="${esc(row.nom||'')}" readonly></label>
+                <label>Date Arrivée<input type="text" value="${esc(frDate(row.date))}" readonly></label>
+                <label>Date Départ<input type="text" value="${esc(departTxt)}" readonly></label>
+                <label>Nbrs Nuités<input type="text" value="${esc(row.nuits)}" readonly></label>
+                <label>Tarif / Nuitée<input type="text" value="${esc(fmtDH(row.tarif))}" readonly></label>
+                <label>Total<input type="text" value="${esc(fmtDH(row.montant))}" readonly></label>
+            </div>
+            <div id="occPayLines">${lineHtml(curType==='En compte'?0:row.solde)}</div>
+            <div class="occ-pay-solde">
+                <label>Solde<input type="text" id="occPaySolde" value="${esc(fmtDH(0))}" readonly></label>
+                <button type="button" class="occ-pay-pm" id="occPayPlus" title="Ajouter un mode de paiement" aria-label="Ajouter un mode de paiement">+</button>
+                <button type="button" class="occ-pay-pm" id="occPayMinus" title="Retirer un mode de paiement" aria-label="Retirer un mode de paiement">−</button>
             </div>
             <div class="bc-dialog-actions">
                 <button type="button" class="btn ghost" id="occResilCancel">Annuler</button>
-                <button type="button" class="btn-gold" id="occResilOk">Valider le paiement</button>
+                <button type="button" class="btn-gold" id="occResilOk">Valider</button>
             </div>`;
-        const syncInst=()=>{
-            const t=document.getElementById('occPayType')?.value||'';
-            const inst=t==='Chq'||t==='Eff'||t==='Vers';
-            box.querySelectorAll('[data-occ-inst]').forEach(el=>{el.hidden=!inst;});
+        const round2=v=>window.AJ_CALC?window.AJ_CALC.round2(v):Math.round(num(v)*100)/100;
+        const syncLine=line=>{
+            const mode=line.querySelector('.occ-pay-mode')?.value||'Esp';
+            const cash=mode==='Esp';
+            const account=mode==='En compte';
+            const lock=cash||account;
+            ['occ-pay-nreg','occ-pay-bnq','occ-pay-tire'].forEach(cls=>{
+                const el=line.querySelector('.'+cls);
+                if(!el)return;
+                el.disabled=lock;
+                if(lock)el.value='';
+            });
+            const amt=line.querySelector('.occ-pay-amt');
+            if(amt){
+                amt.disabled=account;
+                if(account)amt.value='0';
+                else if(!(num(amt.value)>0)){
+                    const others=round2([...box.querySelectorAll('.occ-pay-line')].filter(x=>x!==line).reduce((s,x)=>s+num(x.querySelector('.occ-pay-amt')?.value),0));
+                    amt.value=String(Math.max(0,round2(num(row.solde)-others)));
+                }
+            }
+            const treso=line.querySelector('.occ-pay-treso');
+            if(treso)treso.value=account?'—':(cash?'Caisse':'Compte');
         };
-        syncInst();
-        document.getElementById('occPayType')?.addEventListener('change',syncInst);
+        const syncSolde=()=>{
+            const paid=round2([...box.querySelectorAll('.occ-pay-amt')].reduce((s,el)=>s+num(el.value),0));
+            const left=Math.max(0,round2(num(row.solde)-paid));
+            const soldeEl=document.getElementById('occPaySolde');
+            if(soldeEl)soldeEl.value=fmtDH(left);
+        };
+        const bindLines=()=>{
+            box.querySelectorAll('.occ-pay-line').forEach(line=>{
+                syncLine(line);
+                if(line.dataset.bound)return;
+                line.dataset.bound='1';
+                line.querySelector('.occ-pay-mode')?.addEventListener('change',()=>{syncLine(line);syncSolde();});
+                line.querySelector('.occ-pay-amt')?.addEventListener('input',syncSolde);
+            });
+            syncSolde();
+        };
+        bindLines();
+        document.getElementById('occPayPlus')?.addEventListener('click',()=>{
+            const paid=round2([...box.querySelectorAll('.occ-pay-amt')].reduce((s,el)=>s+num(el.value),0));
+            const left=Math.max(0,round2(num(row.solde)-paid));
+            document.getElementById('occPayLines')?.insertAdjacentHTML('beforeend',lineHtml(left||''));
+            bindLines();
+        });
+        document.getElementById('occPayMinus')?.addEventListener('click',()=>{
+            const lines=box.querySelectorAll('.occ-pay-line');
+            if(lines.length<2)return;
+            lines[lines.length-1].remove();
+            bindLines();
+        });
         document.getElementById('occResilCancel')?.addEventListener('click',closeOccResilModal);
         document.getElementById('occResilOk')?.addEventListener('click',()=>{
             try{
-                const addAmt=num(document.getElementById('occPayAmt')?.value);
-                if(!(addAmt>0)){alert('Veuillez saisir un montant supérieur à 0.');return;}
-                const type=document.getElementById('occPayType')?.value||'Esp';
-                const inst=type==='Chq'||type==='Eff'||type==='Vers';
-                const nreg=inst?(document.getElementById('occPayNreg')?.value||'').trim():'';
-                const bnq=inst?(document.getElementById('occPayBnq')?.value||'').trim():'';
-                const tire=inst?(document.getElementById('occPayTire')?.value||'').trim():'';
-                const encRaw=inst?(document.getElementById('occPayEnc')?.value||'').trim():'';
-                const encaisse=inst?(typeof ajIso==='function'?ajIso(encRaw):encRaw):'';
-                const ok=applyOccPayment(roomNum,addAmt,type,nreg,bnq,tire,encaisse);
-                if(ok!==false)closeOccResilModal();
+                const dateRaw=(document.getElementById('occPayDate')?.value||'').trim();
+                const encaisse=typeof ajIso==='function'?ajIso(dateRaw):dateRaw;
+                const lines=[...box.querySelectorAll('.occ-pay-line')].map(line=>{
+                    const type=line.querySelector('.occ-pay-mode')?.value||'Esp';
+                    const cash=type==='Esp'||type==='En compte';
+                    return{
+                        montant:type==='En compte'?0:num(line.querySelector('.occ-pay-amt')?.value),
+                        type,
+                        nreg:cash?'':(line.querySelector('.occ-pay-nreg')?.value||'').trim(),
+                        bnq:cash?'':(line.querySelector('.occ-pay-bnq')?.value||'').trim(),
+                        tire:cash?'':(line.querySelector('.occ-pay-tire')?.value||'').trim(),
+                        encaisse:encaisse||'',
+                        treso:line.querySelector('.occ-pay-treso')?.value||''
+                    };
+                });
+                const paidLines=lines.filter(l=>l.type!=='En compte');
+                const onAccount=lines.some(l=>l.type==='En compte');
+                if(!paidLines.length){
+                    if(!onAccount){alert('Veuillez saisir un montant supérieur à 0.');return;}
+                    const ok=applyOccEnCompte(roomNum);
+                    if(ok!==false)closeOccResilModal();
+                    return;
+                }
+                if(paidLines.some(l=>!(l.montant>0))){alert('Veuillez saisir un montant supérieur à 0.');return;}
+                const addAmt=round2(paidLines.reduce((s,l)=>s+l.montant,0));
+                if(addAmt>round2(num(row.solde))+0.009){alert('Le montant payé dépasse le solde.');return;}
+                const last=paidLines[paidLines.length-1];
+                const ok=applyOccPayment(roomNum,addAmt,last.type,last.nreg,last.bnq,last.tire,last.encaisse,paidLines);
+                if(ok!==false){
+                    if(onAccount&&addAmt<round2(num(row.solde))-0.009)applyOccEnCompte(roomNum);
+                    closeOccResilModal();
+                }
             }catch(err){
                 console.error('occPayOk',err);
                 alert('Erreur lors du paiement. Réessayez (Ctrl+F5).');
@@ -20026,25 +20519,79 @@ const RESA=(function(){
         });
         m.classList.add('show');
         m.setAttribute('aria-hidden','false');
-        setTimeout(()=>document.getElementById('occPayAmt')?.focus(),40);
+        setTimeout(()=>box.querySelector('.occ-pay-amt')?.focus(),40);
     }
 
-    function applyOccPayment(roomNum,addAmt,type,nreg,bnq,tire,encaisse){
+    function applyOccEnCompte(roomNum){
         roomNum=String(roomNum||'');
-        addAmt=num(addAmt);
+        const row=list().find(x=>x.active&&String(x.num)===roomNum&&x.statut==='occupee');
+        if(!row){alert('Séjour introuvable.');return false;}
+        const resas=load('aj_ch_resa',{});
+        let log=load('aj_resa_log',[]);
+        if(!Array.isArray(log))log=[];
+        let hit=-1;
+        for(let i=log.length-1;i>=0;i--){
+            const x=log[i];
+            if(!x||typeof x!=='object')continue;
+            if(row.uid&&x.uid&&String(x.uid)===String(row.uid)){hit=i;break;}
+            if(row.at&&x.at&&String(x.at)===String(row.at)){hit=i;break;}
+            if(row.ref&&String(x.ref||x.id||'')===String(row.ref)&&String(x.num||'')===roomNum){hit=i;break;}
+        }
+        const patch={type:'En compte',nreg:'',bnq:'',tire:'',encaisse:''};
+        if(resas[roomNum]&&String(resas[roomNum].uid||'')===String(row.uid||resas[roomNum].uid||'')){
+            resas[roomNum]={...resas[roomNum],...patch};
+            localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
+        }else if(resas[roomNum]&&String(resas[roomNum].num||roomNum)===roomNum){
+            resas[roomNum]={...resas[roomNum],...patch};
+            localStorage.setItem('aj_ch_resa',JSON.stringify(resas));
+        }
+        if(hit>=0)log[hit]={...log[hit],...patch};
+        localStorage.setItem('aj_resa_log',JSON.stringify(log));
+        window.AJ_RESA_SYNC?.touchLocal?.();
+        try{
+            render();
+            window.DASH?.render();
+            window.BCL?.render();
+            window.BPY?.render();
+            window.ARCH?.render();
+            window.CHETAT?.render?.();
+            window.AJ_RESA_SYNC?.syncToServer();
+            window.AJ_BELL?.ping?.();
+        }catch(e){console.error('applyOccEnCompte refresh',e);}
+        return true;
+    }
+
+    function applyOccPayment(roomNum,addAmt,type,nreg,bnq,tire,encaisse,lines){
+        roomNum=String(roomNum||'');
+        const round2=v=>window.AJ_CALC?window.AJ_CALC.round2(v):Math.round(num(v)*100)/100;
+        const payLines=(Array.isArray(lines)?lines:[]).map(l=>({
+            montant:round2(num(l.montant)),
+            type:l.type||'Esp',
+            nreg:l.nreg||'',bnq:l.bnq||'',tire:l.tire||'',encaisse:l.encaisse||encaisse||'',
+            treso:l.treso||''
+        })).filter(l=>l.montant>0);
+        if(!payLines.length){
+            addAmt=num(addAmt);
+            if(addAmt>0)payLines.push({montant:round2(addAmt),type:type||'Esp',nreg:nreg||'',bnq:bnq||'',tire:tire||'',encaisse:encaisse||'',treso:''});
+        }
+        addAmt=round2(payLines.reduce((s,l)=>s+l.montant,0));
         if(!roomNum||!(addAmt>0))return false;
         const row=list().find(x=>x.active&&String(x.num)===roomNum);
         if(!row){alert('Séjour introuvable.');return false;}
-        const round2=v=>window.AJ_CALC?window.AJ_CALC.round2(v):Math.round(num(v)*100)/100;
+        if(addAmt>round2(num(row.solde))+0.009){alert('Le montant payé dépasse le solde.');return false;}
         const newPaye=round2(num(row.paye)+addAmt);
         const newSolde=Math.max(0,round2(num(row.montant)-newPaye));
-        const payType=type||'Esp';
-        const entry={
-            at:Date.now(),
-            montant:round2(addAmt),
-            type:payType,
-            nreg:nreg||'',bnq:bnq||'',tire:tire||'',encaisse:encaisse||''
-        };
+        const last=payLines[payLines.length-1];
+        const payType=last.type||type||'Esp';
+        nreg=last.nreg;bnq=last.bnq;tire=last.tire;encaisse=last.encaisse;
+        const stamp=Date.now();
+        const entries=payLines.map((l,i)=>({
+            at:stamp+i,
+            montant:l.montant,
+            type:l.type,
+            nreg:l.nreg,bnq:l.bnq,tire:l.tire,encaisse:l.encaisse,
+            treso:l.treso||((l.type==='Esp')?'Caisse':'Compte')
+        }));
         const resas=load('aj_ch_resa',{});
         let log=load('aj_resa_log',[]);
         if(!Array.isArray(log))log=[];
@@ -20069,7 +20616,7 @@ const RESA=(function(){
                 nreg:row.nreg||'',bnq:row.bnq||'',tire:row.tire||'',encaisse:row.encaisse||''
             }];
         }
-        paiements.push(entry);
+        entries.forEach(entry=>paiements.push(entry));
 
         if(resas[roomNum]){
             resas[roomNum]={
@@ -20177,12 +20724,13 @@ const RESA=(function(){
     }
 
     function occActionsHtml(r,closed){
-        if(closed)return`<span class="occ-closed-tag">Clôturée</span>`;
+        if(closed){
+            const printBtn=window.ajOccPerm?.('imprimer')?`<button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" data-uid="${esc(r.uid||'')}" data-ref="${esc(r.ref||r.id||'')}" title="Imprimer">${OCC_ICO.print}</button>`:'';
+            return`<div class="bc-actions m-stay-act"><span class="occ-closed-tag">Clôturée</span>${printBtn}</div>`;
+        }
         return`<div class="bc-actions m-stay-act">
             ${window.ajOccPerm?.('voir')||window.ajCanViewOccupiedForm?.()?`<button type="button" class="bc-ico" data-occ="voir" data-num="${esc(r.num)}" title="Voir">${OCC_ICO.voir}</button>`:''}
             ${window.ajOccPerm?.('modifier')?`<button type="button" class="bc-ico" data-occ="edit" data-num="${esc(r.num)}" title="Modifier">${OCC_ICO.edit}</button>`:''}
-            ${window.ajOccPerm?.('imprimer')?`<button type="button" class="bc-ico" data-occ="print" data-num="${esc(r.num)}" title="Imprimer">${OCC_ICO.print}</button>`:''}
-            ${window.ajOccPerm?.('payer')&&num(r.solde)>0.009?`<button type="button" class="bc-ico occ-pay-btn" data-occ="pay" data-num="${esc(r.num)}" title="Régler le solde">${OCC_ICO.pay}</button>`:''}
             ${window.ajCanResilierOcc?.()?`<button type="button" class="bc-ico occ-resil-btn" data-occ="resil" data-num="${esc(r.num)}" title="Changer de chambre / départ">${OCC_ICO.resil}</button>`:''}
             ${window.ajOccPerm?.('cloturer')?`<button type="button" class="bc-ico occ-close-btn" data-occ="close" data-num="${esc(r.num)}" title="Clôturer (avec ou sans solde)">${OCC_ICO.close}</button>`:''}
         </div>`;
@@ -20190,7 +20738,10 @@ const RESA=(function(){
 
     function occRowHtml(r){
         const closed=!r.active||r.statut==='terminee';
-        return`<tr class="resa-row${closed?' is-closed':''}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
+        const pay=window.ajPayView(r.paye,r.solde,fmtDH);
+        const paid=pay.kind==='paid'&&num(r.paye)>0.009;
+        const payTone=pay.kind==='unpaid'?' pay-due':(pay.kind==='partial'?' pay-partial':(paid?' pay-paid':''));
+        return`<tr class="resa-row${closed?' is-closed':''}${payTone}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <td>${frDate(r.lateEntry?(r.date||r.dateRes):(r.dateRes||r.date))}</td>
             <td>${esc(r.ref||r.id)}</td>
             <td>${esc(r.num||'—')}</td>
@@ -20204,7 +20755,7 @@ const RESA=(function(){
             <td class="bc-money">${fmtDH(r.tarif)}</td>
             <td class="bc-money">${fmtDH(r.montant)}</td>
             <td class="bc-money">${fmtDH(r.paye)}</td>
-            <td class="bc-money bc-solde ${r.solde<=0.009?'ok':'due'}">${fmtDH(r.solde)}</td>
+            <td class="bc-money bc-solde ${pay.cls}">${esc(pay.kind==='paid'?'Payé':pay.amount)}</td>
             <td>${esc(r.tpaie||payTypeShort(r.type)||'—')}</td>
             <td>${esc(r.treso||tresoOf(r)||'—')}</td>
             <td>${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')}</td>
@@ -20216,18 +20767,22 @@ const RESA=(function(){
     function occCardHtml(r){
         const closed=!r.active||r.statut==='terminee';
         const dep=!closed&&r.openStay?'Ouverte':frDate(r.depart);
-        const tag=closed?'Clôturée':'Occupée';
-        return`<article class="m-stay-card${closed?' is-closed':''}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
+        const pay=window.ajPayView(r.paye,r.solde,fmtDH);
+        const paid=pay.kind==='paid'&&num(r.paye)>0.009;
+        const tag=closed?'Clôturée':(paid?'Occupée · Payé':'Occupée');
+        const payCell=paid?'':(pay.kind==='partial'?' has-solde-partial':' has-solde-due');
+        const payTone=pay.kind==='unpaid'?' pay-due':(pay.kind==='partial'?' pay-partial':(paid?' pay-paid':''));
+        return`<article class="m-stay-card${closed?' is-closed':''}${payTone}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <div class="m-stay-head">
                 <div class="m-stay-room">Ch. ${esc(r.num||'—')} · ${esc(r.ref||r.id||'—')}</div>
-                <span class="m-stay-tag${closed?' is-closed':''}">${esc(tag)}</span>
+                <span class="m-stay-tag${closed?' is-closed':(paid?' is-paid':'')}">${esc(tag)}</span>
             </div>
             <div class="m-stay-name">${esc(r.nom||'—')}</div>
             <div class="m-stay-grid">
                 <div class="m-stay-cell"><span>Arrivée</span><b>${esc(frDate(r.date))} · ${esc(r.heureArrivee||r.heure||'—')}</b></div>
                 <div class="m-stay-cell"><span>Départ</span><b>${esc(dep)} · ${esc(r.heureDepart||'—')}</b></div>
                 <div class="m-stay-cell"><span>Nuits</span><b>${esc(r.nuits)}</b></div>
-                <div class="m-stay-cell${num(r.solde)>0.009?' has-solde-due':''}"><span>Solde</span><b>${fmtDH(r.solde)}</b></div>
+                <div class="m-stay-cell${closed?'':payCell}"><span>${esc(paid?'Payé':'Solde')}</span><b>${esc(paid?'Payé':pay.amount)}</b></div>
                 <div class="m-stay-cell"><span>Montant</span><b>${fmtDH(r.montant)}</b></div>
                 <div class="m-stay-cell"><span>Payé</span><b>${fmtDH(r.paye)}</b></div>
             </div>
@@ -20272,7 +20827,16 @@ const RESA=(function(){
         const resp=(document.getElementById('occResp')?.value||'').trim().toLowerCase();
         const origine=(document.getElementById('occOrigine')?.value||'').trim().toLowerCase();
         const treso=(document.getElementById('occTreso')?.value||'').trim().toLowerCase();
+        const payStatut=document.getElementById('occPayStatut')?.value||'';
         return occupied.filter(r=>{
+            const nuits=Number(r.nuits)||0;
+            const tarif=Math.round((Number(r.tarif)||0)*100)/100;
+            const montant=Math.round((Number(r.montant)||0)*100)/100;
+            const paye=Math.round((Number(r.paye)||0)*100)/100;
+            const attendu=Math.round(nuits*tarif*100)/100;
+            const sold=paye>0.009&&Math.abs(attendu-montant)<=0.009&&Math.abs(montant-paye)<=0.009;
+            if(payStatut==='solde'&&!sold)return false;
+            if(payStatut==='nonsolde'&&sold)return false;
             if(month&&occMonthKey(r)!==month)return false;
             if(chambre&&!String(r.num).toLowerCase().includes(chambre))return false;
             if(nom&&!String(r.nom||'').toLowerCase().includes(nom))return false;
@@ -20320,8 +20884,7 @@ const RESA=(function(){
                 if(window.CHETAT?.editOccupiedRoom)window.CHETAT.editOccupiedRoom(n);
                 else editRow(n);
             }
-            if(btn.dataset.occ==='print')printRow(n);
-            if(btn.dataset.occ==='pay')openOccPayModal(n);
+            if(btn.dataset.occ==='print')printRow(btn);
             if(btn.dataset.occ==='resil')resilierStay(n);
             if(btn.dataset.occ==='close')closeStay(n);
         });
@@ -20393,11 +20956,11 @@ const RESA=(function(){
         ['occChambre','occNom','occCin','occOrigine','occTreso'].forEach(id=>{
             document.getElementById(id)?.addEventListener('input',render);
         });
-        ['occMonth','occResp','occKpiTresoSel'].forEach(id=>{
+        ['occMonth','occResp','occPayStatut','occKpiTresoSel'].forEach(id=>{
             document.getElementById(id)?.addEventListener('change',render);
         });
         document.getElementById('occReset')?.addEventListener('click',()=>{
-            ['occMonth','occChambre','occNom','occCin','occResp','occOrigine','occTreso','occKpiTresoSel'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            ['occMonth','occChambre','occNom','occCin','occResp','occOrigine','occTreso','occPayStatut','occKpiTresoSel'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
     }
@@ -20454,7 +21017,14 @@ const RESA=(function(){
     overlay?.addEventListener('click',e=>{if(e.target===overlay)closeAnyModal();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay?.classList.contains('show'))closeAnyModal();});
     render();
-    return{render,openPicker,resilierStay,nightsFromTo,liberateRoom,closeStay,openOccPayModal,applyOccPayment};
+    function openOccPayIfDue(roomNum){
+        roomNum=String(roomNum||'');
+        if(!roomNum)return;
+        const row=list().find(x=>x.active&&String(x.num)===roomNum&&x.statut==='occupee');
+        if(!row||!(num(row.solde)>0.009))return;
+        openOccPayModal(roomNum);
+    }
+    return{render,openPicker,resilierStay,nightsFromTo,liberateRoom,closeStay,openOccPayModal,openOccPayIfDue,applyOccPayment};
 })();
 window.RESA=RESA;
 </script>
@@ -20463,19 +21033,16 @@ window.RESA=RESA;
 const BCL=(function(){
     const K_LOG='aj_resa_log';
     const K_META='aj_bc_meta';
-    const TYPES=['','Espèces','Carte bancaire','Virement','Chèque'];
     const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0;};
     const money=v=>ajMoney(v);
     const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
-    const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
     const showDate=iso=>{
         if(typeof ajDate==='function'){const d=ajDate(iso);if(d)return d;}
         const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
         return m?m[3]+'/'+m[2]+'/'+m[1]:(iso||'—');
     };
     function meta(){return load(K_META)||{};}
-    function setMeta(m){save(K_META,m);}
     function rows(){
         const extra=meta();
         const stays=window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:false}):[];
@@ -20501,7 +21068,16 @@ const BCL=(function(){
         const month=document.getElementById('bcMonth')?.value||'';
         const nom=(document.getElementById('bcNom')?.value||'').trim().toLowerCase();
         const chambre=(document.getElementById('bcChambre')?.value||'').trim().toLowerCase();
+        const payStatut=document.getElementById('bcPayStatut')?.value||'';
         return rows().filter(r=>{
+            const nuits=Number(r.jours)||0;
+            const tarif=Math.round((Number(r.tarif)||0)*100)/100;
+            const montant=Math.round((Number(r.total)||0)*100)/100;
+            const paye=Math.round((Number(r.paye)||0)*100)/100;
+            const attendu=Math.round(nuits*tarif*100)/100;
+            const sold=paye>0.009&&Math.abs(attendu-montant)<=0.009&&Math.abs(montant-paye)<=0.009;
+            if(payStatut==='solde'&&!sold)return false;
+            if(payStatut==='nonsolde'&&sold)return false;
             if(month&&String(r.date).slice(0,7)!==month)return false;
             if(nom&&!String(r.nom).toLowerCase().includes(nom))return false;
             if(chambre&&!String(r.num).toLowerCase().includes(chambre))return false;
@@ -20509,10 +21085,7 @@ const BCL=(function(){
         });
     }
     const ico={
-        voir:(window.AJ_ICO||{}).voir||'',
-        edit:(window.AJ_ICO||{}).edit||'',
-        print:(window.AJ_ICO||{}).print||'',
-        del:(window.AJ_ICO||{}).del||''
+        voir:(window.AJ_ICO||{}).voir||''
     };
     function paintMoney(id,value){
         const el=document.getElementById(id);
@@ -20551,54 +21124,11 @@ const BCL=(function(){
             <div class="bc-dialog-actions"><button type="button" class="btn-gold" id="bcClose">Fermer</button></div>`);
         document.getElementById('bcClose')?.addEventListener('click',closeModal);
     }
-    function edit(id){
+    function openBalanceSejours(id){
         const r=find(id);if(!r)return;
-        openModal(`<h3>Modifier le paiement</h3><p class="bc-sub">${esc(r.nom||'Client')} · Chambre ${esc(r.num)} · Total ${money(r.total)}</p>
-            <form class="bc-form" id="bcEditForm">
-                <label>Paiement<input type="number" id="bcPaye" min="0" step="0.01" value="${esc(r.paye)}"></label>
-                <label>Type<select id="bcType">${TYPES.map(t=>`<option value="${esc(t)}"${t===r.type?' selected':''}>${t||'— Non précisé —'}</option>`).join('')}</select></label>
-            </form>
-            <div class="bc-dialog-actions">
-                <button type="button" class="btn-gold" id="bcSave">Enregistrer</button>
-                <button type="button" class="bc-reset" id="bcCancel">Annuler</button>
-            </div>`);
-        document.getElementById('bcCancel')?.addEventListener('click',closeModal);
-        document.getElementById('bcSave')?.addEventListener('click',()=>{
-            const paye=num(document.getElementById('bcPaye')?.value);
-            const type=document.getElementById('bcType')?.value||'';
-            const m=meta();
-            m[r.key]={...(m[r.key]||{}),paye,type,deleted:false};
-            setMeta(m);
-            closeModal();
-            render();
-            window.RESA?.render?.();
-            window.BPY?.render?.();
-            window.ARCH?.render?.();
-            window.FRNS?.renderDashboard?.();
-        });
-    }
-    function printRow(id){
-        const r=find(id);if(!r)return;
-        const w=window.open('','_blank','width=720,height=640');
-        if(!w)return;
-        const lines=[
-            ['Date',showDate(r.date)],['ID Client',r.cin||'—'],['Nom Client',r.nom||'—'],
-            ['N° Chambre',r.num],['Nbrs Jours',String(r.jours)],['Paie/Jr',money(r.tarif)],
-            ['Total',money(r.total)],['Paiement',money(r.paye)],['Type',r.type||'—'],['Solde',money(r.solde)]
-        ];
-        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Balance '+esc(r.id)+'</title><style>body{font-family:Georgia,serif;padding:32px;color:#1a2332}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}table{width:100%;border-collapse:collapse;margin-top:18px}td{border:1px solid #d9d0bc;padding:10px 12px}td:first-child{width:34%;background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Balance client · '+esc(r.id)+'</p><table>'+lines.map(l=>'<tr><td>'+esc(l[0])+'</td><td>'+esc(l[1])+'</td></tr>').join('')+'</table></body></html>');
-        w.document.close();
-        w.focus();
-        w.print();
-    }
-    function remove(id){
-        const r=find(id);if(!r)return;
-        if(!confirm('Retirer la réservation '+r.id+' de la balance clients ?'))return;
-        const m=meta();
-        m[r.key]={...(m[r.key]||{}),deleted:true};
-        setMeta(m);
-        closeModal();
-        render();
+        if(typeof activatePanel==='function')activatePanel('adm-archive','Balance séjours');
+        else document.querySelector('.sb-item[data-target="adm-archive"]')?.click();
+        window.ARCH?.focusClient?.({num:r.num,nom:r.nom,uid:r.key,ref:r.id});
     }
     function render(){
         const list=filtered();
@@ -20607,6 +21137,8 @@ const BCL=(function(){
         if(!body&&!cards)return;
         const total=list.reduce((s,r)=>s+r.total,0);
         const paid=list.reduce((s,r)=>s+r.paye,0);
+        const countEl=document.getElementById('bcCount');
+        if(countEl)countEl.textContent=String(list.length);
         paintMoney('bcTotal',total);
         paintMoney('bcPaid',paid);
         paintMoney('bcDue',list.reduce((s,r)=>s+r.solde,0));
@@ -20621,51 +21153,52 @@ const BCL=(function(){
                 <td class="bc-money">${money(r.total)}</td>
                 <td class="bc-money">${money(r.paye)}</td>
                 <td>${r.type?`<span class="bc-type">${esc(r.type)}</span>`:'<span class="bc-type empty">—</span>'}</td>
-                <td class="bc-money bc-solde ${r.solde<=0.009?'ok':'due'}">${money(r.solde)}</td>
+                <td class="bc-money bc-solde ${window.ajPayView(r.paye,r.solde,money).cls}">${esc(window.ajPayView(r.paye,r.solde,money).text)}</td>
                 <td><div class="bc-actions">
                     <button type="button" class="bc-ico" data-bc="voir" data-id="${esc(r.key)}" title="Voir">${ico.voir}</button>
-                    <button type="button" class="bc-ico" data-bc="edit" data-id="${esc(r.key)}" title="Modifier">${ico.edit}</button>
-                    <button type="button" class="bc-ico" data-bc="print" data-id="${esc(r.key)}" title="Imprimer">${ico.print}</button>
-                    <button type="button" class="bc-ico danger" data-bc="del" data-id="${esc(r.key)}" title="Supprimer">${ico.del}</button>
                 </div></td>
             </tr>`).join(''):'<tr class="empty-row"><td colspan="11">Aucune réservation validée pour cette recherche.</td></tr>';
         }
         if(cards){
-            cards.innerHTML=list.length?list.map(r=>`<article class="stay-info-card">
+            cards.innerHTML=list.length?list.map(r=>{
+                const pay=window.ajPayView(r.paye,r.solde,money);
+                const due=pay.due;
+                const tone=pay.kind==='partial'?' has-solde-partial':(pay.kind==='unpaid'?' has-solde-due':'');
+                return `<article class="stay-info-card${tone}" data-bc-card="${esc(r.key)}" data-bc-due="${due?'1':'0'}" title="${due?'Cliquer pour régler le solde dans Balance séjours':esc(r.nom||'Client')}">
                 <div class="si-top"><span class="si-room">Ch. ${esc(r.num)} · ${esc(showDate(r.date))}</span>
-                    <span class="bc-type${r.solde<=0.009?'':' '}">${esc(r.type||'—')}</span></div>
+                    <span class="bc-type${due?'':' '}">${esc(r.type||'—')}</span></div>
                 <div class="si-name">${esc(r.nom||'—')}</div>
                 <div class="si-grid">
                     <div><span>ID Client</span><b>${esc(r.cin||'—')}</b></div>
                     <div><span>Jours</span><b>${esc(r.jours)}</b></div>
                     <div><span>Total</span><b>${money(r.total)}</b></div>
                     <div><span>Payé</span><b>${money(r.paye)}</b></div>
-                    <div><span>Solde</span><b class="${r.solde<=0.009?'ok':'due'}">${money(r.solde)}</b></div>
+                    <div><span>${esc(pay.label)}</span><b class="${pay.cls}">${esc(pay.kind==='paid'?'Réglée':pay.amount)}</b></div>
                     <div><span>Paie/Jr</span><b>${money(r.tarif)}</b></div>
                 </div>
                 <div class="si-act">
                     <button type="button" class="bc-ico" data-bc="voir" data-id="${esc(r.key)}" title="Voir">${ico.voir}</button>
-                    <button type="button" class="bc-ico" data-bc="edit" data-id="${esc(r.key)}" title="Modifier">${ico.edit}</button>
-                    <button type="button" class="bc-ico" data-bc="print" data-id="${esc(r.key)}" title="Imprimer">${ico.print}</button>
-                    <button type="button" class="bc-ico danger" data-bc="del" data-id="${esc(r.key)}" title="Supprimer">${ico.del}</button>
                 </div>
-            </article>`).join(''):'<div class="stay-info-card"><div class="si-name" style="color:#667085;font-size:15px">Aucune réservation validée.</div></div>';
+            </article>`;
+            }).join(''):'<div class="stay-info-card"><div class="si-name" style="color:#667085;font-size:15px">Aucune réservation validée.</div></div>';
         }
     }
     function init(){
         ['bcMonth','bcNom','bcChambre'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
+        document.getElementById('bcPayStatut')?.addEventListener('change',render);
         document.getElementById('bcReset')?.addEventListener('click',()=>{
-            ['bcMonth','bcNom','bcChambre'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            ['bcMonth','bcNom','bcChambre','bcPayStatut'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
         const onBcClick=e=>{
             const btn=e.target.closest('[data-bc]');
-            if(!btn)return;
-            const id=btn.dataset.id;
-            if(btn.dataset.bc==='voir')view(id);
-            if(btn.dataset.bc==='edit')edit(id);
-            if(btn.dataset.bc==='print')printRow(id);
-            if(btn.dataset.bc==='del')remove(id);
+            if(btn){
+                const id=btn.dataset.id;
+                if(btn.dataset.bc==='voir')view(id);
+                return;
+            }
+            const card=e.target.closest('[data-bc-card]');
+            if(card&&card.dataset.bcDue==='1')openBalanceSejours(card.dataset.bcCard);
         };
         document.getElementById('bcBody')?.addEventListener('click',onBcClick);
         document.getElementById('bcCards')?.addEventListener('click',onBcClick);
@@ -20775,7 +21308,7 @@ const BPY=(function(){
             ['Bnq',r.bnq||'—'],['Nom Tiré',r.tire||'—'],['Date Encaissement',showDate(r.encaisse)],
             ['Total séjour',money(r.total)],['Solde',money(r.solde)]
         ];
-        return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Règlement '+esc(r.ref)+'</title><style>body{font-family:Georgia,serif;padding:32px;color:#1a2332}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}table{width:100%;border-collapse:collapse;margin-top:18px}td{border:1px solid #d9d0bc;padding:10px 12px}td:first-child{width:38%;background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Balance paiement · '+esc(r.ref)+'</p><table>'+lines.map(l=>'<tr><td>'+esc(l[0])+'</td><td>'+esc(l[1])+'</td></tr>').join('')+'</table></body></html>';
+        return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Règlement '+esc(r.ref)+'</title><style>body{font-family:Georgia,serif;padding:32px;color:#1a2332;text-transform:uppercase}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}table{width:100%;border-collapse:collapse;margin-top:18px}td{border:1px solid #d9d0bc;padding:10px 12px}td:first-child{width:38%;background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Balance paiement · '+esc(r.ref)+'</p><table>'+lines.map(l=>'<tr><td>'+esc(l[0])+'</td><td>'+esc(l[1])+'</td></tr>').join('')+'</table></body></html>';
     }
     function openDoc(r){
         const w=window.open('','_blank','width=760,height=680');
@@ -20950,7 +21483,8 @@ const ARCH=(function(){
         ['Eff','Effet'],
         ['Vers','Versement'],
         ['Vir','Vir'],
-        ['TPE','TPE']
+        ['TPE','TPE'],
+        ['En compte','En compte']
     ];
     function allRows(){
         // Inclut les séjours actifs (occupés) pour permettre la résiliation depuis Balance séjours
@@ -21005,7 +21539,16 @@ const ARCH=(function(){
         const meta=(document.getElementById('archMeta')?.value||'').trim().toLowerCase();
         const st=document.getElementById('archStatut')?.value||'';
         const fact=document.getElementById('archFacture')?.value||'';
+        const payStatut=document.getElementById('archPayStatut')?.value||'';
         return allRows().filter(r=>{
+            const nuits=Number(r.nuits)||0;
+            const tarif=Math.round((Number(r.tarif)||0)*100)/100;
+            const montant=Math.round((Number(r.montant)||0)*100)/100;
+            const paye=Math.round((Number(r.paye)||0)*100)/100;
+            const attendu=Math.round(nuits*tarif*100)/100;
+            const sold=paye>0.009&&Math.abs(attendu-montant)<=0.009&&Math.abs(montant-paye)<=0.009;
+            if(payStatut==='solde'&&!sold)return false;
+            if(payStatut==='nonsolde'&&sold)return false;
             if(month&&String(r.date).slice(0,7)!==month&&String(r.dateRes).slice(0,7)!==month)return false;
             if(chbr&&!r.num.toLowerCase().includes(chbr))return false;
             if(nom&&!r.nom.toLowerCase().includes(nom))return false;
@@ -21020,7 +21563,10 @@ const ARCH=(function(){
     function closeModal(){
         const m=document.getElementById('archModal');
         const box=document.getElementById('archDialog');
-        if(box)box.classList.remove('arch-edit-dlg');
+        if(box){
+            box.classList.remove('arch-edit-dlg');
+            box.classList.remove('occ-pay-dlg');
+        }
         if(!m)return;
         m.classList.remove('show');
         m.setAttribute('aria-hidden','true');
@@ -21058,6 +21604,8 @@ const ARCH=(function(){
         if(fv('archStatut'))filtres.push('Statut : '+(statutLabel[fv('archStatut')]||fv('archStatut')));
         if(fv('archFacture')==='oui')filtres.push('Facturé : Oui');
         if(fv('archFacture')==='non')filtres.push('Facturé : Non');
+        if(fv('archPayStatut')==='solde')filtres.push('Statut : Soldé');
+        if(fv('archPayStatut')==='nonsolde')filtres.push('Statut : Non soldé');
         const filtTxt=filtres.length?filtres.join(' · '):'Tous les séjours';
         const totNuits=list.reduce((s,r)=>s+(Number(r.nuits)||0),0);
         const totMnt=list.reduce((s,r)=>s+(Number(r.montant)||0),0);
@@ -21088,7 +21636,7 @@ const ARCH=(function(){
         w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Balance séjours — Al Jazeera Hotel</title>
             <style>
                 @page{size:A4 landscape;margin:10mm}
-                body{font-family:Arial,Helvetica,sans-serif;color:#1a2332;margin:0;padding:14px;font-size:11px}
+                body{font-family:Arial,Helvetica,sans-serif;color:#1a2332;margin:0;padding:14px;font-size:11px;text-transform:uppercase}
                 .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #c5a059;padding-bottom:8px;margin-bottom:10px}
                 .hd h1{font-family:Georgia,serif;margin:0;font-size:20px;color:#0a1736}
                 .hd .sub{color:#5c6677;font-size:11px;margin-top:3px}
@@ -21299,54 +21847,173 @@ const ARCH=(function(){
         const m=document.getElementById('archModal');
         const box=document.getElementById('archDialog');
         if(!m||!box||!r)return;
+        if(!(num(r.solde)>0.009)){alert('Aucun solde à régler pour ce séjour.');return;}
+        const round2=v=>window.AJ_CALC?window.AJ_CALC.round2(v):Math.round(num(v)*100)/100;
         const curType=PAY_OPTS.some(o=>o[0]===r.type)?r.type:'Esp';
-        box.innerHTML=`<h3>Régler — ${esc(r.ref)} (Ch. ${esc(r.num)})</h3>
-            <p class="bc-sub">${esc(r.nom)} · Total ${money(r.montant)} · Payé ${money(r.paye)} · Solde ${money(r.solde)}</p>
-            <form class="bc-form" id="archPayForm">
-                <label>Montant encaissé<input type="number" id="archPayAmt" min="0" step="0.01" value="${esc(r.solde)}"></label>
-                <label>Type de paiement<select id="archPayType">${PAY_OPTS.map(([v,l])=>`<option value="${esc(v)}"${v===curType?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
-                <label data-arch-inst hidden>N° Rég<input type="text" id="archPayNreg" value="${esc(r.nreg==='—'?'':r.nreg)}"></label>
-                <label data-arch-inst hidden>Banque<input type="text" id="archPayBnq" value="${esc(r.bnq||'')}"></label>
-                <label data-arch-inst hidden>Nom Tiré<input type="text" id="archPayTire" value="${esc(r.tire==='—'?'':r.tire)}"></label>
-                <label data-arch-inst hidden>Date Encaiss.<input type="date" id="archPayEnc" value="${esc(r.encaisse||'')}"></label>
-            </form>
-            <div class="bc-dialog-actions">
-                <button type="button" class="btn-gold" id="archPaySave">Valider le paiement</button>
-                <button type="button" class="bc-reset" id="archPayCancel">Annuler</button>
+        const now=new Date();
+        const todayPay=showDate(now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'));
+        const departTxt=(!r.depart||r.openStay)?'Ouverte':showDate(r.depart);
+        const modeOpts=sel=>PAY_OPTS.map(([v,l])=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`).join('');
+        const lineHtml=(amount)=>`<div class="occ-pay-line">
+                <label>Mnt Payé<input type="number" class="occ-pay-amt" min="0" step="0.01" value="${esc(amount)}"></label>
+                <label>Mode<select class="occ-pay-mode">${modeOpts(curType)}</select></label>
+                <label>N°<input type="text" class="occ-pay-nreg" autocomplete="off"></label>
+                <label>Banque<input type="text" class="occ-pay-bnq" autocomplete="off"></label>
+                <label>Nom tiré<input type="text" class="occ-pay-tire" autocomplete="off"></label>
+                <label>Trésorerie<input type="text" class="occ-pay-treso" readonly></label>
             </div>`;
-        const syncInst=()=>{
-            const t=document.getElementById('archPayType')?.value||'';
-            const inst=t==='Chq'||t==='Eff'||t==='Vers';
-            box.querySelectorAll('[data-arch-inst]').forEach(el=>{el.hidden=!inst;});
+        box.classList.add('occ-pay-dlg');
+        box.innerHTML=`<h3>Paiement — Ch. ${esc(r.num)}</h3>
+            <p class="bc-sub">${esc(r.nom||'Client')} · Déjà payé ${esc(money(r.paye))}</p>
+            <div class="occ-pay-stay">
+                <label>Date<input type="text" id="archPayDate" class="js-date" value="${esc(todayPay)}" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></label>
+                <label>N° Chambre<input type="text" value="${esc(r.num)}" readonly></label>
+                <label>Nom Client<input type="text" value="${esc(r.nom||'')}" readonly></label>
+                <label>Date Arrivée<input type="text" value="${esc(showDate(r.date))}" readonly></label>
+                <label>Date Départ<input type="text" value="${esc(departTxt)}" readonly></label>
+                <label>Nbrs Nuités<input type="text" value="${esc(r.nuits)}" readonly></label>
+                <label>Tarif / Nuitée<input type="text" value="${esc(money(r.tarif))}" readonly></label>
+                <label>Total<input type="text" value="${esc(money(r.montant))}" readonly></label>
+            </div>
+            <div id="archPayLines">${lineHtml(curType==='En compte'?0:r.solde)}</div>
+            <div class="occ-pay-solde">
+                <label>Solde<input type="text" id="archPaySolde" value="${esc(money(0))}" readonly></label>
+                <button type="button" class="occ-pay-pm" id="archPayPlus" title="Ajouter un mode de paiement" aria-label="Ajouter un mode de paiement">+</button>
+                <button type="button" class="occ-pay-pm" id="archPayMinus" title="Retirer un mode de paiement" aria-label="Retirer un mode de paiement">−</button>
+            </div>
+            <div class="bc-dialog-actions">
+                <button type="button" class="btn ghost" id="archPayCancel">Annuler</button>
+                <button type="button" class="btn-gold" id="archPaySave">Valider</button>
+            </div>`;
+        const syncLine=line=>{
+            const mode=line.querySelector('.occ-pay-mode')?.value||'Esp';
+            const cash=mode==='Esp';
+            const account=mode==='En compte';
+            const lock=cash||account;
+            ['occ-pay-nreg','occ-pay-bnq','occ-pay-tire'].forEach(cls=>{
+                const el=line.querySelector('.'+cls);
+                if(!el)return;
+                el.disabled=lock;
+                if(lock)el.value='';
+            });
+            const amt=line.querySelector('.occ-pay-amt');
+            if(amt){
+                amt.disabled=account;
+                if(account)amt.value='0';
+                else if(!(num(amt.value)>0)){
+                    const others=round2([...box.querySelectorAll('.occ-pay-line')].filter(x=>x!==line).reduce((s,x)=>s+num(x.querySelector('.occ-pay-amt')?.value),0));
+                    amt.value=String(Math.max(0,round2(num(r.solde)-others)));
+                }
+            }
+            const treso=line.querySelector('.occ-pay-treso');
+            if(treso)treso.value=account?'—':(cash?'Caisse':'Compte');
         };
-        syncInst();
-        document.getElementById('archPayType')?.addEventListener('change',syncInst);
+        const syncSolde=()=>{
+            const paid=round2([...box.querySelectorAll('.occ-pay-amt')].reduce((s,el)=>s+num(el.value),0));
+            const left=Math.max(0,round2(num(r.solde)-paid));
+            const soldeEl=document.getElementById('archPaySolde');
+            if(soldeEl)soldeEl.value=money(left);
+        };
+        const bindLines=()=>{
+            box.querySelectorAll('.occ-pay-line').forEach(line=>{
+                syncLine(line);
+                if(line.dataset.bound)return;
+                line.dataset.bound='1';
+                line.querySelector('.occ-pay-mode')?.addEventListener('change',()=>{syncLine(line);syncSolde();});
+                line.querySelector('.occ-pay-amt')?.addEventListener('input',syncSolde);
+            });
+            syncSolde();
+        };
+        bindLines();
+        document.getElementById('archPayPlus')?.addEventListener('click',()=>{
+            const paid=round2([...box.querySelectorAll('.occ-pay-amt')].reduce((s,el)=>s+num(el.value),0));
+            const left=Math.max(0,round2(num(r.solde)-paid));
+            document.getElementById('archPayLines')?.insertAdjacentHTML('beforeend',lineHtml(left||''));
+            bindLines();
+        });
+        document.getElementById('archPayMinus')?.addEventListener('click',()=>{
+            const lines=box.querySelectorAll('.occ-pay-line');
+            if(lines.length<2)return;
+            lines[lines.length-1].remove();
+            bindLines();
+        });
         document.getElementById('archPayCancel')?.addEventListener('click',closeModal);
         document.getElementById('archPaySave')?.addEventListener('click',()=>{
-            const addAmt=num(document.getElementById('archPayAmt')?.value);
-            if(!(addAmt>0)){alert('Veuillez saisir un montant supérieur à 0.');return;}
-            const type=document.getElementById('archPayType')?.value||'Esp';
-            const inst=type==='Chq'||type==='Eff'||type==='Vers';
-            const nreg=inst?(document.getElementById('archPayNreg')?.value||'').trim():'';
-            const bnq=inst?(document.getElementById('archPayBnq')?.value||'').trim():'';
-            const tire=inst?(document.getElementById('archPayTire')?.value||'').trim():'';
-            const encaisse=inst?(document.getElementById('archPayEnc')?.value||'').trim():'';
-            const round2=v=>window.AJ_CALC?window.AJ_CALC.round2(v):Math.round(v*100)/100;
-            const newPaye=round2(num(r.paye)+addAmt);
-            const newSolde=Math.max(0,round2(num(r.montant)-newPaye));
-            upsertStayPatch(r,{paye:newPaye,mnt:newPaye,solde:newSolde,type,nreg,bnq,tire,encaisse});
-            closeModal();
-            refreshAfterArchWrite();
+            try{
+                const dateRaw=(document.getElementById('archPayDate')?.value||'').trim();
+                const encaisse=typeof ajIso==='function'?ajIso(dateRaw):dateRaw;
+                const lines=[...box.querySelectorAll('.occ-pay-line')].map(line=>{
+                    const type=line.querySelector('.occ-pay-mode')?.value||'Esp';
+                    const cash=type==='Esp'||type==='En compte';
+                    return{
+                        montant:type==='En compte'?0:num(line.querySelector('.occ-pay-amt')?.value),
+                        type,
+                        nreg:cash?'':(line.querySelector('.occ-pay-nreg')?.value||'').trim(),
+                        bnq:cash?'':(line.querySelector('.occ-pay-bnq')?.value||'').trim(),
+                        tire:cash?'':(line.querySelector('.occ-pay-tire')?.value||'').trim(),
+                        encaisse:encaisse||'',
+                        treso:line.querySelector('.occ-pay-treso')?.value||''
+                    };
+                });
+                const paidLines=lines.filter(l=>l.type!=='En compte');
+                const onAccount=lines.some(l=>l.type==='En compte');
+                if(!paidLines.length){
+                    if(!onAccount){alert('Veuillez saisir un montant supérieur à 0.');return;}
+                    upsertStayPatch(r,{type:'En compte',nreg:'',bnq:'',tire:'',encaisse:''});
+                    closeModal();
+                    refreshAfterArchWrite();
+                    return;
+                }
+                if(paidLines.some(l=>!(l.montant>0))){alert('Veuillez saisir un montant supérieur à 0.');return;}
+                const addAmt=round2(paidLines.reduce((s,l)=>s+l.montant,0));
+                if(addAmt>round2(num(r.solde))+0.009){alert('Le montant payé dépasse le solde.');return;}
+                const newPaye=round2(num(r.paye)+addAmt);
+                const newSolde=Math.max(0,round2(num(r.montant)-newPaye));
+                const last=paidLines[paidLines.length-1];
+                const src=stayPaySource(r);
+                let paiements=Array.isArray(src?.paiements)?src.paiements.map(p=>({...p})):[];
+                if(!paiements.length&&(num(r.paye)>0.009||String(r.type||'')==='En compte')){
+                    paiements=[{
+                        at:r.at||Date.now(),
+                        montant:round2(num(r.paye)),
+                        type:r.type||'Esp',
+                        nreg:r.nreg==='—'?'':(r.nreg||''),
+                        bnq:r.bnq||'',
+                        tire:r.tire==='—'?'':(r.tire||''),
+                        encaisse:r.encaisse||''
+                    }];
+                }
+                const stamp=Date.now();
+                paidLines.forEach((l,i)=>paiements.push({
+                    at:stamp+i,
+                    montant:round2(l.montant),
+                    type:l.type,
+                    nreg:l.nreg,bnq:l.bnq,tire:l.tire,encaisse:l.encaisse,
+                    treso:l.treso||((l.type==='Esp')?'Caisse':'Compte')
+                }));
+                const stayType=(onAccount&&newSolde>0.009)?'En compte':last.type;
+                upsertStayPatch(r,{
+                    paye:newPaye,mnt:newPaye,solde:newSolde,
+                    type:stayType,nreg:stayType==='En compte'?'':last.nreg,bnq:stayType==='En compte'?'':last.bnq,tire:stayType==='En compte'?'':last.tire,encaisse:stayType==='En compte'?'':last.encaisse,
+                    paiements
+                });
+                closeModal();
+                refreshAfterArchWrite();
+            }catch(err){
+                console.error('archPaySave',err);
+                alert('Erreur lors du paiement. Réessayez (Ctrl+F5).');
+            }
         });
         m.classList.add('show');
         m.setAttribute('aria-hidden','false');
+        setTimeout(()=>box.querySelector('.occ-pay-amt')?.focus(),40);
     }
     function openEditModal(r){
         const m=document.getElementById('archModal');
         const box=document.getElementById('archDialog');
         if(!m||!box||!r)return;
         box.classList.add('arch-edit-dlg');
-        const allPayOpts=[...PAY_OPTS,['En compte','En compte']];
+        const allPayOpts=[...PAY_OPTS];
         const curType=allPayOpts.some(o=>o[0]===r.type)?r.type:'Esp';
         const cleanVal=v=>(v==null||v==='—')?'':String(v);
         const origines=window.ajOrigines?window.ajOrigines():[{id:'comptoir',label:'Comptoir'},{id:'booking',label:'Booking'},{id:'commercial',label:'Commercial'}];
@@ -21368,7 +22035,7 @@ const ARCH=(function(){
                 <label>Étage<input type="text" id="ae_floor" value="${esc(cleanVal(r.floor))}"></label>
                 <label>Arrivée<input type="date" id="ae_date" value="${esc(cleanVal(r.date))}"></label>
                 <label>Départ<input type="date" id="ae_depart" value="${esc(cleanVal(r.depart))}"></label>
-                <label>Nuités<input type="number" id="ae_nuits" min="0" step="1" value="${esc(r.nuits)}"></label>
+                <label>Nuités<input type="number" id="ae_nuits" min="1" step="1" value="${esc(Math.max(1,Number(r.nuits)||1))}"></label>
                 <label>Personnes<input type="number" id="ae_pers" min="1" step="1" value="${esc(r.personnes)}"></label>
                 <label>Tarif / nuit<input type="number" id="ae_tarif" min="0" step="0.01" value="${esc(r.tarif)}"></label>
                 <label>Montant Total<input type="number" id="ae_montant" min="0" step="0.01" value="${esc(r.montant)}"></label>
@@ -21417,7 +22084,7 @@ const ARCH=(function(){
             recalcSolde();
         };
         const recalcMontant=()=>{
-            const n=Math.max(0,num(document.getElementById('ae_nuits')?.value)||0);
+            const n=Math.max(1,num(document.getElementById('ae_nuits')?.value)||1);
             const t=num(document.getElementById('ae_tarif')?.value);
             const mEl=document.getElementById('ae_montant');
             if(mEl)mEl.value=String(round2(n*t));
@@ -21427,7 +22094,7 @@ const ARCH=(function(){
             const dIn=document.getElementById('ae_date')?.value||'';
             const dOut=document.getElementById('ae_depart')?.value||'';
             if(dIn&&dOut&&window.AJ_CALC){
-                const d=Math.max(0,window.AJ_CALC.diffDays(dIn,dOut));
+                const d=Math.max(1,window.AJ_CALC.diffDays(dIn,dOut)||1);
                 const nEl=document.getElementById('ae_nuits');
                 if(nEl)nEl.value=String(d);
                 recalcMontant();
@@ -21444,13 +22111,12 @@ const ARCH=(function(){
         document.getElementById('ae_depart')?.addEventListener('change',syncDates);
         document.getElementById('ae_nuits')?.addEventListener('input',()=>{
             const dIn=document.getElementById('ae_date')?.value||'';
-            const n=Math.max(0,num(document.getElementById('ae_nuits')?.value)||0);
-            if(dIn&&window.AJ_CALC&&n>=1){
+            const n=Math.max(1,num(document.getElementById('ae_nuits')?.value)||1);
+            const nEl=document.getElementById('ae_nuits');
+            if(nEl)nEl.value=String(n);
+            if(dIn&&window.AJ_CALC){
                 const depEl=document.getElementById('ae_depart');
                 if(depEl)depEl.value=window.AJ_CALC.addDays(dIn,n);
-            }else if(dIn&&n===0){
-                const depEl=document.getElementById('ae_depart');
-                if(depEl)depEl.value=dIn;
             }
             recalcMontant();
         });
@@ -21462,7 +22128,7 @@ const ARCH=(function(){
         document.getElementById('aeSave')?.addEventListener('click',()=>{
             const nom=(document.getElementById('ae_nom')?.value||'').trim();
             if(!nom){alert('Le nom du client est obligatoire.');return;}
-            const nuits=Math.max(0,Math.round(num(document.getElementById('ae_nuits')?.value)||0));
+            const nuits=Math.max(1,Math.round(num(document.getElementById('ae_nuits')?.value)||1));
             const tarif=round2(num(document.getElementById('ae_tarif')?.value));
             const montant=round2(num(document.getElementById('ae_montant')?.value));
             const type=document.getElementById('ae_type')?.value||'Esp';
@@ -21543,7 +22209,10 @@ const ARCH=(function(){
         setHtml('archDue',money(list.reduce((s,r)=>s+r.solde,0)));
         const cards=document.getElementById('archCards');
         if(cards){
-            cards.innerHTML=list.length?list.map((r,idx)=>`<article class="stay-info-card">
+            cards.innerHTML=list.length?list.map((r,idx)=>{
+                const pay=window.ajPayView(r.paye,r.solde,money);
+                const payTone=pay.kind==='unpaid'?' pay-due':(pay.kind==='partial'?' pay-partial':'');
+                return `<article class="stay-info-card${payTone}">
                 <div class="si-top"><span class="si-room">Ch. ${esc(r.num)} · ${esc(r.ref)}</span>
                     <span class="resa-st st-${esc(r.statut)}">${esc(statutLabel[r.statut]||r.statut)}</span></div>
                 <div class="si-name">${esc(r.nom)}</div>
@@ -21553,17 +22222,22 @@ const ARCH=(function(){
                     <div><span>Nuits</span><b>${esc(r.nuits)}</b></div>
                     <div><span>Montant</span><b>${money(r.montant)}</b></div>
                     <div><span>Payé</span><b>${money(r.paye)}</b></div>
-                    <div><span>Solde</span><b>${money(r.solde)}</b></div>
+                    <div><span>${esc(pay.label)}</span><b class="${pay.cls}">${esc(pay.kind==='paid'?'Réglée':pay.amount)}</b></div>
                     <div><span>Origine</span><b>${esc(r.origine)}</b></div>
                     <div><span>Resp.</span><b>${esc(r.commercial)}</b></div>
                 </div>
                 <div class="si-act">
                     <button type="button" class="bc-ico arch-act" data-arch="voir" data-idx="${idx}" title="Voir">${ico.voir}</button>
                     <button type="button" class="bc-ico arch-act arch-act-edit" data-arch="edit" data-idx="${idx}" title="Modifier">${ico.edit}</button>
+                    ${(r.statut==='occupee'||r.statut==='terminee')&&r.solde>0.009?`<button type="button" class="bc-ico arch-act arch-act-pay" data-arch="pay" data-idx="${idx}" title="Payer le solde">${ico.pay}</button>`:''}
                 </div>
-            </article>`).join(''):'<div class="stay-info-card"><div class="si-name" style="color:#667085;font-size:15px">Aucun séjour trouvé.</div></div>';
+            </article>`;
+            }).join(''):'<div class="stay-info-card"><div class="si-name" style="color:#667085;font-size:15px">Aucun séjour trouvé.</div></div>';
         }
-        body.innerHTML=list.length?list.map((r,idx)=>`<tr>
+        body.innerHTML=list.length?list.map((r,idx)=>{
+            const pay=window.ajPayView(r.paye,r.solde,money);
+            const payTone=pay.kind==='unpaid'?'pay-due':(pay.kind==='partial'?'pay-partial':'');
+            return `<tr class="${payTone}">
             <td>${esc(showDate(r.dateRes))}</td>
             <td><strong>${esc(r.ref)}</strong></td>
             <td>${esc(r.num)}</td>
@@ -21581,7 +22255,7 @@ const ARCH=(function(){
             <td class="bc-money">${money(r.tarif)}</td>
             <td class="bc-money">${money(r.montant)}</td>
             <td class="bc-money">${money(r.paye)}</td>
-            <td class="bc-money bc-solde ${r.solde<=0.009?'ok':'due'}">${money(r.solde)}</td>
+            <td class="bc-money bc-solde ${window.ajPayView(r.paye,r.solde,money).cls}">${esc(window.ajPayView(r.paye,r.solde,money).text)}</td>
             <td>${esc(r.tpaie)}</td>
             <td>${esc(r.treso)}</td>
             <td>${esc(r.nreg)}</td>
@@ -21599,7 +22273,7 @@ const ARCH=(function(){
                     </div>`;
                 }
                 const canResil=window.ajCanResilierBalance?.()&&(r.statut==='occupee'||r.statut==='terminee'||r.statut==='annulee'||r.statut==='reservee');
-                const canPay=r.statut==='terminee'&&r.solde>0.009;
+                const canPay=(r.statut==='terminee'||r.statut==='occupee')&&r.solde>0.009;
                 return `<div class="bc-actions arch-actions">
                     <button type="button" class="bc-ico arch-act" data-arch="voir" data-idx="${idx}" title="Voir">${ico.voir}</button>
                     <button type="button" class="bc-ico arch-act arch-act-edit" data-arch="edit" data-idx="${idx}" title="Modifier">${ico.edit}</button>
@@ -21607,14 +22281,16 @@ const ARCH=(function(){
                     ${canPay?`<button type="button" class="bc-ico arch-act arch-act-pay" data-arch="pay" data-idx="${idx}" title="Payer le solde">${ico.pay}</button>`:''}
                 </div>`;
             })()}</td>
-        </tr>`).join(''):'<tr class="empty-row"><td colspan="28">Aucun séjour trouvé.</td></tr>';
+        </tr>`;
+        }).join(''):'<tr class="empty-row"><td colspan="28">Aucun séjour trouvé.</td></tr>';
     }
     function init(){
         ['archMonth','archChbr','archNom','archCin','archMeta'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
         document.getElementById('archStatut')?.addEventListener('change',render);
         document.getElementById('archFacture')?.addEventListener('change',render);
+        document.getElementById('archPayStatut')?.addEventListener('change',render);
         document.getElementById('archReset')?.addEventListener('click',()=>{
-            ['archMonth','archChbr','archNom','archCin','archMeta','archStatut','archFacture'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            ['archMonth','archChbr','archNom','archCin','archMeta','archStatut','archFacture','archPayStatut'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
         document.getElementById('archPrint')?.addEventListener('click',printTable);
@@ -21662,9 +22338,24 @@ const ARCH=(function(){
         document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
         render();
     }
+    function focusClient(opts){
+        const num=String(opts?.num||'').trim();
+        const nom=String(opts?.nom||'').trim();
+        ['archMonth','archCin','archMeta','archStatut','archFacture'].forEach(id=>{
+            const el=document.getElementById(id);
+            if(el)el.value='';
+        });
+        const ch=document.getElementById('archChbr');
+        const n=document.getElementById('archNom');
+        if(ch)ch.value=num;
+        if(n)n.value=nom;
+        const wrap=document.getElementById('archFiltersWrap');
+        if(wrap)wrap.classList.remove('is-collapsed');
+        render();
+    }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
     else init();
-    return{render};
+    return{render,focusClient};
 })();
 window.ARCH=ARCH;
 
@@ -21754,7 +22445,7 @@ window.FICHEARCH=(function(){
                 +'</tr>').join('')
             : '<tr><td colspan="'+(withArchive?12:11)+'">Aucune donnée sur cette période.</td></tr>';
         const archiveHead=withArchive?'<th>Archive</th>':'';
-        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Fiche Archive · '+esc(sheet.title)+'</title><style>body{font-family:Georgia,serif;padding:28px;color:#1a2332}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}h2{margin:18px 0 10px;font-size:18px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #d9d0bc;padding:8px 10px;text-align:left;font-size:12px}th{background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Fiche Archive</p><h2>'+esc(sheet.title)+'</h2><table><thead><tr><th>Réf</th><th>Chambre</th><th>Client</th><th>Responsable</th><th>Origine</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Montant</th><th>Payé</th><th>Solde</th>'+archiveHead+'</tr></thead><tbody>'+body+'</tbody></table></body></html>');
+        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Fiche Archive · '+esc(sheet.title)+'</title><style>body{font-family:Georgia,serif;padding:28px;color:#1a2332;text-transform:uppercase}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}h2{margin:18px 0 10px;font-size:18px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #d9d0bc;padding:8px 10px;text-align:left;font-size:12px}th{background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Fiche Archive</p><h2>'+esc(sheet.title)+'</h2><table><thead><tr><th>Réf</th><th>Chambre</th><th>Client</th><th>Responsable</th><th>Origine</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Montant</th><th>Payé</th><th>Solde</th>'+archiveHead+'</tr></thead><tbody>'+body+'</tbody></table></body></html>');
         w.document.close();
         w.focus();
         w.print();
@@ -22068,6 +22759,58 @@ const GESTCH=(function(){
         const d=new Date(p[0],p[1]-1,p[2]+(Number(n)||0));
         return isoDate(d);
     }
+    function resaOf(num){
+        const resas=load('aj_ch_resa',{});
+        const k=String(num||'').trim();
+        if(!k)return null;
+        if(resas[k])return resas[k];
+        const hit=Object.entries(resas).find(([key,v])=>String(key).trim()===k||String(v?.num||'').trim()===k);
+        return hit?hit[1]:null;
+    }
+    function stayEndOf(s,todayStr){
+        const start=toIso(s?.date||s?.dateRes||s?.at);
+        const dep=toIso(s?.depart);
+        if(s?.active&&(s.openStay||!dep))return todayStr>=start?todayStr:start;
+        if(dep)return dep;
+        return addDaysIso(start,Math.max(1,Number(s?.nuits)||1));
+    }
+    function stayCovers(s,dateStr,todayStr){
+        const start=toIso(s?.date||s?.dateRes||s?.at);
+        if(!start||!dateStr)return false;
+        const end=stayEndOf(s,todayStr);
+        return dateStr>=start&&dateStr<=end;
+    }
+    function staysOfRoom(num){
+        const k=String(num||'').trim();
+        const stays=window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:false}):[];
+        return stays.filter(s=>String(s.num||'').trim()===k);
+    }
+    function stayOnDate(num,dateStr){
+        const todayStr=isoDate(new Date());
+        const hits=staysOfRoom(num).filter(s=>stayCovers(s,dateStr,todayStr));
+        hits.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||Number(b.at||0)-Number(a.at||0));
+        return hits[0]||null;
+    }
+    function latestStayInDates(num,dates){
+        const todayStr=isoDate(new Date());
+        const list=Array.isArray(dates)?dates:[];
+        const hits=staysOfRoom(num).filter(s=>list.some(d=>stayCovers(s,d,todayStr)));
+        hits.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||Number(b.at||0)-Number(a.at||0));
+        return hits[0]||null;
+    }
+    function visibleDates(){
+        if(period==='semaine')return weekDates(periodMonth,periodWeek);
+        if(period==='mois')return monthDates(periodMonth);
+        const y=Number(periodYear)||new Date().getFullYear();
+        const out=[];
+        for(let m=1;m<=12;m++)monthDates(`${y}-${String(m).padStart(2,'0')}`).forEach(d=>out.push(d));
+        return out;
+    }
+    function openClientSheet(room,stay){
+        closeGcModal();
+        if(stay&&window.CHETAT?.viewStay)window.CHETAT.viewStay(room.num,stay);
+        else if(window.CHETAT?.viewRoom)window.CHETAT.viewRoom(room.num);
+    }
     function dayNameOf(iso){
         const p=iso.split('-').map(Number);
         return DAYS[new Date(p[0],p[1]-1,p[2]).getDay()]||'';
@@ -22285,7 +23028,7 @@ const GESTCH=(function(){
             return `<div class="gc-wk-grid" style="grid-template-columns:repeat(${ds.length||7},minmax(62px,1fr))">`+ds.map(d=>{
                 const st=ctx.statusOnDate(room.num,d);
                 const dn=dayNameOf(d);
-                return `<div class="gc-wk-cell ${st}" title="${dn} ${frDate(d)} : ${LBL[st]}"><span>${dn} ${shortFr(d)}</span>${SHORT[st]}</div>`;
+                return `<div class="gc-wk-cell ${st}" data-gc-date="${esc(d)}" data-gc-st="${esc(st)}" title="${dn} ${frDate(d)} : ${LBL[st]}"><span>${dn} ${shortFr(d)}</span>${SHORT[st]}</div>`;
             }).join('')+`</div>`;
         }
         if(period==='mois'){
@@ -22294,7 +23037,7 @@ const GESTCH=(function(){
             const cells=ds.map((d,i)=>{
                 const st=ctx.statusOnDate(room.num,d);
                 if(cnt[st]!=null)cnt[st]++;
-                return `<div class="gc-mo-day ${st}" title="${dayNameOf(d)} ${frDate(d)} : ${LBL[st]}">${i+1}</div>`;
+                return `<div class="gc-mo-day ${st}" data-gc-date="${esc(d)}" data-gc-st="${esc(st)}" title="${dayNameOf(d)} ${frDate(d)} : ${LBL[st]}">${i+1}</div>`;
             }).join('');
             return `<div class="gc-mo-wrap">
                 <div class="gc-mo-strip" style="grid-template-columns:repeat(${ds.length},minmax(10px,1fr))">${cells}</div>
@@ -22374,20 +23117,35 @@ const GESTCH=(function(){
         document.getElementById('gcClose')?.addEventListener('click',closeGcModal);
     }
 
-    function openDetail(room,ctx){
+    function openDetail(room,ctx,opts){
         const m=document.getElementById('gcModal');
         const box=document.getElementById('gcDialog');
         if(!m||!box||!room)return;
         const cur=ctx.currentStatus(room.num);
         const canLate=typeof window.ajCanLateEntry==='function'?window.ajCanLateEntry():false;
         const canViewOcc=typeof window.ajCanViewOccupiedForm==='function'?window.ajCanViewOccupiedForm():false;
+        const dateStr=String(opts?.date||'');
+        const daySt=String(opts?.daySt||'');
         if(canViewOcc){
-            const resa=load('aj_ch_resa',{})[String(room.num)];
-            const st=String(resa?.statusChambre||load('aj_ch_status',{})[String(room.num)]||'').toLowerCase();
-            if(resa?.validated&&st==='occupee'){
-                closeGcModal();
-                if(window.CHETAT?.viewRoom)window.CHETAT.viewRoom(room.num);
+            if(dateStr&&daySt==='occ'){
+                const stay=stayOnDate(room.num,dateStr)||latestStayInDates(room.num,[dateStr])||latestStayInDates(room.num,visibleDates());
+                if(stay){openClientSheet(room,stay);return;}
+                renderHistDetail(room,ctx);
+                m.classList.add('show');
+                m.setAttribute('aria-hidden','false');
                 return;
+            }
+            const resa=resaOf(room.num);
+            const liveSt=String(resa?.statusChambre||'').toLowerCase();
+            const liveOcc=!!(resa?.validated&&(liveSt===''||liveSt==='occupee'||liveSt==='occ'||liveSt==='reservee'));
+            if(liveOcc||cur==='occ'){
+                const stay=stayOnDate(room.num,ctx.todayStr)||resa;
+                openClientSheet(room,stay);
+                return;
+            }
+            if(!dateStr){
+                const stay=latestStayInDates(room.num,visibleDates());
+                if(stay){openClientSheet(room,stay);return;}
             }
         }
         if(canLate&&cur==='dispo'){
@@ -22421,7 +23179,7 @@ const GESTCH=(function(){
         w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Gestion Chambres — Al Jazeera Hotel</title>
             <style>
                 @page{size:A4 landscape;margin:10mm}
-                body{font-family:Arial,Helvetica,sans-serif;color:#1a2332;margin:0;padding:14px;font-size:11px}
+                body{font-family:Arial,Helvetica,sans-serif;color:#1a2332;margin:0;padding:14px;font-size:11px;text-transform:uppercase}
                 .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #c5a059;padding-bottom:8px;margin-bottom:10px}
                 .hd h1{font-family:Georgia,serif;margin:0;font-size:20px;color:#0a1736}
                 table{width:100%;border-collapse:collapse}
@@ -22494,7 +23252,8 @@ const GESTCH=(function(){
         }
         tbody.innerHTML=list.length?list.map(r=>{
             const st=ctx.currentStatus(r.num);
-            const tip=(typeof window.ajCanViewOccupiedForm==='function'&&window.ajCanViewOccupiedForm()&&st==='occ')
+            const stayInView=typeof window.ajCanViewOccupiedForm==='function'&&window.ajCanViewOccupiedForm()&&!!latestStayInDates(r.num,visibleDates());
+            const tip=(typeof window.ajCanViewOccupiedForm==='function'&&window.ajCanViewOccupiedForm()&&(st==='occ'||stayInView))
                 ?'Cliquer pour voir la fiche client'
                 :(typeof window.ajCanLateEntry==='function'&&window.ajCanLateEntry()&&st==='dispo')
                     ?'Cliquer pour saisie tardive'
@@ -22526,7 +23285,9 @@ const GESTCH=(function(){
                 const tr=e.target.closest('tr[data-gc-num]');
                 if(!tr)return;
                 const room=lastRendered.find(r=>String(r.num)===String(tr.dataset.gcNum));
-                if(room)openDetail(room,buildContext());
+                if(!room)return;
+                const day=e.target.closest('[data-gc-date]');
+                openDetail(room,buildContext(),{date:day?.getAttribute('data-gc-date')||'',daySt:day?.getAttribute('data-gc-st')||''});
             });
             document.getElementById('gcModal')?.addEventListener('click',e=>{
                 if(e.target.id==='gcModal'){e.target.classList.remove('show');e.target.setAttribute('aria-hidden','true');}
@@ -22542,6 +23303,7 @@ window.GESTCH=GESTCH;
 (async()=>{
     try{
         /* Peindre d'abord depuis l'embed/hydratation, puis rafraîchir via API */
+        window.AJ_RESTORE_RESAS?.();
         window.DASH?.render?.();
         window.RESA?.render?.();
         window.CHETAT?.render?.();
@@ -22557,8 +23319,13 @@ window.GESTCH=GESTCH;
     }catch(e){}
     window.AJ_RESA_SYNC?.startAutoSync?.();
 })();
+window.addEventListener('storage',e=>{
+    if(e.key&&e.key!=='aj_ch_resa'&&e.key!=='aj_resa_log'&&e.key!=='aj_ch_status'&&e.key!=='aj_data_version')return;
+    if(window.AJ_RESTORE_RESAS?.())window.AJ_RESA_SYNC?.refreshUi?.();
+});
 </script>
 <script src="{{ asset('js/activite-generale.js') }}?v={{ filemtime(public_path('js/activite-generale.js')) }}"></script>
+<script src="{{ asset('js/aj-upper.js') }}?v={{ filemtime(public_path('js/aj-upper.js')) }}"></script>
 
 </body>
 </html>

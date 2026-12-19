@@ -24,8 +24,9 @@
             --surface:#f3efe6;--text:#1a2332;--muted:#6b7280;--white:#fff;
         }
         *{box-sizing:border-box;margin:0;padding:0}
-        html,body{min-height:100%;background:var(--surface);color:var(--text);font-family:'Montserrat',sans-serif}
+        html,body{min-height:100%;background:var(--surface);color:var(--text);font-family:'Montserrat',sans-serif;text-transform:uppercase}
         button,input,select,textarea{font:inherit}
+        input[type="password"]{text-transform:none}
         a{color:inherit;text-decoration:none}
 
         /* —— Ouverture PWA (tap = login) —— */
@@ -259,6 +260,7 @@
             background:#fff;cursor:pointer;margin:12px;
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/aj-upper.css') }}?v={{ filemtime(public_path('css/aj-upper.css')) }}">
 </head>
 <body>
 @include('partials.staff-welcome')
@@ -597,5 +599,6 @@
     });
 })();
 </script>
+<script src="{{ asset('js/aj-upper.js') }}?v={{ filemtime(public_path('js/aj-upper.js')) }}"></script>
 </body>
 </html>

@@ -42,7 +42,7 @@
             line-height:1.6;
             text-transform:uppercase;
         }
-        input[type="password"],textarea[data-keep-case],.no-upper,.no-upper *{text-transform:none}
+        input[type="password"]{text-transform:none}
         body.page-home{background:var(--white)}
         a{text-decoration:none;color:inherit}
         .serif{font-family:'Cormorant Garamond',serif}
@@ -343,21 +343,10 @@
     </style>
     @include('partials.data-center-styles')
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/aj-upper.css') }}?v={{ filemtime(public_path('css/aj-upper.css')) }}">
 </head>
 <body class="@if(request()->routeIs('home')) page-home @elseif(request()->routeIs('chambres')) page-chambres @endif @if(!empty($habillage['saved'])) hb-on @endif @if(request()->boolean('hb-edit')) hb-edit @endif"@if(!empty($habillage)) style="--hb-image:url('{{ $habillage['image_url'] }}');--hb-color:{{ $habillage['color'] }};--hb-light:{{ $habillage['light_ratio'] }};--hb-veil:{{ $habillage['veil_css'] }};--hb-title:{{ $habillage['title_color'] }};"@endif>
 @include('partials.staff-welcome')
-<script>
-(function(){
-    var V='aj_reset_v5';
-    if(localStorage.getItem('aj_data_version')!==V){
-        for(var i=localStorage.length-1;i>=0;i--){
-            var k=localStorage.key(i);
-            if(k&&k.indexOf('aj_')===0)localStorage.removeItem(k);
-        }
-        localStorage.setItem('aj_data_version',V);
-    }
-})();
-</script>
 
     <button type="button" class="admin-fab" id="adminToggle" title="Connexion" aria-label="Connexion" aria-expanded="false" aria-controls="adminMega">&#128100;</button>
     <div class="mega-veil" id="adminVeil" hidden></div>
@@ -555,5 +544,6 @@
         }
     </script>
     @stack('scripts')
+    <script src="{{ asset('js/aj-upper.js') }}?v={{ filemtime(public_path('js/aj-upper.js')) }}"></script>
 </body>
 </html>

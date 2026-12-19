@@ -1,0 +1,22 @@
+html,
+body{
+    text-transform:uppercase!important;
+}
+html body *:not([type="password"]){
+    text-transform:uppercase!important;
+}
+html body ::placeholder,
+html body ::-webkit-input-placeholder{
+    text-transform:uppercase!important;
+}
+html body input[type="password"],
+html body input[type="password"]::placeholder,
+html body input[type="password"]::-webkit-input-placeholder{
+    text-transform:none!important;
+}
+html body #fcViewModal,
+html body #fcViewModal *,
+html body #rfPdfHost,
+html body #rfPdfHost *{
+    text-transform:uppercase!important;
+}
