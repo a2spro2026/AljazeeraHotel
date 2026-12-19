@@ -822,6 +822,11 @@
         body.hb-lock #cfg-habillage .hb-workspace{
             flex:1 1 0;min-height:0;overflow:hidden;
         }
+        body.hb-lock #cfg-habillage .hb-appreciate{
+            display:none;flex:1 1 0;min-height:0;overflow:auto;
+        }
+        body.hb-lock #cfg-habillage.hb-avis .hb-workspace{display:none!important}
+        body.hb-lock #cfg-habillage.hb-avis .hb-appreciate{display:block}
         body.hb-lock .hb-save-bar{
             position:fixed;left:calc(var(--sb-w) + 24px);right:24px;bottom:14px;
             z-index:120;margin:0;width:auto;
@@ -935,7 +940,7 @@
         }
         .hb-card-head h4{margin:0;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#1a2332}
         .hb-card-head p{margin:0;font-size:11px;color:#6b7280}
-        .hb-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+        .hb-parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
         @media(max-width:900px){.hb-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .hb-part{
             padding:12px 12px;border-radius:12px;border:1px solid rgba(197,160,89,.35);
@@ -947,6 +952,96 @@
         .hb-part.is-on span{color:rgba(26,19,4,.72)}
         .hb-part-panel{display:none}
         .hb-part-panel.is-on{display:block}
+        .hb-appreciate{
+            border-radius:18px;padding:18px 18px 22px;
+            background:
+                radial-gradient(1200px 280px at 8% -10%,rgba(231,177,90,.28),transparent 55%),
+                linear-gradient(180deg,#fffdf8 0%,#f6f1e6 100%);
+            border:1px solid rgba(197,160,89,.28);
+            box-shadow:0 16px 40px rgba(10,23,54,.06);
+        }
+        .hb-app-hero{
+            display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;
+            margin:0 0 16px;padding:0 2px 14px;border-bottom:1px solid rgba(197,160,89,.22);
+        }
+        .hb-app-kicker{
+            margin:0 0 4px;font-size:10px;letter-spacing:2.2px;text-transform:uppercase;
+            color:#8a6a2f;font-weight:700;
+        }
+        .hb-app-hero h3{
+            margin:0;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;
+            color:#1a2332;letter-spacing:.2px;
+        }
+        .hb-app-hero p{margin:6px 0 0;color:#6b7280;font-size:12px;line-height:1.5;max-width:520px}
+        .hb-app-stats{display:flex;gap:8px;flex-wrap:wrap}
+        .hb-app-stat{
+            min-width:108px;padding:10px 12px;border-radius:14px;background:#0a1736;color:#f6e7b8;
+            box-shadow:0 8px 18px rgba(10,23,54,.16);
+        }
+        .hb-app-stat b{display:block;font-size:20px;line-height:1;color:#fff;font-family:'Cormorant Garamond',serif}
+        .hb-app-stat span{display:block;margin-top:4px;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#e7c98a}
+        .hb-app-layout{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.4fr);gap:14px;align-items:start}
+        .hb-app-rank{
+            background:#fff;border:1px solid rgba(197,160,89,.2);border-radius:16px;padding:14px;
+            box-shadow:0 8px 20px rgba(10,23,54,.04);
+        }
+        .hb-app-rank h4,.hb-app-msgs h4{
+            margin:0 0 10px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#8a6a2f;
+        }
+        .hb-app-row{
+            display:flex;justify-content:space-between;gap:10px;align-items:center;
+            padding:9px 10px;border-radius:12px;background:#f7f4ec;margin:0 0 7px;
+        }
+        .hb-app-row:last-child{margin:0}
+        .hb-app-row span{font-size:12px;color:#1a2332}
+        .hb-app-row small{display:block;margin-top:2px;color:#8a8172;font-size:10px}
+        .hb-app-row b{
+            flex:0 0 auto;min-width:42px;text-align:center;padding:4px 8px;border-radius:999px;
+            background:linear-gradient(135deg,#c5a059,#e7b15a);color:#1a1304;font-size:12px;
+        }
+        .hb-app-msgs h4{margin-bottom:12px}
+        .hb-app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+        .hb-app-card{
+            position:relative;overflow:hidden;isolation:isolate;
+            min-height:168px;padding:14px 13px 12px;border-radius:16px;
+            display:flex;flex-direction:column;
+            box-shadow:0 10px 22px rgba(10,23,54,.12);
+            transition:transform .22s ease,box-shadow .22s ease;
+        }
+        .hb-app-card:hover{transform:translateY(-4px);box-shadow:0 16px 28px rgba(10,23,54,.16)}
+        .hb-app-card.tone-green{background:linear-gradient(155deg,#1f9d4a 0%,#34c36a 46%,#8ee3a8 100%);color:#08351a}
+        .hb-app-card.tone-red{background:linear-gradient(155deg,#d7263d 0%,#ef4d5f 46%,#ff9aa6 100%);color:#4a0d16}
+        .hb-app-card.tone-orange{background:linear-gradient(155deg,#f07a12 0%,#ff9a2e 46%,#ffd08a 100%);color:#4a2704}
+        .hb-app-card.tone-blue{background:linear-gradient(155deg,#1f6feb 0%,#3d8bff 46%,#9cc4ff 100%);color:#0a2454}
+        .hb-app-card .glow{
+            position:absolute;width:110px;height:110px;border-radius:50%;top:-40px;right:-28px;pointer-events:none;
+            background:radial-gradient(circle,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 70%);
+        }
+        .hb-app-top,.hb-app-text,.hb-app-foot{position:relative;z-index:1}
+        .hb-app-top{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:8px}
+        .hb-app-ch,.hb-app-lang{
+            display:inline-flex;align-items:center;gap:5px;
+            font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+            padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.8);color:#0a1736;
+        }
+        .hb-app-ch svg{width:14px;height:14px;flex:0 0 auto}
+        .hb-app-whatsapp .hb-app-ch{color:#0f7a3a}
+        .hb-app-instagram .hb-app-ch{color:#b01862}
+        .hb-app-sms .hb-app-ch{color:#1558c0}
+        .hb-app-text{
+            margin:0 0 10px;flex:1;font-size:12px;line-height:1.5;
+            background:rgba(255,255,255,.64);border-radius:11px;padding:9px 10px;color:#102033;
+        }
+        .hb-app-card[dir="rtl"] .hb-app-text{font-size:14px;line-height:1.65}
+        .hb-app-foot{display:flex;justify-content:space-between;gap:8px;align-items:center}
+        .hb-app-foot b{font-size:11px;color:#102033}
+        .hb-app-foot span{font-size:10px;color:rgba(16,32,51,.7)}
+        .hb-app-empty{margin:0;color:#8a8172;font-size:12px;line-height:1.5}
+        @media(max-width:1200px){.hb-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:900px){
+            .hb-app-layout{grid-template-columns:1fr}
+            .hb-app-grid{grid-template-columns:1fr}
+        }
         .hb-presets{display:flex;flex-wrap:wrap;gap:6px}
         .hb-presets button,.hb-actions button,.hb-styles button,.hb-modes button{border-radius:9px;cursor:pointer;font-size:11px;font-weight:700}
         .hb-presets button{padding:7px 10px;border:1px solid rgba(197,160,89,.4);background:#fff;color:#8a6a2f}
@@ -3447,26 +3542,6 @@
 
         /* ---- Tableau de bord : chambres en photos (4 par ligne) ---- */
         #dashboard{max-width:100%}
-        .dash-appreciate{
-            margin:0 0 18px;padding:16px 18px;border-radius:14px;
-            background:#fff;border:1px solid rgba(197,160,89,.18);
-            box-shadow:0 6px 20px rgba(10,23,54,.04);
-        }
-        .dash-appreciate h3{
-            margin:0 0 4px;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text-dark);
-        }
-        .dash-appreciate .da-lead{margin:0 0 12px;color:var(--muted);font-size:12px}
-        .dash-app-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
-        .dash-app-rank,.dash-app-comments{display:grid;gap:8px}
-        .dash-app-row,.dash-app-note{
-            display:flex;justify-content:space-between;gap:10px;align-items:center;
-            padding:8px 10px;border-radius:10px;background:#f7f5f0;font-size:12px;
-        }
-        .dash-app-row b,.dash-app-note b{color:var(--text-dark)}
-        .dash-app-note{display:block}
-        .dash-app-note p{margin:4px 0 0;color:#3d4a5c;line-height:1.45}
-        .dash-app-empty{color:var(--muted);font-size:12px}
-        @media(max-width:900px){.dash-app-grid{grid-template-columns:1fr}}
         .dash-rooms{width:100%}
         .dr-head{
             display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
@@ -8520,6 +8595,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <button type="button" class="hb-part" data-hb-part="offres"><b>2. Offres</b><span>Bandeau et écritures</span></button>
                             <button type="button" class="hb-part" data-hb-part="chambres"><b>3. Chambres</b><span>Bloc chambres</span></button>
                             <button type="button" class="hb-part" data-hb-part="bas"><b>4. Bas de page</b><span>Services, à propos</span></button>
+                            <button type="button" class="hb-part" data-hb-part="avis"><b>5. Appréciations</b><span>Cœurs et messages</span></button>
                         </div>
                         <div class="hb-workspace">
                             <div class="hb-liveview" id="hbLive">
@@ -8727,6 +8803,29 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                     </div>
                                 </div>
                             </div>
+                            </div>
+                        </div>
+                        <div class="hb-appreciate" id="hbAppreciate" hidden>
+                            <div class="hb-app-hero">
+                                <div>
+                                    <p class="hb-app-kicker">Site public</p>
+                                    <h3>Appréciations du site</h3>
+                                    <p>Classement des chambres et messages WhatsApp, Instagram et SMS, en français, darija, anglais et espagnol.</p>
+                                </div>
+                                <div class="hb-app-stats" id="hbAppStats">
+                                    <div class="hb-app-stat"><b>0</b><span>Cœurs</span></div>
+                                    <div class="hb-app-stat"><b>0</b><span>Messages</span></div>
+                                </div>
+                            </div>
+                            <div class="hb-app-layout">
+                                <aside class="hb-app-rank">
+                                    <h4>Chambres appréciées</h4>
+                                    <div id="hbAppRank"><p class="hb-app-empty">Chargement du classement…</p></div>
+                                </aside>
+                                <section class="hb-app-msgs">
+                                    <h4>Messages des visiteurs</h4>
+                                    <div class="hb-app-grid" id="hbAppMsgs"><p class="hb-app-empty">Chargement des messages…</p></div>
+                                </section>
                             </div>
                         </div>
                         <div class="hb-save-bar">
@@ -13102,7 +13201,8 @@ const CFG=(function(){
         photo:{zones:['hero'],focus:'hero',label:'Photo d\'accueil'},
         offres:{zones:['offres'],focus:'offres',label:'Offres'},
         chambres:{zones:['chambres'],focus:'chambres',label:'Chambres'},
-        bas:{zones:['services','promos','confiance','apropos'],focus:'services',label:'Bas de page'}
+        bas:{zones:['services','promos','confiance','apropos'],focus:'services',label:'Bas de page'},
+        avis:{zones:[],focus:'services',label:'Appréciations'}
     };
     const hbPartOfZone=zone=>{
         for(const [key,part] of Object.entries(HB_PARTS)){
@@ -13203,8 +13303,16 @@ const CFG=(function(){
     function setHbPart(part){
         if(!HB_PARTS[part])part='photo';
         hbPart=part;
+        const avis=part==='avis';
+        document.getElementById('cfg-habillage')?.classList.toggle('hb-avis', avis);
+        const appreciate=document.getElementById('hbAppreciate');
+        if(appreciate)appreciate.hidden=!avis;
         document.querySelectorAll('#hbParts .hb-part').forEach(b=>b.classList.toggle('is-on', b.dataset.hbPart===part));
         document.querySelectorAll('.hb-part-panel').forEach(p=>p.classList.toggle('is-on', p.dataset.hbPanel===part));
+        if(avis){
+            paintHbAppreciate();
+            return;
+        }
         const zones=HB_PARTS[part].zones;
         if(!hbSelected || !zones.includes(hbSelectedWriting()?.zone)){
             const first=hbWritings.find(w=>zones.includes(w.zone));
@@ -13212,6 +13320,56 @@ const CFG=(function(){
         }
         focusHbPart();
         paintHabillagePreview();
+    }
+    function hbAppEsc(s){
+        return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function hbAppIcon(channel){
+        const icons={
+            whatsapp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.37 2.15 11.76c0 1.9.52 3.68 1.43 5.22L2 22l5.2-1.52a10 10 0 0 0 4.84 1.24h.01c5.46 0 9.89-4.37 9.89-9.76C21.94 6.37 17.5 2 12.04 2zm5.75 13.86c-.24.67-1.4 1.28-1.94 1.36-.5.08-1.12.11-1.81-.11-.42-.14-.95-.31-1.64-.6-2.89-1.25-4.77-4.16-4.92-4.35-.14-.2-1.18-1.57-1.18-3 0-1.42.74-2.12 1.01-2.41.26-.28.58-.35.77-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.29-.12.57.16.28.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.18 1.34.28.14.44.12.6-.07.16-.2.7-.81.88-1.09.18-.28.37-.23.62-.14.26.1 1.63.77 1.91.91.28.14.47.21.54.32.07.12.07.67-.17 1.34z"/></svg>',
+            instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9zm9.45 1.35a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1zM12 8.1A3.9 3.9 0 1 1 8.1 12 3.9 3.9 0 0 1 12 8.1zm0 1.8A2.1 2.1 0 1 0 14.1 12 2.1 2.1 0 0 0 12 9.9z"/></svg>',
+            sms:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm2.2 5.2v1.6h11.6V9.2H6.2zm0 3.2v1.6h8V12.4h-8z"/></svg>'
+        };
+        return icons[channel]||'';
+    }
+    async function paintHbAppreciate(){
+        const rank=document.getElementById('hbAppRank');
+        const msgs=document.getElementById('hbAppMsgs');
+        const stats=document.getElementById('hbAppStats');
+        if(!rank||!msgs)return;
+        let data={ranking:[],total:0,comments:[]};
+        try{
+            const res=await fetch(@json(url('admin/api/appreciations')),{headers:{Accept:'application/json'}});
+            if(res.ok)data=await res.json();
+        }catch(e){}
+        const top=(data.ranking||[]).filter(r=>Number(r.count)>0).slice(0,8);
+        const notes=Array.isArray(data.comments)?data.comments:[];
+        if(stats){
+            stats.innerHTML=`<div class="hb-app-stat"><b>${Number(data.total||0)}</b><span>Cœurs</span></div><div class="hb-app-stat"><b>${notes.length}</b><span>Messages</span></div>`;
+        }
+        rank.innerHTML=top.length
+            ? top.map((r,i)=>`<div class="hb-app-row"><span>${i+1}. ${hbAppEsc(r.title)}<small>N° ${hbAppEsc(r.num)}</small></span><b>❤ ${Number(r.count||0)}</b></div>`).join('')
+            : '<p class="hb-app-empty">Aucune chambre appréciée pour le moment.</p>';
+        const langs={fr:'Français',ary:'Darija',en:'English',es:'Español'};
+        const chans={whatsapp:'WhatsApp',instagram:'Instagram',sms:'SMS'};
+        const tones=['green','red','orange','blue'];
+        msgs.innerHTML=notes.length
+            ? notes.map((c,i)=>{
+                const channel=String(c.channel||'');
+                const lang=String(c.lang||'fr');
+                const rtl=lang==='ary'?' dir="rtl" lang="ar"':'';
+                const when=c.at?new Date(c.at).toLocaleDateString('fr-FR'):'';
+                return `<article class="hb-app-card tone-${tones[i%4]} hb-app-${hbAppEsc(channel)}"${rtl}>
+                    <div class="glow" aria-hidden="true"></div>
+                    <div class="hb-app-top">
+                        <span class="hb-app-ch">${hbAppIcon(channel)}${hbAppEsc(chans[channel]||channel)}</span>
+                        <span class="hb-app-lang">${hbAppEsc(langs[lang]||lang)}</span>
+                    </div>
+                    <p class="hb-app-text">${hbAppEsc(c.text||'')}</p>
+                    <div class="hb-app-foot"><b>${hbAppEsc(c.nom||'Client')}</b><span>${hbAppEsc(when)}</span></div>
+                </article>`;
+            }).join('')
+            : '<p class="hb-app-empty">Aucun message pour le moment.</p>';
     }
     function renderLiveWritings(){
         const layer=document.getElementById('hbLiveLayer');
@@ -19119,40 +19277,6 @@ const DASH=(function(){
     return{render};
 })();
 window.DASH=DASH;
-(function(){
-    const orig=DASH.render.bind(DASH);
-    const escApp=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    async function paintAppreciate(){
-        const box=document.getElementById('dashboard');
-        if(!box)return;
-        let data={ranking:[],total:0,comments:[]};
-        try{
-            const res=await fetch(@json(url('admin/api/appreciations')),{headers:{Accept:'application/json'}});
-            if(res.ok)data=await res.json();
-        }catch(e){}
-        const top=(data.ranking||[]).filter(r=>Number(r.count)>0).slice(0,8);
-        const notes=(data.comments||[]).slice(0,6);
-        const html=`<section class="dash-appreciate" id="dashAppreciate">
-            <h3>Appréciations du site</h3>
-            <p class="da-lead">${Number(data.total||0)} cœur(s) · classement des chambres et messages WhatsApp, Instagram et SMS</p>
-            <div class="dash-app-grid">
-                <div class="dash-app-rank">
-                    ${top.length?top.map((r,i)=>`<div class="dash-app-row"><span>${i+1}. ${escApp(r.title)} · N° ${escApp(r.num)}</span><b>❤ ${Number(r.count||0)}</b></div>`).join(''):'<p class="dash-app-empty">Aucune appréciation pour le moment.</p>'}
-                </div>
-                <div class="dash-app-comments">
-                    ${notes.length?notes.map(c=>`<article class="dash-app-note"><b>${escApp(c.nom||'Client')}</b> · ${escApp((c.channel||'site').toUpperCase())}<p>${escApp(c.text||'')}</p></article>`).join(''):'<p class="dash-app-empty">Aucun commentaire pour le moment.</p>'}
-                </div>
-            </div>
-        </section>`;
-        box.querySelector('#dashAppreciate')?.remove();
-        box.insertAdjacentHTML('afterbegin',html);
-    }
-    DASH.render=function(){
-        orig();
-        paintAppreciate();
-    };
-    DASH.render();
-})();
 
 /* ===== Réservations — liste et nouvelle réservation ===== */
 const RESA=(function(){

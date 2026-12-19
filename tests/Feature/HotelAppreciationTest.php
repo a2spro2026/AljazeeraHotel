@@ -5,11 +5,14 @@ namespace Tests\Feature;
 use App\Support\HotelAppreciations;
 use App\Support\HotelReservations;
 use App\Support\HotelState;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 class HotelAppreciationTest extends TestCase
 {
+    use RefreshDatabase;
+
     private ?string $backup = null;
 
     private function reservationsHash(): string
@@ -52,19 +55,9 @@ class HotelAppreciationTest extends TestCase
 
         $this->get('/')->assertOk()->assertSee('data-room-like="'.$num.'"', false);
         $this->get('/')
-            ->assertSee('Messages des visiteurs', false)
-            ->assertSee('WhatsApp', false)
-            ->assertSee('Instagram', false)
-            ->assertSee('SMS', false)
-            ->assertSee('Darija', false)
-            ->assertSee('la suite était impeccable', false)
-            ->assertSee('aj-tone-green', false)
-            ->assertSee('aj-tone-red', false)
-            ->assertSee('aj-tone-orange', false)
-            ->assertSee('aj-tone-blue', false)
-            ->assertSee('aj-soc-ico', false)
-            ->assertDontSee('data-msg-filter', false)
-            ->assertDontSee('ajMsgFilters', false);
+            ->assertDontSee('Messages des visiteurs', false)
+            ->assertDontSee('id="ajGuestVoice"', false)
+            ->assertDontSee('la suite était impeccable', false);
 
         $this->postJson('/api/appreciations', [
             'num' => $num,
@@ -116,5 +109,18 @@ class HotelAppreciationTest extends TestCase
             ->getJson('/admin/api/appreciations')
             ->assertOk()
             ->assertJsonPath('total', 1);
+    }
+
+    public function test_appreciations_live_in_habillage_instead_of_the_dashboard(): void
+    {
+        $this->withSession(['space_admin' => true, 'space_admin_login' => 'Direction'])
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('id="hbAppreciate"', false)
+            ->assertSee('data-hb-part="avis"', false)
+            ->assertSee('5. Appréciations', false)
+            ->assertSee('hb-app-card', false)
+            ->assertDontSee('id="dashAppreciate"', false)
+            ->assertDontSee('dash-appreciate', false);
     }
 }
