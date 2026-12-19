@@ -318,10 +318,10 @@
         color:#0f1a2e;
         text-shadow:0 0 24px rgba(197,160,89,.15);
     }
-    .home-room-meta{
-        display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--text-muted);margin-bottom:14px;
+    .home-room-desc{
+        margin:0 0 14px;font-size:12px;color:var(--text-muted);line-height:1.55;
+        display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
     }
-    .home-room-meta span{display:inline-flex;align-items:center;gap:4px}
     .home-room-foot{
         display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;
     }
@@ -354,7 +354,9 @@
         border:1px solid rgba(197,160,89,.35);background:#fff;cursor:pointer;font-size:22px;line-height:1;
     }
     .home-gal-kicker{margin:0 0 4px;font:700 11px 'Montserrat',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#c5a059}
-    .home-gal-card h3{margin:0 0 14px;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#1a2332}
+    .home-gal-price{margin:0 0 8px;font:700 15px 'Montserrat',sans-serif;color:#0a1736}
+    .home-gal-desc{margin:0 0 14px;font-size:13px;color:#5b6b7c;line-height:1.55}
+    .home-gal-card h3{margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#1a2332}
     .home-gal-main{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#e9e5dc}
     .home-gal-main img{width:100%;height:100%;object-fit:cover;display:block}
     .home-gal-nav{
@@ -655,16 +657,7 @@
 
 @section('content')
 @php
-    $featuredLabels = [
-        '101' => ['label' => 'Chambre Deluxe', 'guests' => 2, 'size' => '28 m²', 'view' => 'Vue ville'],
-        '201' => ['label' => 'Chambre Supérieure', 'guests' => 2, 'size' => '32 m²', 'view' => 'Vue jardin'],
-        '301' => ['label' => 'Suite Junior', 'guests' => 3, 'size' => '45 m²', 'view' => 'Vue mer', 'popular' => true],
-        '302' => ['label' => 'Suite Executive', 'guests' => 3, 'size' => '50 m²', 'view' => 'Vue panoramique'],
-        '120' => ['label' => 'Familiale Premium', 'guests' => 4, 'size' => '45 m²', 'view' => 'Vue jardin'],
-    ];
-    $allRooms = collect(config('hotel_rooms.rooms'))
-        ->sortBy([['floor', 'asc'], ['num', 'asc']])
-        ->values();
+    $allRooms = collect(\App\Support\HotelState::publicRooms());
 @endphp
 
 <section class="home-hero" data-hb-zone="hero" aria-label="Hotel Al Jazzera">
@@ -686,27 +679,25 @@
         @foreach($allRooms as $room)
         @php
             $num = (string) ($room['num'] ?? '');
-            $meta = $featuredLabels[$num] ?? [];
-            $guests = $meta['guests'] ?? ($room['guests'] ?? (str_contains((string) ($room['type'] ?? ''), 'double') ? 3 : (str_contains((string) ($room['type'] ?? ''), 'suite') ? 3 : 2)));
-            $size = $meta['size'] ?? ($room['size'] ?? '—');
-            $view = $meta['view'] ?? ($room['view'] ?? 'Vue hôtel');
+            $img = (string) ($room['img'] ?? '');
+            $imgSrc = $img !== '' ? $img : asset('images/rooms/default.svg');
+            $desc = trim((string) (($room['longDesc'] ?? '') ?: ($room['desc'] ?? '')));
         @endphp
         <article class="home-room" data-num="{{ $num }}">
-            <div class="home-room-img">
-                <img src="{{ $room['img'] ?: asset('images/rooms/default.svg') }}" alt="{{ $meta['label'] ?? $room['title'] }}" loading="lazy">
-                @if(!empty($meta['popular']))
-                    <span class="home-room-badge">Populaire</span>
-                @endif
+            <div class="home-room-img" data-num="{{ $num }}">
+                <img src="{{ $imgSrc }}" alt="{{ $room['title'] }}" loading="lazy">
+                <button type="button" class="aj-like" data-room-like="{{ $num }}" aria-pressed="false" aria-label="Apprécier cette chambre">
+                    <span class="aj-like-ico" aria-hidden="true">♡</span>
+                    <span class="aj-like-n">0</span>
+                </button>
             </div>
             <div class="home-room-body">
-                <h3 class="serif">{{ $meta['label'] ?? $room['title'] }}</h3>
-                <div class="home-room-meta">
-                    <span>&#128101; {{ $guests }}</span>
-                    <span>&#9632; {{ $size }}</span>
-                    <span>&#127749; {{ $view }}</span>
-                </div>
+                <h3 class="serif">{{ $room['title'] }}</h3>
+                @if($desc !== '')
+                <p class="home-room-desc">{{ $desc }}</p>
+                @endif
                 <div class="home-room-foot">
-                    <div class="home-room-price room-price">{{ number_format($room['price'], 2, '.', ' ') }} <small>/ nuit</small></div>
+                    <div class="home-room-price room-price">{{ number_format((float) $room['price'], 2, '.', ' ') }} <small>/ nuit</small></div>
                     <button type="button" class="btn-room" data-room-details="{{ $num }}">Voir les détails</button>
                 </div>
             </div>
@@ -720,7 +711,9 @@
         <button type="button" class="home-gal-x" id="homeGalClose" aria-label="Fermer">×</button>
         <p class="home-gal-kicker" id="homeGalNum"></p>
         <h3 id="homeGalTitle"></h3>
-        <div class="home-gal-main">
+        <p class="home-gal-price" id="homeGalPrice"></p>
+        <p class="home-gal-desc" id="homeGalDesc"></p>
+        <div class="home-gal-main" id="homeGalMain">
             <img id="homeGalImg" alt="">
             <div class="home-gal-nav" id="homeGalNav">
                 <button type="button" id="homeGalPrev" aria-label="Photo précédente">‹</button>
@@ -846,28 +839,42 @@
 <script>
 (function(){
     if(!window.AJ_HOTEL)return;
-    const meta={
-        '101':{label:'Chambre Deluxe',guests:2,size:'28 m²',view:'Vue ville'},
-        '201':{label:'Chambre Supérieure',guests:2,size:'32 m²',view:'Vue jardin'},
-        '301':{label:'Suite Junior',guests:3,size:'45 m²',view:'Vue mer',popular:true},
-        '302':{label:'Suite Executive',guests:3,size:'50 m²',view:'Vue panoramique'},
-        '120':{label:'Familiale Premium',guests:4,size:'45 m²',view:'Vue jardin'}
-    };
     const HOTEL=window.AJ_PUBLIC_HOTEL||{raison:'Al Jazeera Hotel',statut:'5',logo:'/images/logo.png',hero:'/images/hotel-hero.png'};
     const today=()=>new Date().toISOString().slice(0,10);
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    document.querySelectorAll('.home-room').forEach(card=>{
-        const num=card.dataset.num;
-        const room=window.AJ_HOTEL.getRoom(num);
-        if(!room)return;
-        const m=meta[num]||{};
-        const img=card.querySelector('.home-room-img img');
-        const title=card.querySelector('h3');
-        const price=card.querySelector('.room-price');
-        if(img&&room.img)img.src=room.img;
-        if(title)title.textContent=m.label||room.title;
-        if(price)price.innerHTML=ajMoneyDH(room.price)+' <small>/ nuit</small>';
-    });
+    function roomGuests(room){
+        if(room&&room.guests)return room.guests;
+        const t=String(room?.type||'');
+        return t.includes('suite')||t==='double'?3:2;
+    }
+    function bindHomeDetails(){
+        document.querySelectorAll('[data-room-details]').forEach(btn=>{
+            btn.addEventListener('click',()=>openDetails(btn.dataset.roomDetails));
+        });
+    }
+    function renderHomeRooms(){
+        const track=document.getElementById('homeRooms');
+        const rooms=window.AJ_HOTEL.getCatalog();
+        if(!track||!rooms.length)return;
+        track.innerHTML=rooms.map(room=>{
+            const img=room.img||window.AJ_HOTEL.PLACEHOLDER||'/images/rooms/default.svg';
+            return `<article class="home-room" data-num="${esc(room.num)}">
+                <div class="home-room-img" data-num="${esc(room.num)}">
+                    <img src="${esc(img)}" alt="${esc(room.title)}" loading="lazy">
+                    ${window.AJ_APPRECIATE?window.AJ_APPRECIATE.buttonHtml(room.num):''}
+                </div>
+                <div class="home-room-body">
+                    <h3 class="serif">${esc(room.title)}</h3>
+                    ${(() => { const d=String(room.longDesc||room.desc||'').trim(); return d?`<p class="home-room-desc">${esc(d)}</p>`:''; })()}
+                    <div class="home-room-foot">
+                        <div class="home-room-price room-price">${ajMoneyDH(room.price)} <small>/ nuit</small></div>
+                        <button type="button" class="btn-room" data-room-details="${esc(room.num)}">Voir les détails</button>
+                    </div>
+                </div>
+            </article>`;
+        }).join('');
+        bindHomeDetails();
+    }
 
     const gal=document.getElementById('homeGal');
     const galImg=document.getElementById('homeGalImg');
@@ -925,18 +932,7 @@
         return dt.toISOString().slice(0,10);
     }
     function resolveRoom(num){
-        let room=window.AJ_HOTEL.getRoom(num);
-        if(room)return room;
-        const defs=(window.AJ_HOTEL_DEFAULTS&&window.AJ_HOTEL_DEFAULTS.rooms)||[];
-        const base=defs.find(r=>String(r.num)===String(num))||null;
-        const card=document.querySelector('.home-room[data-num="'+CSS.escape(String(num))+'"]');
-        const img=card?.querySelector('.home-room-img img')?.getAttribute('src')||'';
-        const title=card?.querySelector('h3')?.textContent?.trim()||(base&&base.title)||('Chambre '+num);
-        if(base){
-            return Object.assign({},base,{num:String(num),title:title,img:img||base.img||'',imgs:(base.imgs&&base.imgs.length)?base.imgs:(img?[img]:(base.img?[base.img]:[]))});
-        }
-        if(!card)return null;
-        return {num:String(num),title:title,img:img,imgs:img?[img]:[],price:0,desc:'',longDesc:''};
+        return window.AJ_HOTEL.getRoom(num);
     }
     function openDetails(num){
         const room=resolveRoom(num);
@@ -944,6 +940,9 @@
         if(!room||!gal)return;
         currentNum=String(num||'');
         currentRoom=room;
+        gal.dataset.num=currentNum;
+        const galMain=document.getElementById('homeGalMain');
+        if(galMain)galMain.dataset.num=currentNum;
         photos=roomPhotos(room);
         photoIdx=0;
         const fallback=card?.querySelector('.home-room-img img')?.src||'';
@@ -951,7 +950,15 @@
         const numEl=document.getElementById('homeGalNum');
         const titleEl=document.getElementById('homeGalTitle');
         if(numEl)numEl.textContent='Chambre '+room.num;
-        if(titleEl)titleEl.textContent=(meta[num]&&meta[num].label)||room.title||'';
+        if(titleEl)titleEl.textContent=room.title||'';
+        const priceEl=document.getElementById('homeGalPrice');
+        if(priceEl)priceEl.textContent='Tarif : '+ajMoneyDH(room.price||0)+' / nuit';
+        const descEl=document.getElementById('homeGalDesc');
+        if(descEl){
+            const d=String(room.longDesc||room.desc||'').trim();
+            descEl.textContent=d;
+            descEl.hidden=!d;
+        }
         if(galImg)galImg.alt=titleEl?titleEl.textContent:'';
         if(galNav)galNav.hidden=photos.length<2;
         if(galThumbs){
@@ -998,7 +1005,7 @@
         const ref=nextPublicRef();
         const arrivee=today();
         const dateLbl=typeof ajDate==='function'?ajDate(dateDemande):dateDemande;
-        const label=(meta[room.num]&&meta[room.num].label)||room.title||'';
+        const label=room.title||'';
         resaContent.innerHTML=`
             ${hotelBrandHead()}
             <div class="home-resa-body">
@@ -1141,9 +1148,8 @@
         resa.classList.add('is-on');
         document.body.style.overflow='hidden';
     }
-    document.querySelectorAll('[data-room-details]').forEach(btn=>{
-        btn.addEventListener('click',()=>openDetails(btn.dataset.roomDetails));
-    });
+    renderHomeRooms();
+    if(!document.querySelector('#homeRooms [data-room-details]'))bindHomeDetails();
     document.getElementById('homeGalClose')?.addEventListener('click',closeDetails);
     document.getElementById('homeGalCloseBtn')?.addEventListener('click',closeDetails);
     document.getElementById('homeGalReserve')?.addEventListener('click',()=>{

@@ -393,9 +393,21 @@
         return out;
     }
 
+    function carouselHasRealSlides(stored) {
+        if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return false;
+        return Object.keys(stored).some((key) => {
+            const slides = stored[key] && stored[key].slides;
+            if (!Array.isArray(slides)) return false;
+            return slides.some((slide) => {
+                const img = String((slide && slide.img) || '');
+                return img && img !== PLACEHOLDER && !img.endsWith('/default.svg');
+            });
+        });
+    }
+
     function getCarousel() {
         const stored = load(K_CAROUSEL);
-        if (stored && typeof stored === 'object') {
+        if (carouselHasRealSlides(stored)) {
             return stored;
         }
         return defaultCarousel();

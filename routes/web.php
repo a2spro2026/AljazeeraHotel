@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HabillageController;
+use App\Http\Controllers\HotelAppreciationController;
 use App\Http\Controllers\HotelAdminMessageController;
 use App\Http\Controllers\HotelDayArchiveController;
 use App\Http\Controllers\HotelPresenceController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\HotelStateController;
 use App\Http\Controllers\HotelUserController;
 use App\Http\Controllers\HotelWebReservationController;
 use App\Models\HotelUser;
+use App\Support\StaffWelcome;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
@@ -63,6 +65,10 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         $request->session()->put("space_$gate", true);
         $request->session()->put("space_{$gate}_login", $config['login']);
         $request->session()->forget(["space_{$gate}_profil", "space_{$gate}_nom", "space_{$gate}_auth"]);
+        $request->session()->flash(
+            'staff_welcome',
+            StaffWelcome::accessMessage((string) $config['login'], (string) ($config['label'] ?? $gate))
+        );
 
         $appRedirect = trim((string) $request->input('app_redirect', ''));
         if (in_array($appRedirect, ['/app/direction', '/admin'], true) && in_array($gate, ['admin'], true)) {
@@ -97,6 +103,10 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         $request->session()->put(
             'space_admin_auth',
             ($user->profil === 'Direction' && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
+        );
+        $request->session()->flash(
+            'staff_welcome',
+            StaffWelcome::accessMessage((string) $user->nom, (string) $user->profil)
         );
 
         $appRedirect = trim((string) $request->input('app_redirect', ''));
@@ -202,11 +212,22 @@ Route::middleware('admin.api')->group(function () {
         Route::post('/read', 'markRead');
         Route::post('/remove', 'remove');
     });
+
+    Route::get('/admin/api/appreciations', [HotelAppreciationController::class, 'adminIndex']);
 });
 
 Route::post('/api/web-reservations', [HotelWebReservationController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('web.reservations.store');
+
+Route::get('/api/appreciations', [HotelAppreciationController::class, 'index'])
+    ->name('appreciations.index');
+Route::post('/api/appreciations', [HotelAppreciationController::class, 'toggle'])
+    ->middleware('throttle:30,1')
+    ->name('appreciations.toggle');
+Route::post('/api/comments', [HotelAppreciationController::class, 'comment'])
+    ->middleware('throttle:8,1')
+    ->name('comments.store');
 
 /* App Direction (PWA locale) — login puis dashboard admin */
 Route::get('/app/direction', function () {

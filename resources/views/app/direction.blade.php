@@ -261,6 +261,7 @@
     </style>
 </head>
 <body>
+@include('partials.staff-welcome')
 @php
     $authed = (bool) session('space_admin');
     $fromLogout = request()->query('logout') === '1';
@@ -289,7 +290,7 @@
     <div class="open-content">
         <img class="open-logo" src="{{ asset('images/logo.png') }}" alt="Al Jazeera Hotel">
         <div class="open-brand">Al Jazeera Hotel</div>
-        <p class="open-welcome">Bienvenue. Nous sommes heureux de vous accueillir — prenez un instant, puis ouvrez l’accès Direction.</p>
+        <p class="open-welcome">Bienvenue. Nous sommes heureux de vous accueillir — prenez un instant, puis ouvrez votre accès.</p>
     </div>
     <div class="open-foot">
         <button type="button" class="open-install" id="ajPwaInstall" hidden>Installer l'application</button>
@@ -303,6 +304,7 @@
         <input type="hidden" name="app_redirect" value="/admin">
         <img src="{{ asset('images/logo.png') }}" alt="Logo">
         <h1>Direction</h1>
+        <p style="margin:0 0 12px;color:#5b6472;font-size:13px;line-height:1.45">{{ \App\Support\StaffWelcome::loginHint('direction') }}</p>
         @if($loginError)
             <div class="gate-error">{{ session('login_error') }}</div>
         @endif

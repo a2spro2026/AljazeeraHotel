@@ -3447,6 +3447,26 @@
 
         /* ---- Tableau de bord : chambres en photos (4 par ligne) ---- */
         #dashboard{max-width:100%}
+        .dash-appreciate{
+            margin:0 0 18px;padding:16px 18px;border-radius:14px;
+            background:#fff;border:1px solid rgba(197,160,89,.18);
+            box-shadow:0 6px 20px rgba(10,23,54,.04);
+        }
+        .dash-appreciate h3{
+            margin:0 0 4px;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text-dark);
+        }
+        .dash-appreciate .da-lead{margin:0 0 12px;color:var(--muted);font-size:12px}
+        .dash-app-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+        .dash-app-rank,.dash-app-comments{display:grid;gap:8px}
+        .dash-app-row,.dash-app-note{
+            display:flex;justify-content:space-between;gap:10px;align-items:center;
+            padding:8px 10px;border-radius:10px;background:#f7f5f0;font-size:12px;
+        }
+        .dash-app-row b,.dash-app-note b{color:var(--text-dark)}
+        .dash-app-note{display:block}
+        .dash-app-note p{margin:4px 0 0;color:#3d4a5c;line-height:1.45}
+        .dash-app-empty{color:var(--muted);font-size:12px}
+        @media(max-width:900px){.dash-app-grid{grid-template-columns:1fr}}
         .dash-rooms{width:100%}
         .dr-head{
             display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
@@ -3853,52 +3873,45 @@
 
         .cc-form-head{margin-bottom:0}
         .cc-edit-modal{
-            width:min(460px,100%);padding:0;overflow:hidden;
+            width:min(640px,100%);padding:0;overflow:hidden;
             background:#fff;border:1px solid rgba(197,160,89,.28);
             box-shadow:0 28px 70px rgba(8,20,51,.18),0 0 0 1px rgba(255,255,255,.4) inset;
         }
         .cc-edit-hero{
-            position:relative;height:148px;overflow:hidden;
-            background:linear-gradient(145deg,#0a1839,#1a2a5e);
+            position:relative;margin:18px 18px 0;aspect-ratio:16/10;overflow:hidden;
+            border-radius:16px;border:1px solid rgba(197,160,89,.42);
+            background:#efe8d8;box-shadow:0 10px 28px rgba(8,20,51,.08);
         }
         .cc-edit-hero img{width:100%;height:100%;object-fit:cover;display:block}
-        .cc-edit-hero::after{
-            content:'';position:absolute;inset:0;
-            background:linear-gradient(180deg,rgba(8,20,51,.25) 0%,rgba(8,20,51,.7) 100%);
-        }
-        .cc-edit-hero-cap{
-            position:absolute;left:22px;right:48px;bottom:16px;z-index:1;color:#fff6d8;
-            font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:.04em;
-            text-shadow:0 2px 12px rgba(0,0,0,.45);
-        }
-        .cc-edit-hero-cap small{
-            display:block;margin-bottom:4px;font:600 9px 'Montserrat',sans-serif;
-            letter-spacing:.28em;text-transform:uppercase;color:rgba(240,198,110,.95);
-        }
-        .cc-edit-body{padding:22px 24px 24px}
+        .cc-edit-body{padding:16px 20px 22px}
         .cc-edit-kicker{
-            margin:0 0 16px;font:600 10px 'Montserrat',sans-serif;letter-spacing:.22em;
+            margin:0 0 14px;font:600 10px 'Montserrat',sans-serif;letter-spacing:.22em;
             text-transform:uppercase;color:var(--gold);
         }
-        .cc-edit-form{display:flex;flex-direction:column;gap:14px}
-        .cc-edit-form .field{display:flex;flex-direction:column;gap:7px;margin:0}
+        .cc-edit-form{
+            display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;
+        }
+        .cc-edit-form .field{display:flex;flex-direction:column;gap:7px;margin:0;min-width:0}
         .cc-edit-form .field label{
             margin:0;color:#8a6a2f;font:700 10px 'Montserrat',sans-serif;
             letter-spacing:.16em;text-transform:uppercase;
         }
         .cc-edit-form .field input,
-        .cc-edit-form .field select{
+        .cc-edit-form .field select,
+        .cc-edit-form .field textarea{
             width:100%;padding:12px 14px;border-radius:10px;outline:none;
             border:1px solid rgba(197,160,89,.32);background:#fcfbf8;
             font:500 14px 'Montserrat',sans-serif;color:#1a2332;
             transition:border-color .2s,box-shadow .2s,background .2s;
         }
+        .cc-edit-form .field textarea{min-height:92px;resize:vertical;line-height:1.45}
         .cc-edit-form .field select{cursor:pointer;appearance:none;
             background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238a6a2f' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
             background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;
         }
         .cc-edit-form .field input:focus,
-        .cc-edit-form .field select:focus{
+        .cc-edit-form .field select:focus,
+        .cc-edit-form .field textarea:focus{
             border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(197,160,89,.14);
         }
         .cc-edit-actions{
@@ -3908,10 +3921,25 @@
         .cc-edit-actions .btn{flex:1;padding:12px 16px;border-radius:10px;letter-spacing:.08em}
         .cc-edit-actions .btn.gold{box-shadow:0 8px 20px rgba(197,160,89,.28)}
         .cc-edit-actions .btn.ghost{background:#fff;border:1px solid rgba(197,160,89,.4)}
-        .cc-edit-status{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid rgba(197,160,89,.16)}
+        .cc-edit-actions[hidden]{display:none!important}
+        .cc-cancel-ask{
+            margin-top:14px;padding:14px 14px 12px;border-radius:12px;
+            background:#fcf8ee;border:1px solid rgba(197,160,89,.28);
+        }
+        .cc-cancel-ask[hidden]{display:none!important}
+        .cc-cancel-ask p{
+            margin:0 0 12px;font:600 13px 'Montserrat',sans-serif;color:#1a2332;line-height:1.45;
+        }
+        .cc-cancel-ask-actions{display:flex;gap:10px}
+        .cc-cancel-ask-actions .btn{flex:1;padding:11px 14px;border-radius:10px}
+        .cc-edit-status{margin:16px 0 0;padding-top:16px;border-top:1px solid rgba(197,160,89,.16)}
         .cc-edit-status > label{
             display:block;margin:0 0 10px;color:#8a6a2f;font:700 10px 'Montserrat',sans-serif;
             letter-spacing:.16em;text-transform:uppercase;
+        }
+        @media(max-width:560px){
+            .cc-edit-form{grid-template-columns:1fr}
+            .cc-edit-hero{margin:14px 14px 0}
         }
         .cc-st-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
         @media(max-width:560px){.cc-st-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -3948,10 +3976,10 @@
             position:absolute;top:3px;right:3px;width:18px;height:18px;border:0;border-radius:50%;
             background:rgba(12,20,40,.72);color:#fff;cursor:pointer;font-size:12px;line-height:18px;padding:0;
         }
-        .cc-photo-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+        .cc-photo-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
         .cc-photo-actions .btn{padding:8px 14px;border-radius:999px;letter-spacing:.04em}
         .cc-photo-note{font:600 11px 'Montserrat',sans-serif;color:var(--muted)}
-        #rmModal.cc-edit-modal{width:min(640px,100%);max-height:90vh;overflow-y:auto}
+        #rmModal.cc-edit-modal{width:min(680px,100%);max-height:92vh;overflow-y:auto}
         #rmModal.cc-edit-modal .rm-modal-close{
             top:12px;right:12px;z-index:2;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
         }
@@ -5912,6 +5940,19 @@
     @include('partials.data-center-styles')
 </head>
 <body>
+@include('partials.staff-welcome')
+@php
+    $welcomeNom = session('space_admin_nom') ?: session('space_admin_login') ?: 'Direction';
+    $welcomeProfil = session('space_admin_profil') ?: 'Direction';
+    $staffWelcomePack = [
+        'reconnect' => \App\Support\StaffWelcome::reconnectMessage($welcomeNom, $welcomeProfil),
+        'warn' => \App\Support\StaffWelcome::warnMessage($welcomeNom, $welcomeProfil),
+        'hello' => 'Bonjour '.$welcomeNom,
+    ];
+@endphp
+<script>
+window.AJ_STAFF_WELCOME=@json($staffWelcomePack);
+</script>
 <script>
 window.AJ_ICO=(function(){
     const S='viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"';
@@ -8444,6 +8485,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <div class="field"><label>Adresse</label><input type="text" id="cfg_adresse" placeholder="Av. Mohammed V"></div>
                             <div class="field"><label>N° Contact</label><input type="tel" id="cfg_contact" placeholder="06 XX XX XX XX"></div>
                             <div class="field"><label>N° Fixe</label><input type="tel" id="cfg_fixe" placeholder="05 XX XX XX XX"></div>
+                            <div class="field"><label>Instagram</label><input type="text" id="cfg_instagram" placeholder="@aljazeerahotel" autocomplete="off"></div>
                             <div class="field"><label>E-mail</label><input type="email" id="cfg_email" placeholder="contact@hotel.com"></div>
                             <div class="field"><label>Statut</label>
                                 <select id="cfg_statut">
@@ -13556,6 +13598,8 @@ const CFG=(function(){
         document.getElementById('cfg_adresse').value=h.adresse||'';
         document.getElementById('cfg_contact').value=h.contact||'';
         document.getElementById('cfg_fixe').value=h.fixe||'';
+        const ig=document.getElementById('cfg_instagram');
+        if(ig)ig.value=h.instagram||'';
         document.getElementById('cfg_email').value=h.email||'';
         document.getElementById('cfg_siteweb').value=h.siteweb||'';
         document.getElementById('cfg_rc').value=h.rc||'';
@@ -13579,6 +13623,7 @@ const CFG=(function(){
                 adresse:g('cfg_adresse')||stored.adresse||'',
                 contact:g('cfg_contact')||stored.contact||'',
                 fixe:g('cfg_fixe')||stored.fixe||'',
+                instagram:g('cfg_instagram')||stored.instagram||'',
                 email:g('cfg_email')||stored.email||'',
                 siteweb:g('cfg_siteweb')||stored.siteweb||'',
                 rc:g('cfg_rc')||stored.rc||'',
@@ -13595,6 +13640,7 @@ const CFG=(function(){
             adresse:stored.adresse||'',
             contact:stored.contact||'',
             fixe:stored.fixe||'',
+            instagram:stored.instagram||'',
             email:stored.email||'',
             siteweb:stored.siteweb||'',
             rc:stored.rc||'',
@@ -14430,14 +14476,37 @@ const CHDISPO=(function(){
         </article>`;
     }
 
+    let ccAskCancel=null;
+    let ccCloseGuardBound=false;
     function openModal(){
         const modal=document.getElementById('rmModal');
         modal?.classList.add('cc-edit-modal');
         document.getElementById('rmModalOverlay')?.classList.add('show');
+        bindCloseGuard();
     }
     function closeModal(){
+        ccAskCancel=null;
         document.getElementById('rmModalOverlay')?.classList.remove('show');
         document.getElementById('rmModal')?.classList.remove('cc-edit-modal');
+    }
+    function bindCloseGuard(){
+        if(ccCloseGuardBound)return;
+        const guard=e=>{
+            const modal=document.getElementById('rmModal');
+            const overlay=document.getElementById('rmModalOverlay');
+            if(!modal?.classList.contains('cc-edit-modal')||!overlay?.classList.contains('show'))return;
+            const isCloseBtn=!!e.target?.closest?.('#rmModalClose');
+            const isOverlay=e.target===overlay;
+            const isEsc=e.type==='keydown'&&e.key==='Escape';
+            if(!isCloseBtn&&!isOverlay&&!isEsc)return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            if(typeof ccAskCancel==='function')ccAskCancel();
+            else closeModal();
+        };
+        document.addEventListener('click',guard,true);
+        document.addEventListener('keydown',guard,true);
+        ccCloseGuardBound=true;
     }
 
     const PHOTO_PLACEHOLDER=window.AJ_HOTEL?.PLACEHOLDER||'/images/rooms/default.svg';
@@ -14477,22 +14546,53 @@ const CHDISPO=(function(){
         const meta=META_DEF[type]||META_DEF.single;
         let pickedStatus=STATUS[room.status]?room.status:'disponible';
         let photos=roomPhotoList(room);
+        const desc0=String(room.longDesc||room.desc||'');
         const paintPhotos=()=>{
             const hero=document.getElementById('ccHeroImg');
             const strip=document.getElementById('ccPhotos');
-            if(hero)hero.src=photos[0]||room.img||PHOTO_PLACEHOLDER;
+            if(hero)hero.src=photos[0]||PHOTO_PLACEHOLDER;
             if(!strip)return;
-            strip.innerHTML=photos.map((src,i)=>`<div class="cc-photo${i===0?' is-cover':''}">
+            strip.innerHTML=photos.map((src,i)=>`<div class="cc-photo${i===0?' is-cover':''}" data-photo-pick="${i}" title="${i===0?'Photo principale':'Choisir comme photo principale'}">
                 <img src="${src}" alt="Photo ${i+1}">
                 <button type="button" data-photo-del="${i}" title="Retirer" aria-label="Retirer la photo ${i+1}">×</button>
             </div>`).join('');
         };
+        const showCancelAsk=()=>{
+            const actions=document.getElementById('ccEditActions');
+            const ask=document.getElementById('ccCancelAsk');
+            if(actions)actions.hidden=true;
+            if(ask)ask.hidden=false;
+        };
+        const hideCancelAsk=()=>{
+            const actions=document.getElementById('ccEditActions');
+            const ask=document.getElementById('ccCancelAsk');
+            if(actions)actions.hidden=false;
+            if(ask)ask.hidden=true;
+        };
+        ccAskCancel=showCancelAsk;
         box.innerHTML=`<div class="cc-edit-hero">
-            <img id="ccHeroImg" src="${esc(photos[0]||room.img)}" alt="${esc(room.title)}">
-            <div class="cc-edit-hero-cap"><small>Chambre ${esc(room.num)}</small>${esc(room.title)}</div>
+            <img id="ccHeroImg" src="${esc(photos[0]||PHOTO_PLACEHOLDER)}" alt="Photo principale de la chambre ${esc(room.num)}">
         </div>
         <div class="cc-edit-body">
-            <p class="cc-edit-kicker">Fiche chambre</p>
+            <p class="cc-edit-kicker">Photo principale</p>
+            <div class="cc-photos" id="ccPhotos"></div>
+            <div class="cc-photo-actions">
+                <button type="button" class="btn gold" id="ccPhotoAdd">Importer</button>
+                <input type="file" id="ccPhotoFile" accept="image/*" multiple hidden>
+                <span class="cc-photo-note">Importez d’autres photos pour le site. Cliquez une miniature pour en faire la photo principale.</span>
+            </div>
+            <form class="cc-edit-form" id="ccForm" onsubmit="return false" autocomplete="off">
+                <div class="field"><label for="cc_num">N° de la chambre</label><input type="text" id="cc_num" value="${esc(room.num)}" placeholder="Ex : 101" autocomplete="off"></div>
+                <div class="field"><label for="cc_title">Titre de la chambre</label><input type="text" id="cc_title" value="${esc(room.title)}" placeholder="Titre de la chambre"></div>
+                <div class="field"><label for="cc_floor">Étage</label>
+                    <select id="cc_floor">${floors.map(f=>`<option value="${f}"${f===floor?' selected':''}>Étage ${f}</option>`).join('')}</select>
+                </div>
+                <div class="field"><label for="cc_type">Catégorie</label>
+                    <select id="cc_type">${TYPE_OPTS.map(([k,l])=>`<option value="${k}"${k===type?' selected':''}>${l}</option>`).join('')}</select>
+                </div>
+                <div class="field"><label for="cc_price">Prix / nuit</label><input type="number" id="cc_price" min="0" step="0.01" value="${Number(room.price||0).toFixed(2)}"></div>
+                <div class="field"><label for="cc_desc">Description</label><textarea id="cc_desc" rows="4" placeholder="Description de la chambre">${esc(desc0)}</textarea></div>
+            </form>
             <div class="cc-edit-status">
                 <label>Statut</label>
                 <div class="cc-st-row" role="radiogroup">${ALL_STATUS.map(st=>`
@@ -14501,33 +14601,32 @@ const CHDISPO=(function(){
                     </button>`).join('')}
                 </div>
             </div>
-            <div class="cc-photos" id="ccPhotos"></div>
-            <div class="cc-photo-actions">
-                <button type="button" class="btn gold" id="ccPhotoAdd">Importer des photos</button>
-                <input type="file" id="ccPhotoFile" accept="image/*" multiple hidden>
-                <span class="cc-photo-note">Une ou plusieurs photos. La première est affichée sur le site.</span>
-            </div>
-            <form class="cc-edit-form" id="ccForm" onsubmit="return false" autocomplete="off">
-                <div class="field"><label for="cc_num">N° Chambre</label><input type="text" id="cc_num" value="${esc(room.num)}" placeholder="Ex : 101" autocomplete="off"></div>
-                <div class="field"><label for="cc_title">Nom de la chambre</label><input type="text" id="cc_title" value="${esc(room.title)}" placeholder="Nom de la chambre"></div>
-                <div class="field"><label for="cc_type">Catégorie</label>
-                    <select id="cc_type">${TYPE_OPTS.map(([k,l])=>`<option value="${k}"${k===type?' selected':''}>${l}</option>`).join('')}</select>
-                </div>
-                <div class="field"><label for="cc_floor">Étage</label>
-                    <select id="cc_floor">${floors.map(f=>`<option value="${f}"${f===floor?' selected':''}>Étage ${f}</option>`).join('')}</select>
-                </div>
-                <div class="field"><label for="cc_price">Prix / nuit</label><input type="number" id="cc_price" min="0" step="0.01" value="${Number(room.price||0).toFixed(2)}"></div>
-            </form>
-            <div class="cc-edit-actions">
-                <button type="button" class="btn gold" id="ccSave">Enregistrer</button>
+            <div class="cc-edit-actions" id="ccEditActions">
+                <button type="button" class="btn gold" id="ccSave">Valider</button>
                 <button type="button" class="btn ghost" id="ccCancel">Annuler</button>
+            </div>
+            <div class="cc-cancel-ask" id="ccCancelAsk" hidden>
+                <p>Vous pouvez modifier encore, ou fermer sans enregistrer.</p>
+                <div class="cc-cancel-ask-actions">
+                    <button type="button" class="btn gold" id="ccKeepEdit">Modifier</button>
+                    <button type="button" class="btn ghost" id="ccCloseAnyway">Fermer</button>
+                </div>
             </div>
         </div>`;
         paintPhotos();
         document.getElementById('ccPhotos')?.addEventListener('click',e=>{
-            const btn=e.target.closest('[data-photo-del]');
-            if(!btn)return;
-            photos.splice(Number(btn.dataset.photoDel),1);
+            const del=e.target.closest('[data-photo-del]');
+            if(del){
+                photos.splice(Number(del.dataset.photoDel),1);
+                paintPhotos();
+                return;
+            }
+            const pick=e.target.closest('[data-photo-pick]');
+            if(!pick)return;
+            const i=Number(pick.dataset.photoPick);
+            if(!Number.isFinite(i)||i<=0||i>=photos.length)return;
+            const [chosen]=photos.splice(i,1);
+            photos.unshift(chosen);
             paintPhotos();
         });
         document.getElementById('ccPhotoAdd')?.addEventListener('click',()=>document.getElementById('ccPhotoFile')?.click());
@@ -14562,12 +14661,13 @@ const CHDISPO=(function(){
             const nextNum=(document.getElementById('cc_num')?.value||'').trim();
             if(!nextNum){alert('Le numéro de chambre est obligatoire.');return;}
             const title=(document.getElementById('cc_title')?.value||'').trim();
-            if(!title){alert('Le nom de la chambre est obligatoire.');return;}
+            if(!title){alert('Le titre de la chambre est obligatoire.');return;}
             const nextType=normalizeType(document.getElementById('cc_type')?.value||type);
             const nextMeta=META_DEF[nextType]||meta;
             const nextFloor=Number(document.getElementById('cc_floor')?.value)||floor;
             const priceRaw=Number(document.getElementById('cc_price')?.value);
             const nextPrice=Number.isFinite(priceRaw)&&priceRaw>=0?priceRaw:0;
+            const nextDesc=(document.getElementById('cc_desc')?.value||'').trim();
             const data={
                 num:nextNum,
                 title,
@@ -14578,8 +14678,8 @@ const CHDISPO=(function(){
                 size:room.size||nextMeta.size,
                 view:room.view||nextMeta.view,
                 bed:room.bed||nextMeta.bed,
-                desc:room.desc||'',
-                longDesc:room.longDesc||room.desc||'',
+                desc:nextDesc,
+                longDesc:nextDesc,
                 img:photos[0]||'',
                 imgs:photos.slice(),
                 photosCustom:true,
@@ -14612,7 +14712,7 @@ const CHDISPO=(function(){
             window.AJ_RESA_SYNC?.syncToServer?.();
             Promise.resolve(window.AJ_STATE_SYNC?.flush?.()).then(async (ok)=>{
                 if(ok===false){
-                    alert('Modification locale OK, mais la synchro serveur a échoué. Réessayez Enregistrer.');
+                    alert('Modification locale OK, mais la synchro serveur a échoué. Réessayez Valider.');
                     return;
                 }
                 /* Recharge le catalogue serveur (photos = URLs fichiers, plus de base64) */
@@ -14621,7 +14721,9 @@ const CHDISPO=(function(){
                 window.CHETAT?.renderEtages?.();
             });
         });
-        document.getElementById('ccCancel')?.addEventListener('click',closeModal);
+        document.getElementById('ccCancel')?.addEventListener('click',showCancelAsk);
+        document.getElementById('ccKeepEdit')?.addEventListener('click',hideCancelAsk);
+        document.getElementById('ccCloseAnyway')?.addEventListener('click',closeModal);
         openModal();
     }
 
@@ -14694,8 +14796,8 @@ window.AJ_KEEPALIVE=(function(){
     const WARN_BEFORE_MS=60*60*1000;
     const WARN_AT_MS=Math.max(60*1000,LIFETIME_MS-WARN_BEFORE_MS);
     const RESPONSE_MS=2*60*1000;
-    const EXPIRED_MSG='Votre session a expiré. Vos modifications sont conservées localement. Veuillez vous reconnecter pour les synchroniser.';
-    const WARN_MSG='Votre session va bientôt expirer. Confirmez votre présence pour continuer.';
+    const EXPIRED_MSG=(window.AJ_STAFF_WELCOME&&window.AJ_STAFF_WELCOME.reconnect)||'Bonjour, votre session s’est mise en pause pour protéger le système. Reconnectez-vous tranquillement : vos saisies sont conservées, vous pourrez reprendre tout de suite après.';
+    const WARN_MSG=(window.AJ_STAFF_WELCOME&&window.AJ_STAFF_WELCOME.warn)||'Bonjour, votre session va bientôt se mettre en pause. Confirmez votre présence pour continuer sereinement.';
     const hms=ms=>{
         const total=Math.max(0,Math.ceil(ms/1000));
         const h=String(Math.floor(total/3600)).padStart(2,'0');
@@ -14809,7 +14911,7 @@ window.AJ_KEEPALIVE=(function(){
     async function lockExpired(kind){
         const idle=kind==='idle';
         showLock(idle?'idle':'expired', idle
-            ? 'Votre session a été fermée après inactivité. Vos modifications sont conservées localement. Veuillez vous reconnecter pour les synchroniser.'
+            ? EXPIRED_MSG
             : EXPIRED_MSG, {lock:true});
         lastCheck={ok:false,reason:'expired'};
         if(idle)await closeServerSession();
@@ -17066,7 +17168,7 @@ const CHETAT=(function(){
         box?.querySelectorAll('.rm-st-btn, #rfValider').forEach(btn=>{btn.disabled=true;});
         if(window.AJ_SESSION?.isBlocked?.()){
             box?.querySelectorAll('.rm-st-btn, #rfValider').forEach(btn=>{btn.disabled=false;});
-            window.AJ_SESSION?.banner?.('Votre session a expiré. Vos modifications sont conservées localement. Veuillez vous reconnecter pour les synchroniser.','err');
+            window.AJ_SESSION?.banner?.((window.AJ_STAFF_WELCOME&&window.AJ_STAFF_WELCOME.reconnect)||'Bonjour, reconnectez-vous tranquillement : vos saisies sont conservées.','err');
             return;
         }
         const stayAt=lateEntryStamp(d.date);
@@ -17223,14 +17325,14 @@ const CHETAT=(function(){
                     box.innerHTML=`<div class="rm-status-ok">
                         <div class="rm-msg-dot" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(180,35,24,.12);color:#b42318">!</div>
                         <h4>${expired?'En attente de synchronisation':'Pas encore enregistré en ligne'}</h4>
-                        <p>Chambre ${esc(room.num)} : la saisie est conservée sur ce PC. ${expired?'Votre session a expiré. Reconnectez-vous pour synchroniser.':'Nouvel essai automatique.'} N'imprimez pas le reçu tant que ce n'est pas confirmé.</p>
+                        <p>Chambre ${esc(room.num)} : la saisie est conservée sur ce PC. ${expired?'Reconnectez-vous tranquillement pour synchroniser.':'Nouvel essai automatique.'} N'imprimez pas le reçu tant que ce n'est pas confirmé.</p>
                         <button type="button" class="btn gold" id="rfRetrySync" style="margin-top:14px">Réessayer maintenant</button>
                     </div>`;
                     document.getElementById('rfRetrySync')?.addEventListener('click',async()=>{
                         const ok=await window.AJ_RESA_SYNC?.syncToServer?.();
                         if(ok)confirmReservationDone(room,status,result);
                         else alert(window.AJ_SESSION?.isBlocked?.()
-                            ?'Votre session a expiré. Vos modifications sont conservées localement. Veuillez vous reconnecter pour les synchroniser.'
+                            ?((window.AJ_STAFF_WELCOME&&window.AJ_STAFF_WELCOME.reconnect)||'Bonjour, reconnectez-vous tranquillement : vos saisies sont conservées.')
                             :'Toujours pas confirmé. La saisie reste conservée.');
                     });
                 }
@@ -18958,7 +19060,7 @@ const DASH=(function(){
         box.innerHTML=`
             <div class="dash-rooms">
                 <div class="dr-head">
-                    <h2 class="dr-title">Bienvenus</h2>
+                    <h2 class="dr-title">${esc((window.AJ_STAFF_WELCOME&&window.AJ_STAFF_WELCOME.hello)||'Bonjour')}, bienvenue</h2>
                     <div class="dr-filter-bar${filtersHidden?' is-collapsed':''}">
                         <div class="dr-filters${filtersHidden?' is-hidden':''}" role="toolbar" aria-label="Filtres chambres"${filtersHidden?' hidden':''}>
                             ${floorPills}
@@ -19017,7 +19119,40 @@ const DASH=(function(){
     return{render};
 })();
 window.DASH=DASH;
-DASH.render();
+(function(){
+    const orig=DASH.render.bind(DASH);
+    const escApp=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    async function paintAppreciate(){
+        const box=document.getElementById('dashboard');
+        if(!box)return;
+        let data={ranking:[],total:0,comments:[]};
+        try{
+            const res=await fetch(@json(url('admin/api/appreciations')),{headers:{Accept:'application/json'}});
+            if(res.ok)data=await res.json();
+        }catch(e){}
+        const top=(data.ranking||[]).filter(r=>Number(r.count)>0).slice(0,8);
+        const notes=(data.comments||[]).slice(0,6);
+        const html=`<section class="dash-appreciate" id="dashAppreciate">
+            <h3>Appréciations du site</h3>
+            <p class="da-lead">${Number(data.total||0)} cœur(s) · classement des chambres et messages WhatsApp, Instagram et SMS</p>
+            <div class="dash-app-grid">
+                <div class="dash-app-rank">
+                    ${top.length?top.map((r,i)=>`<div class="dash-app-row"><span>${i+1}. ${escApp(r.title)} · N° ${escApp(r.num)}</span><b>❤ ${Number(r.count||0)}</b></div>`).join(''):'<p class="dash-app-empty">Aucune appréciation pour le moment.</p>'}
+                </div>
+                <div class="dash-app-comments">
+                    ${notes.length?notes.map(c=>`<article class="dash-app-note"><b>${escApp(c.nom||'Client')}</b> · ${escApp((c.channel||'site').toUpperCase())}<p>${escApp(c.text||'')}</p></article>`).join(''):'<p class="dash-app-empty">Aucun commentaire pour le moment.</p>'}
+                </div>
+            </div>
+        </section>`;
+        box.querySelector('#dashAppreciate')?.remove();
+        box.insertAdjacentHTML('afterbegin',html);
+    }
+    DASH.render=function(){
+        orig();
+        paintAppreciate();
+    };
+    DASH.render();
+})();
 
 /* ===== Réservations — liste et nouvelle réservation ===== */
 const RESA=(function(){

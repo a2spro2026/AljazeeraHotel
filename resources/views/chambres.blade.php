@@ -424,7 +424,7 @@
     <div class="ch-grid-wrap" id="chambres-list">
         <div class="ch-grid-head">
             <h2 class="serif">Toutes nos chambres</h2>
-            <p>22 chambres réparties en Suites, Familiales et Singles — réservez en un clic</p>
+            <p id="chRoomsLead">Chambres réparties en Suites, Doubles et Singles — réservez en un clic</p>
         </div>
         <div id="chGridSections"></div>
     </div>
@@ -505,14 +505,17 @@
     function renderStats(){
         if(!statsBox)return;
         const total=totalRooms();
-        const suites=CATEGORIES.find(c=>c.key==='suite')?.rooms?.length||0;
-        const fam=CATEGORIES.find(c=>c.key==='familiale')?.rooms?.length||0;
+        const suiteKeys=['grand-suite','suite-senior','suite-junior','suite'];
+        const suites=CATEGORIES.filter(c=>suiteKeys.includes(c.key)).reduce((n,c)=>n+(c.rooms?.length||0),0);
+        const fam=CATEGORIES.filter(c=>c.key==='double'||c.key==='familiale').reduce((n,c)=>n+(c.rooms?.length||0),0);
         const single=CATEGORIES.find(c=>c.key==='single')?.rooms?.length||0;
         statsBox.innerHTML=`
             <div class="ch-stat"><b>${total}</b><span>Chambres au total</span></div>
             <div class="ch-stat"><b>${suites}</b><span>Suites</span></div>
-            <div class="ch-stat"><b>${fam}</b><span>Familiales</span></div>
+            <div class="ch-stat"><b>${fam}</b><span>Doubles</span></div>
             <div class="ch-stat"><b>${single}</b><span>Singles</span></div>`;
+        const lead=document.getElementById('chRoomsLead');
+        if(lead)lead.textContent=total+' chambres réparties en Suites, Doubles et Singles — réservez en un clic';
     }
 
     function renderFrames(){
@@ -521,13 +524,15 @@
             const slides=(cat.slides||[]).filter(s=>s.img);
             const slideHtml=slides.map((slide,slideIdx)=>{
                 const num=slide.roomNum||'';
+                const room=(cat.rooms||[]).find(r=>String(r.num)===String(num));
+                const desc=String(slide.desc||room?.longDesc||room?.desc||'').trim();
                 const attrs=num?` data-num="${esc(num)}" role="button" tabindex="0"`:'';
                 return`<div class="ch-slide${slideIdx===0?' active':''}"${attrs} style="background-image:url('${esc(slide.img)}')">
                     <img src="${esc(slide.img)}" alt="${esc(slide.title)}" width="900" height="600" loading="${slideIdx===0?'eager':'lazy'}" decoding="async">
                     <div class="ch-slide-cap">
                         ${num?`<div class="ch-num">Chambre ${esc(num)}</div>`:''}
                         <h3>${esc(slide.title)}</h3>
-                        <p>${esc(slide.desc)}</p>
+                        ${desc?`<p>${esc(desc)}</p>`:''}
                     </div>
                 </div>`;
             }).join('');
@@ -558,13 +563,14 @@
                 <div class="ch-grid">
                     ${cat.rooms.map(room=>`
                         <article class="ch-card" data-num="${esc(room.num)}" role="button" tabindex="0">
-                            <div class="ch-card-img">
+                            <div class="ch-card-img" data-num="${esc(room.num)}">
                                 <img src="${esc(room.img)}" alt="${esc(room.title)}" width="900" height="675" loading="lazy" decoding="async">
                                 <span class="ch-card-num">Chambre ${esc(room.num)}</span>
+                                ${window.AJ_APPRECIATE?window.AJ_APPRECIATE.buttonHtml(room.num):''}
                             </div>
                             <div class="ch-card-body">
                                 <h4 class="serif">${esc(room.title)}</h4>
-                                <p>${esc(room.desc)}</p>
+                                <p>${esc(room.longDesc||room.desc||'')}</p>
                                 <div class="ch-card-foot">
                                     <span class="ch-card-price">${fmtP(room.price)} <small>/ nuit</small></span>
                                     <button type="button" class="ch-btn-card" data-num="${esc(room.num)}">Voir les détails</button>
@@ -578,7 +584,7 @@
         document.querySelectorAll('.ch-card').forEach(card=>{
             const open=()=>{const room=roomByNum(card.dataset.num);if(room)openGallery(room);};
             card.addEventListener('click',e=>{
-                if(e.target.closest('.ch-btn-card'))return;
+                if(e.target.closest('.ch-btn-card')||e.target.closest('[data-room-like]'))return;
                 open();
             });
             card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
@@ -639,14 +645,7 @@
     function roomGallery(room){
         let photos=Array.isArray(room.imgs)?room.imgs.filter(Boolean).map(String):[];
         if(room.img&&!photos.includes(room.img))photos.unshift(room.img);
-        if(photos.length<2 && !room.photosCustom){
-            const cat=CATEGORIES.find(c=>(c.rooms||[]).some(r=>String(r.num)===String(room.num)));
-            const extras=(cat?.rooms||[])
-                .filter(r=>String(r.num)!==String(room.num))
-                .flatMap(r=>[r.img].concat(Array.isArray(r.imgs)?r.imgs:[]))
-                .filter(Boolean);
-            photos=[...new Set(photos.concat(extras))].slice(0,6);
-        }
+        photos=photos.filter(src=>src && src!==(window.AJ_HOTEL?.PLACEHOLDER||'/images/rooms/default.svg') && !String(src).endsWith('/default.svg'));
         if(!photos.length)photos=[window.AJ_HOTEL?.PLACEHOLDER||'/images/rooms/default.svg'];
         return photos;
     }
@@ -687,10 +686,11 @@
             <div class="ch-modal-info">
                 <div class="ch-num">Chambre ${esc(room.num)}</div>
                 <h2 class="serif">${esc(room.title)}</h2>
-                <p class="ch-desc">${esc(room.longDesc||room.desc)}</p>
+                <p class="ch-desc">${esc(room.longDesc||room.desc||'')}</p>
                 <p class="ch-desc" style="margin-top:-10px;font-weight:700;color:var(--navy-mid)">Tarif : ${fmtP(room.price)} / nuit</p>
-                <div class="ch-gallery-main">
+                <div class="ch-gallery-main" data-num="${esc(room.num)}">
                     <img id="chGalMain" src="${esc(photos[0])}" alt="${esc(room.title)}">
+                    ${window.AJ_APPRECIATE?window.AJ_APPRECIATE.buttonHtml(room.num):''}
                     ${photos.length>1?`<div class="ch-gallery-nav">
                         <button type="button" id="chGalPrev" aria-label="Photo précédente">&#8249;</button>
                         <button type="button" id="chGalNext" aria-label="Photo suivante">&#8250;</button>

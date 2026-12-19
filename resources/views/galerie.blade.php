@@ -23,6 +23,7 @@
         transition:transform .3s ease,box-shadow .3s ease;
     }
     .gal-item:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(197,160,89,.12)}
+    .gal-item a{display:block;width:100%;height:100%;color:inherit}
     .gal-item img{width:100%;height:100%;object-fit:cover;display:block}
     .gal-item span{
         position:absolute;left:0;right:0;bottom:0;padding:14px 16px;
@@ -50,10 +51,13 @@
     if(!box||!window.AJ_HOTEL)return;
     const rooms=window.AJ_HOTEL.getCatalog().filter(r=>r.hasPhoto);
     box.innerHTML=rooms.map(r=>`
-        <a class="gal-item" href="{{ route('chambres') }}?room=${encodeURIComponent(r.num)}">
-            <img src="${r.img}" alt="${r.title}" loading="lazy" width="600" height="450">
-            <span>${r.title} — Ch. ${r.num}</span>
-        </a>`).join('')||'<p class="gal-empty" style="grid-column:1/-1;text-align:center;padding:40px 16px;opacity:.75">Les photos des chambres seront bientôt disponibles.</p>';
+        <div class="gal-item" data-num="${r.num}">
+            <a href="{{ route('chambres') }}?room=${encodeURIComponent(r.num)}">
+                <img src="${r.img}" alt="${r.title}" loading="lazy" width="600" height="450">
+                <span>${r.title} — Ch. ${r.num}</span>
+            </a>
+            ${window.AJ_APPRECIATE?window.AJ_APPRECIATE.buttonHtml(r.num):''}
+        </div>`).join('')||'<p class="gal-empty" style="grid-column:1/-1;text-align:center;padding:40px 16px;opacity:.75">Les photos des chambres seront bientôt disponibles.</p>';
 })();
 </script>
 @endpush

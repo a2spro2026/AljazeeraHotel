@@ -113,6 +113,92 @@ class HotelState
     }
 
     /**
+     * Chambres publiques : catalogue réel de l'hôtel, photos et prix du système.
+     * L'ancien catalogue de démonstration ne sert que si aucune chambre réelle n'existe.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function publicRooms(): array
+    {
+        $catalog = self::slimCatalog(self::publicCatalog()['aj_ch_catalog'] ?? []);
+        $rooms = [];
+        foreach ($catalog as $num => $room) {
+            if (! is_array($room) || ! empty($room['_deleted'])) {
+                continue;
+            }
+            $rooms[] = self::normalizePublicRoom((string) $num, $room);
+        }
+
+        if ($rooms === []) {
+            foreach (config('hotel_rooms.rooms', []) as $room) {
+                if (! is_array($room) || empty($room['num'])) {
+                    continue;
+                }
+                $rooms[] = self::normalizePublicRoom((string) $room['num'], $room);
+            }
+        }
+
+        usort($rooms, static function (array $a, array $b): int {
+            $floor = ((int) ($a['floor'] ?? 0)) <=> ((int) ($b['floor'] ?? 0));
+            if ($floor !== 0) {
+                return $floor;
+            }
+
+            return strnatcasecmp((string) ($a['num'] ?? ''), (string) ($b['num'] ?? ''));
+        });
+
+        return $rooms;
+    }
+
+    /**
+     * @param  array<string, mixed>  $room
+     * @return array<string, mixed>
+     */
+    private static function normalizePublicRoom(string $num, array $room): array
+    {
+        $placeholder = '/images/rooms/default.svg';
+        $imgs = [];
+        if (! empty($room['imgs']) && is_array($room['imgs'])) {
+            foreach ($room['imgs'] as $src) {
+                $src = trim((string) $src);
+                if ($src !== '' && ! str_ends_with($src, 'default.svg')) {
+                    $imgs[] = $src;
+                }
+            }
+        }
+        $img = trim((string) ($room['img'] ?? ''));
+        if ($img === '' || str_ends_with($img, 'default.svg')) {
+            $img = $imgs[0] ?? $placeholder;
+        }
+        if ($img !== $placeholder && ! in_array($img, $imgs, true)) {
+            array_unshift($imgs, $img);
+        }
+        if ($imgs === []) {
+            $imgs = [$placeholder];
+        }
+
+        $type = (string) ($room['type'] ?? 'single');
+        $guests = $room['guests'] ?? (str_contains($type, 'suite') || $type === 'double' ? 3 : 2);
+
+        return [
+            'num' => $num,
+            'title' => trim((string) ($room['title'] ?? '')) ?: ('Chambre '.$num),
+            'type' => $type,
+            'floor' => (int) ($room['floor'] ?? 1) ?: 1,
+            'price' => (float) ($room['price'] ?? 0),
+            'desc' => (string) ($room['desc'] ?? ''),
+            'longDesc' => (string) ($room['longDesc'] ?? $room['desc'] ?? ''),
+            'img' => $img,
+            'imgs' => array_values(array_unique($imgs)),
+            'guests' => $guests,
+            'size' => trim((string) ($room['size'] ?? '')) ?: '—',
+            'view' => trim((string) ($room['view'] ?? '')) ?: 'Vue hôtel',
+            'bed' => $room['bed'] ?? null,
+            'photosCustom' => ! empty($room['photosCustom']),
+        ];
+    }
+
+    /**
      * Catalogue navigateur : conserve la map {num: room}, force room.num,
      * et ignore seulement les base64 (les photos doivent être des URLs fichiers).
      */

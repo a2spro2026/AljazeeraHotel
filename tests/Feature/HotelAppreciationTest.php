@@ -1,0 +1,120 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Support\HotelAppreciations;
+use App\Support\HotelReservations;
+use App\Support\HotelState;
+use Illuminate\Support\Facades\File;
+use Tests\TestCase;
+
+class HotelAppreciationTest extends TestCase
+{
+    private ?string $backup = null;
+
+    private function reservationsHash(): string
+    {
+        $path = HotelReservations::path();
+
+        return is_file($path) ? (string) md5_file($path) : '';
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $path = HotelAppreciations::path();
+        $this->backup = File::exists($path) ? File::get($path) : null;
+        File::put($path, json_encode(['rooms' => [], 'comments' => []], JSON_PRETTY_PRINT));
+    }
+
+    protected function tearDown(): void
+    {
+        $path = HotelAppreciations::path();
+        if ($this->backup === null) {
+            if (File::exists($path)) {
+                File::delete($path);
+            }
+        } else {
+            File::put($path, $this->backup);
+        }
+        if (File::exists($path.'.lock')) {
+            File::delete($path.'.lock');
+        }
+        parent::tearDown();
+    }
+
+    public function test_guest_can_like_a_room_once_and_see_the_count(): void
+    {
+        $rooms = HotelState::publicRooms();
+        $this->assertNotEmpty($rooms);
+        $num = (string) $rooms[0]['num'];
+        $before = $this->reservationsHash();
+
+        $this->get('/')->assertOk()->assertSee('data-room-like="'.$num.'"', false);
+        $this->get('/')
+            ->assertSee('Messages des visiteurs', false)
+            ->assertSee('WhatsApp', false)
+            ->assertSee('Instagram', false)
+            ->assertSee('SMS', false)
+            ->assertSee('Darija', false)
+            ->assertSee('la suite était impeccable', false)
+            ->assertSee('aj-tone-green', false)
+            ->assertSee('aj-tone-red', false)
+            ->assertSee('aj-tone-orange', false)
+            ->assertSee('aj-tone-blue', false)
+            ->assertSee('aj-soc-ico', false)
+            ->assertDontSee('data-msg-filter', false)
+            ->assertDontSee('ajMsgFilters', false);
+
+        $this->postJson('/api/appreciations', [
+            'num' => $num,
+            'visitor' => 'visitor-test-01',
+        ])->assertOk()->assertJson([
+            'ok' => true,
+            'num' => $num,
+            'liked' => true,
+            'count' => 1,
+        ]);
+
+        $this->getJson('/api/appreciations')
+            ->assertOk()
+            ->assertJsonPath('rooms.'.$num, 1);
+
+        $this->postJson('/api/appreciations', [
+            'num' => $num,
+            'visitor' => 'visitor-test-01',
+        ])->assertOk()->assertJson([
+            'liked' => false,
+            'count' => 0,
+        ]);
+
+        $this->assertSame($before, $this->reservationsHash());
+    }
+
+    public function test_public_site_lists_generated_visitor_message_cards(): void
+    {
+        $this->getJson('/api/appreciations')
+            ->assertOk()
+            ->assertJsonFragment(['channel' => 'whatsapp', 'lang' => 'fr'])
+            ->assertJsonFragment(['channel' => 'instagram', 'lang' => 'ary'])
+            ->assertJsonFragment(['channel' => 'sms', 'lang' => 'en'])
+            ->assertJsonFragment(['channel' => 'whatsapp', 'lang' => 'es']);
+    }
+
+    public function test_admin_can_read_the_appreciation_ranking(): void
+    {
+        $rooms = HotelState::publicRooms();
+        $num = (string) $rooms[0]['num'];
+        $this->postJson('/api/appreciations', [
+            'num' => $num,
+            'visitor' => 'visitor-admin-01',
+        ])->assertOk();
+
+        $this->getJson('/admin/api/appreciations')->assertForbidden();
+
+        $this->withSession(['space_admin' => true, 'space_admin_login' => 'Direction'])
+            ->getJson('/admin/api/appreciations')
+            ->assertOk()
+            ->assertJsonPath('total', 1);
+    }
+}
