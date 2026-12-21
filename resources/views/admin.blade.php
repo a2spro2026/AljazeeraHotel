@@ -478,6 +478,42 @@
             .panel h2{font-size:24px}
             .topbar .who>div[style],.topbar .who>img,.topbar .who .sb-profile-av{display:none}
             .topbar .who{gap:8px}
+            :root{--topbar-h:132px}
+            .topbar{
+                flex-wrap:wrap;
+                align-items:center;
+                gap:8px;
+                padding:8px 12px 10px;
+                min-height:var(--topbar-h);
+            }
+            .topbar-left{flex:1 1 auto;min-width:0}
+            .topbar-brand-text h1{max-width:42vw;font-size:15px}
+            .topbar .who{
+                flex:1 1 100%;
+                width:100%;
+                justify-content:flex-start;
+                flex-wrap:nowrap;
+                gap:6px;
+                padding:2px 0 0;
+                overflow:visible;
+            }
+            .aj-kpi-toggle{min-width:38px;padding:0 8px}
+            .aj-kpi-toggle span{display:none}
+            .aj-session-clock{min-width:88px;padding:4px 8px}
+            .aj-session-clock span{display:none}
+            .aj-bell,.aj-refresh{width:36px;height:36px;border-radius:10px;flex:0 0 auto}
+            .aj-bell-wrap{flex:0 0 auto}
+            .aj-bell-panel{
+                position:fixed;
+                top:calc(var(--topbar-h) + 6px);
+                left:12px;
+                right:12px;
+                width:auto;
+                max-height:min(420px, calc(100vh - var(--topbar-h) - 24px));
+            }
+        }
+        @media(max-width:420px){
+            .topbar-brand-text{display:none}
         }
         .panel{width:100%;max-width:var(--content-max);margin-left:auto;margin-right:auto}
         .panel#ch-etat{max-width:100%}
@@ -3410,6 +3446,15 @@
             padding:6px 8px 6px 16px;border-radius:40px;
             background:rgba(255,255,255,.06);border:1px solid rgba(212,176,106,.25);
         }
+        @media(max-width:900px){
+            .topbar .who{padding:4px 6px;border-radius:16px}
+        }
+        @media(max-width:400px){
+            .topbar .who{gap:4px;padding:4px}
+            .aj-kpi-toggle{min-width:34px;width:34px;height:36px;padding:0}
+            .aj-session-clock{min-width:72px;padding:4px 6px}
+            .aj-bell,.aj-refresh{width:32px;height:32px;border-radius:9px}
+        }
         .topbar .who b{color:#fff}
         .topbar .who > div > span{color:var(--gold-light)}
         .aj-bell,.aj-refresh,.aj-kpi-toggle{background:rgba(255,255,255,.08);border-color:rgba(212,176,106,.35);color:#f3d38a}
@@ -6247,6 +6292,8 @@
             font:700 12px 'Montserrat',sans-serif;letter-spacing:.4px;
         }
         #fiche .bc-add[hidden],#stock-etat .bc-add[hidden]{display:none}
+        .frns-head-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+        #stock-etat .bc-head .resa-eye-btn,#bon .bc-head .resa-eye-btn,#regl .bc-head .resa-eye-btn{flex-shrink:0}
         #ra_table .ra-tbl-mnt:disabled,#ra_table .ra-tbl-st:disabled{opacity:1;cursor:default}
         #fiche .bc-filters,#stock-etat .bc-filters,#bon .bc-filters,#regl .bc-filters,#stock-mouvement .bc-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
         #regl .bc-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -6445,10 +6492,70 @@
         #ra_table .ra-tbl-mnt:focus{outline:none}
         #ra_table .ra-tbl-mnt::-webkit-outer-spin-button,
         #ra_table .ra-tbl-mnt::-webkit-inner-spin-button{appearance:none;margin:0}
+        .frns-m-cards{display:none}
         @media(max-width:900px){
             #fiche .bc-filters,#stock-etat .bc-filters,#bon .bc-filters,#regl .bc-filters,#stock-mouvement .bc-filters,#balance .bc-cards{grid-template-columns:1fr}
             #ffModal .ff-form-one,#raModal .ra-form-one{grid-template-columns:1fr 1fr}
             #ecModal .ec-form-one{grid-template-columns:1fr 1fr}
+            #fiche .bc-head,#stock-etat .bc-head,#bon .bc-head,#regl .bc-head,#balance .bc-head,#stock-mouvement .bc-head{
+                flex-direction:column;align-items:stretch;gap:10px;margin-bottom:12px;
+            }
+            #fiche .bc-head h2,#stock-etat .bc-head h2,#bon .bc-head h2,#regl .bc-head h2,#balance .bc-head h2,#stock-mouvement .bc-head h2{
+                text-align:left;font-size:26px;line-height:1.15;
+            }
+            #fiche .bc-kicker,#stock-etat .bc-kicker,#bon .bc-kicker,#regl .bc-kicker,#balance .bc-kicker,#stock-mouvement .bc-kicker{
+                display:block;text-align:left;
+            }
+            #fiche .bc-add{width:100%}
+            #bon .bc-head,#regl .bc-head{flex-direction:row;align-items:flex-end;justify-content:space-between}
+            #stock-etat .frns-head-actions{width:100%}
+            #stock-etat .bc-add{flex:1 1 auto;width:auto}
+            #fiche .bc-table-card .table-wrap,#stock-etat .bc-table-card .table-wrap,#bon .bc-table-card .table-wrap,
+            #regl .bc-table-card .table-wrap,#balance .bc-table-card .table-wrap,#stock-mouvement .bc-table-card .table-wrap{display:none}
+            #fiche .bc-table-card,#stock-etat .bc-table-card,#bon .bc-table-card,#regl .bc-table-card,#balance .bc-table-card,#stock-mouvement .bc-table-card{
+                padding:0;background:transparent;border:0;box-shadow:none;
+            }
+            .frns-m-cards{display:grid;gap:10px}
+            .frns-m-card{
+                background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:14px;padding:14px;
+                box-shadow:0 4px 14px rgba(10,23,54,.05);
+            }
+            .frns-m-card.is-off,.frns-m-card.is-closed{opacity:.62}
+            .frns-m-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px}
+            .frns-m-kicker{display:block;width:100%;font:800 11px/1 'Montserrat',sans-serif;letter-spacing:.06em;color:#b8923c;text-transform:uppercase}
+            .frns-m-kicker:empty{display:none}
+            .frns-m-title{flex:1 1 auto;font:700 15px/1.3 'Montserrat',sans-serif;color:var(--navy-mid);text-transform:uppercase}
+            .frns-m-grid{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+            .frns-m-cell{background:#f5f7fa;border-radius:10px;padding:10px;min-width:0}
+            .frns-m-cell span{display:block;font:700 9px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#667085}
+            .frns-m-cell b{display:block;margin-top:6px;font:700 13px/1.3 'Montserrat',sans-serif;color:var(--navy-mid);overflow-wrap:anywhere}
+            .frns-m-cell input,.frns-m-cell select{width:100%;margin-top:6px;min-height:40px}
+            .frns-m-act{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+            .frns-m-empty{margin:0;padding:22px 12px;text-align:center;color:var(--muted);font:600 13px/1.4 'Montserrat',sans-serif;background:#fff;border-radius:14px;border:1px solid rgba(197,160,89,.22)}
+            #regl .bc-filters{grid-template-columns:1fr}
+            .content:has(#regl.active){
+                height:auto;overflow:auto!important;padding:16px 14px max(72px, calc(24px + env(safe-area-inset-bottom, 0px)));
+            }
+            #regl.panel.active{display:block!important;height:auto;overflow:visible}
+            #regl .bc-table-card{display:block;overflow:visible;background:transparent;border:0;box-shadow:none;padding:0}
+            #ecModal #ec_lines{overflow-x:hidden}
+            #ecModal #ec_lines .ba-line,#baModal .ba-line{
+                min-width:0;grid-template-columns:1fr 1fr;gap:8px;
+            }
+            #ecModal #ec_lines .ba-line-h,#baModal .ba-line-h{display:none}
+            #ecModal #ec_lines .ba-line-total,#baModal .ba-line-total{grid-template-columns:1fr auto}
+        }
+        @media(max-width:560px){
+            #ffModal .ff-form-one,#raModal .ra-form-one,#ecModal .ec-form-one,#bon .ba-form-one{grid-template-columns:1fr}
+            #bon .ba-form-one .ba-f-frns-nom{grid-column:auto!important}
+            #ffModal .bc-dialog,#raModal .bc-dialog,#ecModal .bc-dialog,#baModal .bc-dialog,#smModal .bc-dialog{padding:16px 14px;width:100%}
+            .frns-m-grid{grid-template-columns:1fr}
+        }
+        @media print{
+            .frns-m-cards{display:none!important}
+            #ecEyeBtn,#baEyeBtn,#raEyeBtn{display:none!important}
+            #fiche .bc-table-card .table-wrap,#stock-etat .bc-table-card .table-wrap,#bon .bc-table-card .table-wrap,
+            #regl .bc-table-card .table-wrap,#balance .bc-table-card .table-wrap,#stock-mouvement .bc-table-card .table-wrap{display:block!important}
         }
         @media(max-width:1100px){
             .bc-cards,.bc-filters,.bp-filters{grid-template-columns:1fr}
@@ -7781,8 +7888,12 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="bc-kicker">Fournisseur</div>
                         <h2 class="serif">Bon d'achat</h2>
                     </div>
+                    <button type="button" class="resa-eye-btn" id="baEyeBtn" aria-pressed="false" title="Afficher les filtres" aria-label="Afficher les filtres">
+                        <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                    </button>
                 </div>
-                <div class="bc-filters">
+                <div class="bc-filters is-collapsed" id="baFilters">
                     <label>Mois<input type="month" id="baMonth"></label>
                     <label>Nom fournisseur<input type="search" id="baNom" placeholder="Rechercher un fournisseur" autocomplete="off"></label>
                 </div>
@@ -7866,6 +7977,10 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="bc-kicker">Fournisseur</div>
                         <h2 class="serif">Règlement achats</h2>
                     </div>
+                    <button type="button" class="resa-eye-btn" id="raEyeBtn" aria-pressed="false" title="Afficher les filtres" aria-label="Afficher les filtres">
+                        <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                    </button>
                 </div>
                 <div class="bc-cards">
                     <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total chq</div><div class="bc-val" id="raKpiChq">0.00</div></article>
@@ -7873,7 +7988,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Total vir</div><div class="bc-val" id="raKpiVir">0.00</div></article>
                     <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total esp</div><div class="bc-val" id="raKpiEsp">0.00</div></article>
                 </div>
-                <div class="bc-filters">
+                <div class="bc-filters is-collapsed" id="raFilters">
                     <label>Mois<input type="month" id="raMonth"></label>
                     <label>Fournisseur<input type="search" id="raNom" placeholder="Nom fournisseur" autocomplete="off"></label>
                     <label>Type règl
@@ -7948,10 +8063,16 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="bc-kicker">Fournisseur</div>
                         <h2 class="serif">État commande</h2>
                     </div>
-                    <button type="button" class="bc-add" id="ecAdd">Ajouter</button>
+                    <div class="frns-head-actions">
+                        <button type="button" class="resa-eye-btn" id="ecEyeBtn" aria-pressed="false" title="Afficher les filtres" aria-label="Afficher les filtres">
+                            <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                        </button>
+                        <button type="button" class="bc-add" id="ecAdd">Ajouter</button>
+                    </div>
                 </div>
                 <p class="ec-wait" id="ecWait" hidden></p>
-                <div class="bc-filters">
+                <div class="bc-filters is-collapsed" id="ecFilters">
                     <label>Mois<input type="month" id="ecMonth"></label>
                     <label>Nom fournisseur<input type="search" id="ecNom" placeholder="Rechercher un fournisseur" autocomplete="off"></label>
                 </div>
@@ -10506,10 +10627,10 @@ const FRNS = (function(){
         tr.innerHTML=`
             <input type="text" class="ba-inp ref" placeholder="Réf" value="${esc(d.ref||'')}">
             <input type="text" class="ba-inp desig" placeholder="Désignation" value="${esc(d.desig||'')}">
-            <input type="number" class="ba-inp qte" placeholder="0" step="1" min="0" value="${d.qte!=null&&d.qte!==''?d.qte:''}">
+            <input type="number" class="ba-inp qte" placeholder="Qté" title="Qté" step="1" min="0" value="${d.qte!=null&&d.qte!==''?d.qte:''}">
             <input type="text" class="ba-inp dest" placeholder="Destination" value="${esc(d.dest||d.destination||'')}">
-            <input type="number" class="ba-inp prix" placeholder="0.00" step="0.01" min="0" value="${d.prix!=null&&d.prix!==''?d.prix:''}">
-            <input type="text" class="ba-inp st" readonly value="${d.st!=null?num(d.st).toFixed(2):''}">
+            <input type="number" class="ba-inp prix" placeholder="Prix/u" title="Prix/u" step="0.01" min="0" value="${d.prix!=null&&d.prix!==''?d.prix:''}">
+            <input type="text" class="ba-inp st" readonly title="Sous-total" aria-label="Sous-total" value="${d.st!=null?num(d.st).toFixed(2):''}">
             <div class="ba-line-ops">
                 <button type="button" class="ba-line-ico" title="Ajouter une ligne" onclick="FRNS.addBonLineAfter(this)">+</button>
                 <button type="button" class="ba-line-ico minus" title="Retirer cette ligne" onclick="FRNS.delBonLine(this)">−</button>
@@ -13220,9 +13341,9 @@ const ETAT=(function(){
             <input class="ref" value="${esc(l?.ref||'')}" placeholder="Réf">
             <input class="desig" value="${esc(l?.desig||'')}" placeholder="Désignation">
             <input class="dest" value="${esc(l?.dest||'')}" placeholder="Destination">
-            <input class="qte" type="number" min="0" step="1" value="${l?.qte!=null?l.qte:''}" placeholder="0" oninput="ETAT.calc()">
-            <input class="prix" type="number" min="0" step="0.01" value="${l?.prix!=null?Number(l.prix).toFixed(2):''}" placeholder="0.00" oninput="ETAT.calc()">
-            <input class="st" value="${l?.st!=null?Number(l.st).toFixed(2):'0.00'}" readonly>
+            <input class="qte" type="number" min="0" step="1" value="${l?.qte!=null?l.qte:''}" placeholder="Qté" title="Qté" oninput="ETAT.calc()">
+            <input class="prix" type="number" min="0" step="0.01" value="${l?.prix!=null?Number(l.prix).toFixed(2):''}" placeholder="Prix/u" title="Prix/u" oninput="ETAT.calc()">
+            <input class="st" value="${l?.st!=null?Number(l.st).toFixed(2):'0.00'}" readonly title="Sous-total" aria-label="Sous-total">
             <span class="ba-line-ops">
                 <button type="button" class="ba-line-ico" onclick="ETAT.addLine()">+</button>
                 <button type="button" class="ba-line-ico minus" onclick="ETAT.delLine(this)">−</button>
@@ -13494,6 +13615,28 @@ const ETAT=(function(){
 })();
 window.ETAT=ETAT;
 ETAT.init();
+</script>
+<script>
+(function(){
+    function initFilterEye(btnId,wrapId){
+        const btn=document.getElementById(btnId);
+        const wrap=document.getElementById(wrapId);
+        if(!btn||!wrap||btn.dataset.bound)return;
+        btn.dataset.bound='1';
+        const sync=()=>{
+            const on=!wrap.classList.contains('is-collapsed');
+            btn.classList.toggle('is-on',on);
+            btn.setAttribute('aria-pressed',on?'true':'false');
+            btn.title=on?'Masquer les filtres':'Afficher les filtres';
+            btn.setAttribute('aria-label',btn.title);
+        };
+        btn.addEventListener('click',()=>{wrap.classList.toggle('is-collapsed');sync();});
+        sync();
+    }
+    initFilterEye('ecEyeBtn','ecFilters');
+    initFilterEye('baEyeBtn','baFilters');
+    initFilterEye('raEyeBtn','raFilters');
+})();
 </script>
 
 <script>window.AJ_HOTEL_DEFAULTS=@json(config('hotel_rooms'));</script>
@@ -24416,6 +24559,108 @@ window.addEventListener('storage',e=>{
 </script>
 <script src="{{ asset('js/activite-generale.js') }}?v={{ filemtime(public_path('js/activite-generale.js')) }}"></script>
 <script src="{{ asset('js/aj-upper.js') }}?v={{ filemtime(public_path('js/aj-upper.js')) }}"></script>
+<script>
+(function(){
+    const IDS=['fiche','stock-etat','bon','regl','balance','stock-mouvement'];
+    const textOf=el=>(el&&el.textContent||'').replace(/\s+/g,' ').trim();
+    function paint(id){
+        const panel=document.getElementById(id);
+        if(!panel)return;
+        const table=panel.querySelector('table');
+        const host=panel.querySelector('.bc-table-card');
+        if(!table||!host)return;
+        let box=host.querySelector('.frns-m-cards');
+        if(!box){
+            box=document.createElement('div');
+            box.className='frns-m-cards';
+            host.appendChild(box);
+        }
+        const heads=[...table.querySelectorAll('thead th')].map(th=>textOf(th));
+        const rows=[...table.querySelectorAll('tbody tr')];
+        box.innerHTML='';
+        if(!rows.length||rows[0].classList.contains('empty-row')){
+            const empty=document.createElement('p');
+            empty.className='frns-m-empty';
+            empty.textContent=rows[0]?textOf(rows[0]):'Aucune donnée.';
+            box.appendChild(empty);
+            return;
+        }
+        const actionIdx=heads.findIndex(h=>/^action$/i.test(h));
+        const titleIdx=heads.findIndex(h=>/nom|produit/i.test(h));
+        const kickIdx=heads.findIndex((h,i)=>i!==titleIdx&&i!==actionIdx&&/^(date|id|n°|réf)/i.test(h));
+        rows.forEach(tr=>{
+            const cells=[...tr.children];
+            const card=document.createElement('article');
+            card.className='frns-m-card'+(tr.classList.contains('ff-off')?' is-off':'')+(tr.classList.contains('ep-closed')?' is-closed':'');
+            if(tr.dataset.bonId)card.dataset.bonId=tr.dataset.bonId;
+            if(tr.dataset.frnsId)card.dataset.frnsId=tr.dataset.frnsId;
+            if(tr.dataset.id)card.dataset.id=tr.dataset.id;
+            const head=document.createElement('div');
+            head.className='frns-m-head';
+            const kick=document.createElement('span');
+            kick.className='frns-m-kicker';
+            kick.textContent=kickIdx>=0?textOf(cells[kickIdx]):'';
+            const title=document.createElement('b');
+            title.className='frns-m-title';
+            title.textContent=titleIdx>=0?(textOf(cells[titleIdx])||'—'):(textOf(cells[0])||'—');
+            head.appendChild(kick);
+            head.appendChild(title);
+            const st=tr.querySelector('.frns-st');
+            if(st)head.appendChild(st.cloneNode(true));
+            card.appendChild(head);
+            const grid=document.createElement('div');
+            grid.className='frns-m-grid';
+            cells.forEach((td,i)=>{
+                if(i===titleIdx||i===kickIdx||i===actionIdx)return;
+                if(st&&td.contains(st))return;
+                const cell=document.createElement('div');
+                cell.className='frns-m-cell';
+                const lab=document.createElement('span');
+                lab.textContent=heads[i]||'';
+                cell.appendChild(lab);
+                const ctrl=td.querySelector('input,select');
+                if(ctrl)cell.appendChild(ctrl.cloneNode(true));
+                else{
+                    const val=document.createElement('b');
+                    val.textContent=textOf(td)||'—';
+                    cell.appendChild(val);
+                }
+                grid.appendChild(cell);
+            });
+            card.appendChild(grid);
+            const actions=actionIdx>=0?cells[actionIdx]:null;
+            if(actions){
+                const act=document.createElement('div');
+                act.className='frns-m-act ba-actions';
+                actions.querySelectorAll('button').forEach(btn=>act.appendChild(btn.cloneNode(true)));
+                if(act.childNodes.length)card.appendChild(act);
+            }
+            if(id==='bon'){
+                card.addEventListener('click',e=>{
+                    if(e.target.closest('button'))return;
+                    const bid=card.dataset.bonId;
+                    if(!bid||!window.FRNS)return;
+                    if(card.querySelector('button[title="Modifier"]'))window.FRNS.editBon(bid);
+                    else window.FRNS.viewBon(bid);
+                });
+            }
+            box.appendChild(card);
+        });
+    }
+    function paintAll(){IDS.forEach(paint);}
+    function watch(){
+        IDS.forEach(id=>{
+            const tb=document.querySelector('#'+id+' tbody');
+            if(!tb||tb.dataset.frnsCards)return;
+            tb.dataset.frnsCards='1';
+            new MutationObserver(()=>paint(id)).observe(tb,{childList:true});
+        });
+        paintAll();
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);
+    else watch();
+})();
+</script>
 
 </body>
 </html>
