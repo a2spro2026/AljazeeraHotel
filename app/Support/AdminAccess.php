@@ -23,10 +23,16 @@ class AdminAccess
         'aj_regls' => ['regl'],
         'aj_fact_clt' => ['fact-clt'],
         'aj_stock_mv' => ['stock-mouvement'],
-        'aj_stock_etat' => ['stock-etat', 'stock-fiscal'],
+        'aj_stock_etat' => ['stock-etat'],
+        'aj_etat_cmd' => ['stock-etat', 'bon'],
         'aj_pers' => ['pers-fiche'],
         'aj_ch_hist' => ['adm-archive', 'ch-occupees'],
         'aj_ch_status_log' => ['ch-etat', 'ch-occupees', 'adm-chambres'],
+    ];
+
+    public const RESERVATION_MENUS = [
+        'dashboard', 'ch-reservations', 'ch-occupees', 'ch-etat', 'ch-calendrier',
+        'adm-archive', 'adm-vue', 'fact-clt', 'adm-balance-clients', 'adm-balance-paiement',
     ];
 
     public static function refreshSession(Request $request): void
@@ -46,12 +52,13 @@ class AdminAccess
 
         $authMatrix = $user->autorisations;
         $hasAuthMatrix = is_array($authMatrix) && $authMatrix !== [];
+        $managerProfil = in_array($user->profil, ['Direction', 'Administration'], true);
 
         $request->session()->put('space_admin_profil', $user->profil);
         $request->session()->put('space_admin_nom', $user->nom);
         $request->session()->put(
             'space_admin_auth',
-            ($user->profil === 'Direction' && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
+            ($managerProfil && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
         );
     }
 
@@ -65,20 +72,68 @@ class AdminAccess
             return true;
         }
 
-        if (in_array($profil, ['Direction', 'Administration'], true)) {
-            return true;
-        }
-
         if ($profil === '' && self::isConfiguredSpaceLogin($login)) {
             return true;
         }
 
-        if ($request->session()->get('space_admin_auth') === null) {
+        if ($profil === '' && in_array($login, config('admin_spaces.admin.manager_logins', []), true)) {
             return true;
         }
 
-        return in_array($login, config('admin_spaces.admin.manager_logins', []), true)
-            && $profil === '';
+        return $request->session()->exists('space_admin_auth')
+            && $request->session()->get('space_admin_auth') === null
+            && in_array($profil, ['Direction', 'Administration'], true);
+    }
+
+    public static function canUseAdmin(Request $request): bool
+    {
+        if (self::isFullAccess($request)) {
+            return true;
+        }
+
+        $auth = $request->session()->get('space_admin_auth');
+        if (! is_array($auth)) {
+            return false;
+        }
+
+        foreach ($auth as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            foreach (['saisir', 'modifier', 'supprimer', 'imprimer', 'voir'] as $perm) {
+                if (! empty($row[$perm])) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public static function canReadMenus(Request $request, array $menus): bool
+    {
+        if (self::isFullAccess($request)) {
+            return true;
+        }
+
+        $auth = $request->session()->get('space_admin_auth');
+        if (! is_array($auth)) {
+            return false;
+        }
+
+        foreach ($menus as $menu) {
+            $row = $auth[$menu] ?? null;
+            if (! is_array($row)) {
+                continue;
+            }
+            foreach (['saisir', 'modifier', 'supprimer', 'imprimer', 'voir'] as $perm) {
+                if (! empty($row[$perm])) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     public static function canWriteMenus(Request $request, array $menus): bool
@@ -115,6 +170,52 @@ class AdminAccess
         return self::canWriteMenus($request, $menus);
     }
 
+    public static function canReadStateKey(Request $request, string $key): bool
+    {
+        $menus = self::STATE_KEY_MENUS[$key] ?? [];
+        if ($menus === []) {
+            return self::isFullAccess($request);
+        }
+
+        return self::canReadMenus($request, $menus);
+    }
+
+    /** @param  array<string,mixed>  $payload */
+    public static function filterStatePayload(Request $request, array $payload): array
+    {
+        $keys = (array) ($payload['keys'] ?? []);
+        $filtered = [];
+        foreach ($keys as $key => $value) {
+            if (self::canReadStateKey($request, (string) $key)) {
+                $filtered[$key] = $value;
+            }
+        }
+        $payload['keys'] = $filtered === [] ? new \stdClass : (object) $filtered;
+
+        return $payload;
+    }
+
+    /** @return array<string,mixed> */
+    public static function emptyReservationsPayload(): array
+    {
+        return [
+            'resas' => new \stdClass,
+            'log' => [],
+            'statuses' => new \stdClass,
+            'updated_at' => null,
+            'bootstrap' => true,
+        ];
+    }
+
+    public static function canManageUsers(Request $request): bool
+    {
+        if (self::isFullAccess($request)) {
+            return true;
+        }
+
+        return self::canWriteMenus($request, ['cfg-users']);
+    }
+
     public static function spacePasswordMatches(?string $configured, string $given): bool
     {
         $configured = (string) $configured;
@@ -124,6 +225,10 @@ class AdminAccess
 
         if (self::looksHashed($configured)) {
             return Hash::check($given, $configured);
+        }
+
+        if (app()->environment('production')) {
+            return false;
         }
 
         return hash_equals($configured, $given);

@@ -390,6 +390,8 @@
         #ajMsgBellBtn .aj-bell-dot{background:#d4a017}
         #ajWebBellBtn{border-color:#3d9a62;color:#1f7a43;background:#f1fbf4}
         #ajWebBellBtn .aj-bell-dot{background:#2f9e57}
+        #ajChefBellBtn{border-color:#c46a2c;color:#9a4e16;background:#fff6ee}
+        #ajChefBellBtn .aj-bell-dot{background:#c46a2c}
         .aj-session-clock{
             min-width:148px;padding:6px 10px;border-radius:12px;
             border:1px solid rgba(197,160,89,.35);background:rgba(255,255,255,.9);
@@ -404,6 +406,7 @@
         #ajBellBtn.is-alert{border-color:#e07070;color:#b42318;background:#fff5f5}
         #ajMsgBellBtn.is-alert{border-color:#e0b84a;color:#9a7209;background:#fff8e6;box-shadow:0 0 0 0 rgba(212,160,23,.45)}
         #ajWebBellBtn.is-alert{border-color:#3d9a62;color:#1f7a43;background:#f1fbf4;box-shadow:0 0 0 0 rgba(47,158,87,.45)}
+        #ajChefBellBtn.is-alert{border-color:#c46a2c;color:#9a4e16;background:#fff6ee;box-shadow:0 0 0 0 rgba(196,106,44,.45)}
         .aj-bell.is-alert .aj-bell-dot{animation:ajBellBlink .8s ease-in-out infinite}
         @keyframes ajBellPulse{
             0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(196,84,84,.35)}
@@ -3414,6 +3417,7 @@
         #ajBellBtn,#ajBellBtn.is-alert{background:rgba(196,84,84,.18);border-color:#e07070;color:#ffb4a8}
         #ajMsgBellBtn,#ajMsgBellBtn.is-alert{background:rgba(212,160,23,.2);border-color:#e0b84a;color:#f3d38a}
         #ajWebBellBtn,#ajWebBellBtn.is-alert{background:rgba(47,158,87,.2);border-color:#5dca86;color:#b7f0c8}
+        #ajChefBellBtn,#ajChefBellBtn.is-alert{background:rgba(196,106,44,.22);border-color:#e0a06a;color:#ffd2b0}
         .aj-session-clock{background:rgba(255,255,255,.08);border-color:rgba(212,176,106,.35);color:#f3d38a}
         .aj-session-clock span{color:rgba(255,255,255,.65)}
         .aj-bell-panel{background:#122a58;border-color:rgba(212,176,106,.3)}
@@ -6234,6 +6238,218 @@
             display:inline-flex;align-items:center;justify-content:center;
             width:46px;height:36px;border-radius:6px;background:#efe8d8;color:#8a7a55;
         }
+        #fiche.panel.active,#stock-etat.panel.active,#regl.panel.active,#balance.panel.active,#stock-mouvement.panel.active{display:block;width:100%;max-width:none}
+        #fiche .bc-head,#stock-etat .bc-head,#regl .bc-head,#balance .bc-head,#stock-mouvement .bc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+        #fiche .bc-head h2,#stock-etat .bc-head h2,#regl .bc-head h2,#balance .bc-head h2,#stock-mouvement .bc-head h2{margin:0}
+        #fiche .bc-add,#stock-etat .bc-add{
+            height:42px;padding:0 18px;border:0;border-radius:10px;cursor:pointer;
+            background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1304;
+            font:700 12px 'Montserrat',sans-serif;letter-spacing:.4px;
+        }
+        #fiche .bc-add[hidden],#stock-etat .bc-add[hidden]{display:none}
+        #ra_table .ra-tbl-mnt:disabled,#ra_table .ra-tbl-st:disabled{opacity:1;cursor:default}
+        #fiche .bc-filters,#stock-etat .bc-filters,#bon .bc-filters,#regl .bc-filters,#stock-mouvement .bc-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+        #regl .bc-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+        #regl .bc-filters select{
+            height:42px;border:1px solid rgba(197,160,89,.35);border-radius:10px;padding:0 12px;
+            font-family:inherit;font-size:14px;color:var(--text-dark);background:#fff;
+        }
+        #regl .bc-filters select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,160,89,.15)}
+        /* Règlement achats — titre, KPI, filtres et en-têtes verrouillés ; données défilent */
+        .content:has(#regl.active){
+            height:calc(100vh - var(--topbar-h));
+            overflow:hidden !important;
+            padding:16px 22px 18px;
+            align-items:stretch;
+        }
+        #regl.panel.active{
+            display:flex !important;flex-direction:column;
+            width:100%;max-width:none;height:100%;min-height:0;overflow:hidden;
+        }
+        #regl .bc-head,
+        #regl .bc-cards,
+        #regl .bc-filters{flex:0 0 auto}
+        #regl .bc-head{margin:0 0 12px}
+        #regl .bc-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 12px}
+        #regl .bc-card{padding:14px 16px 12px 18px}
+        #regl .bc-card .bc-val{font-size:28px}
+        #regl .bc-filters{margin-bottom:12px}
+        #regl .bc-table-card{
+            flex:1 1 auto;min-height:0;margin:0;padding:0;overflow:hidden;
+            display:flex;flex-direction:column;border-radius:16px;
+            background:#fff;border:1px solid var(--border-gold);box-shadow:var(--shadow-soft);
+        }
+        #regl .table-wrap{
+            flex:1 1 auto;min-height:0;max-height:none !important;
+            overflow:auto !important;overscroll-behavior:contain;
+        }
+        #regl #ra_table{width:100%;border-collapse:separate;border-spacing:0}
+        #regl #ra_table thead th{
+            position:sticky !important;top:0 !important;z-index:12 !important;
+            background:#0a1736 !important;color:#f3e6c4 !important;
+            font-size:10px;padding:11px 8px;white-space:nowrap;letter-spacing:.7px;text-transform:uppercase;
+            border-bottom:2px solid var(--gold) !important;text-align:center;
+        }
+        #regl #ra_table td{
+            font:600 12px 'Montserrat',sans-serif;color:#1a2332;
+            padding:9px 8px;white-space:nowrap;text-align:center;
+            border-bottom:1px solid rgba(10,23,54,.07);background:#fff;
+        }
+        #regl #ra_table th,
+        #regl #ra_table td,
+        #regl #ra_table td.ra-nom,
+        #regl #ra_table td.ra-mnt{text-align:center}
+        #regl #ra_table td.ra-mnt{font-variant-numeric:tabular-nums}
+        #regl #ra_table tbody tr:nth-child(even) td{background:#fbf8f1}
+        #regl #ra_table tbody tr:hover td{background:rgba(197,160,89,.08)}
+        #regl #ra_table .empty-row td{color:var(--muted);font-weight:600;padding:28px 12px;background:#fff}
+        @media(max-width:900px){
+            #regl .bc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+            #regl .bc-filters{grid-template-columns:1fr 1fr}
+        }
+        #balance .bc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+        #fiche .bc-table-card,#stock-etat .bc-table-card,#regl .bc-table-card,#balance .bc-table-card,#stock-mouvement .bc-table-card{flex:none;min-height:0;margin:0 0 8px;overflow:visible}
+        #fiche table,#stock-etat table,#regl table,#balance table,#stock-mouvement table{width:100%}
+        #fiche .ba-actions,#stock-etat .ba-actions,#bon .ba-actions,#regl .ba-actions,#balance .ba-actions,#stock-mouvement .ba-actions{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap}
+        #fiche tr.ff-off td{opacity:.55}
+        .frns-st{display:inline-flex;align-items:center;justify-content:center;min-width:78px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+        .frns-st.attente{background:#fff4d6;color:#8a6a12}
+        .frns-st.valide,.frns-st.paye{background:#dcf7e6;color:#1a7a3a}
+        .frns-st.annule,.frns-st.impaye,.frns-st.devalorise{background:#fde8e8;color:#b42318}
+        .frns-st.converti{background:#e7eefc;color:#1e3a5f}
+        .frns-st.reporte{background:#efe8d8;color:#6b5420}
+        .frns-st.encompte{background:#e8eef8;color:#1e3a5f}
+        #ffModal .bc-dialog,#smModal .bc-dialog{width:min(920px,100%);max-height:92vh;overflow:auto}
+        #raModal .bc-dialog{width:min(1040px,100%);max-height:92vh;overflow:auto;padding:22px 22px 18px;border-radius:16px}
+        #raModal h3{margin:0 0 4px;text-align:center;color:#0f2a5c}
+        #raModal .bc-sub{text-align:center;margin:0 0 14px}
+        #ecModal .bc-dialog{width:min(1040px,100%);max-height:92vh;overflow:auto;padding:24px 24px 20px}
+        #ba_lines_table .ba-line{display:grid;grid-template-columns:90px minmax(0,1.4fr) 70px minmax(0,1fr) 90px 100px 64px;gap:6px;align-items:center}
+        #stock-etat .ec-wait{margin:0 0 12px;color:#8a6a12;font-size:13px}
+        #stock-etat tr.ep-closed td{color:#8b929c;background:#eef0f3}
+        #stock-etat tr.ep-closed .frns-st{background:#e2e5ea;color:#6b7280}
+        #stock-etat tr.ep-closed .bc-ico,
+        #stock-etat tr.ep-closed .bc-ico:disabled,
+        #stock-etat tr.ep-closed .bc-ico:hover{opacity:.32;color:#9aa1ab;cursor:default;pointer-events:none;transform:none;filter:grayscale(1)}
+        #ffModal .ff-form-one,#raModal .ra-form-one{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;margin-bottom:14px}
+        #ecModal .ec-form-one{
+            display:grid;grid-template-columns:minmax(128px,.85fr) minmax(110px,.7fr) minmax(120px,.75fr) minmax(0,1.7fr);
+            gap:12px 14px;margin:4px 0 16px;align-items:end;
+        }
+        #ecModal .field{margin:0}
+        #ecModal .field label{margin-bottom:6px;font-size:10px;letter-spacing:1.1px}
+        #ecModal .field input{
+            min-height:42px;height:42px;padding:0 12px;border-radius:10px;
+            border:1px solid rgba(197,160,89,.45);background:#fff;color:#1a2332;
+            font:600 13px 'Montserrat',sans-serif;text-align:center;
+        }
+        #ecModal .field input[readonly]{background:#f8f5ee;color:#0f2a5c;opacity:1}
+        #ecModal .ec-f-nom input{text-align:left}
+        #ecModal .ec-f-id select{
+            width:100%;min-height:42px;height:42px;margin-top:6px;padding:0 12px;border-radius:10px;
+            border:1px solid rgba(197,160,89,.45);background:#fff;color:#1a2332;
+            font:600 12px 'Montserrat',sans-serif;
+        }
+        #ecModal #ec_lines{
+            display:flex;flex-direction:column;gap:8px;width:100%;
+            margin:0 0 16px;padding:14px;border:1px solid rgba(197,160,89,.35);border-radius:14px;background:#fff;
+            overflow-x:auto;
+        }
+        #ecModal #ep_lines_tbody{
+            display:flex;flex-direction:column;gap:8px;
+            max-height:min(280px,38vh);overflow-y:auto;overflow-x:hidden;
+            padding-right:4px;scrollbar-gutter:stable;
+        }
+        #ecModal #ep_lines_tbody::-webkit-scrollbar{width:8px}
+        #ecModal #ep_lines_tbody::-webkit-scrollbar-thumb{background:rgba(197,160,89,.7);border-radius:8px}
+        #ecModal #ep_lines_tbody::-webkit-scrollbar-track{background:#f4efe4;border-radius:8px}
+        #ecModal #ec_lines .ba-line{
+            display:grid;grid-template-columns:108px minmax(160px,1.5fr) minmax(130px,1.15fr) 78px 108px 118px 72px;
+            gap:8px;align-items:center;width:100%;min-width:820px;
+        }
+        #ecModal #ec_lines .ba-line-h span{
+            font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#c5a059;text-align:center;
+        }
+        #ecModal #ec_lines .ba-line input{
+            display:block;width:100%;min-height:40px;height:40px;box-sizing:border-box;
+            background:#fff;color:#1a2332;border:1px solid rgba(197,160,89,.5);border-radius:9px;
+            padding:0 10px;font:600 13px 'Montserrat',sans-serif;text-align:center;
+        }
+        #ecModal #ec_lines .ba-line input.desig,
+        #ecModal #ec_lines .ba-line input.dest{text-align:left}
+        #ecModal #ec_lines .ba-line input.st{font-weight:700;color:#0f2a5c;background:#f8f5ee}
+        #ecModal #ec_lines .ba-line-ops{display:flex;justify-content:center;align-items:center;gap:6px}
+        #ecModal #ec_lines .ba-line-total{
+            grid-template-columns:1fr auto;margin-top:6px;padding-top:10px;
+            border-top:1px solid rgba(197,160,89,.28);min-width:0;
+        }
+        #ecModal #ec_lines .ba-line-total-lbl{text-align:right;font:700 13px 'Montserrat',sans-serif;color:#0f2a5c;letter-spacing:.6px;text-transform:uppercase}
+        #ecModal #ec_lines .ba-total-val{min-width:118px;text-align:center;font:700 18px 'Cormorant Garamond',serif;color:#0f2a5c}
+        #ecModal .actions{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:4px}
+        #ecModal .actions .btn{min-width:112px;height:40px;border-radius:10px}
+        #raModal .ra-form-one{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 12px}
+        #raModal .ra-form-one .ra-f-paye input{text-align:right}
+        #raModal .ra-lines{max-height:min(420px,52vh);overflow:auto;margin-bottom:12px;padding-right:4px}
+        #raModal .ra-line{
+            display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:10px;align-items:end;
+            margin:0 0 10px;padding:14px;border:1px solid rgba(197,160,89,.32);border-radius:14px;background:#fff;
+        }
+        #raModal .ra-line:last-child{margin-bottom:0}
+        #raModal .ra-line .ra-form-one{margin-bottom:0}
+        #raModal .ra-line-ops{display:flex;flex-wrap:nowrap;gap:4px;padding-bottom:2px}
+        #raModal .field{margin:0}
+        #raModal .field label{
+            display:block;margin:0 0 6px;font:700 10px 'Montserrat',sans-serif;
+            letter-spacing:1.1px;text-transform:uppercase;color:#8a6a2c;
+        }
+        #raModal .field input,
+        #raModal .field select{
+            width:100%;min-height:42px;height:42px;padding:0 12px;border-radius:10px;
+            border:1px solid rgba(197,160,89,.45);background:#fff;color:#1a2332;
+            font:600 13px 'Montserrat',sans-serif;
+        }
+        #raModal .field input:focus,
+        #raModal .field select:focus{outline:none;border-color:#c5a059;box-shadow:0 0 0 3px rgba(197,160,89,.16)}
+        #raModal .ra-ref{background:#f8f5ee;color:#0f2a5c;text-align:center}
+        #raModal .field.is-disabled input,
+        #raModal .field.is-disabled select{
+            opacity:.45;cursor:not-allowed;background:#eef0f3;color:#8b929c;border-color:#d5d8de;
+        }
+        #raModal .field.is-disabled label{color:#9aa1ab}
+        #raModal .ra-solde-bar{
+            display:flex;align-items:center;justify-content:space-between;gap:12px;
+            margin:4px 0 14px;padding:12px 16px;border-radius:12px;
+            background:linear-gradient(180deg,#fff,#f8f3e8);border:1px solid rgba(197,160,89,.35);
+        }
+        #raModal .ra-solde-bar span{font:700 11px 'Montserrat',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#8a6a2c}
+        #raModal .ra-solde-bar b{font:700 22px 'Cormorant Garamond',serif;color:#0f2a5c}
+        #raModal .actions{display:flex;justify-content:center;gap:10px}
+        #raModal .actions .btn{min-width:112px;height:40px;border-radius:10px}
+        #ra_table .ra-tbl-st{
+            width:100%;min-width:92px;height:32px;padding:0 8px;border-radius:8px;
+            border:1px solid transparent;background:#fff;color:#1a2332;
+            font:700 12px 'Montserrat',sans-serif;text-align:center;
+        }
+        #ra_table .ra-tbl-st.paye{background:#dcf7e6;color:#1a7a3a;border-color:#9ed9b3}
+        #ra_table .ra-tbl-st.impaye{background:#fde8e8;color:#b42318;border-color:#f0b4b4}
+        #ra_table .ra-tbl-st.reporte{background:#fff4c2;color:#8a6a12;border-color:#ead27a}
+        #ra_table .ra-tbl-st.devalorise{background:#f3e8ff;color:#6d28d9;border-color:#d8b4fe}
+        #ra_table .ra-tbl-st.eninst,
+        #ra_table .ra-tbl-st.encompte{background:#e5e7eb;color:#4b5563;border-color:#cfd4dc}
+        #ra_table .ra-tbl-mnt{
+            width:100%;min-width:0;height:auto;padding:0;border:0;border-radius:0;
+            background:transparent;box-shadow:none;color:#1a2332;
+            font:600 12px 'Montserrat',sans-serif;text-align:center;
+            appearance:textfield;
+        }
+        #ra_table .ra-tbl-mnt:focus{outline:none}
+        #ra_table .ra-tbl-mnt::-webkit-outer-spin-button,
+        #ra_table .ra-tbl-mnt::-webkit-inner-spin-button{appearance:none;margin:0}
+        @media(max-width:900px){
+            #fiche .bc-filters,#stock-etat .bc-filters,#bon .bc-filters,#regl .bc-filters,#stock-mouvement .bc-filters,#balance .bc-cards{grid-template-columns:1fr}
+            #ffModal .ff-form-one,#raModal .ra-form-one{grid-template-columns:1fr 1fr}
+            #ecModal .ec-form-one{grid-template-columns:1fr 1fr}
+        }
         @media(max-width:1100px){
             .bc-cards,.bc-filters,.bp-filters{grid-template-columns:1fr}
             .bc-grid{grid-template-columns:1fr}
@@ -6296,7 +6512,9 @@ window.AJ_ICO=(function(){
         pay:`<svg ${S}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>`,
         ok:`<svg ${S}><path d="M20 6L9 17l-5-5"/></svg>`,
         resil:`<svg ${S}><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M9 8h6"/><path d="M9 16h6"/></svg>`,
-        closeStay:`<svg ${S}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>`
+        closeStay:`<svg ${S}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>`,
+        convert:`<svg ${S}><path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/><path d="M18 7v4"/><path d="M6 17v-4"/></svg>`,
+        pause:`<svg ${S}><circle cx="12" cy="12" r="9"/><path d="M10 9v6"/><path d="M14 9v6"/></svg>`
     };
 })();
 </script>
@@ -6312,21 +6530,38 @@ window.AJ_ICO=(function(){
 <script>
 window.AJ_STATE_API=@json(url('admin/api/state'));
 @php
-    $ajStateClient = \App\Support\HotelState::loadForClient();
+    $ajAccessRequest = request();
+    \App\Support\AdminAccess::refreshSession($ajAccessRequest);
+    $ajStateClient = \App\Support\AdminAccess::filterStatePayload(
+        $ajAccessRequest,
+        \App\Support\HotelState::loadForClient()
+    );
     $ajStateKeys = (array) ($ajStateClient['keys'] ?? []);
     $ajCatalogSlim = \App\Support\HotelState::slimCatalog($ajStateKeys['aj_ch_catalog'] ?? []);
-    $ajStateKeys['aj_ch_catalog'] = $ajCatalogSlim;
+    if (\App\Support\AdminAccess::canReadStateKey($ajAccessRequest, 'aj_ch_catalog')) {
+        $ajStateKeys['aj_ch_catalog'] = $ajCatalogSlim;
+    } else {
+        $ajCatalogSlim = [];
+        unset($ajStateKeys['aj_ch_catalog']);
+    }
     $ajStateClient['keys'] = $ajStateKeys === [] ? new \stdClass : (object) $ajStateKeys;
     $ajCatalogPack = [
         'aj_ch_catalog' => $ajCatalogSlim,
-        'aj_ch_floors' => $ajStateKeys['aj_ch_floors'] ?? [],
-        'aj_cfg_carousel' => $ajStateKeys['aj_cfg_carousel'] ?? new \stdClass,
+        'aj_ch_floors' => \App\Support\AdminAccess::canReadStateKey($ajAccessRequest, 'aj_ch_floors')
+            ? ($ajStateKeys['aj_ch_floors'] ?? [])
+            : [],
+        'aj_cfg_carousel' => \App\Support\AdminAccess::canReadStateKey($ajAccessRequest, 'aj_cfg_carousel')
+            ? ($ajStateKeys['aj_cfg_carousel'] ?? new \stdClass)
+            : new \stdClass,
     ];
+    $ajServerResas = \App\Support\AdminAccess::canReadMenus($ajAccessRequest, \App\Support\AdminAccess::RESERVATION_MENUS)
+        ? \App\Support\HotelReservations::loadForClient()
+        : \App\Support\AdminAccess::emptyReservationsPayload();
 @endphp
 /* Embed allégé : catalogue = map {num:room} avec URLs fichiers (pas de base64). */
 window.AJ_SERVER_STATE=@json($ajStateClient);
 window.AJ_SERVER_CATALOG=@json($ajCatalogPack);
-window.AJ_SERVER_RESAS=@json(\App\Support\HotelReservations::loadForClient());
+window.AJ_SERVER_RESAS=@json($ajServerResas);
 window.AJ_PRESENCE_API=@json(url('admin/api/presence'));
 window.AJ_SERVER_PRESENCE=@json(\App\Support\HotelPresence::load());
 
@@ -6336,7 +6571,7 @@ window.AJ_STATE_SYNC=(function(){
     const SHARED_KEYS=new Set([
         'aj_ch_catalog','aj_ch_floors','aj_cfg_carousel','aj_cfg_hotel',
         'aj_ch_contenu','aj_origines','aj_bc_meta','aj_bp_meta',
-        'aj_frns','aj_bons','aj_regls','aj_fact_clt','aj_stock_mv','aj_stock_etat',
+        'aj_frns','aj_bons','aj_regls','aj_fact_clt','aj_stock_mv','aj_stock_etat','aj_etat_cmd',
         'aj_pers','aj_ch_hist','aj_ch_status_log'
     ]);
     const origSetItem=Storage.prototype.setItem;
@@ -6510,6 +6745,7 @@ window.AJ_STATE_SYNC=(function(){
         origSetItem.call(this,k,v);
         if(this===window.localStorage&&!suppress&&SHARED_KEYS.has(String(k))){
             markDirty(String(k));
+            if(k==='aj_etat_cmd'||k==='aj_bons')window.AJ_CHEF_BELL?.ping?.();
         }
     };
 
@@ -6550,10 +6786,13 @@ window.AJ_STATE_SYNC=(function(){
         window.FRNS?.renderFiche?.();
         window.FRNS?.renderSelects?.();
         window.FRNS?.renderBalance?.();
+        window.FRNS?.renderBons?.();
+        window.FRNS?.renderRegls?.();
         window.FRNS?.renderDashboard?.();
         window.FACTCLT?.render?.();
         window.STOCK?.render?.();
         window.ETAT?.render?.();
+        window.AJ_CHEF_BELL?.ping?.();
         window.PERS?.render?.();
     }
 
@@ -6907,11 +7146,12 @@ window.ajPayView=function(paye,solde,moneyFn){
     $canManageRooms = $adminProfil !== null
         ? in_array($adminProfil, ['Direction', 'Administration'], true)
         : in_array($adminLogin, $managerLogins, true);
-    // Direction sans matrice = accès total. Sinon, droits rechargés depuis la BDD
+    // Direction / Administration sans matrice = accès total. Sinon, droits rechargés depuis la BDD
     // (évite une session figée quand la Direction met à jour les autorisations).
     $authMatrix = is_array($adminUser?->autorisations) ? $adminUser->autorisations : null;
     $hasAuthMatrix = is_array($authMatrix) && $authMatrix !== [];
-    if (($adminProfil === 'Direction' && ! $hasAuthMatrix) || ($adminProfil === null && ! $adminUser)) {
+    $managerProfil = in_array($adminProfil, ['Direction', 'Administration'], true);
+    if (($managerProfil && ! $hasAuthMatrix) || ($adminProfil === null && ! $adminUser)) {
         $menuAuth = null;
         session(['space_admin_auth' => null]);
     } else {
@@ -7031,27 +7271,16 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 <div class="sb-parent" id="frnsParent">
                     <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1H4a1 1 0 01-1-1V9z"/><path d="M9 22V12h6v10"/></svg></span>
                     <span class="lbl">Fournisseurs</span>
-                    <span class="sb-badge">4</span>
+                    <span class="sb-badge">6</span>
                     <span class="caret">&#9662;</span>
                 </div>
                 <div class="sb-sub" id="frnsSub">
                     <div class="sb-item" data-target="fiche"><span class="sb-dot"></span><span class="lbl">Fiche fournisseur</span></div>
+                    <div class="sb-item" data-target="stock-etat"><span class="sb-dot"></span><span class="lbl">État commande</span></div>
                     <div class="sb-item" data-target="bon"><span class="sb-dot"></span><span class="lbl">Bon d'achat</span></div>
                     <div class="sb-item" data-target="regl"><span class="sb-dot"></span><span class="lbl">Règlement achats</span></div>
                     <div class="sb-item" data-target="balance"><span class="sb-dot"></span><span class="lbl">Balance</span></div>
-                </div>
-            </div>
-            <div class="sb-group sec-achats">
-                <div class="sb-parent" id="stockParent">
-                    <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg></span>
-                    <span class="lbl">Stock</span>
-                    <span class="sb-badge">3</span>
-                    <span class="caret">&#9662;</span>
-                </div>
-                <div class="sb-sub" id="stockSub">
                     <div class="sb-item" data-target="stock-mouvement"><span class="sb-dot"></span><span class="lbl">Mouvement stock</span></div>
-                    <div class="sb-item" data-target="stock-etat"><span class="sb-dot"></span><span class="lbl">État produit</span></div>
-                    <div class="sb-item" data-target="stock-fiscal"><span class="sb-dot"></span><span class="lbl">Stock fiscal</span></div>
                 </div>
             </div>
 
@@ -7216,6 +7445,27 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </div>
                         <div class="aj-bell-list" id="ajMsgBellList">
                             <p class="aj-bell-empty">Aucun message.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="aj-bell-wrap" id="ajChefBellWrap">
+                    <button type="button" class="aj-bell aj-chef-bell" id="ajChefBellBtn" aria-label="Chef cuisine" aria-expanded="false" title="Chef cuisine">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M14 18V6a2 2 0 00-2-2H4a2 2 0 00-2 2v11a1 1 0 001 1h2"/>
+                            <path d="M15 18H9"/>
+                            <path d="M19 18h2a1 1 0 001-1v-3.65a1 1 0 00-.22-.624l-3.48-4.35A1 1 0 0017.52 8H14"/>
+                            <circle cx="17" cy="18" r="2"/>
+                            <circle cx="7" cy="18" r="2"/>
+                        </svg>
+                        <span class="aj-bell-dot" id="ajChefBellDot" hidden>0</span>
+                    </button>
+                    <div class="aj-bell-panel" id="ajChefBellPanel" hidden>
+                        <div class="aj-bell-head">
+                            <strong>Chef cuisine</strong>
+                            <button type="button" class="aj-bell-mark" id="ajChefBellMarkAll">Tout lu</button>
+                        </div>
+                        <div class="aj-bell-list" id="ajChefBellList">
+                            <p class="aj-bell-empty">Aucune alerte cuisine.</p>
                         </div>
                     </div>
                 </div>
@@ -7480,36 +7730,45 @@ window.AJ_IS_DEV=@json($isDeveloper);
             <section class="panel active" id="dashboard"></section>
 
             {{-- FOURNISSEUR (FICHE) --}}
-            <section class="panel frns-panel frns-compact" id="fiche">
-                <div class="panel-stack">
-                    <div class="block">
-                        <h3>Fiche fournisseur</h3>
+            <section class="panel frns-panel frns-compact ba-panel" id="fiche">
+                <div class="bc-head">
+                    <div>
+                        <div class="bc-kicker">Fournisseur</div>
+                        <h2 class="serif">Fiche fournisseur</h2>
+                    </div>
+                    <button type="button" class="bc-add" id="ffAdd">Ajouter</button>
+                </div>
+                <div class="bc-filters">
+                    <label>Nom fournisseur<input type="search" id="ffNom" placeholder="Rechercher un fournisseur" autocomplete="off"></label>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table id="ff_table">
+                            <thead><tr><th>Date saisie</th><th>ID</th><th>Nom fournisseur</th><th>Contact</th><th>Adresse</th><th>Plafond</th><th>Solde initial</th><th class="no-print">Action</th></tr></thead>
+                            <tbody id="ff_tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bc-modal" id="ffModal" aria-hidden="true">
+                    <div class="bc-dialog" role="dialog" aria-modal="true" aria-labelledby="ffPanelTitle">
+                        <h3 id="ffPanelTitle">Fiche fournisseur</h3>
                         <div class="ff-form-one">
-                            <div class="field ff-f-date"><label>Date Création</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="ff_date"></div>
-                            <div class="field ff-f-id"><label>ID</label><input type="text" id="ff_id" placeholder="FR0001"></div>
+                            <div class="field ff-f-date"><label>Date saisie</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="ff_date"></div>
+                            <div class="field ff-f-id"><label>ID</label><input type="text" id="ff_id" placeholder="FR0001" readonly></div>
                             <div class="field ff-f-nom"><label>Nom</label><input type="text" id="ff_nom" placeholder="Nom fournisseur"></div>
                             <div class="field ff-f-contact"><label>Contact</label><input type="text" id="ff_contact" placeholder="Téléphone / email"></div>
                             <div class="field ff-f-ville"><label>Ville</label><input type="text" id="ff_ville" placeholder="Ville"></div>
                             <div class="field ff-f-adresse"><label>Adresse</label><input type="text" id="ff_adresse" placeholder="Adresse"></div>
+                            <div class="field ff-f-plafond"><label>Plafond</label><input type="number" id="ff_plafond" placeholder="0.00" step="0.01" value="0.00" onblur="FRNS.formatFicheMoney(this)"></div>
+                            <div class="field ff-f-solde"><label>Solde initial</label><input type="number" id="ff_solde" placeholder="0.00" step="0.01" value="0.00" onblur="FRNS.formatFicheMoney(this)"></div>
                             <div class="field ff-f-regl"><label>Règlement</label>
                                 <select id="ff_reglement"><option>Espèces</option><option>Chèque</option><option>Effet</option><option>Virement</option><option>Versement</option></select>
                             </div>
                             <div class="field ff-f-ech"><label>Echéance</label><input type="text" id="ff_echeance" placeholder="Ex: 30 jours"></div>
-                            <div class="field ff-f-solde"><label>Solde Initial</label><input type="number" id="ff_solde" placeholder="0" step="0.01"></div>
                         </div>
                         <div class="actions ff-form-actions">
-                            <button type="button" class="btn gold" onclick="FRNS.saveFiche()">Valider</button>
-                            <button type="button" class="btn ghost" onclick="FRNS.newFiche()">Ajouter</button>
-                            <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" onclick="FRNS.closeFiche()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-                        </div>
-                    </div>
-                    <div class="block">
-                        <h3>Liste des fournisseurs</h3>
-                        <div class="table-wrap">
-                            <table id="ff_table">
-                                <thead><tr><th>ID</th><th>Nom</th><th>Contact</th><th>Ville</th><th>Adresse</th><th>Règlement</th><th>Echéance</th><th>Solde Init.</th><th class="no-print">Actions</th></tr></thead>
-                                <tbody id="ff_tbody"></tbody>
-                            </table>
+                            <button type="button" class="btn gold" id="ffSaveBtn" onclick="FRNS.saveFiche()">Valider</button>
+                            <button type="button" class="btn ghost" onclick="FRNS.closeFiche()">Fermer</button>
                         </div>
                     </div>
                 </div>
@@ -7522,25 +7781,17 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="bc-kicker">Fournisseur</div>
                         <h2 class="serif">Bon d'achat</h2>
                     </div>
-                    <button type="button" class="bc-add" id="baAdd">Ajouter</button>
-                </div>
-                <div class="bc-cards">
-                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Nbrs BA</div><div class="bc-val" id="baCount">0</div></article>
-                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total</div><div class="bc-val" id="baTotalCard">0.00</div></article>
-                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Solde</div><div class="bc-val" id="baSoldeCard">0.00</div></article>
                 </div>
                 <div class="bc-filters">
                     <label>Mois<input type="month" id="baMonth"></label>
                     <label>Nom fournisseur<input type="search" id="baNom" placeholder="Rechercher un fournisseur" autocomplete="off"></label>
-                    <label>N° BA<input type="search" id="baNumQ" placeholder="N° bon" autocomplete="off"></label>
-                    <button type="button" class="bc-reset" id="baReset">Effacer</button>
                 </div>
                 <div class="block bc-table-card">
                     <div class="table-wrap">
                         <table id="ba_table">
                             <thead><tr>
-                                <th>Date</th><th>Photo</th><th>N° BA</th><th>Nom fournisseur</th><th>Type paiement</th><th>Destination</th>
-                                <th>Mnt</th><th>Payé</th><th>Solde</th><th class="no-print">Action</th>
+                                <th>Date</th><th>N° E/BC</th><th>Réf BA</th><th>Nom fournisseur</th><th>Qté</th>
+                                <th>Montant</th><th>Payé</th><th>Solde</th><th class="no-print">Action</th>
                             </tr></thead>
                             <tbody id="ba_tbody"></tbody>
                         </table>
@@ -7609,165 +7860,180 @@ window.AJ_IS_DEV=@json($isDeveloper);
             </section>
 
             {{-- REGLEMENT ACHATS --}}
-            <section class="panel frns-panel frns-compact" id="regl">
-                <div class="panel-stack">
-                    <div class="block">
-                        <h3>Règlement achats</h3>
-                        <div class="ra-form-row1">
-                            <div class="field ra-f-date"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="ra_date"></div>
-                            <div class="field ra-f-ref"><label>Réf</label><input type="text" id="ra_ref" placeholder="Auto" readonly></div>
-                            <div class="field ra-f-type"><label>Type</label>
-                                <select id="ra_type" onchange="FRNS.syncReglTypeFields()"><option value="Esp">Espèces</option><option value="Chq">Chèque</option><option value="Eff">Effet</option><option value="Vir">Virement</option><option value="Vers">Versement</option></select>
-                            </div>
-                            <div class="field ra-f-num"><label>N° Règl</label><input type="text" id="ra_num" placeholder="N°"></div>
-                            <div class="field ra-f-banq"><label>Banque</label>
-                                <select id="ra_banq"><option value="">—</option><option value="AWB">AWB</option><option value="BP">BP</option><option value="BMCE">BMCE</option><option value="BMCI">BMCI</option><option value="CIH">CIH</option><option value="SG">SG</option><option value="AKHDAR BNQ">AKHDAR BNQ</option><option value="OUMNIA">OUMNIA</option><option value="BARID">BARID</option></select>
-                            </div>
-                            <div class="field ra-f-tire"><label>Nom Tiré</label><input type="text" id="ra_tire" placeholder="Nom tiré"></div>
-                        </div>
-                        <div class="ra-form-row2">
-                            <div class="field ra-f-decaiss"><label>Échéance</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="ra_decaiss"></div>
-                            <div class="field ra-f-frns"><label>Fournisseur</label><select id="ra_frns" data-frns-select><option value="">— Tous —</option></select></div>
-                        </div>
-                        <p class="hint">Sélectionnez un fournisseur pour afficher les bons non soldés, puis saisissez le montant payé.</p>
-                        <div class="bal-list" id="ra_balances"></div>
-                        <div class="actions">
-                            <button type="button" class="btn gold" onclick="FRNS.addReglement()">Valider le règlement</button>
-                            <button type="button" class="btn ghost" onclick="FRNS.newReglement()">Ajouter Règl</button>
-                            <button type="button" class="btn ghost" onclick="FRNS.print('ra_table','Règlements achats')">Imprimer</button>
-                            <button type="button" class="btn ghost" onclick="FRNS.csv('ra_table','reglements.csv')">Exporter</button>
-                            <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" onclick="FRNS.closeRegl()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-                        </div>
+            <section class="panel frns-panel frns-compact ba-panel" id="regl">
+                <div class="bc-head">
+                    <div>
+                        <div class="bc-kicker">Fournisseur</div>
+                        <h2 class="serif">Règlement achats</h2>
                     </div>
-                    <div class="block">
-                        <h3>Liste des règlements</h3>
-                        <div class="table-wrap">
-                            <table id="ra_table">
-                                <thead><tr><th>Date</th><th>Réf</th><th>Nom Fournisseur</th><th>Mnt Bon</th><th>Règlement</th><th>Échéance</th><th>Mnt Payé</th><th>Solde</th><th class="no-print">Actions</th></tr></thead>
-                                <tbody id="ra_tbody"></tbody>
-                            </table>
+                </div>
+                <div class="bc-cards">
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total chq</div><div class="bc-val" id="raKpiChq">0.00</div></article>
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Total eff</div><div class="bc-val" id="raKpiEff">0.00</div></article>
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Total vir</div><div class="bc-val" id="raKpiVir">0.00</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total esp</div><div class="bc-val" id="raKpiEsp">0.00</div></article>
+                </div>
+                <div class="bc-filters">
+                    <label>Mois<input type="month" id="raMonth"></label>
+                    <label>Fournisseur<input type="search" id="raNom" placeholder="Nom fournisseur" autocomplete="off"></label>
+                    <label>Type règl
+                        <select id="raTypeQ">
+                            <option value="">Tous</option>
+                            <option value="Esp">Espèces</option>
+                            <option value="Chq">Chèque</option>
+                            <option value="Eff">Effet</option>
+                            <option value="Vir">Virement</option>
+                            <option value="Vers">Versement</option>
+                        </select>
+                    </label>
+                    <label>Montant<input type="number" id="raMntQ" placeholder="Montant" step="0.01"></label>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table id="ra_table">
+                            <thead><tr>
+                                <th>Date</th><th>N°</th><th>Nom fournisseur</th><th>Type</th>
+                                <th>Banque</th><th>Nom tiré</th><th>Date décaiss.</th><th>Montant</th><th>Statut</th><th class="no-print">Action</th>
+                            </tr></thead>
+                            <tbody id="ra_tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bc-modal" id="raModal" aria-hidden="true">
+                    <div class="bc-dialog" role="dialog" aria-modal="true" aria-labelledby="raPanelTitle">
+                        <h3 id="raPanelTitle">Règlement achat</h3>
+                        <p class="bc-sub" id="raPanelSub"></p>
+                        <div class="ra-lines" id="ra_lines"></div>
+                        <div class="ra-solde-bar"><span>Solde</span><b id="ra_solde">0.00</b></div>
+                        <input type="hidden" id="ra_frns_id">
+                        <input type="hidden" id="ra_bon_id">
+                        <select id="ra_frns" data-frns-select hidden><option value="">— Tous —</option></select>
+                        <div class="bal-list" id="ra_balances" hidden></div>
+                        <div class="actions">
+                            <button type="button" class="btn gold" id="raSaveBtn" onclick="FRNS.addReglement()">Valider</button>
+                            <button type="button" class="btn ghost" onclick="FRNS.closeRegl()">Fermer</button>
                         </div>
                     </div>
                 </div>
             </section>
 
             {{-- BALANCE --}}
-            <section class="panel frns-panel frns-compact" id="balance">
-                <div class="panel-stack">
-                    <div class="block">
-                        <div class="row-head">
-                            <h3>Balance fournisseurs</h3>
-                            <div class="actions" style="margin:0">
-                                <button type="button" class="ibtn" title="Imprimer" aria-label="Imprimer" onclick="FRNS.printBalance()"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
-                                <button type="button" class="ibtn" title="Exporter PDF" aria-label="Exporter PDF" onclick="FRNS.exportBalancePdf()"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></button>
-                                <button type="button" class="ibtn" title="Fermer" aria-label="Fermer" onclick="FRNS.closeBalance()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-                            </div>
-                        </div>
-                        <div class="bl-search-bar">
-                            <div class="field bl-f-date"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="bl_search_date" oninput="FRNS.renderBalance()"></div>
-                            <div class="field bl-f-nom"><label>Nom Fournisseur</label><input type="text" id="bl_search_nom" placeholder="Rechercher un fournisseur…" oninput="FRNS.renderBalance()"></div>
-                        </div>
-                        <div class="table-wrap">
-                            <table id="bl_table">
-                                <thead><tr><th>Date</th><th>ID Fournisseur</th><th>Nom Fournisseur</th><th>Total Bons</th><th>Total Payé</th><th>Solde</th></tr></thead>
-                                <tbody id="bl_tbody"></tbody>
-                            </table>
-                        </div>
+            <section class="panel frns-panel frns-compact ba-panel" id="balance">
+                <div class="bc-head">
+                    <div>
+                        <div class="bc-kicker">Fournisseur</div>
+                        <h2 class="serif">Balance</h2>
+                    </div>
+                </div>
+                <div class="bc-cards">
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Nbrs BA</div><div class="bc-val" id="blCount">0</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Montant total</div><div class="bc-val" id="blTotal">0.00</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total payé</div><div class="bc-val" id="blPaye">0.00</div></article>
+                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Total solde</div><div class="bc-val" id="blSolde">0.00</div></article>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table id="bl_table">
+                            <thead><tr><th>ID</th><th>Nom fournisseur</th><th>Montant</th><th>Total payé</th><th>Total solde</th><th class="no-print">Action</th></tr></thead>
+                            <tbody id="bl_tbody"></tbody>
+                        </table>
                     </div>
                 </div>
             </section>
 
-            {{-- STOCK — MOUVEMENT --}}
-            <section class="panel frns-panel frns-compact" id="stock-mouvement">
-                <div class="panel-stack">
-                    <div class="block">
-                        <div class="row-head">
-                            <h3>Mouvement stock</h3>
-                            <div class="actions" style="margin:0">
-                                <button type="button" class="ibtn" title="Imprimer" aria-label="Imprimer" onclick="STOCK.print()"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
-                                <button type="button" class="ibtn" title="Exporter PDF" aria-label="Exporter PDF" onclick="STOCK.exportPdf()"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></button>
+            {{-- ÉTAT COMMANDE --}}
+            <section class="panel frns-panel frns-compact ba-panel" id="stock-etat">
+                <div class="bc-head">
+                    <div>
+                        <div class="bc-kicker">Fournisseur</div>
+                        <h2 class="serif">État commande</h2>
+                    </div>
+                    <button type="button" class="bc-add" id="ecAdd">Ajouter</button>
+                </div>
+                <p class="ec-wait" id="ecWait" hidden></p>
+                <div class="bc-filters">
+                    <label>Mois<input type="month" id="ecMonth"></label>
+                    <label>Nom fournisseur<input type="search" id="ecNom" placeholder="Rechercher un fournisseur" autocomplete="off"></label>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table id="ep_table">
+                            <thead><tr>
+                                <th>Date</th><th>N° E/BC</th><th>Nom fournisseur</th><th>Qté</th><th>Montant</th><th>Statut</th>
+                                <th class="no-print">Action</th>
+                            </tr></thead>
+                            <tbody id="ep_tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bc-modal" id="ecModal" aria-hidden="true">
+                    <div class="bc-dialog" role="dialog" aria-modal="true" aria-labelledby="ecPanelTitle">
+                        <h3 id="ecPanelTitle">État commande</h3>
+                        <div class="ec-form-one">
+                            <div class="field ec-f-date"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="ep_date"></div>
+                            <div class="field ec-f-num"><label>N° E/BC</label><input type="text" id="ep_num" placeholder="Auto" readonly></div>
+                            <div class="field ec-f-id"><label>ID / fournisseur</label><input type="text" id="ep_frns_id" list="ep_frns_list" placeholder="Liste ou saisie" autocomplete="off" oninput="ETAT.syncFrns()" onblur="ETAT.leaveFrns()"><datalist id="ep_frns_list"></datalist><select id="ep_frns_pick" onchange="ETAT.pickFrns(this.value)"><option value="">Liste fournisseurs</option></select></div>
+                            <div class="field ec-f-nom"><label>Nom fournisseur</label><input type="text" id="ep_frns_nom" placeholder="Nom fournisseur" readonly></div>
+                        </div>
+                        <div class="ba-lines-sheet" id="ec_lines">
+                            <div class="ba-line ba-line-h">
+                                <span>Réf</span><span>Désignation</span><span>Destination</span><span>Qté</span><span>Prix/u</span><span>Sous-total</span><span></span>
+                            </div>
+                            <div id="ep_lines_tbody"></div>
+                            <div class="ba-line ba-line-total">
+                                <span class="ba-line-total-lbl">Total</span>
+                                <span class="ba-total-val" id="ep_total">0.00</span>
                             </div>
                         </div>
-                        <div class="sm-form-one">
-                            <div class="field sm-f-date"><label>Date achat</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="sm_date" readonly></div>
-                            <div class="field sm-f-ref"><label>Réf pro</label><input type="text" id="sm_ref" placeholder="—" readonly></div>
-                            <div class="field sm-f-desig"><label>Désignation</label><input type="text" id="sm_desig" placeholder="—" readonly></div>
-                            <div class="field sm-f-init"><label>Stock initial</label><input type="number" id="sm_init" placeholder="0" readonly></div>
-                            <div class="field sm-f-sortie"><label>Sortie/jour</label><input type="number" id="sm_sortie" placeholder="0" step="1" min="0" oninput="STOCK.previewCalc()"></div>
-                            <div class="field sm-f-stat"><label>Statut</label>
-                                <select id="sm_statut"><option value="actif">Actif</option><option value="inactif">Inactif</option></select>
-                            </div>
-                            <div class="field sm-f-stock"><label>En stock</label><input type="text" id="sm_preview_stock" readonly value="0"></div>
-                            <div class="field sm-f-etat"><label>État</label><div class="sm-etat-box" id="sm_preview_etat">—</div></div>
-                        </div>
-                        <p class="hint" style="margin:0 0 12px">Produits alimentés automatiquement depuis les <strong>bons d'achat</strong>. Cliquez sur une ligne pour saisir la sortie/jour et le statut.</p>
                         <div class="actions">
-                            <button type="button" class="btn gold" id="sm_save_btn" onclick="STOCK.save()">Enregistrer mouvement</button>
-                            <button type="button" class="btn ghost" onclick="STOCK.newItem()">Annuler</button>
-                        </div>
-                    </div>
-                    <div class="block">
-                        <h3>Liste des produits</h3>
-                        <div class="table-wrap">
-                            <table id="sm_table">
-                                <thead><tr>
-                                    <th>Date d'achat</th><th>Réf produit</th><th>Désignation</th>
-                                    <th>Stock initial</th><th>Sortie/jour</th><th>Produit en stock</th>
-                                    <th>Statut</th><th>État</th><th class="no-print">Actions</th>
-                                </tr></thead>
-                                <tbody id="sm_tbody"></tbody>
-                            </table>
+                            <button type="button" class="btn gold" id="ep_save_btn" onclick="ETAT.save()">Envoyer</button>
+                            <button type="button" class="btn ghost" id="ep_ok_btn" style="display:none" onclick="ETAT.validateCurrent()">Valider</button>
+                            <button type="button" class="btn ghost del" id="ep_no_btn" style="display:none" onclick="ETAT.cancelCurrent()">Annuler</button>
+                            <button type="button" class="btn ghost" onclick="ETAT.close()">Fermer</button>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section class="panel frns-panel frns-compact" id="stock-etat">
-                <div class="panel-stack">
-                    <div class="block">
-                        <h3>État produit</h3>
-                        <div class="ep-form-one">
-                            <div class="field ep-f-date"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="ep_date"></div>
-                            <div class="field ep-f-num"><label>N° État</label><input type="text" id="ep_num" placeholder="Auto" readonly></div>
-                            <div class="field ep-f-ref"><label>Réf produit</label><input type="text" id="ep_ref" list="ep_ref_list" placeholder="Réf" oninput="ETAT.syncProduct()"></div>
-                            <div class="field ep-f-desig"><label>Désignation</label><input type="text" id="ep_desig" placeholder="Désignation" oninput="ETAT.syncProduct()"></div>
-                            <div class="field ep-f-stock"><label>En stock</label><input type="text" id="ep_stock" readonly value="0"></div>
-                            <div class="field ep-f-qte"><label>Qté demandée</label><input type="number" id="ep_qte" placeholder="0" step="1" min="0" oninput="ETAT.syncProduct()"></div>
-                            <div class="field ep-f-dest"><label>Destination</label><input type="text" id="ep_dest" placeholder="Destination"></div>
-                            <div class="field ep-f-charge"><label>Chargé</label><input type="text" id="ep_charge" placeholder="Nom du chargé"></div>
+            {{-- MOUVEMENT STOCK --}}
+            <section class="panel frns-panel frns-compact ba-panel" id="stock-mouvement">
+                <div class="bc-head">
+                    <div>
+                        <div class="bc-kicker">Fournisseur</div>
+                        <h2 class="serif">Mouvement stock</h2>
+                    </div>
+                </div>
+                <div class="bc-filters">
+                    <label>Mois<input type="month" id="smMonth"></label>
+                    <label>Produit<input type="search" id="smProd" placeholder="Nom produit" autocomplete="off"></label>
+                    <label>Nom fournisseur<input type="search" id="smNom" placeholder="Rechercher un fournisseur" autocomplete="off"></label>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table id="sm_table">
+                            <thead><tr>
+                                <th>Nom produit</th><th>Stock initial</th><th id="smSortieHead">Sortie / mois</th>
+                                <th class="no-print">Action</th>
+                            </tr></thead>
+                            <tbody id="sm_tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bc-modal" id="smModal" aria-hidden="true">
+                    <div class="bc-dialog" role="dialog" aria-modal="true">
+                        <h3>Mouvement stock</h3>
+                        <div class="ec-form-one">
+                            <div class="field"><label>Produit</label><input type="text" id="sm_desig" readonly></div>
+                            <div class="field"><label>Stock initial</label><input type="text" id="sm_init" readonly></div>
+                            <div class="field"><label>Sortie / mois</label><input type="number" id="sm_sortie" min="0" step="1"></div>
+                            <div class="field"><label>Fournisseur</label><input type="text" id="sm_frns" readonly></div>
                         </div>
-                        <datalist id="ep_ref_list"></datalist>
+                        <input type="hidden" id="sm_key">
                         <div class="actions">
-                            <button type="button" class="btn gold" id="ep_save_btn" onclick="ETAT.save()">Valider</button>
-                            <button type="button" class="btn ghost del" id="ep_del_btn" style="display:none" onclick="ETAT.delCurrent()">Supprimer</button>
+                            <button type="button" class="btn gold" onclick="STOCK.save()">Valider</button>
+                            <button type="button" class="btn ghost" onclick="STOCK.close()">Fermer</button>
                         </div>
                     </div>
-                    <div class="block">
-                        <h3>Liste des états produit</h3>
-                        <div class="table-wrap">
-                            <table id="ep_table">
-                                <thead><tr>
-                                    <th>Date</th><th>N° État</th><th>Désignation</th><th>Qté</th><th>Chargé</th>
-                                    <th class="no-print">Actions</th>
-                                </tr></thead>
-                                <tbody id="ep_tbody"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="panel" id="stock-fiscal">
-                <h2 class="serif">Stock Fiscal</h2>
-                <p class="sub">Valorisation fiscale et inventaire comptable</p>
-                <div class="block">
-                    <div class="row-head"><h3>Inventaire fiscal</h3><button class="btn-gold">Exporter</button></div>
-                    <table>
-                        <thead><tr><th>Article</th><th>Qté</th><th>Prix unitaire</th><th>Valeur HT</th><th>TVA</th><th>Valeur TTC</th></tr></thead>
-                        <tbody>
-                            <tr class="empty-row"><td colspan="6">Aucune donnée.</td></tr>
-                        </tbody>
-                    </table>
                 </div>
             </section>
 
@@ -9441,6 +9707,26 @@ window.AJ_IS_DEV=@json($isDeveloper);
         const row=auth[id];
         return !!(row&&['saisir','modifier','supprimer','imprimer','voir'].some(k=>row[k]));
     };
+    window.ajFrnsPerm=function(menu,perm){
+        if(window.AJ_IS_DEV===true)return true;
+        const auth=window.AJ_MENU_AUTH;
+        if(auth==null)return true;
+        const row=auth[menu];
+        if(!row)return false;
+        if(perm==='voir')return !!(row.voir||row.saisir||row.modifier||row.supprimer||row.imprimer);
+        return !!row[perm];
+    };
+    window.ajFrnsDeny=function(){
+        alert('Autorisation insuffisante.');
+    };
+    window.ajApplyFrnsAuth=function(){
+        const addF=document.getElementById('ffAdd');
+        if(addF)addF.hidden=!window.ajFrnsPerm('fiche','saisir');
+        const addE=document.getElementById('ecAdd');
+        if(addE)addE.hidden=!window.ajFrnsPerm('stock-etat','saisir');
+        const chef=document.getElementById('ajChefBellWrap');
+        if(chef&&window.AJ_MENU_AUTH!=null)chef.hidden=!(window.ajMenuOn('stock-etat')||window.ajMenuOn('bon'));
+    };
     window.ajOccPerm=function(perm){
         if(window.AJ_MENU_AUTH==null)return true;
         if(String(window.AJ_SESSION?.profil||'')==='Direction')return true;
@@ -9790,8 +10076,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(typeof FRNS!=='undefined'){
             if(targetId==='dashboard')FRNS.renderDashboard();
             if(targetId==='fiche')FRNS.renderFiche();
-            if(targetId==='bon'||targetId==='regl'||targetId==='fiche')FRNS.renderSelects();
-            if(targetId==='regl')FRNS.renderReglBalances();
+            if(targetId==='bon'||targetId==='regl'||targetId==='fiche'||targetId==='stock-etat')FRNS.renderSelects();
+            if(targetId==='bon')FRNS.renderBons();
+            if(targetId==='regl')FRNS.renderRegls();
             if(targetId==='balance')FRNS.renderBalance();
         }
         if(targetId==='fact-clt'&&window.FACTCLT)window.FACTCLT.render();
@@ -9914,6 +10201,8 @@ const FRNS = (function(){
         return n.join('.');
     };
     const esc=s=>{let t=s==null?'':String(s);const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)t=m[3]+'/'+m[2]+'/'+m[1];return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));};
+    const can=(menu,perm)=>!window.ajFrnsPerm||window.ajFrnsPerm(menu,perm);
+    const deny=()=>{window.ajFrnsDeny?.()||alert('Autorisation insuffisante.');};
     let editFiche=null;
 
     /* ---- calculs ---- */
@@ -9931,7 +10220,7 @@ const FRNS = (function(){
     const frnsName=id=>{const f=frnsById(id);return f?f.nom:'—';};
     const totalBons=id=>getBons().filter(b=>b.frnsId===id).reduce((s,b)=>s+num(b.total),0);
     const duTotal=f=>num(f.solde)+totalBons(f.id);
-    const totalPaye=id=>get(K.r).filter(r=>r.frnsId===id).reduce((s,r)=>s+num(r.montant),0);
+    const totalPaye=id=>get(K.r).filter(r=>r.frnsId===id&&(!r.statut||r.statut==='paye')).reduce((s,r)=>s+num(r.montant),0);
     const soldeFrns=f=>duTotal(f)-totalPaye(f.id);
 
     /* ---- selects ---- */
@@ -9992,6 +10281,7 @@ const FRNS = (function(){
         return 'RG'+String(max+1).padStart(4,'0');
     }
     function saveFiche(){
+        if(editFiche?!can('fiche','modifier'):!can('fiche','saisir')){deny();return;}
         const nom=document.getElementById('ff_nom').value.trim();
         if(!nom){alert('Le nom du fournisseur est obligatoire.');return;}
         const list=get(K.f);
@@ -10004,18 +10294,55 @@ const FRNS = (function(){
             adresse:document.getElementById('ff_adresse').value.trim(),
             reglement:document.getElementById('ff_reglement').value,
             echeance:document.getElementById('ff_echeance').value.trim(),
-            solde:num(document.getElementById('ff_solde').value)
+            plafond:num(document.getElementById('ff_plafond').value),
+            solde:num(document.getElementById('ff_solde').value),
+            suspendu:!!(list.find(f=>normFrnsId(f.id)===normFrnsId(editFiche||id))||{}).suspendu
         };
         const i=list.findIndex(f=>normFrnsId(f.id)===data.id);
         if(i>-1)list[i]=data; else list.push(data);
-        set(K.f,list); editFiche=null; newFiche(); renderFiche(); renderSelects();
+        set(K.f,list); editFiche=null; newFiche(); renderFiche(); renderSelects(); closeFicheModal();
+        window.ETAT?.resumeAfterFiche?.(data.id);
+    }
+    function money2(v){
+        const n=Number(v);
+        return (Number.isFinite(n)?n:0).toFixed(2);
+    }
+    function formatFicheMoney(el){
+        if(!el)return;
+        el.value=money2(el.value);
     }
     function newFiche(){
-        ['ff_date','ff_nom','ff_contact','ff_ville','ff_adresse','ff_echeance','ff_solde'].forEach(i=>document.getElementById(i).value='');
+        ['ff_date','ff_nom','ff_contact','ff_ville','ff_adresse','ff_echeance'].forEach(i=>{const el=document.getElementById(i);if(el)el.value='';});
+        if(document.getElementById('ff_plafond'))document.getElementById('ff_plafond').value='0.00';
+        if(document.getElementById('ff_solde'))document.getElementById('ff_solde').value='0.00';
         document.getElementById('ff_reglement').selectedIndex=0; editFiche=null;
         document.getElementById('ff_id').value=nextId();
+        const today=new Date().toISOString().slice(0,10);
+        if(document.getElementById('ff_date'))document.getElementById('ff_date').value=ajDate(today);
+        setFicheReadonly(false);
+    }
+    function setFicheReadonly(ro){
+        ['ff_date','ff_nom','ff_contact','ff_ville','ff_adresse','ff_echeance','ff_solde','ff_plafond','ff_reglement'].forEach(id=>{
+            const el=document.getElementById(id); if(el)el.disabled=!!ro;
+        });
+        const btn=document.getElementById('ffSaveBtn');
+        if(btn)btn.style.display=ro?'none':'';
+    }
+    function openFicheModal(){
+        const modal=document.getElementById('ffModal');
+        if(!modal)return;
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden','false');
+    }
+    function closeFicheModal(){
+        const modal=document.getElementById('ffModal');
+        if(!modal)return;
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden','true');
+        setFicheReadonly(false);
     }
     function editFicheRow(id){
+        if(!can('fiche','modifier')){deny();return;}
         const f=frnsById(id); if(!f)return; editFiche=normFrnsId(f.id);
         document.getElementById('ff_date').value=ajDate(f.date||'');
         document.getElementById('ff_id').value=normFrnsId(f.id);
@@ -10025,34 +10352,63 @@ const FRNS = (function(){
         document.getElementById('ff_adresse').value=f.adresse||'';
         document.getElementById('ff_reglement').value=f.reglement||'Espèces';
         document.getElementById('ff_echeance').value=f.echeance||'';
-        document.getElementById('ff_solde').value=f.solde||0;
-        window.scrollTo({top:0,behavior:'smooth'});
+        document.getElementById('ff_plafond').value=money2(f.plafond);
+        document.getElementById('ff_solde').value=money2(f.solde);
+        setFicheReadonly(false);
+        openFicheModal();
+    }
+    function viewFicheRow(id){
+        if(!can('fiche','voir')){deny();return;}
+        const f=frnsById(id); if(!f)return; editFiche=normFrnsId(f.id);
+        document.getElementById('ff_date').value=ajDate(f.date||'');
+        document.getElementById('ff_id').value=normFrnsId(f.id);
+        document.getElementById('ff_nom').value=f.nom||'';
+        document.getElementById('ff_contact').value=f.contact||'';
+        document.getElementById('ff_ville').value=f.ville||'';
+        document.getElementById('ff_adresse').value=f.adresse||'';
+        document.getElementById('ff_reglement').value=f.reglement||'Espèces';
+        document.getElementById('ff_echeance').value=f.echeance||'';
+        document.getElementById('ff_plafond').value=money2(f.plafond);
+        document.getElementById('ff_solde').value=money2(f.solde);
+        setFicheReadonly(true);
+        openFicheModal();
+    }
+    function suspendFiche(id){
+        if(!can('fiche','supprimer')){deny();return;}
+        const key=normFrnsId(id);
+        const list=get(K.f);
+        const i=list.findIndex(f=>normFrnsId(f.id)===key);
+        if(i<0)return;
+        const next=!list[i].suspendu;
+        if(!confirm(next?'Suspendre ce fournisseur ?':'Réactiver ce fournisseur ?'))return;
+        list[i]={...list[i],suspendu:next};
+        set(K.f,list); renderFiche(); renderSelects();
     }
     function delFiche(id){
-        if(!confirm('Supprimer ce fournisseur ?'))return;
-        const key=normFrnsId(id);
-        set(K.f,get(K.f).filter(f=>normFrnsId(f.id)!==key)); renderFiche(); renderSelects();
+        suspendFiche(id);
     }
     function renderFiche(){
         const tb=document.getElementById('ff_tbody'); if(!tb)return;
-        const list=get(K.f);
+        const q=(document.getElementById('ffNom')?.value||'').trim().toLowerCase();
+        const list=get(K.f).filter(f=>!q||String(f.nom||'').toLowerCase().includes(q));
         const cell=v=>esc(String(v||'').trim()||'—');
+        const ico=window.AJ_ICO||{};
         tb.innerHTML=list.length?list.map(f=>{
             const id=normFrnsId(f.id);
-            return `<tr>
-            <td>${esc(id)}</td><td>${cell(f.nom)}</td><td>${cell(f.contact)}</td>
-            <td>${cell(f.ville)}</td><td>${cell(f.adresse)}</td><td>${cell(f.reglement)}</td><td>${cell(f.echeance)}</td>
-            <td>${fmt(f.solde)}</td>
-            <td class="no-print"><span class="tbl-actions">
-                <button class="ibtn" title="Modifier" onclick="FRNS.edit('${id}')">${(window.AJ_ICO||{}).edit||''}</button>
-                <button class="ibtn del" title="Supprimer" onclick="FRNS.del('${id}')">${(window.AJ_ICO||{}).del||''}</button>
-                <button class="ibtn" title="Imprimer" onclick="FRNS.printRow('${id}')">${(window.AJ_ICO||{}).print||''}</button>
-                <button class="ibtn" title="Exporter" onclick="FRNS.csvRow('${id}')">${(window.AJ_ICO||{}).export||''}</button>
+            return `<tr class="${f.suspendu?'ff-off':''}">
+            <td>${esc(f.date||'—')}</td><td>${esc(id)}</td><td>${cell(f.nom)}${f.suspendu?' · Suspendu':''}</td><td>${cell(f.contact)}</td>
+            <td>${cell(f.adresse)}</td><td>${fmt(f.plafond||0)}</td><td>${fmt(f.solde)}</td>
+            <td class="no-print"><span class="ba-actions">
+                ${can('fiche','voir')?`<button class="bc-ico" title="Voir" onclick="FRNS.view('${id}')">${ico.voir||''}</button>`:''}
+                ${can('fiche','modifier')?`<button class="bc-ico" title="Modifier" onclick="FRNS.edit('${id}')">${ico.edit||''}</button>`:''}
+                ${can('fiche','supprimer')?`<button class="bc-ico" title="${f.suspendu?'Réactiver':'Suspendre'}" onclick="FRNS.suspend('${id}')">${ico.pause||''}</button>`:''}
+                ${can('fiche','imprimer')?`<button class="bc-ico" title="Imprimer" onclick="FRNS.printRow('${id}')">${ico.print||''}</button>`:''}
             </span></td>
         </tr>`;
-        }).join(''):'<tr class="empty-row"><td colspan="9">Aucun fournisseur enregistré.</td></tr>';
+        }).join(''):'<tr class="empty-row"><td colspan="8">Aucun fournisseur enregistré.</td></tr>';
     }
     function printRow(id){
+        if(!can('fiche','imprimer')){deny();return;}
         const f=frnsById(id); if(!f)return;
         const rows=[['ID',f.id],['Nom',f.nom],['Date',f.date],['Contact',f.contact],['Ville',f.ville],['Adresse',f.adresse],['Règlement',f.reglement],['Echéance',f.echeance],['Solde Initial',fmt(f.solde)]];
         const w=window.open('','','width=700,height=600');
@@ -10087,6 +10443,7 @@ const FRNS = (function(){
         return list.map(b=>({
             ...b,
             num:b.num||b.ref||'',
+            etatNum:b.etatNum||'',
             frnsNom:b.frnsNom||frnsName(b.frnsId),
             typeRegl:b.typeRegl||'Esp',
             echeance:BA_ECHEANCES.includes(b.echeance)?b.echeance:'30jrs',
@@ -10189,10 +10546,12 @@ const FRNS = (function(){
     }
 
     function saveBon(){
+        if(editBonId?!can('bon','modifier'):!can('bon','saisir')){deny();return;}
         const frnsId=normFrnsId(document.getElementById('ba_frns_id').value.trim());
         if(!frnsId){alert('Saisissez l\'ID fournisseur.');return;}
         const f=frnsById(frnsId);
         if(!f){alert('ID fournisseur introuvable. Créez d\'abord la fiche fournisseur.');return;}
+        if(f.suspendu){alert('Ce fournisseur est suspendu.');return;}
         const lines=readBonLines();
         if(!lines.length){alert('Ajoutez au moins un produit au bon.');return;}
         const total=lines.reduce((s,l)=>s+num(l.st),0);
@@ -10208,6 +10567,8 @@ const FRNS = (function(){
             echeance:document.getElementById('ba_echeance').value,
             photo:document.getElementById('ba_photo')?.value||'',
             paye:prev&&prev.paye!=null?prev.paye:undefined,
+            etatNum:prev&&prev.etatNum?prev.etatNum:'',
+            etatId:prev&&prev.etatId?prev.etatId:'',
             lines,total
         };
         if(editBonId){
@@ -10229,7 +10590,7 @@ const FRNS = (function(){
     function updateBonFormUI(){
         const delBtn=document.getElementById('ba_del_btn');
         const saveBtn=document.getElementById('ba_save_btn');
-        if(editBonId){
+        if(editBonId&&can('bon','supprimer')){
             if(delBtn)delBtn.style.display='';
         }else{
             if(delBtn)delBtn.style.display='none';
@@ -10265,6 +10626,7 @@ const FRNS = (function(){
             calcBonTotal();
         }
         updateBonFormUI();
+        setBonReadonly(false);
         renderBons();
     }
 
@@ -10284,6 +10646,7 @@ const FRNS = (function(){
         if(!modal)return;
         modal.classList.remove('show');
         modal.setAttribute('aria-hidden','true');
+        setBonReadonly(false);
     }
     function setBonPhoto(data){
         const hidden=document.getElementById('ba_photo');
@@ -10296,9 +10659,11 @@ const FRNS = (function(){
 
     function closeFiche(){
         newFiche();
+        closeFicheModal();
     }
 
     function editBon(id){
+        if(!can('bon','modifier')){deny();return;}
         const b=getBons().find(x=>x.id===id);
         if(!b)return;
         editBonId=id;
@@ -10318,9 +10683,58 @@ const FRNS = (function(){
         updateBonFormUI();
         renderBons();
         openBaModal();
+        setBonReadonly(false);
+    }
+    function setBonReadonly(ro){
+        document.querySelectorAll('#baModal input, #baModal select, #baModal textarea').forEach(el=>{
+            if(el.id==='ba_photo'||el.id==='baPhotoFile')return;
+            el.disabled=!!ro;
+        });
+        const save=document.getElementById('ba_save_btn');
+        const del=document.getElementById('ba_del_btn');
+        if(save)save.style.display=ro?'none':'';
+        if(del)del.style.display='none';
+    }
+    function viewBon(id){
+        if(!can('bon','voir')){deny();return;}
+        const b=getBons().find(x=>x.id===id);
+        if(!b)return;
+        editBonId=id;
+        document.getElementById('ba_date').value=ajDate(b.date||'');
+        document.getElementById('ba_num').value=b.num||'';
+        document.getElementById('ba_frns_id').value=normFrnsId(b.frnsId||'');
+        if(document.getElementById('ba_frns_pick'))document.getElementById('ba_frns_pick').value=frnsById(b.frnsId)?normFrnsId(b.frnsId):'';
+        document.getElementById('ba_frns_nom').value=b.frnsNom||frnsName(b.frnsId);
+        document.getElementById('ba_type_regl').value=b.typeRegl||'Esp';
+        document.getElementById('ba_echeance').value=BA_ECHEANCES.includes(b.echeance)?b.echeance:'30jrs';
+        document.getElementById('ba_lines_tbody').innerHTML='';
+        baLineSeed=0;
+        (b.lines||[]).forEach(l=>addBonLine(l));
+        if(!(b.lines||[]).length)addBonLine();
+        calcBonTotal();
+        setBonPhoto(b.photo||'');
+        updateBonFormUI();
+        renderBons();
+        openBaModal();
+        setBonReadonly(true);
+    }
+    function payBon(id){
+        if(!can('regl','saisir')){deny();return;}
+        const b=getBons().find(x=>x.id===id);
+        if(!b)return;
+        const fig=bonFigures(getBons())[b.id]||{solde:num(b.total)};
+        if(fig.solde<=0){alert('Ce bon est déjà soldé.');return;}
+        openReglModal({
+            frnsId:b.frnsId,
+            bonId:b.id,
+            montant:'',
+            solde:fig.solde,
+            label:(b.frnsNom||frnsName(b.frnsId)||'')+' · BA '+(b.num||'')
+        });
     }
 
     function delBon(id){
+        if(!can('bon','supprimer')){deny();return;}
         if(!confirm('Supprimer ce bon d\'achat ?'))return;
         set(K.b,getBons().filter(b=>b.id!==id));
         if(editBonId===id){
@@ -10341,7 +10755,8 @@ const FRNS = (function(){
         tb.addEventListener('click',e=>{
             const row=e.target.closest('.ba-main-row');
             if(!row||e.target.closest('button'))return;
-            editBon(row.dataset.bonId);
+            if(can('bon','modifier'))editBon(row.dataset.bonId);
+            else viewBon(row.dataset.bonId);
         });
         tb.addEventListener('keydown',e=>{
             if(e.key!=='Enter'&&e.key!==' ')return;
@@ -10365,22 +10780,34 @@ const FRNS = (function(){
         const short=reglToShort(v);
         return {Esp:'Espèces',Chq:'Chèque',Eff:'Effet',Vir:'Virement',Vers:'Versement'}[short]||short||'Espèces';
     }
+    function paidOnBon(bonId){
+        return get(K.r).filter(r=>r.bonId===bonId && (r.statut||'paye')==='paye').reduce((s,r)=>s+num(r.montant),0);
+    }
     function bonFigures(bons){
         const by={};
         bons.forEach(b=>{(by[b.frnsId]||(by[b.frnsId]=[])).push(b);});
         const fig={};
         Object.keys(by).forEach(id=>{
             const f=frnsById(id);
+            const linked=get(K.r).some(r=>r.frnsId===id&&r.bonId);
             let pool=Math.max(0,totalPaye(id)-(f?num(f.solde):0));
             by[id].slice().sort((a,c)=>String(a.date||'').localeCompare(String(c.date||''))||String(a.num||'').localeCompare(String(c.num||''))).forEach(b=>{
                 const total=num(b.total);
-                const manual=b.paye!=null&&b.paye!=='';
-                const paye=manual?Math.min(total,num(b.paye)):Math.min(total,pool);
-                if(!manual)pool=Math.max(0,pool-paye);
+                let paye=0;
+                if(linked){
+                    paye=Math.min(total,paidOnBon(b.id));
+                }else{
+                    const manual=b.paye!=null&&b.paye!=='';
+                    paye=manual?Math.min(total,num(b.paye)):Math.min(total,pool);
+                    if(!manual)pool=Math.max(0,pool-paye);
+                }
                 fig[b.id]={paye,solde:Math.max(0,+(total-paye).toFixed(2))};
             });
         });
         return fig;
+    }
+    function bonQte(b){
+        return (b.lines||[]).reduce((s,l)=>s+num(l.qte),0);
     }
     function bonDest(b){
         const vals=[...new Set((b.lines||[]).map(l=>String(l.dest||l.destination||'').trim()).filter(Boolean))];
@@ -10391,49 +10818,39 @@ const FRNS = (function(){
         if(!tb)return;
         const month=document.getElementById('baMonth')?.value||'';
         const nomQ=(document.getElementById('baNom')?.value||'').trim().toLowerCase();
-        const numQ=(document.getElementById('baNumQ')?.value||'').trim().toLowerCase();
         const all=getBons();
         const fig=bonFigures(all);
         const list=all.filter(b=>{
             if(month&&bonYm(b)!==month)return false;
             const name=(b.frnsNom||frnsName(b.frnsId)||'').toLowerCase();
             if(nomQ&&!name.includes(nomQ))return false;
-            if(numQ&&!String(b.num||'').toLowerCase().includes(numQ))return false;
             return true;
         });
-        const money=v=>typeof ajMoney==='function'?ajMoney(v):Number(v||0).toFixed(2);
-        const countEl=document.getElementById('baCount');
-        const totalEl=document.getElementById('baTotalCard');
-        const soldeEl=document.getElementById('baSoldeCard');
-        if(countEl)countEl.textContent=String(list.length);
-        if(totalEl)totalEl.innerHTML=money(list.reduce((s,b)=>s+num(b.total),0));
-        if(soldeEl)soldeEl.innerHTML=money(list.reduce((s,b)=>s+(fig[b.id]?fig[b.id].solde:0),0));
         const ico=window.AJ_ICO||{};
         tb.innerHTML=list.length?list.map(b=>{
             const f=fig[b.id]||{paye:0,solde:num(b.total)};
-            const photo=b.photo?`<img class="ba-thumb" src="${String(b.photo).replace(/"/g,'')}" alt="">`:'<span class="ba-thumb-empty">—</span>';
             const sel=editBonId===b.id?' selected':'';
             const id=esc(b.id);
-            return `<tr class="ba-main-row${sel}" data-bon-id="${id}" role="button" tabindex="0" title="Cliquer pour modifier">
+            return `<tr class="ba-main-row${sel}" data-bon-id="${id}">
                 <td>${esc(b.date)}</td>
-                <td>${photo}</td>
+                <td>${esc(b.etatNum||'—')}</td>
                 <td>${esc(b.num||'—')}</td>
                 <td>${esc(b.frnsNom||frnsName(b.frnsId)||'—')}</td>
-                <td>${esc(typeLabel(b.typeRegl))}</td>
-                <td>${esc(bonDest(b))}</td>
+                <td>${bonQte(b)}</td>
                 <td>${fmt(b.total)}</td>
                 <td>${fmt(f.paye)}</td>
                 <td>${fmt(f.solde)}</td>
                 <td class="no-print" onclick="event.stopPropagation()">
                     <div class="ba-actions">
-                        <button type="button" class="bc-ico" title="Voir" onclick="FRNS.editBon('${id}')">${ico.voir||''}</button>
-                        <button type="button" class="bc-ico" title="Modifier" onclick="FRNS.editBon('${id}')">${ico.edit||''}</button>
-                        <button type="button" class="bc-ico" title="Imprimer" onclick="FRNS.printBon('${id}')">${ico.print||''}</button>
-                        <button type="button" class="bc-ico danger" title="Supprimer" onclick="FRNS.delBon('${id}')">${ico.del||''}</button>
+                        ${can('bon','voir')?`<button type="button" class="bc-ico" title="Voir" onclick="FRNS.viewBon('${id}')">${ico.voir||''}</button>`:''}
+                        ${can('bon','modifier')?`<button type="button" class="bc-ico" title="Modifier" onclick="FRNS.editBon('${id}')">${ico.edit||''}</button>`:''}
+                        ${can('regl','saisir')?`<button type="button" class="bc-ico" title="Payer" onclick="FRNS.payBon('${id}')">${ico.pay||''}</button>`:''}
+                        ${can('bon','imprimer')?`<button type="button" class="bc-ico" title="Imprimer" onclick="FRNS.printBon('${id}')">${ico.print||''}</button>`:''}
+                        ${can('bon','imprimer')?`<button type="button" class="bc-ico" title="PDF" onclick="FRNS.printBon('${id}')">${ico.pdf||''}</button>`:''}
                     </div>
                 </td>
             </tr>`;
-        }).join(''):'<tr class="empty-row"><td colspan="10">Aucun bon d\'achat enregistré.</td></tr>';
+        }).join(''):'<tr class="empty-row"><td colspan="9">Aucun bon d\'achat enregistré.</td></tr>';
         bindBonList();
     }
 
@@ -10522,10 +10939,12 @@ const FRNS = (function(){
         const mnt=num(row.dataset.mnt), paye=num(inp.value);
         row.querySelector('.sld').textContent='Solde : '+fmt(mnt-paye);
     }
-    function syncReglTypeFields(){
-        const isEsp=document.getElementById('ra_type')?.value==='Esp';
-        ['ra_num','ra_banq'].forEach(id=>{
-            const el=document.getElementById(id);
+    function reglLines(){return [...document.querySelectorAll('#ra_lines .ra-line')];}
+    function syncReglLine(line){
+        if(!line)return;
+        const isEsp=line.querySelector('.ra-type')?.value==='Esp';
+        ['.ra-num','.ra-banq','.ra-tire','.ra-decaiss'].forEach(sel=>{
+            const el=line.querySelector(sel);
             if(!el)return;
             el.disabled=isEsp;
             if(isEsp){
@@ -10534,58 +10953,276 @@ const FRNS = (function(){
             }
             el.closest('.field')?.classList.toggle('is-disabled',isEsp);
         });
-        const ech=document.getElementById('ra_decaiss');
-        if(ech){
-            ech.disabled=false;
-            ech.closest('.field')?.classList.remove('is-disabled');
+    }
+    function syncReglTypeFields(el){
+        const line=el?.closest?.('.ra-line')||reglLines()[0];
+        if(line)syncReglLine(line);
+        else reglLines().forEach(syncReglLine);
+    }
+    function nextReglRefFrom(extra){
+        const nums=get(K.r).map(r=>{const m=/(\d+)/.exec(r.ref||'');return m?parseInt(m[1],10):0;});
+        reglLines().forEach(line=>{
+            const m=/(\d+)/.exec(line.querySelector('.ra-ref')?.value||'');
+            if(m)nums.push(parseInt(m[1],10));
+        });
+        (extra||[]).forEach(ref=>{
+            const m=/(\d+)/.exec(ref||'');
+            if(m)nums.push(parseInt(m[1],10));
+        });
+        const max=nums.length?Math.max(...nums):0;
+        return 'RG'+String(max+1).padStart(4,'0');
+    }
+    function reglLineHtml(data){
+        const today=new Date().toISOString().slice(0,10);
+        const type=reglToShort(data.type||'Esp');
+        const montant=data.montant!=null&&data.montant!==''?data.montant:'';
+        return `<div class="ra-line" data-regl-id="${esc(data.id||'')}" data-statut="${esc(data.statut||'paye')}">
+            <div class="ra-form-one">
+                <div class="field ra-f-date"><label>Date</label><input type="text" class="js-date ra-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" value="${esc(ajDate(data.date||today))}"></div>
+                <div class="field ra-f-ref"><label>N°</label><input type="text" class="ra-ref" placeholder="Auto" readonly value="${esc(data.ref||'')}"></div>
+                <div class="field ra-f-type"><label>Type</label>
+                    <select class="ra-type" onchange="FRNS.syncReglTypeFields(this)">
+                        <option value="Esp"${type==='Esp'?' selected':''}>Espèces</option>
+                        <option value="Chq"${type==='Chq'?' selected':''}>Chèque</option>
+                        <option value="Eff"${type==='Eff'?' selected':''}>Effet</option>
+                        <option value="Vir"${type==='Vir'?' selected':''}>Virement</option>
+                        <option value="Vers"${type==='Vers'?' selected':''}>Versement</option>
+                    </select>
+                </div>
+                <div class="field ra-f-num"><label>N° pièce</label><input type="text" class="ra-num" placeholder="N°" value="${esc(data.num||'')}"></div>
+                <div class="field ra-f-banq"><label>Banque</label>
+                    <select class="ra-banq">
+                        <option value="">—</option>
+                        ${['AWB','BP','BMCE','BMCI','CIH','SG','AKHDAR BNQ','OUMNIA','BARID'].map(b=>`<option value="${b}"${data.banq===b?' selected':''}>${b}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="field ra-f-tire"><label>Nom tiré</label><input type="text" class="ra-tire" placeholder="Nom tiré" value="${esc(data.tire||'')}"></div>
+                <div class="field ra-f-decaiss"><label>Date décaiss.</label><input type="text" class="js-date ra-decaiss" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" value="${esc(ajDate(data.decaiss||''))}"></div>
+                <div class="field ra-f-paye"><label>Montant Payé</label><input type="number" class="ra-montant" placeholder="0.00" step="0.01" min="0" value="${montant===''?'':esc(montant)}" oninput="FRNS.calcReglSolde()"></div>
+            </div>
+            <div class="ra-line-ops">
+                <button type="button" class="ba-line-ico" title="Ajouter un règlement" onclick="FRNS.addReglLine(this)">+</button>
+                <button type="button" class="ba-line-ico minus" title="Retirer ce règlement" onclick="FRNS.delReglLine(this)">−</button>
+            </div>
+        </div>`;
+    }
+    function addReglLine(btn,data){
+        const box=document.getElementById('ra_lines');
+        if(!box)return;
+        const payload=data||{};
+        if(!payload.ref)payload.ref=nextReglRefFrom();
+        if(payload.montant==null)payload.montant='';
+        const html=reglLineHtml(payload);
+        if(btn)btn.closest('.ra-line')?.insertAdjacentHTML('afterend',html);
+        else box.insertAdjacentHTML('beforeend',html);
+        const line=btn?btn.closest('.ra-line')?.nextElementSibling:box.lastElementChild;
+        syncReglLine(line);
+        box.scrollTop=box.scrollHeight;
+        calcReglSolde();
+    }
+    function delReglLine(btn){
+        const box=document.getElementById('ra_lines');
+        const line=btn?.closest('.ra-line');
+        if(!box||!line)return;
+        if(reglLines().length<2)return;
+        line.remove();
+        calcReglSolde();
+    }
+    function calcReglSolde(){
+        const base=num(document.getElementById('raModal')?.dataset.solde);
+        const paid=reglLines().reduce((s,line)=>s+num(line.querySelector('.ra-montant')?.value),0);
+        const left=Math.max(0,+(base-paid).toFixed(2));
+        const el=document.getElementById('ra_solde');
+        if(el)el.textContent=left.toFixed(2);
+        return left;
+    }
+    function patchRegl(id,field,value){
+        if(!can('regl','modifier')){deny();renderRegls();return;}
+        const list=get(K.r);
+        const i=list.findIndex(r=>r.id===id);
+        if(i<0)return;
+        if(field==='montant')list[i]={...list[i],montant:Math.max(0,num(value))};
+        else if(field==='statut')list[i]={...list[i],statut:value||'paye'};
+        else return;
+        set(K.r,list);
+        renderRegls();
+        renderBons();
+        renderBalance();
+    }
+    function reglOpenSolde(opts){
+        if(opts.bonId){
+            const b=getBons().find(x=>x.id===opts.bonId);
+            if(b){
+                const fig=bonFigures(getBons())[b.id]||{solde:num(b.total)};
+                let base=num(fig.solde);
+                if(opts.id&&(!opts.statut||opts.statut==='paye'))base+=num(opts.montant);
+                return base;
+            }
         }
+        if(opts.frnsId){
+            const montantBon=getBons().filter(b=>b.frnsId===opts.frnsId).reduce((s,b)=>s+num(b.total),0);
+            let base=montantBon-totalPaye(opts.frnsId);
+            if(opts.id&&(!opts.statut||opts.statut==='paye'))base+=num(opts.montant);
+            return Math.max(0,+base.toFixed(2));
+        }
+        return num(opts.solde!=null?opts.solde:opts.montant);
+    }
+    let editReglId=null;
+    const REGL_ST={paye:'Payé',impaye:'Impayé',reporte:'Reporté',devalorise:'Dévalorisé',eninst:'En Inst',encompte:'En Inst'};
+    function reglStatut(st){return st==='encompte'?'eninst':(st||'paye');}
+    function reglYm(r){
+        return bonYm({date:r.date});
+    }
+    function openReglModal(opts){
+        opts=opts||{};
+        const modalHost=document.getElementById('raModal');
+        if(modalHost&&modalHost.parentElement!==document.body)document.body.appendChild(modalHost);
+        editReglId=opts.id||null;
+        document.getElementById('ra_frns_id').value=opts.frnsId||'';
+        document.getElementById('ra_bon_id').value=opts.bonId||'';
+        if(modalHost)modalHost.dataset.solde=String(reglOpenSolde(opts));
+        const box=document.getElementById('ra_lines');
+        if(box)box.innerHTML='';
+        addReglLine(null,{
+            id:opts.id||'',
+            date:opts.date,
+            ref:opts.ref||nextReglRef(),
+            type:opts.type||'Esp',
+            num:opts.num||'',
+            banq:opts.banq||'',
+            tire:opts.tire||'',
+            decaiss:opts.decaiss||'',
+            montant:opts.montant,
+            statut:opts.statut||'paye'
+        });
+        const sub=document.getElementById('raPanelSub');
+        if(sub)sub.textContent=opts.label||frnsName(opts.frnsId)||'';
+        setReglReadonly(!!opts.readonly);
+        calcReglSolde();
+        const modal=document.getElementById('raModal');
+        modal?.classList.add('show');
+        modal?.setAttribute('aria-hidden','false');
+    }
+    function setReglReadonly(ro){
+        document.querySelectorAll('#raModal input, #raModal select').forEach(el=>{
+            if(el.classList.contains('ra-ref')||el.type==='hidden')return;
+            el.disabled=!!ro;
+        });
+        document.querySelectorAll('#raModal .ra-line-ops').forEach(el=>{el.style.display=ro?'none':'';});
+        const btn=document.getElementById('raSaveBtn');
+        if(btn)btn.style.display=ro?'none':'';
+        if(!ro)reglLines().forEach(syncReglLine);
+    }
+    function closeReglModal(){
+        const modal=document.getElementById('raModal');
+        modal?.classList.remove('show');
+        modal?.setAttribute('aria-hidden','true');
+        editReglId=null;
+        setReglReadonly(false);
     }
     function addReglement(){
-        const rows=[...document.querySelectorAll('#ra_balances .bal-row')].filter(r=>r.querySelector('.bal-chk').checked);
-        if(!rows.length){alert('Cochez au moins un fournisseur à solder.');return;}
-        let ref=document.getElementById('ra_ref').value.trim(); if(!ref)ref=nextReglRef();
-        const date=ajIso(document.getElementById('ra_date').value),
-              type=document.getElementById('ra_type').value, num_=document.getElementById('ra_num').value.trim(),
-              banq=document.getElementById('ra_banq').value.trim(), tire=document.getElementById('ra_tire').value.trim(),
-              decaiss=ajIso(document.getElementById('ra_decaiss').value);
+        if(editReglId?!can('regl','modifier'):!can('regl','saisir')){deny();return;}
+        const frnsId=normFrnsId(document.getElementById('ra_frns_id').value);
+        if(!frnsId||!frnsById(frnsId)){alert('Fournisseur introuvable.');return;}
+        const rows=reglLines().map(line=>{
+            let ref=(line.querySelector('.ra-ref')?.value||'').trim();
+            if(!ref)ref=nextReglRefFrom();
+            return {
+                id:line.dataset.reglId||uid(),
+                date:ajIso(line.querySelector('.ra-date')?.value),
+                ref,
+                type:line.querySelector('.ra-type')?.value||'Esp',
+                num:(line.querySelector('.ra-num')?.value||'').trim(),
+                banq:(line.querySelector('.ra-banq')?.value||'').trim(),
+                tire:(line.querySelector('.ra-tire')?.value||'').trim(),
+                decaiss:ajIso(line.querySelector('.ra-decaiss')?.value),
+                frnsId,
+                bonId:document.getElementById('ra_bon_id').value||'',
+                montant:num(line.querySelector('.ra-montant')?.value),
+                statut:line.dataset.statut||'paye'
+            };
+        });
+        if(!rows.length||rows.some(r=>r.montant<=0)){alert('Saisissez le montant payé.');return;}
         const list=get(K.r);
-        rows.forEach(r=>{
-            const frnsId=r.dataset.frns, montant=num(r.querySelector('.pay').value);
-            if(montant<=0)return;
-            list.push({id:uid(),date,ref,type,num:num_,banq,tire,decaiss,frnsId,montant});
+        rows.forEach(data=>{
+            const i=list.findIndex(r=>r.id===data.id);
+            if(i>-1)list[i]=data; else list.push(data);
         });
         set(K.r,list);
-        ['ra_date','ra_num','ra_banq','ra_tire','ra_decaiss'].forEach(i=>document.getElementById(i).value='');
-        document.getElementById('ra_ref').value=nextReglRef();
-        renderRegls(); renderReglBalances(); renderBalance();
-        alert('Règlement enregistré.');
+        closeReglModal();
+        renderRegls(); renderBons(); renderBalance();
     }
     function newReglement(){
-        ['ra_date','ra_num','ra_banq','ra_tire','ra_decaiss'].forEach(i=>document.getElementById(i).value='');
-        document.getElementById('ra_ref').value=nextReglRef();
-        document.getElementById('ra_type').selectedIndex=0;
-        document.getElementById('ra_frns').selectedIndex=0;
-        syncReglTypeFields();
-        renderReglBalances();
+        closeReglModal();
     }
     function closeRegl(){
-        newReglement();
+        closeReglModal();
+    }
+    function viewRegl(id){
+        if(!can('regl','voir')){deny();return;}
+        const r=get(K.r).find(x=>x.id===id); if(!r)return;
+        openReglModal({...r,readonly:true,label:frnsName(r.frnsId)});
+    }
+    function editRegl(id){
+        if(!can('regl','modifier')){deny();return;}
+        const r=get(K.r).find(x=>x.id===id); if(!r)return;
+        openReglModal({...r,label:frnsName(r.frnsId)});
+    }
+    function printRegl(id){
+        if(!can('regl','imprimer')){deny();return;}
+        const r=get(K.r).find(x=>x.id===id); if(!r)return;
+        const rows=[['Date',r.date],['N°',r.ref],['Fournisseur',frnsName(r.frnsId)],['Montant',fmt(r.montant)],['Type',typeLabel(r.type)],['Banque',r.banq||'—'],['Nom tiré',r.tire||'—'],['Date décaiss.',r.decaiss||'—'],['Statut',REGL_ST[reglStatut(r.statut)]||'Payé']];
+        const w=window.open('','','width=720,height=640');
+        w.document.write('<html><head><title>Règlement '+esc(r.ref)+'</title><style>body{font-family:Arial;padding:24px;text-transform:uppercase}h2{font-family:Georgia;text-align:center}table{border-collapse:collapse;margin:16px auto}td{border:1px solid #888;padding:8px 12px}td:first-child{background:#0a1736;color:#fff;font-weight:bold}</style></head><body><h2>Règlement achats</h2><table>'+rows.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td></tr>').join('')+'</table></body></html>');
+        w.document.close();w.focus();setTimeout(()=>w.print(),250);
     }
     function closeBalance(){
         activatePanel('dashboard','Tableau de bord');
     }
-    function delRegl(id){ if(!confirm('Supprimer ce règlement ?'))return; set(K.r,get(K.r).filter(r=>r.id!==id)); renderRegls(); renderReglBalances(); renderBalance(); }
+    function delRegl(id){ if(!can('regl','supprimer')){deny();return;} if(!confirm('Supprimer ce règlement ?'))return; set(K.r,get(K.r).filter(r=>r.id!==id)); renderRegls(); renderBons(); renderBalance(); }
     function renderRegls(){
-        const tb=document.getElementById('ra_tbody'); const list=get(K.r);
+        const tb=document.getElementById('ra_tbody'); if(!tb)return;
+        const month=document.getElementById('raMonth')?.value||'';
+        const nomQ=(document.getElementById('raNom')?.value||'').trim().toLowerCase();
+        const typeQ=document.getElementById('raTypeQ')?.value||'';
+        const mntQ=document.getElementById('raMntQ')?.value;
+        const ico=window.AJ_ICO||{};
+        const kpiMoney=v=>typeof ajMoney==='function'?ajMoney(v):Number(v||0).toFixed(2);
+        const list=get(K.r).filter(r=>{
+            if(month&&reglYm(r)!==month)return false;
+            if(nomQ&&!String(frnsName(r.frnsId)||'').toLowerCase().includes(nomQ))return false;
+            if(typeQ&&reglToShort(r.type)!==typeQ)return false;
+            if(mntQ!==''&&mntQ!=null&&Math.abs(num(r.montant)-num(mntQ))>0.009)return false;
+            return true;
+        });
+        const tot={Chq:0,Eff:0,Vir:0,Esp:0};
+        list.forEach(r=>{
+            const t=reglToShort(r.type);
+            if(tot[t]!=null)tot[t]+=num(r.montant);
+        });
+        const setKpi=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=kpiMoney(v);};
+        setKpi('raKpiChq',tot.Chq);
+        setKpi('raKpiEff',tot.Eff);
+        setKpi('raKpiVir',tot.Vir);
+        setKpi('raKpiEsp',tot.Esp);
         tb.innerHTML=list.length?list.map(r=>{
-            const f=frnsById(r.frnsId);
-            const mntBon=f?duTotal(f):0; const solde=f?soldeFrns(f):0;
+            const st=reglStatut(r.statut);
+            const id=esc(r.id);
+            const stOpts=['paye','impaye','reporte','devalorise','eninst'].map(k=>`<option value="${k}"${st===k?' selected':''}>${REGL_ST[k]}</option>`).join('');
+            const dec=r.decaiss?esc(r.decaiss):'—';
+            const canMod=can('regl','modifier');
             return `<tr>
-            <td>${esc(r.date)}</td><td>${esc(r.ref)}</td><td>${esc(frnsName(r.frnsId))}</td>
-            <td>${fmt(mntBon)}</td><td>${esc(r.type)}</td><td>${esc(r.decaiss)}</td>
-            <td>${fmt(r.montant)}</td><td>${fmt(solde)}</td>
-            <td class="no-print"><button class="tbtn del" onclick="FRNS.delRegl('${r.id}')">Supprimer</button></td>
-        </tr>`;}).join(''):'<tr class="empty-row"><td colspan="9">Aucun règlement enregistré.</td></tr>';
+            <td>${esc(r.date)||'—'}</td><td>${esc(r.ref)||'—'}</td><td class="ra-nom">${esc(frnsName(r.frnsId))||'—'}</td>
+            <td>${esc(typeLabel(r.type))}</td><td>${esc(r.banq||'—')}</td>
+            <td>${esc(r.tire||'—')}</td><td>${dec}</td>
+            <td class="ra-mnt"><input class="ra-tbl-mnt" type="number" step="0.01" min="0" value="${num(r.montant).toFixed(2)}" ${canMod?`onchange="FRNS.patchRegl('${id}','montant',this.value)"`:'disabled'}></td>
+            <td><select class="ra-tbl-st ${esc(st)}" ${canMod?`onchange="FRNS.patchRegl('${id}','statut',this.value)"`:'disabled'}>${stOpts}</select></td>
+            <td class="no-print"><div class="ba-actions">
+                ${can('regl','voir')?`<button type="button" class="bc-ico" title="Voir" onclick="FRNS.viewRegl('${esc(r.id)}')">${ico.voir||''}</button>`:''}
+                ${can('regl','modifier')?`<button type="button" class="bc-ico" title="Modifier" onclick="FRNS.editRegl('${esc(r.id)}')">${ico.edit||''}</button>`:''}
+                ${can('regl','imprimer')?`<button type="button" class="bc-ico" title="Imprimer" onclick="FRNS.printRegl('${esc(r.id)}')">${ico.print||''}</button>`:''}
+            </div></td>
+        </tr>`;}).join(''):'<tr class="empty-row"><td colspan="10">Aucun règlement enregistré.</td></tr>';
     }
 
     /* ---- BALANCE ---- */
@@ -10624,6 +11261,7 @@ const FRNS = (function(){
     }
 
     function openBalanceDetail(frnsId){
+        if(!can('balance','voir')){deny();return;}
         const data=getBalanceDetail(frnsId);
         if(!data)return;
         const {f,bonDetails,regls}=data;
@@ -10680,25 +11318,46 @@ const FRNS = (function(){
         tb.addEventListener('dblclick',e=>{
             const row=e.target.closest('.bl-main-row');
             if(!row)return;
-            openBalanceDetail(row.dataset.frnsId);
+            if(can('balance','voir'))openBalanceDetail(row.dataset.frnsId);
         });
         tb.dataset.bound='1';
     }
 
     function renderBalance(){
         const tb=document.getElementById('bl_tbody');
+        if(!tb)return;
         const list=getBalanceRows();
-        tb.innerHTML=list.length?list.map(r=>`<tr class="bl-main-row" data-frns-id="${esc(r.frnsId)}" title="Double-cliquer pour voir le détail">
-            <td>${esc(r.date)}</td><td>${esc(r.frnsId)}</td><td>${esc(r.frnsNom)}</td>
+        const bons=getBons();
+        const money=v=>typeof ajMoney==='function'?ajMoney(v):Number(v||0).toFixed(2);
+        const set=(id,v)=>{const el=document.getElementById(id);if(el)el.innerHTML=v;};
+        set('blCount',String(bons.length));
+        set('blTotal',money(bons.reduce((s,b)=>s+num(b.total),0)));
+        set('blPaye',money(get(K.f).reduce((s,f)=>s+totalPaye(f.id),0)));
+        set('blSolde',money(list.reduce((s,r)=>s+num(r.solde),0)));
+        const ico=window.AJ_ICO||{};
+        tb.innerHTML=list.length?list.map(r=>`<tr class="bl-main-row" data-frns-id="${esc(r.frnsId)}">
+            <td>${esc(r.frnsId)}</td><td>${esc(r.frnsNom)}</td>
             <td>${fmt(r.montantBon)}</td><td>${fmt(r.paye)}</td><td>${fmt(r.solde)}</td>
+            <td class="no-print"><div class="ba-actions">
+                ${can('balance','voir')?`<button type="button" class="bc-ico" title="Voir" onclick="FRNS.openBalanceDetail('${esc(r.frnsId)}')">${ico.voir||''}</button>`:''}
+                ${can('balance','imprimer')?`<button type="button" class="bc-ico" title="Imprimer" onclick="FRNS.printBalanceRow('${esc(r.frnsId)}')">${ico.print||''}</button>`:''}
+                ${can('balance','imprimer')?`<button type="button" class="bc-ico" title="PDF" onclick="FRNS.printBalanceRow('${esc(r.frnsId)}')">${ico.pdf||''}</button>`:''}
+            </div></td>
         </tr>`).join(''):'<tr class="empty-row"><td colspan="6">Aucun fournisseur trouvé.</td></tr>';
+    }
+    function printBalanceRow(id){
+        if(!can('balance','imprimer')){deny();return;}
+        openBalanceDetail(id);
+        setTimeout(()=>window.print(),200);
     }
 
     function printBalance(){
+        if(!can('balance','imprimer')){deny();return;}
         print('bl_table','Balance fournisseurs');
     }
 
     function exportBalancePdf(){
+        if(!can('balance','imprimer')){deny();return;}
         const t=document.getElementById('bl_table');
         if(!t)return;
         const clone=t.cloneNode(true);
@@ -10821,6 +11480,7 @@ const FRNS = (function(){
     }
 
     function printBon(id){
+        if(!can('bon','imprimer')){deny();return;}
         let b=null;
         if(id)b=getBons().find(x=>x.id===id);
         else if(editBonId)b=getBons().find(x=>x.id===editBonId);
@@ -10868,15 +11528,13 @@ const FRNS = (function(){
     }
 
     function bindBaPage(){
-        const add=document.getElementById('baAdd');
-        if(!add||add.dataset.bound)return;
-        add.dataset.bound='1';
-        add.addEventListener('click',()=>{newBon();openBaModal();});
-        document.getElementById('baReset')?.addEventListener('click',()=>{
-            ['baMonth','baNom','baNumQ'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-            renderBons();
-        });
-        ['baMonth','baNom','baNumQ'].forEach(id=>document.getElementById(id)?.addEventListener('input',renderBons));
+        if(document.getElementById('bon')?.dataset.bound)return;
+        if(document.getElementById('bon'))document.getElementById('bon').dataset.bound='1';
+        document.getElementById('ffAdd')?.addEventListener('click',()=>{if(!can('fiche','saisir')){deny();return;}newFiche();openFicheModal();});
+        document.getElementById('ffNom')?.addEventListener('input',renderFiche);
+        document.getElementById('ffModal')?.addEventListener('click',e=>{if(e.target.id==='ffModal')closeFiche();});
+        ['baMonth','baNom'].forEach(id=>document.getElementById(id)?.addEventListener('input',renderBons));
+        ['raMonth','raNom','raTypeQ','raMntQ'].forEach(id=>document.getElementById(id)?.addEventListener('input',renderRegls));
         document.getElementById('baPhotoBtn')?.addEventListener('click',()=>document.getElementById('baPhotoFile')?.click());
         document.getElementById('baPhotoFile')?.addEventListener('change',e=>{
             const file=e.target.files&&e.target.files[0];
@@ -10887,16 +11545,20 @@ const FRNS = (function(){
             reader.readAsDataURL(file);
         });
         document.getElementById('baModal')?.addEventListener('click',e=>{if(e.target.id==='baModal')closeBaModal();});
+        document.getElementById('raModal')?.addEventListener('click',e=>{if(e.target.id==='raModal')closeRegl();});
         document.addEventListener('keydown',e=>{
-            if(e.key==='Escape'&&document.getElementById('baModal')?.classList.contains('show'))closeBaModal();
+            if(e.key!=='Escape')return;
+            if(document.getElementById('baModal')?.classList.contains('show'))closeBaModal();
+            if(document.getElementById('ffModal')?.classList.contains('show'))closeFiche();
+            if(document.getElementById('raModal')?.classList.contains('show'))closeRegl();
         });
     }
-    function init(){ renderSelects(); renderFiche(); newBon(); bindBonList(); bindBaPage(); bindBalanceList(); renderBons(); renderRegls(); renderBalance(); renderDashboard(); document.getElementById('ff_id').value=nextId(); document.getElementById('ra_ref').value=nextReglRef(); syncReglTypeFields(); }
+    function init(){ renderSelects(); renderFiche(); newBon(); bindBonList(); bindBaPage(); bindBalanceList(); renderBons(); renderRegls(); renderBalance(); renderDashboard(); document.getElementById('ff_id').value=nextId(); window.ajApplyFrnsAuth?.(); }
 
-    return {init,renderFiche,renderSelects,renderReglBalances,renderBalance,renderDashboard,calcSolde,
-        saveFiche,newFiche,edit:editFicheRow,del:delFiche,printRow,csvRow,closeFiche,
-        addBonLine,addBonLineAfter,saveBon,editBon,newBon,closeBon,delBon,delBonCurrent,delBonLine,syncBonFrns,syncBaEcheance,pickBonFrns,printBon,
-        addReglement,newReglement,closeRegl,closeBalance,delRegl,syncReglTypeFields,openBalanceDetail,closeBalanceDetail,print,csv,printBalance,exportBalancePdf};
+    return {init,renderFiche,renderSelects,renderReglBalances,renderBalance,renderBons,renderRegls,renderDashboard,calcSolde,
+        saveFiche,newFiche,openFiche:openFicheModal,formatFicheMoney,edit:editFicheRow,view:viewFicheRow,suspend:suspendFiche,del:delFiche,printRow,csvRow,closeFiche,
+        addBonLine,addBonLineAfter,saveBon,editBon,viewBon,payBon,newBon,closeBon,delBon,delBonCurrent,delBonLine,syncBonFrns,syncBaEcheance,pickBonFrns,printBon,
+        addReglement,newReglement,closeRegl,viewRegl,editRegl,printRegl,closeBalance,delRegl,syncReglTypeFields,addReglLine,delReglLine,calcReglSolde,patchRegl,openBalanceDetail,closeBalanceDetail,print,csv,printBalance,printBalanceRow,exportBalancePdf,getBons,bonFigures};
 })();
 
 window.FRNS=FRNS;
@@ -12129,6 +12791,9 @@ const STOCK=(function(){
     const setOverrides=v=>localStorage.setItem(K,JSON.stringify(v));
     const num=v=>Math.max(0,Math.floor(Number(v)||0));
     const esc=s=>{let t=s==null?'':String(s);const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)t=m[3]+'/'+m[2]+'/'+m[1];return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));};
+    const can=(perm)=>!window.ajFrnsPerm||window.ajFrnsPerm('stock-mouvement',perm);
+    const deny=()=>{window.ajFrnsDeny?.()||alert('Autorisation insuffisante.');};
+    let stockViewOnly=false;
     let editId=null;
     let etatPreview=null;
 
@@ -12188,6 +12853,7 @@ const STOCK=(function(){
         if(!list[0].lines){
             list=list.map(b=>({
                 date:b.date,
+                frnsNom:b.frnsNom||'',
                 lines:[{ref:'',desig:b.desig||'',qte:num(b.qte)}]
             }));
         }
@@ -12207,22 +12873,30 @@ const STOCK=(function(){
                 const desig=(line.desig||'').trim();
                 if(!ref&&!desig)return;
                 const key=productKey(ref,desig);
-                const cur=map.get(key)||{productKey:key,ref,desig,stockInitial:0,dateAchat:''};
+                const cur=map.get(key)||{productKey:key,ref,desig,stockInitial:0,dateAchat:'',frns:[]};
                 cur.stockInitial+=num(line.qte);
+                const nom=String(bon.frnsNom||'').trim();
+                if(nom&&!cur.frns.includes(nom))cur.frns.push(nom);
                 if(bon.date&&(!cur.dateAchat||bon.date<cur.dateAchat))cur.dateAchat=bon.date;
                 map.set(key,cur);
             });
         });
+        const month=document.getElementById('smMonth')?.value||'';
         return[...map.values()].map(p=>{
             const ov=overrides[p.productKey]||{};
+            const sorties=ov.sorties&&typeof ov.sorties==='object'?ov.sorties:{};
+            let sortie=0;
+            if(month)sortie=num(sorties[month]!=null?sorties[month]:(!Object.keys(sorties).length?ov.sortieJour:0));
+            else sortie=Object.keys(sorties).length?Object.values(sorties).reduce((s,v)=>s+num(v),0):num(ov.sortieJour);
             return enrich({
                 id:p.productKey,
                 productKey:p.productKey,
                 dateAchat:p.dateAchat,
                 ref:p.ref,
                 desig:p.desig,
+                frns:(p.frns||[]).join(', '),
                 stockInitial:p.stockInitial,
-                sortieJour:ov.sortieJour!=null?ov.sortieJour:0,
+                sortieJour:sortie,
                 statut:ov.statut||'actif'
             });
         });
@@ -12259,76 +12933,114 @@ const STOCK=(function(){
 
     function newItem(){
         editId=null;
-        ['sm_date','sm_ref','sm_desig','sm_init','sm_sortie'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-        if(document.getElementById('sm_statut'))document.getElementById('sm_statut').value='actif';
-        const etatEl=document.getElementById('sm_preview_etat');
-        if(etatEl)etatEl.textContent='—';
-        if(document.getElementById('sm_preview_stock'))document.getElementById('sm_preview_stock').value='0';
         render();
+    }
+    function closeStock(){
+        const modal=document.getElementById('smModal');
+        modal?.classList.remove('show');
+        modal?.setAttribute('aria-hidden','true');
+        editId=null;
+    }
+    function monthLabel(){
+        const month=document.getElementById('smMonth')?.value||'';
+        if(!month)return 'Sortie / mois';
+        const [y,m]=month.split('-');
+        return 'Sortie / '+m+'/'+y;
     }
 
     function save(){
-        if(!editId){alert('Sélectionnez un produit dans la liste (issu d\'un bon d\'achat).');return;}
-        const row=buildFromBons().find(x=>x.id===editId);
-        if(!row){alert('Ce produit n\'existe plus dans les bons d\'achat.');newItem();return;}
-        const entry={
-            productKey:editId,
-            sortieJour:document.getElementById('sm_sortie').value,
-            statut:document.getElementById('sm_statut').value||'actif'
-        };
+        if(stockViewOnly||!can('modifier')){deny();return;}
+        const key=document.getElementById('sm_key')?.value||editId;
+        if(!key){alert('Sélectionnez un produit.');return;}
+        const month=document.getElementById('smMonth')?.value||new Date().toISOString().slice(0,7);
         let list=getOverrides();
-        const i=list.findIndex(x=>(x.productKey||x.id)===editId);
+        const i=list.findIndex(x=>(x.productKey||x.id)===key);
+        const prev=i>-1?list[i]:{productKey:key};
+        const sorties={...(prev.sorties||{})};
+        sorties[month]=num(document.getElementById('sm_sortie')?.value);
+        const entry={productKey:key,sorties,sortieJour:sorties[month],statut:prev.statut||'actif'};
         if(i>-1)list[i]=entry;else list.push(entry);
         setOverrides(list);
-        editId=null;
-        newItem();
-        alert('Mouvement enregistré.');
+        closeStock();
+        render();
     }
 
+    function setStockReadonly(ro){
+        stockViewOnly=!!ro;
+        const sortie=document.getElementById('sm_sortie');
+        if(sortie)sortie.disabled=!!ro;
+        const saveBtn=document.querySelector('#smModal .btn.gold');
+        if(saveBtn)saveBtn.style.display=ro?'none':'';
+    }
     function edit(id){
+        if(!can('modifier')){deny();return;}
+        openStock(id,false);
+    }
+    function view(id){
+        if(!can('voir')){deny();return;}
+        openStock(id,true);
+    }
+    function openStock(id,ro){
         const row=buildFromBons().find(x=>x.id===id);
         if(!row)return;
         editId=id;
-        document.getElementById('sm_date').value=ajDate(row.dateAchat||'');
-        document.getElementById('sm_ref').value=row.ref||'';
-        document.getElementById('sm_desig').value=row.desig||'';
+        document.getElementById('sm_key').value=id;
+        document.getElementById('sm_desig').value=row.desig||row.ref||'';
         document.getElementById('sm_init').value=row.stockInitial;
         document.getElementById('sm_sortie').value=row.sortieJour;
-        document.getElementById('sm_statut').value=row.statut||'actif';
-        previewCalc();
-        render();
-        document.querySelector('#stock-mouvement .block')?.scrollIntoView({behavior:'smooth',block:'start'});
+        document.getElementById('sm_frns').value=row.frns||'—';
+        setStockReadonly(!!ro);
+        const modal=document.getElementById('smModal');
+        modal?.classList.add('show');
+        modal?.setAttribute('aria-hidden','false');
     }
 
     function bindList(){
         const tb=document.getElementById('sm_tbody');
         if(!tb||tb.dataset.bound)return;
-        tb.addEventListener('click',e=>{
-            const row=e.target.closest('.sm-row');
-            if(!row||e.target.closest('button'))return;
-            edit(row.dataset.id);
-        });
+        ['smMonth','smProd','smNom'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
+        document.getElementById('smModal')?.addEventListener('click',e=>{if(e.target.id==='smModal')closeStock();});
         tb.dataset.bound='1';
     }
 
     function render(){
         const tb=document.getElementById('sm_tbody');
         if(!tb)return;
-        const list=buildFromBons().sort((a,b)=>(a.ref||a.desig||'').localeCompare(b.ref||b.desig||'','fr'));
+        const prodQ=(document.getElementById('smProd')?.value||'').trim().toLowerCase();
+        const nomQ=(document.getElementById('smNom')?.value||'').trim().toLowerCase();
+        const head=document.getElementById('smSortieHead');
+        if(head)head.textContent=monthLabel();
+        const ico=window.AJ_ICO||{};
+        const list=buildFromBons().filter(r=>{
+            const name=(r.desig||r.ref||'').toLowerCase();
+            if(prodQ&&!name.includes(prodQ)&&!String(r.ref||'').toLowerCase().includes(prodQ))return false;
+            if(nomQ&&!String(r.frns||'').toLowerCase().includes(nomQ))return false;
+            return true;
+        }).sort((a,b)=>(a.ref||a.desig||'').localeCompare(b.ref||b.desig||'','fr'));
         tb.innerHTML=list.length?list.map(r=>{
-            const sel=editId===r.id?' selected':'';
-            return `<tr class="sm-row${sel}" data-id="${esc(r.id)}" title="Cliquer pour saisir sortie/jour et statut">
-            <td>${esc(r.dateAchat||'—')}</td>
-            <td>${esc(r.ref||'—')}</td><td>${esc(r.desig)}</td>
-            <td>${r.stockInitial}</td><td>${r.sortieJour}</td><td>${r.produitStock}</td>
-            <td>${statutBadge(r.statut)}</td>
-            <td>${etatBadge(r.etat)}</td>
-            <td class="no-print" onclick="event.stopPropagation()">
-                <button type="button" class="tbtn" onclick="STOCK.edit(${JSON.stringify(r.id)})">Modifier</button>
+            const id=esc(String(r.id||'')).replace(/'/g,'&#39;');
+            return `<tr class="sm-row" data-id="${esc(r.id)}">
+            <td>${esc(r.desig||r.ref||'—')}</td>
+            <td>${r.stockInitial}</td><td>${r.sortieJour}</td>
+            <td class="no-print">
+                <div class="ba-actions">
+                    ${can('voir')?`<button type="button" class="bc-ico" title="Voir" onclick="STOCK.view('${id}')">${ico.voir||''}</button>`:''}
+                    ${can('modifier')?`<button type="button" class="bc-ico" title="Modifier" onclick="STOCK.edit('${id}')">${ico.edit||''}</button>`:''}
+                    ${can('imprimer')?`<button type="button" class="bc-ico" title="Imprimer" onclick="STOCK.printRow('${id}')">${ico.print||''}</button>`:''}
+                    ${can('imprimer')?`<button type="button" class="bc-ico" title="PDF" onclick="STOCK.printRow('${id}')">${ico.pdf||''}</button>`:''}
+                </div>
             </td>
         </tr>`;
-        }).join(''):'<tr class="empty-row"><td colspan="9">Aucun produit. Saisissez des articles dans les bons d\'achat.</td></tr>';
+        }).join(''):'<tr class="empty-row"><td colspan="4">Aucun produit. Les bons d\'achat alimentent le stock.</td></tr>';
         bindList();
+    }
+    function printRow(id){
+        if(!can('imprimer')){deny();return;}
+        const r=buildFromBons().find(x=>x.id===id);
+        if(!r)return;
+        const w=window.open('','','width=720,height=560');
+        w.document.write('<html><head><title>Mouvement stock</title><style>body{font-family:Arial;padding:24px;text-transform:uppercase}h2{font-family:Georgia;text-align:center}table{border-collapse:collapse;margin:16px auto}td{border:1px solid #888;padding:8px 12px}td:first-child{background:#0a1736;color:#fff;font-weight:bold}</style></head><body><h2>Mouvement stock</h2><table><tr><td>Produit</td><td>'+esc(r.desig||r.ref)+'</td></tr><tr><td>Stock initial</td><td>'+r.stockInitial+'</td></tr><tr><td>'+esc(monthLabel())+'</td><td>'+r.sortieJour+'</td></tr><tr><td>Fournisseur</td><td>'+esc(r.frns||'—')+'</td></tr></table></body></html>');
+        w.document.close();w.focus();setTimeout(()=>w.print(),250);
     }
 
     function syncFromBons(){
@@ -12347,6 +13059,7 @@ const STOCK=(function(){
     }
 
     function printDoc(){
+        if(!can('imprimer')){deny();return;}
         const t=document.getElementById('sm_table');
         if(!t)return;
         const clone=t.cloneNode(true);
@@ -12357,20 +13070,30 @@ const STOCK=(function(){
     }
     function exportPdf(){printDoc();}
 
-    function init(){newItem();}
-    return{init,render,syncFromBons,setEtatPreview,save,newItem,edit,previewCalc,getStockQty,print:printDoc,exportPdf};
+    function init(){newItem();window.ajApplyFrnsAuth?.();}
+    return{init,render,syncFromBons,setEtatPreview,save,newItem,edit,view,close:closeStock,previewCalc,getStockQty,print:printDoc,printRow,exportPdf};
 })();
 window.STOCK=STOCK;
 STOCK.init();
 </script>
 
 <script>
-/* ===== Module État Produit ===== */
+/* ===== Module État Commande ===== */
 const ETAT=(function(){
-    const K='aj_stock_etat';
+    const K='aj_etat_cmd';
+    const K_FRNS='aj_frns';
     const K_BONS='aj_bons';
-    const get=()=>JSON.parse(localStorage.getItem(K)||'[]');
+    const get=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
     const set=v=>localStorage.setItem(K,JSON.stringify(v));
+    const frns=()=>{try{const v=JSON.parse(localStorage.getItem(K_FRNS)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+    const bons=()=>{try{const v=JSON.parse(localStorage.getItem(K_BONS)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+    const setBons=v=>localStorage.setItem(K_BONS,JSON.stringify(v));
+    const money=v=>typeof ajMoney==='function'?ajMoney(v):Number(v||0).toFixed(2);
+    const ST={attente:'En attente',valide:'Validé',annule:'Annulé',converti:'Converti'};
+    const can=(menu,perm)=>!window.ajFrnsPerm||window.ajFrnsPerm(menu,perm);
+    const deny=()=>{window.ajFrnsDeny?.()||alert('Autorisation insuffisante.');};
+    let lineSeed=0;
+    let viewOnly=false;
     const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     const num=v=>Math.max(0,Math.floor(Number(v)||0));
     const esc=s=>{let t=s==null?'':String(s);const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)t=m[3]+'/'+m[2]+'/'+m[1];return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));};
@@ -12379,192 +13102,395 @@ const ETAT=(function(){
     function nextNum(){
         const nums=get().map(r=>{const m=/(\d+)/.exec(r.numEtat||'');return m?parseInt(m[1],10):0;});
         const max=nums.length?Math.max(...nums):0;
-        return 'EP'+String(max+1).padStart(4,'0');
+        return 'EC'+String(max+1).padStart(4,'0');
     }
-
-    function getProductsFromBons(){
-        const map=new Map();
-        let list=JSON.parse(localStorage.getItem(K_BONS)||'[]');
-        if(!list.length)return map;
-        if(!list[0].lines){
-            list=list.map(b=>({lines:[{ref:'',desig:b.desig||'',qte:num(b.qte)}]}));
+    function nextBa(){
+        const nums=bons().map(b=>{const m=/(\d+)/.exec(b.num||b.ref||'');return m?parseInt(m[1],10):0;});
+        const max=nums.length?Math.max(...nums):0;
+        return 'BA'+String(max+1).padStart(4,'0');
+    }
+    function normId(id){
+        const raw=String(id||'').trim();
+        const m=raw.match(/^(?:fr)?\s*-?\s*0*(\d+)$/i);
+        if(!m)return raw.toUpperCase();
+        return 'FR'+String(parseInt(m[1],10)).padStart(4,'0');
+    }
+    function frnsById(id){
+        const want=normId(id);
+        return frns().find(f=>normId(f.id)===want);
+    }
+    function findFrns(raw){
+        const text=String(raw||'').trim();
+        if(!text)return null;
+        const head=text.split('—')[0].trim();
+        const byId=frnsById(head)||frnsById(text);
+        if(byId)return byId;
+        const name=(text.includes('—')?text.split('—').slice(1).join('—'):text).trim().toLowerCase();
+        return frns().find(f=>String(f.nom||'').trim().toLowerCase()===name)||null;
+    }
+    let frnsBlurTimer=null;
+    let pendingEtat=false;
+    function fillFrnsList(){
+        const list=frns();
+        const dl=document.getElementById('ep_frns_list');
+        const sel=document.getElementById('ep_frns_pick');
+        if(dl)dl.innerHTML=list.map(f=>{
+            const id=normId(f.id);
+            return `<option value="${esc(id)}">${esc(id)} — ${esc(f.nom||'')}</option>`;
+        }).join('');
+        if(sel){
+            const cur=normId(document.getElementById('ep_frns_id')?.value||'');
+            sel.innerHTML='<option value="">Liste fournisseurs</option>'+list.map(f=>{
+                const id=normId(f.id);
+                return `<option value="${esc(id)}">${esc(id)} — ${esc(f.nom||'Sans nom')}</option>`;
+            }).join('');
+            sel.value=list.some(f=>normId(f.id)===cur)?cur:'';
         }
-        list.forEach(bon=>{
-            (bon.lines||[]).forEach(line=>{
-                const ref=(line.ref||'').trim();
-                const desig=(line.desig||'').trim();
-                if(!ref&&!desig)return;
-                const key=ref.toLowerCase()||desig.toLowerCase();
-                if(!map.has(key))map.set(key,{ref,desig});
-            });
-        });
-        return map;
     }
-
-    function renderRefList(){
-        const dl=document.getElementById('ep_ref_list');
-        if(!dl)return;
-        const prods=[...getProductsFromBons().values()];
-        dl.innerHTML=prods.map(p=>`<option value="${esc(p.ref)}">${esc(p.desig)}</option>`).join('');
+    function pickFrns(id){
+        clearTimeout(frnsBlurTimer);
+        const input=document.getElementById('ep_frns_id');
+        if(input)input.value=id?normId(id):'';
+        syncFrns(true);
     }
-
-    function syncProduct(){
-        const ref=document.getElementById('ep_ref')?.value.trim();
-        const desigEl=document.getElementById('ep_desig');
-        const stockEl=document.getElementById('ep_stock');
-        const qteEl=document.getElementById('ep_qte');
-        if(ref&&desigEl){
-            const refLow=ref.toLowerCase();
-            for(const p of getProductsFromBons().values()){
-                if((p.ref||'').trim().toLowerCase()===refLow){
-                    desigEl.value=p.desig||'';
-                    break;
-                }
-            }
-        }
-        const desig=desigEl?.value||'';
-        const demandee=num(qteEl?.value);
-        if(typeof STOCK!=='undefined'){
-            STOCK.setEtatPreview({ref,desig,excludeId:editId,previewQte:demandee});
-            if(stockEl)stockEl.value=STOCK.getStockQty(ref,desig);
-        }else if(stockEl)stockEl.value=0;
+    function openNewFiche(raw){
+        if(!can('fiche','saisir')){alert('Fournisseur introuvable. La création de fiche n’est pas autorisée.');return;}
+        pendingEtat=true;
+        close();
+        const go=window.AJ_ACTIVATE_PANEL||window.activatePanel;
+        if(typeof go==='function')go('fiche','Fiche fournisseur');
+        window.FRNS?.newFiche?.();
+        const typed=String(raw||'').trim();
+        const looksId=/^(?:fr)?\s*-?\s*\d+$/i.test(typed);
+        const nom=document.getElementById('ff_nom');
+        if(nom&&typed&&!looksId)nom.value=typed;
+        window.FRNS?.openFiche?.();
+        alert('Fournisseur introuvable. Créez la fiche fournisseur.');
     }
-
-    function updateFormUI(){
-        const delBtn=document.getElementById('ep_del_btn');
-        const saveBtn=document.getElementById('ep_save_btn');
-        if(editId){
-            if(delBtn)delBtn.style.display='';
-            if(saveBtn)saveBtn.textContent='Enregistrer';
+    function leaveFrns(){
+        clearTimeout(frnsBlurTimer);
+        frnsBlurTimer=setTimeout(()=>{
+            if(viewOnly)return;
+            syncFrns(true);
+            const raw=document.getElementById('ep_frns_id')?.value.trim()||'';
+            if(raw&&!findFrns(raw))openNewFiche(raw);
+        },180);
+    }
+    function resumeAfterFiche(id){
+        if(!pendingEtat)return;
+        pendingEtat=false;
+        const go=window.AJ_ACTIVATE_PANEL;
+        if(typeof go==='function')go('stock-etat','État commande');
+        fillFrnsList();
+        const input=document.getElementById('ep_frns_id');
+        if(input)input.value=normId(id);
+        syncFrns(true);
+        openModal();
+    }
+    function canValidate(){
+        return can('stock-etat','modifier');
+    }
+    function ym(d){
+        const t=String(d||'');
+        let m=t.match(/^(\d{4})-(\d{2})/);
+        if(m)return m[1]+'-'+m[2];
+        m=t.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        return m?m[3]+'-'+m[2]:'';
+    }
+    function qteOf(r){return (r.lines||[]).reduce((s,l)=>s+num(l.qte),0);}
+    function syncFrns(commit){
+        const idEl=document.getElementById('ep_frns_id');
+        const nomEl=document.getElementById('ep_frns_nom');
+        const f=findFrns(idEl?.value||'');
+        if(f){
+            if(commit&&idEl)idEl.value=normId(f.id);
+            if(nomEl)nomEl.value=f.nom||'';
+            const sel=document.getElementById('ep_frns_pick');
+            if(sel)sel.value=normId(f.id);
         }else{
-            if(delBtn)delBtn.style.display='none';
-            if(saveBtn)saveBtn.textContent='Valider';
+            if(nomEl)nomEl.value='';
+            const sel=document.getElementById('ep_frns_pick');
+            if(sel)sel.value='';
         }
     }
-
+    function lineHtml(l){
+        lineSeed+=1;
+        const id='ecl'+lineSeed;
+        return `<div class="ba-line" data-line="${id}">
+            <input class="ref" value="${esc(l?.ref||'')}" placeholder="Réf">
+            <input class="desig" value="${esc(l?.desig||'')}" placeholder="Désignation">
+            <input class="dest" value="${esc(l?.dest||'')}" placeholder="Destination">
+            <input class="qte" type="number" min="0" step="1" value="${l?.qte!=null?l.qte:''}" placeholder="0" oninput="ETAT.calc()">
+            <input class="prix" type="number" min="0" step="0.01" value="${l?.prix!=null?Number(l.prix).toFixed(2):''}" placeholder="0.00" oninput="ETAT.calc()">
+            <input class="st" value="${l?.st!=null?Number(l.st).toFixed(2):'0.00'}" readonly>
+            <span class="ba-line-ops">
+                <button type="button" class="ba-line-ico" onclick="ETAT.addLine()">+</button>
+                <button type="button" class="ba-line-ico minus" onclick="ETAT.delLine(this)">−</button>
+            </span>
+        </div>`;
+    }
+    function addLine(l){
+        const tb=document.getElementById('ep_lines_tbody');
+        if(!tb)return;
+        tb.insertAdjacentHTML('beforeend',lineHtml(l||{}));
+        tb.scrollTop=tb.scrollHeight;
+        calc();
+    }
+    function delLine(btn){
+        const row=btn.closest('.ba-line');
+        const tb=document.getElementById('ep_lines_tbody');
+        if(!row||!tb)return;
+        row.remove();
+        if(!tb.querySelector('.ba-line'))addLine();
+        calc();
+    }
+    function readLines(){
+        return [...document.querySelectorAll('#ep_lines_tbody .ba-line')].map(row=>{
+            const qte=num(row.querySelector('.qte')?.value);
+            const prix=Number(row.querySelector('.prix')?.value)||0;
+            return{
+                ref:row.querySelector('.ref')?.value.trim()||'',
+                desig:row.querySelector('.desig')?.value.trim()||'',
+                qte, dest:row.querySelector('.dest')?.value.trim()||'',
+                prix, st:+(qte*prix).toFixed(2)
+            };
+        }).filter(l=>l.ref||l.desig||l.qte||l.prix);
+    }
+    function calc(){
+        let total=0;
+        document.querySelectorAll('#ep_lines_tbody .ba-line').forEach(row=>{
+            const qte=num(row.querySelector('.qte')?.value);
+            const prix=Number(row.querySelector('.prix')?.value)||0;
+            const st=+(qte*prix).toFixed(2);
+            const stEl=row.querySelector('.st');
+            if(stEl)stEl.value=st.toFixed(2);
+            total+=st;
+        });
+        const el=document.getElementById('ep_total');
+        if(el)el.textContent=total.toFixed(2);
+    }
+    function setReadonly(ro){
+        viewOnly=!!ro;
+        document.querySelectorAll('#ecModal input').forEach(el=>{
+            if(el.id==='ep_num'||el.id==='ep_frns_nom'||el.classList.contains('st'))return;
+            el.readOnly=!!ro;
+            el.disabled=!!ro&&el.tagName==='SELECT';
+        });
+        const pick=document.getElementById('ep_frns_pick');
+        if(pick)pick.disabled=!!ro;
+        document.querySelectorAll('#ecModal .ba-line-ico').forEach(b=>b.style.display=ro?'none':'');
+        const save=document.getElementById('ep_save_btn');
+        if(save)save.style.display=ro?'none':'';
+    }
+    function openModal(){
+        const modal=document.getElementById('ecModal');
+        modal?.classList.add('show');
+        modal?.setAttribute('aria-hidden','false');
+    }
+    function close(){
+        const modal=document.getElementById('ecModal');
+        modal?.classList.remove('show');
+        modal?.setAttribute('aria-hidden','true');
+        editId=null;
+        viewOnly=false;
+    }
+    function updateFormUI(row){
+        const ok=document.getElementById('ep_ok_btn');
+        const no=document.getElementById('ep_no_btn');
+        const pending=row&&row.statut==='attente'&&canValidate();
+        if(ok)ok.style.display=pending?'':'none';
+        if(no)no.style.display=pending?'':'none';
+        const save=document.getElementById('ep_save_btn');
+        if(save)save.textContent=editId?'Envoyer':'Envoyer';
+    }
     function newItem(){
+        if(!can('stock-etat','saisir')){deny();return;}
         editId=null;
         const today=new Date().toISOString().slice(0,10);
         if(document.getElementById('ep_date'))document.getElementById('ep_date').value=ajDate(today);
         if(document.getElementById('ep_num'))document.getElementById('ep_num').value=nextNum();
-        ['ep_ref','ep_desig','ep_qte','ep_dest','ep_charge'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-        if(document.getElementById('ep_stock'))document.getElementById('ep_stock').value='0';
-        if(typeof STOCK!=='undefined')STOCK.setEtatPreview(null);
-        updateFormUI();
-        render();
+        if(document.getElementById('ep_frns_id'))document.getElementById('ep_frns_id').value='';
+        if(document.getElementById('ep_frns_nom'))document.getElementById('ep_frns_nom').value='';
+        fillFrnsList();
+        const tb=document.getElementById('ep_lines_tbody');
+        if(tb){tb.innerHTML='';addLine();}
+        setReadonly(false);
+        updateFormUI(null);
+        openModal();
     }
-
+    function fill(row,ro){
+        editId=row.id;
+        document.getElementById('ep_date').value=ajDate(row.date||'');
+        document.getElementById('ep_num').value=row.numEtat||'';
+        fillFrnsList();
+        document.getElementById('ep_frns_id').value=row.frnsId||'';
+        document.getElementById('ep_frns_nom').value=row.frnsNom||'';
+        syncFrns(true);
+        const tb=document.getElementById('ep_lines_tbody');
+        if(tb){
+            tb.innerHTML='';
+            (row.lines||[]).forEach(l=>addLine(l));
+            if(!(row.lines||[]).length)addLine();
+        }
+        setReadonly(!!ro||row.statut==='converti'||row.statut==='annule');
+        updateFormUI(row);
+        openModal();
+    }
     function save(){
-        const desig=document.getElementById('ep_desig').value.trim();
-        const ref=document.getElementById('ep_ref').value.trim();
-        if(!desig&&!ref){alert('Saisissez la référence ou la désignation du produit.');return;}
-        let numEtat=document.getElementById('ep_num').value.trim();
-        if(!numEtat)numEtat=nextNum();
+        if(viewOnly)return;
+        if(editId?!can('stock-etat','modifier'):!can('stock-etat','saisir')){deny();return;}
+        const typed=document.getElementById('ep_frns_id').value;
+        const f=findFrns(typed);
+        if(!f){openNewFiche(typed);return;}
+        if(f.suspendu){alert('Ce fournisseur est suspendu.');return;}
+        const lines=readLines();
+        if(!lines.length){alert('Ajoutez au moins un article.');return;}
+        const prev=editId?get().find(x=>x.id===editId):null;
+        if(prev&&(prev.statut==='converti'||prev.statut==='valide')){alert('Cet état ne peut plus être modifié.');return;}
         const data={
             id:editId||uid(),
             date:ajIso(document.getElementById('ep_date').value),
-            numEtat,
-            ref,
-            desig,
-            qteDemandee:num(document.getElementById('ep_qte').value),
-            destination:document.getElementById('ep_dest').value.trim(),
-            charge:document.getElementById('ep_charge').value.trim()
+            numEtat:document.getElementById('ep_num').value.trim()||nextNum(),
+            frnsId:normId(f.id),
+            frnsNom:f.nom||'',
+            lines,
+            qte:lines.reduce((s,l)=>s+l.qte,0),
+            montant:lines.reduce((s,l)=>s+l.st,0),
+            statut:'attente',
+            envoyePar:window.AJ_SESSION?.nom||window.AJ_SESSION?.login||''
         };
-        let list=get();
-        if(editId){
-            const i=list.findIndex(x=>x.id===editId);
-            if(i>-1)list[i]=data;
-        }else list.push(data);
+        const list=get();
+        const i=list.findIndex(x=>x.id===data.id);
+        if(i>-1)list[i]=data;else list.push(data);
         set(list);
-        const wasEdit=!!editId;
-        editId=null;
-        if(typeof STOCK!=='undefined')STOCK.setEtatPreview(null);
-        newItem();
-        alert(wasEdit?'État produit mis à jour.':'État produit enregistré.');
-    }
-
-    function edit(id){
-        const row=get().find(x=>x.id===id);
-        if(!row)return;
-        editId=id;
-        document.getElementById('ep_date').value=ajDate(row.date||'');
-        document.getElementById('ep_num').value=row.numEtat||'';
-        document.getElementById('ep_ref').value=row.ref||'';
-        document.getElementById('ep_desig').value=row.desig||'';
-        document.getElementById('ep_qte').value=row.qteDemandee!=null?row.qteDemandee:'';
-        document.getElementById('ep_dest').value=row.destination||'';
-        document.getElementById('ep_charge').value=row.charge||'';
-        syncProduct();
-        updateFormUI();
+        close();
         render();
-        document.querySelector('#stock-etat .block')?.scrollIntoView({behavior:'smooth',block:'start'});
+        alert('État commande envoyé au supérieur.');
     }
-
+    function edit(id){
+        if(!can('stock-etat','modifier')){deny();return;}
+        const row=get().find(x=>x.id===id);
+        if(!row||row.statut==='converti')return;
+        if(row.statut==='valide'||row.statut==='annule'){fill(row,true);return;}
+        fill(row,false);
+    }
+    function view(id){
+        if(!can('stock-etat','voir')){deny();return;}
+        const row=get().find(x=>x.id===id);
+        if(!row||row.statut==='converti')return;
+        fill(row,true);
+    }
+    function setStatut(id,statut){
+        if(!canValidate()){alert('Autorisation Modifier requise pour valider ou annuler.');return;}
+        const list=get();
+        const i=list.findIndex(x=>x.id===id);
+        if(i<0)return;
+        if(list[i].statut==='converti'){alert('Cet état est déjà converti.');return;}
+        list[i]={...list[i],statut,validePar:window.AJ_SESSION?.nom||''};
+        set(list);
+        close();
+        render();
+    }
+    function validateCurrent(){if(editId)setStatut(editId,'valide');}
+    function cancelCurrent(){if(editId)setStatut(editId,'annule');}
+    function convert(id){
+        if(!can('stock-etat','modifier')||!can('bon','saisir')){deny();return;}
+        const row=get().find(x=>x.id===id);
+        if(!row||row.statut==='converti')return;
+        if(row.statut!=='valide'){alert('Le supérieur doit d\'abord valider cet état commande.');return;}
+        const f=frnsById(row.frnsId);
+        if(f?.suspendu){alert('Ce fournisseur est suspendu.');return;}
+        const list=bons();
+        list.push({
+            id:uid(),
+            date:new Date().toISOString().slice(0,10),
+            num:nextBa(),
+            etatNum:row.numEtat,
+            etatId:row.id,
+            frnsId:row.frnsId,
+            frnsNom:row.frnsNom,
+            typeRegl:'Esp',
+            echeance:'30jrs',
+            lines:row.lines||[],
+            total:row.montant||0
+        });
+        setBons(list);
+        const cmds=get();
+        const i=cmds.findIndex(x=>x.id===id);
+        if(i>-1){cmds[i]={...cmds[i],statut:'converti'};set(cmds);}
+        render();
+        window.FRNS?.renderBons?.();
+        window.FRNS?.renderBalance?.();
+        window.STOCK?.syncFromBons?.();
+        if(typeof activatePanel==='function')activatePanel('bon','Bon d\'achat');
+        else window.AJ_ACTIVATE_PANEL?.('bon','Bon d\'achat');
+    }
     function del(id){
-        if(!confirm('Supprimer cet état produit ?'))return;
+        if(!can('stock-etat','supprimer')){deny();return;}
+        const row=get().find(x=>x.id===id);
+        if(!row||row.statut==='converti')return;
+        if(!confirm('Supprimer cet état commande ?'))return;
         set(get().filter(x=>x.id!==id));
-        if(editId===id)editId=null;
-        if(typeof STOCK!=='undefined')STOCK.setEtatPreview(null);
-        newItem();
+        render();
     }
-    function delCurrent(){if(editId)del(editId);}
-
     function bindList(){
         const tb=document.getElementById('ep_tbody');
         if(!tb||tb.dataset.bound)return;
-        tb.addEventListener('click',e=>{
-            const row=e.target.closest('.ep-row');
-            if(!row||e.target.closest('button'))return;
-            edit(row.dataset.id);
-        });
+        document.getElementById('ecAdd')?.addEventListener('click',newItem);
+        ['ecMonth','ecNom'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
+        document.getElementById('ecModal')?.addEventListener('click',e=>{if(e.target.id==='ecModal')close();});
         tb.dataset.bound='1';
     }
-
     function render(){
-        renderRefList();
         const tb=document.getElementById('ep_tbody');
         if(!tb)return;
-        const list=get().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.numEtat||'').localeCompare(a.numEtat||''));
+        const month=document.getElementById('ecMonth')?.value||'';
+        const nomQ=(document.getElementById('ecNom')?.value||'').trim().toLowerCase();
+        const ico=window.AJ_ICO||{};
+        const all=get();
+        const wait=all.filter(r=>r.statut==='attente').length;
+        const hint=document.getElementById('ecWait');
+        if(hint){
+            hint.hidden=!wait;
+            hint.textContent=wait?(canValidate()?wait+' état(s) commande en attente de votre validation.':wait+' état(s) commande en attente de validation.'):'';
+        }
+        const list=all.filter(r=>{
+            if(month&&ym(r.date)!==month)return false;
+            if(nomQ&&!String(r.frnsNom||'').toLowerCase().includes(nomQ))return false;
+            return true;
+        }).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.numEtat||'').localeCompare(a.numEtat||''));
         tb.innerHTML=list.length?list.map(r=>{
-            const sel=editId===r.id?' selected':'';
-            return `<tr class="ep-row${sel}" data-id="${esc(r.id)}" title="Cliquer pour modifier">
+            const st=r.statut||'attente';
+            const id=esc(String(r.id||'')).replace(/'/g,'&#39;');
+            const closed=st==='converti';
+            const canConv=st==='valide'&&can('stock-etat','modifier')&&can('bon','saisir');
+            const actions=closed
+                ? `${can('stock-etat','voir')?`<button type="button" class="bc-ico" title="Voir" disabled>${ico.voir||''}</button>`:''}
+                        ${can('stock-etat','modifier')&&can('bon','saisir')?`<button type="button" class="bc-ico" title="Convertir" disabled>${ico.convert||''}</button>`:''}
+                        ${can('stock-etat','modifier')?`<button type="button" class="bc-ico" title="Modifier" disabled>${ico.edit||''}</button>`:''}
+                        ${can('stock-etat','supprimer')?`<button type="button" class="bc-ico" title="Supprimer" disabled>${ico.del||''}</button>`:''}`
+                : `${can('stock-etat','voir')?`<button type="button" class="bc-ico" title="Voir" onclick="ETAT.view('${id}')">${ico.voir||''}</button>`:''}
+                        ${can('stock-etat','modifier')&&can('bon','saisir')?`<button type="button" class="bc-ico" title="Convertir" ${canConv?'':'disabled'} onclick="ETAT.convert('${id}')">${ico.convert||''}</button>`:''}
+                        ${can('stock-etat','modifier')?`<button type="button" class="bc-ico" title="Modifier" onclick="ETAT.edit('${id}')">${ico.edit||''}</button>`:''}
+                        ${can('stock-etat','supprimer')?`<button type="button" class="bc-ico" title="Supprimer" onclick="ETAT.del('${id}')">${ico.del||''}</button>`:''}`;
+            return `<tr class="ep-row${closed?' ep-closed':''}" data-id="${esc(r.id)}">
                 <td>${esc(r.date||'—')}</td>
                 <td>${esc(r.numEtat)}</td>
-                <td>${esc(r.desig||'—')}</td>
-                <td>${r.qteDemandee!=null?r.qteDemandee:0}</td>
-                <td>${esc(r.charge||'—')}</td>
-                <td class="no-print" onclick="event.stopPropagation()">
-                    <button type="button" class="tbtn" onclick="ETAT.edit(${JSON.stringify(r.id)})">Modifier</button>
-                    <button type="button" class="tbtn" onclick="ETAT.printRow(${JSON.stringify(r.id)})">Imprimer</button>
-                    <button type="button" class="tbtn" onclick="ETAT.exportRowPdf(${JSON.stringify(r.id)})">PDF</button>
+                <td>${esc(r.frnsNom||'—')}</td>
+                <td>${r.qte!=null?r.qte:qteOf(r)}</td>
+                <td>${money(r.montant||0)}</td>
+                <td><span class="frns-st ${esc(st)}">${esc(ST[st]||st)}</span></td>
+                <td class="no-print">
+                    <div class="ba-actions">
+                        ${actions}
+                    </div>
                 </td>
             </tr>`;
-        }).join(''):'<tr class="empty-row"><td colspan="6">Aucun état produit enregistré.</td></tr>';
+        }).join(''):'<tr class="empty-row"><td colspan="7">Aucun état commande enregistré.</td></tr>';
         bindList();
     }
-
-    function rowPrintHtml(r){
-        const rows=[
-            ['Date',r.date||'—'],['N° État',r.numEtat||'—'],
-            ['Réf produit',r.ref||'—'],['Désignation',r.desig||'—'],
-            ['Qté demandée',r.qteDemandee!=null?r.qteDemandee:0],
-            ['Destination',r.destination||'—'],['Chargé',r.charge||'—']
-        ];
-        return '<table class="info"><tbody>'+rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')+'</tbody></table>';
-    }
-
-    function printRow(id){
-        const r=get().find(x=>x.id===id);
-        if(!r)return;
-        const css='body{font-family:Arial,sans-serif;padding:28px;color:#111;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:22px;text-align:center;margin:0 0 4px}.sub{text-align:center;color:#555;margin:0 0 22px;font-size:13px}.info{width:100%;max-width:560px;margin:0 auto;border-collapse:collapse}.info td{border:1px solid #bbb;padding:9px 12px;font-size:13px;text-align:center}.info td:first-child{font-weight:bold;background:#0a1736;color:#fff;width:40%}@media print{body{padding:12px}}';
-        const w=window.open('','','width=720,height=640');
-        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>État produit '+esc(r.numEtat)+'</title><style>'+css+'</style></head><body><h1>État produit</h1><p class="sub">Al Jazeera Hotel</p>'+rowPrintHtml(r)+'</body></html>');
-        w.document.close();w.focus();setTimeout(()=>w.print(),300);
-    }
-    function exportRowPdf(id){printRow(id);}
-
-    function init(){newItem();render();}
-    return{init,render,save,newItem,edit,del,delCurrent,syncProduct,printRow,exportRowPdf};
+    function init(){fillFrnsList();render();window.ajApplyFrnsAuth?.();}
+    return{init,render,save,newItem,edit,view,del,convert,close,syncFrns,leaveFrns,pickFrns,resumeAfterFiche,fillFrnsList,addLine,delLine,calc,validateCurrent,cancelCurrent,syncProduct:syncFrns};
 })();
 window.ETAT=ETAT;
 ETAT.init();
@@ -13378,12 +14304,11 @@ const CFG=(function(){
         {id:'ch-reservations',label:'Réservations',section:'Pilotage',hint:'Liste et suivi des réservations'},
         {id:'ch-occupees',label:'C-Occupées',section:'Pilotage',hint:'Chambres actuellement occupées'},
         {id:'fiche',label:'Fiche fournisseur',section:'Achats & Stock',hint:'Fiches fournisseurs'},
-        {id:'bon',label:'Bon Achats',section:'Achats & Stock',hint:'Bons de commande / achat'},
-        {id:'regl',label:'Règlement Achats',section:'Achats & Stock',hint:'Paiements fournisseurs'},
+        {id:'stock-etat',label:'État commande',section:'Achats & Stock',hint:'Saisir = envoyer · Modifier = valider ou convertir'},
+        {id:'bon',label:'Bon d\'achat',section:'Achats & Stock',hint:'Bons d\'achat issus d\'un état commande validé'},
+        {id:'regl',label:'Règlement achats',section:'Achats & Stock',hint:'Paiements fournisseurs'},
         {id:'balance',label:'Balance',section:'Achats & Stock',hint:'Soldes achats'},
-        {id:'stock-mouvement',label:'Mouvement Stock',section:'Achats & Stock',hint:'Entrées / sorties stock'},
-        {id:'stock-etat',label:'Etat Produit',section:'Achats & Stock',hint:'État des produits'},
-        {id:'stock-fiscal',label:'Stock Fiscal',section:'Achats & Stock',hint:'Stock à valeur fiscale'},
+        {id:'stock-mouvement',label:'Mouvement stock',section:'Achats & Stock',hint:'Entrées / sorties stock'},
         {id:'fact-frns',label:'Facture Fournisseur',section:'Facturation',hint:'Factures reçues'},
         {id:'regl-frns',label:'Règl Fournisseur',section:'Facturation',hint:'Règlements fournisseurs'},
         {id:'releve-frns',label:'Relevé Compte Frns',section:'Facturation',hint:'Relevé compte fournisseur'},
@@ -14195,7 +15120,7 @@ const CFG=(function(){
         file.addEventListener('change',()=>{
             const f=file.files&&file.files[0];
             if(!f)return;
-            if(f.size>5*1024*1024){userMsg('Photo trop volumineuse (max 5 Mo).','err');return;}
+            if(f.size>400*1024){userMsg('Photo trop volumineuse (max 400 Ko).','err');return;}
             const reader=new FileReader();
             reader.onload=()=>{
                 cuPhotoData={data:String(reader.result||''),name:f.name||''};
@@ -14482,7 +15407,7 @@ const CFG=(function(){
             if(!data.login){userMsg('Le login est obligatoire.','err');return;}
             if(data.login.length<3){userMsg('Le login doit contenir au moins 3 caractères.','err');return;}
             if(!editUserId&&!data.password){userMsg('Le mot de passe est obligatoire.','err');return;}
-            if(data.password&&data.password.length<8){userMsg('Le mot de passe doit contenir au moins 8 caractères.','err');return;}
+            if(data.password&&(data.password.length<10||!/[A-Za-zÀ-ÿ]/.test(data.password)||!/\d/.test(data.password))){userMsg('Le mot de passe doit contenir au moins 10 caractères, avec une lettre et un chiffre.','err');return;}
             const editing=editUserId;
             const authPayload=data.autorisations||readAuthForm();
             const payload={...data,edit:editUserId||undefined,autorisations:authPayload};
@@ -15640,6 +16565,7 @@ window.AJ_BELL=(function(){
         btn.setAttribute('aria-expanded',open?'true':'false');
         if(open){
             window.AJ_WEB_BELL?.toggle?.(false);
+            window.AJ_CHEF_BELL?.toggle?.(false);
             paintList();
         }
     }
@@ -15861,6 +16787,7 @@ window.AJ_WEB_BELL=(function(){
         btn.setAttribute('aria-expanded',open?'true':'false');
         if(open){
             window.AJ_BELL?.toggle?.(false);
+            window.AJ_CHEF_BELL?.toggle?.(false);
             refresh();
         }
     }
@@ -15893,6 +16820,161 @@ window.AJ_WEB_BELL=(function(){
     schedulePoll();
     return{refresh,toggle};
 })();
+window.AJ_CHEF_BELL=(function(){
+    const SEEN='aj_chef_cuisine_seen';
+    const btn=document.getElementById('ajChefBellBtn');
+    const dot=document.getElementById('ajChefBellDot');
+    const panel=document.getElementById('ajChefBellPanel');
+    const list=document.getElementById('ajChefBellList');
+    const markAll=document.getElementById('ajChefBellMarkAll');
+    let open=false;
+    let pollTimer=null;
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const frDate=iso=>{
+        if(typeof ajDate==='function'){const d=ajDate(iso);if(d)return d;}
+        const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+        return m?`${m[3]}/${m[2]}/${m[1]}`:(iso||'—');
+    };
+    function readLS(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}}
+    function seenMap(){
+        const v=readLS(SEEN,{});
+        return v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+    }
+    function saveSeen(map){
+        try{localStorage.setItem(SEEN,JSON.stringify(map));}catch(e){}
+    }
+    function destOf(lines){
+        const vals=[...new Set((lines||[]).map(l=>String(l.dest||l.destination||'').trim()).filter(Boolean))];
+        return vals.join(', ');
+    }
+    function events(){
+        const etats=readLS('aj_etat_cmd',[]);
+        const bons=readLS('aj_bons',[]);
+        const out=[];
+        (Array.isArray(etats)?etats:[]).forEach(row=>{
+            if(!row||row.statut!=='attente')return;
+            const dest=destOf(row.lines);
+            out.push({
+                key:'ec:'+row.id,
+                kind:'etat',
+                id:String(row.id||''),
+                title:'État commande envoyé · '+(row.numEtat||'—'),
+                detail:(row.frnsNom||'Fournisseur')+(dest?' · '+dest:''),
+                when:frDate(row.date)
+            });
+        });
+        (Array.isArray(bons)?bons:[]).forEach(row=>{
+            if(!row||!row.id)return;
+            const dest=destOf(row.lines);
+            out.push({
+                key:'ba:'+row.id,
+                kind:'bon',
+                id:String(row.id),
+                title:'Bon d\'achat reçu · '+(row.num||'—'),
+                detail:(row.frnsNom||'Fournisseur')+(row.etatNum?' · '+row.etatNum:'')+(dest?' · '+dest:''),
+                when:frDate(row.date)
+            });
+        });
+        return out;
+    }
+    function unreadOf(items,seen){
+        return items.filter(i=>!seen[i.key]);
+    }
+    function paintBell(n){
+        if(!btn||!dot)return;
+        if(n>0){
+            btn.classList.add('is-alert');
+            dot.hidden=false;
+            dot.textContent=String(n>99?'99+':n);
+        }else{
+            btn.classList.remove('is-alert');
+            dot.hidden=true;
+            dot.textContent='0';
+        }
+    }
+    function paintList(){
+        if(!list)return;
+        const items=events();
+        const seen=seenMap();
+        if(!items.length){
+            list.innerHTML='<p class="aj-bell-empty">Aucune alerte cuisine.</p>';
+            return;
+        }
+        list.innerHTML=items.map(i=>`
+            <article class="aj-bell-item${seen[i.key]?'':' is-unread'}" data-kind="${esc(i.kind)}" data-id="${esc(i.id)}" data-key="${esc(i.key)}">
+                <b>${esc(i.title)}</b>
+                <span>${esc(i.detail)}</span>
+                <span>${esc(i.when)}</span>
+                <span style="margin-top:4px;color:var(--gold);font-weight:700">Ouvrir</span>
+            </article>`).join('');
+        list.querySelectorAll('.aj-bell-item').forEach(el=>{
+            el.addEventListener('click',()=>openItem(el.dataset.kind,el.dataset.id,el.dataset.key));
+        });
+    }
+    function ping(){
+        const items=events();
+        paintBell(unreadOf(items,seenMap()).length);
+        if(open)paintList();
+    }
+    function mark(keys){
+        const seen=seenMap();
+        (keys||events().map(i=>i.key)).forEach(k=>{if(k)seen[k]=Date.now();});
+        saveSeen(seen);
+        ping();
+    }
+    function openItem(kind,id,key){
+        mark([key]);
+        toggle(false);
+        const go=window.AJ_ACTIVATE_PANEL;
+        if(kind==='etat'){
+            go?.('stock-etat','État commande');
+            window.ETAT?.view?.(id);
+        }else{
+            go?.('bon','Bon d\'achat');
+            window.FRNS?.viewBon?.(id);
+        }
+    }
+    function closeMsg(){
+        const msgBtn=document.getElementById('ajMsgBellBtn');
+        const msgPanel=document.getElementById('ajMsgBellPanel');
+        if(msgPanel)msgPanel.hidden=true;
+        msgBtn?.setAttribute('aria-expanded','false');
+    }
+    function toggle(force){
+        open=typeof force==='boolean'?force:!open;
+        if(!panel||!btn)return;
+        panel.hidden=!open;
+        btn.setAttribute('aria-expanded',open?'true':'false');
+        if(open){
+            window.AJ_BELL?.toggle?.(false);
+            window.AJ_WEB_BELL?.toggle?.(false);
+            closeMsg();
+            paintList();
+        }
+    }
+    function schedulePoll(){
+        clearInterval(pollTimer);
+        pollTimer=setInterval(ping,document.hidden?10000:4000);
+    }
+    btn?.addEventListener('click',e=>{e.stopPropagation();toggle();});
+    markAll?.addEventListener('click',e=>{e.stopPropagation();mark();});
+    document.addEventListener('click',e=>{
+        if(!open)return;
+        if(e.target.closest('#ajChefBellWrap'))return;
+        toggle(false);
+    });
+    window.addEventListener('storage',e=>{
+        if(e.key==='aj_etat_cmd'||e.key==='aj_bons'||e.key===SEEN)ping();
+    });
+    document.addEventListener('visibilitychange',()=>{
+        schedulePoll();
+        if(!document.hidden)ping();
+    });
+    window.addEventListener('focus',()=>ping());
+    ping();
+    schedulePoll();
+    return{refresh:ping,toggle,ping};
+})();
 window.AJ_OPS_REFRESH=(function(){
     const btn=document.getElementById('ajRefreshBtn');
     let busy=false;
@@ -15907,6 +16989,7 @@ window.AJ_OPS_REFRESH=(function(){
                 window.AJ_STATE_SYNC?.pull?.(true),
                 window.AJ_BELL?.refresh?.(),
                 window.AJ_WEB_BELL?.refresh?.(),
+                window.AJ_CHEF_BELL?.ping?.(),
                 window.SUIVI?.refreshFromServer?.()
             ]);
             window.AJ_RESA_SYNC?.refreshUi?.();
@@ -16084,6 +17167,10 @@ window.AJ_RESA_SYNC=(function(){
         try{
             const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
             if(res.status===403||res.status===401){
+                try{
+                    const keep=await fetch(window.AJ_SESSION_KEEPALIVE,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
+                    if(keep.ok)return{ok:false,changed:false};
+                }catch(eKeep){}
                 window.AJ_SESSION?.lockExpired?.('expired');
                 return{ok:false,changed:false};
             }
@@ -22570,7 +23657,10 @@ window.MSGBELL=(function(){
         open=!open;
         if(panel)panel.hidden=!open;
         btn.setAttribute('aria-expanded',open?'true':'false');
-        if(open)refresh();
+        if(open){
+            window.AJ_CHEF_BELL?.toggle?.(false);
+            refresh();
+        }
     });
     document.addEventListener('click',e=>{
         if(!open)return;

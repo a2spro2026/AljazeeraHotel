@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AdminAccess;
 use App\Support\HotelState;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -12,7 +13,7 @@ class HotelStateController extends Controller
     {
         $this->authorizeSpace($request);
 
-        return response()->json(HotelState::loadForClient())
+        return response()->json(AdminAccess::filterStatePayload($request, HotelState::loadForClient()))
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate');
     }
 

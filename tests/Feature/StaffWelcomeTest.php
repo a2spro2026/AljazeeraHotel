@@ -34,6 +34,9 @@ class StaffWelcomeTest extends TestCase
             'profil' => 'Réception',
             'login' => 'amina.recep',
             'password' => 'secret123',
+            'autorisations' => [
+                'dashboard' => ['saisir' => false, 'modifier' => false, 'supprimer' => false, 'imprimer' => false, 'voir' => true],
+            ],
         ]);
 
         $this->post('/espace/admin/login', [

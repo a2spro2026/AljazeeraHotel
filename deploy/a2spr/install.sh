@@ -125,11 +125,11 @@ set_env DB_DATABASE "$DB_NAME"
 set_env DB_USERNAME "$DB_USER"
 set_env DB_PASSWORD "$DB_PASS"
 set_env SPACE_DIRECTION_LOGIN "$DIR_LOGIN"
-set_env SPACE_DIRECTION_PASSWORD "$DIR_PASS"
+set_env SPACE_DIRECTION_PASSWORD "$("$PHP_BIN" -r 'echo password_hash($argv[1], PASSWORD_BCRYPT);' "$DIR_PASS")"
 set_env SPACE_FACTURATION_LOGIN Facturation
-set_env SPACE_FACTURATION_PASSWORD "$FACT_PASS"
+set_env SPACE_FACTURATION_PASSWORD "$("$PHP_BIN" -r 'echo password_hash($argv[1], PASSWORD_BCRYPT);' "$FACT_PASS")"
 set_env SPACE_COMMERCIAL_LOGIN Commercial
-set_env SPACE_COMMERCIAL_PASSWORD "$COMM_PASS"
+set_env SPACE_COMMERCIAL_PASSWORD "$("$PHP_BIN" -r 'echo password_hash($argv[1], PASSWORD_BCRYPT);' "$COMM_PASS")"
 chown "$DEPLOY_USER":"$WEB_USER" .env
 chmod 640 .env
 "$PHP_BIN" artisan key:generate --force

@@ -29,8 +29,31 @@ as_deploy "$PHP_BIN" artisan migrate --force
 chown -R "$DEPLOY_USER":"$WEB_USER" storage bootstrap/cache
 chmod -R ug+rwX storage bootstrap/cache
 as_web "$PHP_BIN" artisan optimize:clear
+as_deploy "$PHP_BIN" artisan hotel:hash-space-passwords --write
+if grep -qE '^SESSION_SECURE_COOKIE=' .env; then
+    sed -i 's/^SESSION_SECURE_COOKIE=.*/SESSION_SECURE_COOKIE=true/' .env
+else
+    printf '\nSESSION_SECURE_COOKIE=true\n' >> .env
+fi
+if grep -qE '^APP_URL=http://' .env; then
+    sed -i 's|^APP_URL=http://|APP_URL=https://|' .env
+fi
+chmod 640 .env
+
 as_web "$PHP_BIN" artisan config:cache
 as_web "$PHP_BIN" artisan route:cache
 as_web "$PHP_BIN" artisan view:cache
+
+bash "$APP_DIR/deploy/a2spr/install-backup-cron.sh"
+if [ -z "${BACKUP_OFFSITE:-}" ] && [ -f /etc/aljazeera-backup.env ]; then
+    # shellcheck disable=SC1091
+    . /etc/aljazeera-backup.env
+fi
+if [ -z "${BACKUP_OFFSITE:-}" ]; then
+    BACKUP_OFFSITE="$(grep -E '^BACKUP_OFFSITE=' .env | head -1 | cut -d= -f2- | tr -d '\r' | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//")"
+fi
+if [ -z "${BACKUP_OFFSITE:-}" ]; then
+    echo "ATTENTION : BACKUP_OFFSITE n'est pas défini. La copie hors serveur reste à brancher." >&2
+fi
 
 echo "Mise à jour terminée."

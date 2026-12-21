@@ -26,7 +26,7 @@ chmod 750 "$DEST" 2>/dev/null || true
 
 read_env() {
   local key="$1"
-  grep -E "^${key}=" "$APP_DIR/.env" | head -1 | cut -d= -f2- | tr -d '\r' | sed 's/^"//;s/"$//'
+  grep -E "^${key}=" "$APP_DIR/.env" | head -1 | cut -d= -f2- | tr -d '\r' | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//"
 }
 
 DB_CONNECTION="$(read_env DB_CONNECTION)"
@@ -115,6 +115,32 @@ date -u +%Y-%m-%dT%H:%M:%SZ > "${DEST}/completed_at.txt"
 
 # 6) Rétention (uniquement sous BACKUP_ROOT, jamais sous APP_DIR)
 find "${BACKUP_ROOT}" -mindepth 1 -maxdepth 1 -type d -mtime +"${KEEP_DAYS}" -exec rm -rf {} +
+
+if [[ -z "${BACKUP_OFFSITE:-}" && -f /etc/aljazeera-backup.env ]]; then
+  # shellcheck disable=SC1091
+  . /etc/aljazeera-backup.env
+fi
+if [[ -z "${BACKUP_OFFSITE:-}" ]]; then
+  BACKUP_OFFSITE="$(read_env BACKUP_OFFSITE)"
+fi
+if [[ -n "${BACKUP_OFFSITE:-}" ]]; then
+  if command -v rsync >/dev/null 2>&1; then
+    if [[ "${BACKUP_OFFSITE}" != *:* ]]; then
+      mkdir -p "${BACKUP_OFFSITE}"
+    fi
+    rsync -a "${DEST}/" "${BACKUP_OFFSITE%/}/$(basename "${DEST}")/"
+    echo "offsite=ok" >> "${DEST}/manifest.txt"
+  else
+    echo "[backup-hotel] rsync absent : copie hors serveur impossible" >&2
+    exit 1
+  fi
+else
+  echo "[backup-hotel] warn: BACKUP_OFFSITE vide — copie hors serveur non faite" >&2
+fi
+
+if [[ -f "${APP_DIR}/deploy/a2spr/restore-check.sh" ]]; then
+  bash "${APP_DIR}/deploy/a2spr/restore-check.sh" "${DEST}"
+fi
 
 echo "[backup-hotel] done ${DEST}"
 ls -lah "${DEST}"

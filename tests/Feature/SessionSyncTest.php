@@ -51,7 +51,7 @@ class SessionSyncTest extends TestCase
             || (is_object($loaded['resas'] ?? null) && (array) $loaded['resas'] !== [])
             || (is_array($loaded['resas'] ?? null) && $loaded['resas'] !== []);
 
-        $this->withSession(['space_admin' => true, 'space_admin_login' => 'chef'])
+        $this->withSession(['space_admin' => true, 'space_admin_login' => 'Direction'])
             ->postJson('/admin/api/reservations', [
                 'resas' => [],
                 'log' => [],

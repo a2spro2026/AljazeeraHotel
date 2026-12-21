@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AdminAccess;
 use App\Support\HotelFicheJournal;
 use App\Support\HotelReservations;
 use Illuminate\Http\JsonResponse;
@@ -12,6 +13,11 @@ class HotelReservationController extends Controller
     public function index(Request $request): JsonResponse
     {
         $this->authorizeSpace($request);
+        abort_unless(
+            AdminAccess::canReadMenus($request, AdminAccess::RESERVATION_MENUS),
+            403,
+            'Autorisation insuffisante pour consulter les réservations.'
+        );
 
         return response()->json(HotelReservations::loadForClient())
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate');

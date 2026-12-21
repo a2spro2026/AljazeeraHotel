@@ -53,12 +53,19 @@ class HotelAdminMessageTest extends TestCase
             ->assertOk()
             ->json('item');
 
-        $this->withSession(['space_admin' => true, 'space_admin_login' => 'chef'])
+        $staff = [
+            'space_admin' => true,
+            'space_admin_login' => 'chef',
+            'space_admin_profil' => 'Réception',
+            'space_admin_auth' => ['dashboard' => ['voir' => true]],
+        ];
+
+        $this->withSession($staff)
             ->getJson('/admin/api/admin-messages')
             ->assertOk()
             ->assertJsonPath('unread', 1);
 
-        $this->withSession(['space_admin' => true, 'space_admin_login' => 'chef'])
+        $this->withSession($staff)
             ->postJson('/admin/api/admin-messages/'.$created['id'].'/apply')
             ->assertOk()
             ->assertJsonPath('unread', 0);

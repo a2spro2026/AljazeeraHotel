@@ -21,6 +21,7 @@ class HotelState
         'aj_fact_clt',
         'aj_stock_mv',
         'aj_stock_etat',
+        'aj_etat_cmd',
         'aj_pers',
         'aj_ch_hist',
         'aj_ch_status_log',
@@ -250,7 +251,7 @@ class HotelState
             $keys['aj_ch_catalog'] = self::slimCatalog($keys['aj_ch_catalog']);
         }
         // Ne pas pousser bons/stock lourds dans le HTML initial
-        unset($keys['aj_bons'], $keys['aj_regls'], $keys['aj_stock_mv'], $keys['aj_stock_etat']);
+        unset($keys['aj_bons'], $keys['aj_regls'], $keys['aj_stock_mv'], $keys['aj_stock_etat'], $keys['aj_etat_cmd']);
         $loaded['keys'] = $keys === [] ? new \stdClass : (object) $keys;
 
         return $loaded;
@@ -426,7 +427,7 @@ class HotelState
 
             $changed = false;
             $nowMs = (int) round(microtime(true) * 1000);
-            $listKeys = ['aj_frns', 'aj_bons', 'aj_regls', 'aj_fact_clt', 'aj_pers', 'aj_ch_hist', 'aj_stock_mv'];
+            $listKeys = ['aj_frns', 'aj_bons', 'aj_regls', 'aj_fact_clt', 'aj_pers', 'aj_ch_hist', 'aj_stock_mv', 'aj_etat_cmd'];
             $mapKeys = ['aj_bc_meta', 'aj_bp_meta', 'aj_stock_etat'];
 
             foreach (self::ALLOWED_KEYS as $k) {

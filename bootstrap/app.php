@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin.api' => \App\Http\Middleware\EnsureAdminApiAccess::class,
         ]);
+        $middleware->trustProxies(at: '*');
+        $middleware->append(\App\Http\Middleware\ForceHttps::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $expired = function (Request $request) {

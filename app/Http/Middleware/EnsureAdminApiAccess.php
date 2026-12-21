@@ -18,15 +18,37 @@ class EnsureAdminApiAccess
 
         AdminAccess::refreshSession($request);
 
-        if ($request->isMethod('GET') || $request->isMethod('HEAD')) {
+        $path = '/'.ltrim($request->path(), '/');
+        $read = $request->isMethod('GET') || $request->isMethod('HEAD');
+
+        if (str_starts_with($path, '/admin/api/session-keepalive')
+            || str_starts_with($path, '/admin/api/presence/heartbeat')) {
             return $next($request);
         }
 
-        $path = '/'.ltrim($request->path(), '/');
+        if (str_starts_with($path, '/admin/api/users')) {
+            abort_unless(
+                AdminAccess::canManageUsers($request),
+                403,
+                'Gestion des utilisateurs réservée à la Direction.'
+            );
 
-        if (str_starts_with($path, '/admin/api/session-keepalive')
-            || str_starts_with($path, '/admin/api/presence/heartbeat')
-            || str_starts_with($path, '/admin/api/admin-messages')) {
+            return $next($request);
+        }
+
+        if ($read) {
+            abort_unless(
+                $this->canReadPath($request, $path),
+                403,
+                'Autorisation insuffisante pour consulter ces données.'
+            );
+
+            return $next($request);
+        }
+
+        if (str_starts_with($path, '/admin/api/admin-messages')) {
+            abort_unless(AdminAccess::canUseAdmin($request), 403, 'Autorisation insuffisante.');
+
             return $next($request);
         }
 
@@ -53,6 +75,8 @@ class EnsureAdminApiAccess
         if (str_starts_with($path, '/admin/api/state')) {
             $keys = $request->input('keys', []);
             if (! is_array($keys) || $keys === []) {
+                abort_unless(AdminAccess::canUseAdmin($request), 403, 'Autorisation insuffisante.');
+
                 return $next($request);
             }
 
@@ -74,10 +98,6 @@ class EnsureAdminApiAccess
                 'Autorisation insuffisante pour modifier l’habillage.'
             );
 
-            return $next($request);
-        }
-
-        if (str_starts_with($path, '/admin/api/users')) {
             return $next($request);
         }
 
@@ -104,5 +124,23 @@ class EnsureAdminApiAccess
         abort_unless(AdminAccess::isFullAccess($request), 403, 'Autorisation insuffisante.');
 
         return $next($request);
+    }
+
+    private function canReadPath(Request $request, string $path): bool
+    {
+        if (str_starts_with($path, '/admin/api/reservations')
+            || str_starts_with($path, '/admin/api/fiche-archive')
+            || str_starts_with($path, '/admin/api/web-reservations')) {
+            return AdminAccess::canReadMenus($request, AdminAccess::RESERVATION_MENUS);
+        }
+
+        if (str_starts_with($path, '/admin/api/state')
+            || str_starts_with($path, '/admin/api/admin-messages')
+            || str_starts_with($path, '/admin/api/appreciations')
+            || str_starts_with($path, '/admin/api/presence')) {
+            return AdminAccess::canUseAdmin($request);
+        }
+
+        return AdminAccess::canUseAdmin($request);
     }
 }

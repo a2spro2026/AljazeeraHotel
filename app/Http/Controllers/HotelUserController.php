@@ -70,8 +70,8 @@ class HotelUserController extends Controller
                     }
                 },
             ],
-            'password' => [$existing ? 'nullable' : 'required', 'string', 'min:8', 'max:100'],
-            'photo' => ['nullable', 'string', 'max:400000'],
+            'password' => [$existing ? 'nullable' : 'required', 'string', 'min:10', 'max:100', 'regex:/^(?=.*\p{L})(?=.*\d).+$/u'],
+            'photo' => ['nullable', 'string', 'max:560000'],
             'cin_copy' => ['nullable'],
         ], [
             'nom.required' => 'Le nom est obligatoire.',
@@ -92,7 +92,8 @@ class HotelUserController extends Controller
             'fiche_date.date' => 'Date invalide.',
             'login.unique' => 'Ce login est déjà utilisé.',
             'password.required' => 'Le mot de passe est obligatoire.',
-            'password.min' => 'Le mot de passe doit contenir au moins 8 caractères.',
+            'password.min' => 'Le mot de passe doit contenir au moins 10 caractères.',
+            'password.regex' => 'Le mot de passe doit contenir au moins une lettre et un chiffre.',
             'photo.max' => 'La photo est trop volumineuse.',
             'password.max' => 'Le mot de passe est trop long.',
         ]);
@@ -112,6 +113,8 @@ class HotelUserController extends Controller
 
         if (! array_key_exists('photo', $data) || $data['photo'] === null || $data['photo'] === '') {
             unset($data['photo']);
+        } else {
+            $this->assertPhoto((string) $data['photo']);
         }
 
         $cinCopy = $this->normalizeCinCopy($request->input('cin_copy'));
@@ -158,6 +161,18 @@ class HotelUserController extends Controller
         $this->syncSessionAuthIfCurrent($request, $user->fresh());
 
         return response()->json(['users' => $this->list()]);
+    }
+
+    private function assertPhoto(string $photo): void
+    {
+        abort_unless(
+            (bool) preg_match('#^data:image/(jpeg|jpg|png|webp);base64,#i', $photo),
+            422,
+            'La photo doit être une image JPEG, PNG ou WebP.'
+        );
+        $raw = substr($photo, (int) strpos($photo, ',') + 1);
+        $binary = base64_decode($raw, true);
+        abort_if($binary === false || strlen($binary) > 400 * 1024, 422, 'La photo dépasse 400 Ko.');
     }
 
     private function normalizeCinCopy(mixed $raw): ?string
@@ -232,7 +247,7 @@ class HotelUserController extends Controller
         $hasAuthMatrix = is_array($authMatrix) && $authMatrix !== [];
         $request->session()->put(
             'space_admin_auth',
-            ($user->profil === 'Direction' && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
+            (in_array($user->profil, ['Direction', 'Administration'], true) && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
         );
     }
 
@@ -253,13 +268,11 @@ class HotelUserController extends Controller
 
     private function authorizeManager(Request $request): void
     {
-        $session = $request->session();
-        $profil = $session->get('space_admin_profil');
-        $isManager = $session->get('space_admin') && ($profil !== null
-            ? in_array($profil, ['Direction', 'Administration'], true)
-            : in_array($session->get('space_admin_login'), config('admin_spaces.admin.manager_logins', []), true));
-
-        abort_unless($isManager, 403, 'Gestion des utilisateurs réservée à la Direction.');
+        abort_unless(
+            $request->session()->get('space_admin') && \App\Support\AdminAccess::canManageUsers($request),
+            403,
+            'Gestion des utilisateurs réservée à la Direction.'
+        );
     }
 
     private function list(): array

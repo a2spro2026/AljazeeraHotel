@@ -97,12 +97,13 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         if ($gate !== 'admin') {
             $request->session()->put("space_$gate", true);
         }
-        // Direction sans matrice = accès total. Sinon on applique les cases cochées.
+        // Direction / Administration sans matrice = accès total. Sinon on applique les cases cochées.
         $authMatrix = $user->autorisations;
         $hasAuthMatrix = is_array($authMatrix) && $authMatrix !== [];
+        $managerProfil = in_array($user->profil, ['Direction', 'Administration'], true);
         $request->session()->put(
             'space_admin_auth',
-            ($user->profil === 'Direction' && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
+            ($managerProfil && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
         );
         $request->session()->flash(
             'staff_welcome',
@@ -256,6 +257,16 @@ foreach ($protected as $name => $view) {
             return redirect()->route('home')
                 ->with('login_space', $name)
                 ->with('login_error', "Veuillez vous connecter à l'espace $label.");
+        }
+
+        if ($name === 'admin') {
+            $accessRequest = request();
+            \App\Support\AdminAccess::refreshSession($accessRequest);
+            abort_unless(
+                \App\Support\AdminAccess::canUseAdmin($accessRequest),
+                403,
+                'Autorisation insuffisante pour ouvrir l’administration.'
+            );
         }
 
         $storedLogin = session("space_{$name}_login");
