@@ -4643,7 +4643,7 @@
         }
         #adm-fiche-archive .fa-print-ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
         #adm-fiche-archive .fa-filters{
-            display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto auto;gap:10px;align-items:end;
+            display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto auto;gap:10px;align-items:end;
             margin:0 0 16px;padding:14px;border-radius:14px;background:#fff;border:1px solid rgba(197,160,89,.22);
         }
         #adm-fiche-archive .fa-filters label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#8a6a2f}
@@ -6283,19 +6283,19 @@
             display:inline-flex;align-items:center;justify-content:center;
             width:46px;height:36px;border-radius:6px;background:#efe8d8;color:#8a7a55;
         }
-        #fiche.panel.active,#stock-etat.panel.active,#regl.panel.active,#balance.panel.active,#stock-mouvement.panel.active{display:block;width:100%;max-width:none}
-        #fiche .bc-head,#stock-etat .bc-head,#regl .bc-head,#balance .bc-head,#stock-mouvement .bc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
-        #fiche .bc-head h2,#stock-etat .bc-head h2,#regl .bc-head h2,#balance .bc-head h2,#stock-mouvement .bc-head h2{margin:0}
-        #fiche .bc-add,#stock-etat .bc-add{
+        #fiche.panel.active,#stock-etat.panel.active,#regl.panel.active,#balance.panel.active,#stock-mouvement.panel.active,#restau-carte.panel.active,#restau-recette.panel.active{display:block;width:100%;max-width:none}
+        #fiche .bc-head,#stock-etat .bc-head,#regl .bc-head,#balance .bc-head,#stock-mouvement .bc-head,#restau-carte .bc-head,#restau-recette .bc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+        #fiche .bc-head h2,#stock-etat .bc-head h2,#regl .bc-head h2,#balance .bc-head h2,#stock-mouvement .bc-head h2,#restau-carte .bc-head h2,#restau-recette .bc-head h2{margin:0}
+        #fiche .bc-add,#stock-etat .bc-add,#restau-carte .bc-add,#restau-recette .bc-add{
             height:42px;padding:0 18px;border:0;border-radius:10px;cursor:pointer;
             background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1304;
             font:700 12px 'Montserrat',sans-serif;letter-spacing:.4px;
         }
-        #fiche .bc-add[hidden],#stock-etat .bc-add[hidden]{display:none}
+        #fiche .bc-add[hidden],#stock-etat .bc-add[hidden],#restau-carte .bc-add[hidden],#restau-recette .bc-add[hidden]{display:none}
         .frns-head-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
-        #stock-etat .bc-head .resa-eye-btn,#bon .bc-head .resa-eye-btn,#regl .bc-head .resa-eye-btn{flex-shrink:0}
+        #stock-etat .bc-head .resa-eye-btn,#bon .bc-head .resa-eye-btn,#regl .bc-head .resa-eye-btn,#restau-carte .bc-head .resa-eye-btn,#restau-recette .bc-head .resa-eye-btn{flex-shrink:0}
         #ra_table .ra-tbl-mnt:disabled,#ra_table .ra-tbl-st:disabled{opacity:1;cursor:default}
-        #fiche .bc-filters,#stock-etat .bc-filters,#bon .bc-filters,#regl .bc-filters,#stock-mouvement .bc-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+        #fiche .bc-filters,#stock-etat .bc-filters,#bon .bc-filters,#regl .bc-filters,#stock-mouvement .bc-filters,#restau-carte .bc-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
         #regl .bc-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
         #regl .bc-filters select{
             height:42px;border:1px solid rgba(197,160,89,.35);border-radius:10px;padding:0 12px;
@@ -6494,25 +6494,27 @@
         #ra_table .ra-tbl-mnt::-webkit-inner-spin-button{appearance:none;margin:0}
         .frns-m-cards{display:none}
         @media(max-width:900px){
-            #fiche .bc-filters,#stock-etat .bc-filters,#bon .bc-filters,#regl .bc-filters,#stock-mouvement .bc-filters,#balance .bc-cards{grid-template-columns:1fr}
+            #fiche .bc-filters,#stock-etat .bc-filters,#bon .bc-filters,#regl .bc-filters,#stock-mouvement .bc-filters,#restau-carte .bc-filters,#restau-recette .bc-filters,#balance .bc-cards{grid-template-columns:1fr}
             #ffModal .ff-form-one,#raModal .ra-form-one{grid-template-columns:1fr 1fr}
             #ecModal .ec-form-one{grid-template-columns:1fr 1fr}
-            #fiche .bc-head,#stock-etat .bc-head,#bon .bc-head,#regl .bc-head,#balance .bc-head,#stock-mouvement .bc-head{
+            #fiche .bc-head,#stock-etat .bc-head,#bon .bc-head,#regl .bc-head,#balance .bc-head,#stock-mouvement .bc-head,#restau-carte .bc-head,#restau-recette .bc-head{
                 flex-direction:column;align-items:stretch;gap:10px;margin-bottom:12px;
             }
-            #fiche .bc-head h2,#stock-etat .bc-head h2,#bon .bc-head h2,#regl .bc-head h2,#balance .bc-head h2,#stock-mouvement .bc-head h2{
+            #fiche .bc-head h2,#stock-etat .bc-head h2,#bon .bc-head h2,#regl .bc-head h2,#balance .bc-head h2,#stock-mouvement .bc-head h2,#restau-carte .bc-head h2,#restau-recette .bc-head h2{
                 text-align:left;font-size:26px;line-height:1.15;
             }
-            #fiche .bc-kicker,#stock-etat .bc-kicker,#bon .bc-kicker,#regl .bc-kicker,#balance .bc-kicker,#stock-mouvement .bc-kicker{
+            #fiche .bc-kicker,#stock-etat .bc-kicker,#bon .bc-kicker,#regl .bc-kicker,#balance .bc-kicker,#stock-mouvement .bc-kicker,#restau-carte .bc-kicker,#restau-recette .bc-kicker{
                 display:block;text-align:left;
             }
             #fiche .bc-add{width:100%}
             #bon .bc-head,#regl .bc-head{flex-direction:row;align-items:flex-end;justify-content:space-between}
-            #stock-etat .frns-head-actions{width:100%}
-            #stock-etat .bc-add{flex:1 1 auto;width:auto}
+            #stock-etat .frns-head-actions,#restau-carte .frns-head-actions,#restau-recette .frns-head-actions{width:100%}
+            #stock-etat .bc-add,#restau-carte .bc-add,#restau-recette .bc-add{flex:1 1 auto;width:auto}
             #fiche .bc-table-card .table-wrap,#stock-etat .bc-table-card .table-wrap,#bon .bc-table-card .table-wrap,
-            #regl .bc-table-card .table-wrap,#balance .bc-table-card .table-wrap,#stock-mouvement .bc-table-card .table-wrap{display:none}
-            #fiche .bc-table-card,#stock-etat .bc-table-card,#bon .bc-table-card,#regl .bc-table-card,#balance .bc-table-card,#stock-mouvement .bc-table-card{
+            #regl .bc-table-card .table-wrap,#balance .bc-table-card .table-wrap,#stock-mouvement .bc-table-card .table-wrap,
+            #restau-recette .bc-table-card .table-wrap{display:none}
+            #fiche .bc-table-card,#stock-etat .bc-table-card,#bon .bc-table-card,#regl .bc-table-card,#balance .bc-table-card,#stock-mouvement .bc-table-card,
+            #restau-recette .bc-table-card{
                 padding:0;background:transparent;border:0;box-shadow:none;
             }
             .frns-m-cards{display:grid;gap:10px}
@@ -6553,9 +6555,39 @@
         }
         @media print{
             .frns-m-cards{display:none!important}
-            #ecEyeBtn,#baEyeBtn,#raEyeBtn{display:none!important}
+            #ecEyeBtn,#baEyeBtn,#raEyeBtn,#rpEyeBtn,#rrEyeBtn{display:none!important}
             #fiche .bc-table-card .table-wrap,#stock-etat .bc-table-card .table-wrap,#bon .bc-table-card .table-wrap,
-            #regl .bc-table-card .table-wrap,#balance .bc-table-card .table-wrap,#stock-mouvement .bc-table-card .table-wrap{display:block!important}
+            #regl .bc-table-card .table-wrap,#balance .bc-table-card .table-wrap,#stock-mouvement .bc-table-card .table-wrap,
+            #restau-recette .bc-table-card .table-wrap{display:block!important}
+        }
+        .rp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+        .rp-card{background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(10,23,54,.05);display:flex;flex-direction:column}
+        .rp-card img,.rp-ph{width:100%;height:140px;object-fit:cover;background:#f4efe4;display:block}
+        .rp-ph{display:flex;align-items:center;justify-content:center;color:#8a7a55;font:700 12px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+        .rp-body{padding:12px 14px 10px}
+        .rp-name{display:block;font:700 14px/1.3 'Montserrat',sans-serif;color:var(--navy-mid);text-transform:uppercase}
+        .rp-price{display:block;margin-top:6px;font:700 22px/1 'Cormorant Garamond',serif;color:#0f2a5c}
+        .rp-act{display:flex;justify-content:center;gap:6px;padding:0 10px 12px}
+        .rp-empty{margin:0;padding:28px 12px;text-align:center;color:var(--muted);font:600 13px/1.4 'Montserrat',sans-serif;background:#fff;border-radius:14px;border:1px solid rgba(197,160,89,.22);grid-column:1/-1}
+        .rr-photo-row,.rp-photo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+        .rr-photo-row img,.rp-photo-row img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid rgba(197,160,89,.35);background:#efe8d8}
+        #restau-recette .bc-cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+        #restau-recette .rr-filters{
+            display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;gap:12px;
+            grid-template-columns:none;
+        }
+        #restau-recette .rr-filters > label{flex:0 0 180px;width:180px;min-width:0}
+        #restau-recette .rr-filters input{
+            width:100%;text-align:left;text-transform:none;
+        }
+        #restau-recette .rr-filters input[type="month"]{padding-right:8px}
+        @media(max-width:900px){
+            #restau-recette .rr-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+            #restau-recette .rr-filters > label{width:auto;flex:none}
+        }
+        #rrThumb{width:52px;height:40px;object-fit:cover;border-radius:6px;display:block;margin:0 auto;background:#efe8d8}
+        @media(max-width:560px){
+            .rp-grid{grid-template-columns:1fr 1fr}
         }
         @media(max-width:1100px){
             .bc-cards,.bc-filters,.bp-filters{grid-template-columns:1fr}
@@ -6679,7 +6711,7 @@ window.AJ_STATE_SYNC=(function(){
         'aj_ch_catalog','aj_ch_floors','aj_cfg_carousel','aj_cfg_hotel',
         'aj_ch_contenu','aj_origines','aj_bc_meta','aj_bp_meta',
         'aj_frns','aj_bons','aj_regls','aj_fact_clt','aj_stock_mv','aj_stock_etat','aj_etat_cmd',
-        'aj_pers','aj_ch_hist','aj_ch_status_log'
+        'aj_pers','aj_ch_hist','aj_ch_status_log','aj_restau_plats','aj_restau_recettes'
     ]);
     const origSetItem=Storage.prototype.setItem;
     let suppress=false;
@@ -7390,6 +7422,18 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <div class="sb-item" data-target="stock-mouvement"><span class="sb-dot"></span><span class="lbl">Mouvement stock</span></div>
                 </div>
             </div>
+            <div class="sb-group sec-achats">
+                <div class="sb-parent" id="restauParent">
+                    <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a4 4 0 008 0V3"/><path d="M8 11v10"/><path d="M16 3v18"/><path d="M16 8h4"/></svg></span>
+                    <span class="lbl">Restau</span>
+                    <span class="sb-badge">2</span>
+                    <span class="caret">&#9662;</span>
+                </div>
+                <div class="sb-sub" id="restauSub">
+                    <div class="sb-item" data-target="restau-carte"><span class="sb-dot"></span><span class="lbl">Carte Plats</span></div>
+                    <div class="sb-item" data-target="restau-recette"><span class="sb-dot"></span><span class="lbl">Recette</span></div>
+                </div>
+            </div>
 
             <div class="sb-section-label sec-fact">Facturation</div>
             <div class="sb-group sec-fact">
@@ -7520,7 +7564,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <path d="M21 3v6h-6"/>
                     </svg>
                 </button>
-                <div class="aj-bell-wrap" id="ajWebBellWrap">
+                <div class="aj-bell-wrap" id="ajWebBellWrap" @if($menuAuth !== null && empty(array_filter((array)($menuAuth['bell-web'] ?? [])))) hidden @endif>
                     <button type="button" class="aj-bell aj-web-bell" id="ajWebBellBtn" aria-label="Réservations en ligne" aria-expanded="false" title="Réservations en ligne">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
@@ -7538,7 +7582,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </div>
                     </div>
                 </div>
-                <div class="aj-bell-wrap" id="ajMsgBellWrap">
+                <div class="aj-bell-wrap" id="ajMsgBellWrap" @if($menuAuth !== null && empty(array_filter((array)($menuAuth['bell-msg'] ?? [])))) hidden @endif>
                     <button type="button" class="aj-bell aj-msg-bell" id="ajMsgBellBtn" aria-label="Messages admin" aria-expanded="false" title="Messages admin">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M4 6h16v12H4z"/>
@@ -7555,7 +7599,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </div>
                     </div>
                 </div>
-                <div class="aj-bell-wrap" id="ajChefBellWrap">
+                <div class="aj-bell-wrap" id="ajChefBellWrap" @if($menuAuth !== null && empty(array_filter((array)($menuAuth['bell-chef'] ?? [])))) hidden @endif>
                     <button type="button" class="aj-bell aj-chef-bell" id="ajChefBellBtn" aria-label="Chef cuisine" aria-expanded="false" title="Chef cuisine">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M14 18V6a2 2 0 00-2-2H4a2 2 0 00-2 2v11a1 1 0 001 1h2"/>
@@ -7576,7 +7620,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </div>
                     </div>
                 </div>
-                <div class="aj-bell-wrap" id="ajBellWrap">
+                <div class="aj-bell-wrap" id="ajBellWrap" @if($menuAuth !== null && empty(array_filter((array)($menuAuth['bell-alertes'] ?? [])))) hidden @endif>
                     <button type="button" class="aj-bell" id="ajBellBtn" aria-label="Notifications" aria-expanded="false" title="Notifications">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5"/>
@@ -8158,6 +8202,108 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </section>
 
+            {{-- RESTAU · CARTE PLATS --}}
+            <section class="panel frns-panel frns-compact ba-panel" id="restau-carte">
+                <div class="bc-head">
+                    <div>
+                        <div class="bc-kicker">Restau</div>
+                        <h2 class="serif">Carte Plats</h2>
+                    </div>
+                    <div class="frns-head-actions">
+                        <button type="button" class="resa-eye-btn" id="rpEyeBtn" aria-pressed="false" title="Afficher les filtres" aria-label="Afficher les filtres">
+                            <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                        </button>
+                        <button type="button" class="bc-add" id="rpAdd">Ajouter</button>
+                    </div>
+                </div>
+                <div class="bc-filters is-collapsed" id="rpFilters">
+                    <label>Plat<input type="search" id="rpNom" placeholder="Nom du plat" autocomplete="off"></label>
+                </div>
+                <div class="rp-grid" id="rpGrid"></div>
+                <div class="bc-modal" id="rpModal" aria-hidden="true">
+                    <div class="bc-dialog" role="dialog" aria-modal="true" aria-labelledby="rpPanelTitle">
+                        <h3 id="rpPanelTitle">Plat</h3>
+                        <div class="ec-form-one">
+                            <div class="field"><label>Nom du plat</label><input type="text" id="rp_nom" placeholder="Nom du plat" autocomplete="off"></div>
+                            <div class="field"><label>Prix</label><input type="number" id="rp_prix" placeholder="0.00" step="0.01" min="0"></div>
+                        </div>
+                        <div class="rp-photo-row">
+                            <img id="rpPhotoPrev" alt="" hidden>
+                            <button type="button" class="btn ghost" id="rpScanBtn">Scanner</button>
+                            <button type="button" class="btn ghost" id="rpPhotoBtn">Importer</button>
+                            <input type="file" id="rpScanFile" accept="image/*" capture="environment" hidden>
+                            <input type="file" id="rpPhotoFile" accept="image/*" hidden>
+                            <input type="hidden" id="rp_photo">
+                        </div>
+                        <div class="actions">
+                            <button type="button" class="btn gold" id="rpSaveBtn">Valider</button>
+                            <button type="button" class="btn ghost" id="rpCloseBtn">Fermer</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {{-- RESTAU · RECETTE --}}
+            <section class="panel frns-panel frns-compact ba-panel" id="restau-recette">
+                <div class="bc-head">
+                    <div>
+                        <div class="bc-kicker">Restau</div>
+                        <h2 class="serif">Recette</h2>
+                    </div>
+                    <div class="frns-head-actions">
+                        <button type="button" class="resa-eye-btn" id="rrEyeBtn" aria-pressed="false" title="Afficher les filtres" aria-label="Afficher les filtres">
+                            <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                        </button>
+                        <button type="button" class="bc-add" id="rrAdd">Ajouter</button>
+                    </div>
+                </div>
+                <div class="bc-cards">
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Nbrs recettes</div><div class="bc-val" id="rrKpiCount">0</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Montant global</div><div class="bc-val" id="rrKpiTotal">0.00</div></article>
+                </div>
+                <div class="bc-filters rr-filters is-collapsed" id="rrFilters">
+                    <label>De<input type="text" class="js-date" id="rrFrom" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></label>
+                    <label>À<input type="text" class="js-date" id="rrTo" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></label>
+                    <label>Mois<input type="month" id="rrMonth"></label>
+                    <label>Montant<input type="search" id="rrMntQ" placeholder="0.00" autocomplete="off" inputmode="decimal"></label>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table id="rr_table">
+                            <thead><tr>
+                                <th>Date</th><th>N°</th><th>Photo</th><th>Montant</th><th class="no-print">Action</th>
+                            </tr></thead>
+                            <tbody id="rr_tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="frns-m-cards" id="rrCards"></div>
+                </div>
+                <div class="bc-modal" id="rrModal" aria-hidden="true">
+                    <div class="bc-dialog" role="dialog" aria-modal="true" aria-labelledby="rrPanelTitle">
+                        <h3 id="rrPanelTitle">Reçu restauration</h3>
+                        <div class="ec-form-one">
+                            <div class="field"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="rr_date"></div>
+                            <div class="field"><label>N°</label><input type="text" id="rr_num" placeholder="Auto" readonly></div>
+                            <div class="field"><label>Montant</label><input type="number" id="rr_montant" placeholder="0.00" step="0.01" min="0"></div>
+                        </div>
+                        <div class="rr-photo-row">
+                            <img id="rrPhotoPrev" alt="" hidden>
+                            <button type="button" class="btn ghost" id="rrScanBtn">Scanner</button>
+                            <button type="button" class="btn ghost" id="rrPhotoBtn">Importer</button>
+                            <input type="file" id="rrScanFile" accept="image/*" capture="environment" hidden>
+                            <input type="file" id="rrPhotoFile" accept="image/*" hidden>
+                            <input type="hidden" id="rr_photo">
+                        </div>
+                        <div class="actions">
+                            <button type="button" class="btn gold" id="rrSaveBtn">Valider</button>
+                            <button type="button" class="btn ghost" id="rrCloseBtn">Fermer</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {{-- FACTURATION --}}
             <section class="panel" id="fact-frns">
                 <h2 class="serif">Facture Fournisseur</h2>
@@ -8633,11 +8779,12 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <div>
                         <div class="bc-kicker">Développeur</div>
                         <h2 class="serif">Fiche Archive</h2>
-                        <p id="faMeta" style="margin:6px 0 0;font-size:12px;color:#6b7280">Journal des 24 dernières heures, copies conservées même si le serveur n'a pas confirmé.</p>
+                        <p id="faMeta" style="margin:6px 0 0;font-size:12px;color:#6b7280">Journal de toute l’activité de l’hôtel. Recherche par jour, copies conservées même si le serveur n’a pas confirmé.</p>
                     </div>
                     <button type="button" class="btn-gold arch-print-btn" id="faPrint" title="Imprimer / PDF">Imprimer / PDF</button>
                 </div>
                 <div class="fa-filters">
+                    <label>Jour <input type="date" id="faJour"></label>
                     <label>De <input type="date" id="faFrom"></label>
                     <label>À <input type="date" id="faTo"></label>
                     <label>Mois <input type="month" id="faMonth"></label>
@@ -8647,31 +8794,13 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <button type="button" class="btn-ghost" id="faReset">24 h</button>
                 </div>
                 <div class="bc-cards">
-                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Événements</div><div class="bc-val" id="faCountEvents">0</div></article>
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Réservations</div><div class="bc-val" id="faCountResa">0</div></article>
                     <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">C-Occupées</div><div class="bc-val" id="faCountOcc">0</div></article>
                     <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Balance séjours</div><div class="bc-val" id="faCountBal">0</div></article>
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Recettes</div><div class="bc-val" id="faCountRec">0</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Achats</div><div class="bc-val" id="faCountAch">0</div></article>
                 </div>
-                <div class="block bc-table-card">
-                    <div class="fa-sheet-head" style="margin-top:0">
-                        <h3 class="serif">Réservations et mouvements</h3>
-                        <button type="button" class="fa-print-ico" data-fa-sheet="events" title="Imprimer la fiche Réservations et mouvements" aria-label="Imprimer la fiche Réservations et mouvements"></button>
-                    </div>
-                    <div class="table-wrap"><table class="arch-table" style="min-width:1100px"><thead><tr><th>Réf</th><th>Chambre</th><th>Client</th><th>Responsable</th><th>Origine</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Montant</th><th>Payé</th><th>Solde</th><th>Archive</th></tr></thead><tbody id="faEventsBody"><tr class="empty-row"><td colspan="12">Chargement…</td></tr></tbody></table></div>
-                </div>
-                <div class="block bc-table-card">
-                    <div class="fa-sheet-head">
-                        <h3 class="serif">C-Occupées actuelles</h3>
-                        <button type="button" class="fa-print-ico" data-fa-sheet="occupees" title="Imprimer la fiche C-Occupées" aria-label="Imprimer la fiche C-Occupées"></button>
-                    </div>
-                    <div class="table-wrap"><table class="arch-table" style="min-width:1100px"><thead><tr><th>Réf</th><th>Chambre</th><th>Client</th><th>Responsable</th><th>Origine</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Montant</th><th>Payé</th><th>Solde</th></tr></thead><tbody id="faOccBody"><tr class="empty-row"><td colspan="11">Chargement…</td></tr></tbody></table></div>
-                </div>
-                <div class="block bc-table-card">
-                    <div class="fa-sheet-head">
-                        <h3 class="serif">Balance séjours clôturés</h3>
-                        <button type="button" class="fa-print-ico" data-fa-sheet="balance" title="Imprimer la fiche Balance séjours" aria-label="Imprimer la fiche Balance séjours"></button>
-                    </div>
-                    <div class="table-wrap"><table class="arch-table" style="min-width:1100px"><thead><tr><th>Réf</th><th>Chambre</th><th>Client</th><th>Responsable</th><th>Origine</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Montant</th><th>Payé</th><th>Solde</th></tr></thead><tbody id="faBalBody"><tr class="empty-row"><td colspan="11">Chargement…</td></tr></tbody></table></div>
-                </div>
+                <div id="faSheets"></div>
             </section>
             <section class="panel" id="adm-message-admin">
                 <div class="bc-head">
@@ -9845,9 +9974,17 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(addF)addF.hidden=!window.ajFrnsPerm('fiche','saisir');
         const addE=document.getElementById('ecAdd');
         if(addE)addE.hidden=!window.ajFrnsPerm('stock-etat','saisir');
-        const chef=document.getElementById('ajChefBellWrap');
-        if(chef&&window.AJ_MENU_AUTH!=null)chef.hidden=!(window.ajMenuOn('stock-etat')||window.ajMenuOn('bon'));
+        window.ajApplyBellAuth?.();
     };
+    window.ajApplyBellAuth=function(){
+        const show=id=>window.AJ_IS_DEV===true||window.AJ_MENU_AUTH==null||window.ajFrnsPerm(id,'voir');
+        const map={ajWebBellWrap:'bell-web',ajMsgBellWrap:'bell-msg',ajChefBellWrap:'bell-chef',ajBellWrap:'bell-alertes'};
+        Object.entries(map).forEach(([wrapId,menu])=>{
+            const wrap=document.getElementById(wrapId);
+            if(wrap)wrap.hidden=!show(menu);
+        });
+    };
+    window.ajApplyBellAuth();
     window.ajOccPerm=function(perm){
         if(window.AJ_MENU_AUTH==null)return true;
         if(String(window.AJ_SESSION?.profil||'')==='Direction')return true;
@@ -10206,6 +10343,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(targetId==='dashboard'&&window.DASH)window.DASH.render();
         if(targetId==='stock-mouvement'&&typeof STOCK!=='undefined')STOCK.syncFromBons();
         if(targetId==='stock-etat'&&typeof ETAT!=='undefined')ETAT.render();
+        if(targetId==='restau-carte'&&window.RESTAU)window.RESTAU.renderPlats();
+        if(targetId==='restau-recette'&&window.RESTAU)window.RESTAU.renderRecettes();
         if(targetId==='ch-etat'&&typeof CHETAT!=='undefined')CHETAT.render();
         if(targetId==='ch-etages'&&typeof CHETAT!=='undefined')CHETAT.renderEtages();
         if(targetId==='ch-dispo'&&typeof CHDISPO!=='undefined')CHDISPO.render();
@@ -13636,7 +13775,332 @@ ETAT.init();
     initFilterEye('ecEyeBtn','ecFilters');
     initFilterEye('baEyeBtn','baFilters');
     initFilterEye('raEyeBtn','raFilters');
+    initFilterEye('rpEyeBtn','rpFilters');
+    initFilterEye('rrEyeBtn','rrFilters');
 })();
+</script>
+<script>
+const RESTAU=(function(){
+    const KP='aj_restau_plats';
+    const KR='aj_restau_recettes';
+    const load=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+    const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+    const live=list=>list.filter(x=>x&&!x._deleted);
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money=v=>typeof ajMoney==='function'?ajMoney(v):Number(v||0).toFixed(2);
+    const showDate=v=>typeof ajDate==='function'?(ajDate(v)||'—'):(v||'—');
+    const today=()=>typeof ajIso==='function'?ajIso(new Date().toISOString().slice(0,10)):new Date().toISOString().slice(0,10);
+    const can=(menu,perm)=>typeof window.ajFrnsPerm==='function'?window.ajFrnsPerm(menu,perm):true;
+    const deny=()=>window.ajFrnsDeny?window.ajFrnsDeny():alert('Autorisation insuffisante.');
+    const ico=()=>window.AJ_ICO||{};
+    let platId=null, recId=null, platRo=false, recRo=false;
+
+    function nextNum(list,prefix){
+        let max=0;
+        list.forEach(x=>{const m=String(x.num||'').match(new RegExp('^'+prefix+'(\\d+)$','i'));if(m)max=Math.max(max,parseInt(m[1],10));});
+        return prefix+String(max+1).padStart(4,'0');
+    }
+    function nextId(list,prefix){
+        let max=0;
+        list.forEach(x=>{const m=String(x.id||'').match(new RegExp('^'+prefix+'(\\d+)$','i'));if(m)max=Math.max(max,parseInt(m[1],10));});
+        return prefix+String(max+1).padStart(4,'0');
+    }
+    function setPhoto(hiddenId,imgId,data){
+        const hidden=document.getElementById(hiddenId);
+        const img=document.getElementById(imgId);
+        if(hidden)hidden.value=data||'';
+        if(!img)return;
+        if(data){img.src=data;img.hidden=false;}
+        else{img.hidden=true;img.removeAttribute('src');}
+    }
+    function compress(file){
+        return new Promise((resolve,reject)=>{
+            if(!file){resolve('');return;}
+            const reader=new FileReader();
+            reader.onload=()=>{
+                const img=new Image();
+                img.onload=()=>{
+                    const max=1400;
+                    let w=img.width,h=img.height;
+                    if(w>max||h>max){const r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r);}
+                    const c=document.createElement('canvas');
+                    c.width=w;c.height=h;
+                    c.getContext('2d').drawImage(img,0,0,w,h);
+                    let q=0.74, out=c.toDataURL('image/jpeg',q);
+                    while(out.length>700000&&q>0.45){q-=0.08;out=c.toDataURL('image/jpeg',q);}
+                    resolve(out);
+                };
+                img.onerror=()=>reject(new Error('photo'));
+                img.src=String(reader.result||'');
+            };
+            reader.onerror=()=>reject(new Error('photo'));
+            reader.readAsDataURL(file);
+        });
+    }
+    async function takePhoto(file,hiddenId,imgId){
+        if(!file)return;
+        try{setPhoto(hiddenId,imgId,await compress(file));}
+        catch(e){alert('Photo illisible.');}
+    }
+    function openModal(id){
+        const m=document.getElementById(id);
+        if(!m)return;
+        m.classList.add('show');
+        m.setAttribute('aria-hidden','false');
+    }
+    function closeModal(id){
+        const m=document.getElementById(id);
+        if(!m)return;
+        m.classList.remove('show');
+        m.setAttribute('aria-hidden','true');
+    }
+    function lockPlat(ro){
+        platRo=!!ro;
+        ['rp_nom','rp_prix'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=platRo;});
+        ['rpScanBtn','rpPhotoBtn','rpSaveBtn'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=platRo;});
+    }
+    function lockRec(ro){
+        recRo=!!ro;
+        ['rr_date','rr_montant'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=recRo;});
+        ['rrScanBtn','rrPhotoBtn','rrSaveBtn'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=recRo;});
+    }
+    function applyAuth(){
+        const rpAdd=document.getElementById('rpAdd');
+        const rrAdd=document.getElementById('rrAdd');
+        if(rpAdd)rpAdd.hidden=!can('restau-carte','saisir');
+        if(rrAdd)rrAdd.hidden=!can('restau-recette','saisir');
+    }
+
+    function renderPlats(){
+        const box=document.getElementById('rpGrid');
+        if(!box)return;
+        applyAuth();
+        const q=(document.getElementById('rpNom')?.value||'').trim().toLowerCase();
+        const list=live(load(KP)).filter(p=>!q||String(p.nom||'').toLowerCase().includes(q));
+        if(!list.length){
+            box.innerHTML='<p class="rp-empty">Aucun plat enregistré.</p>';
+            return;
+        }
+        const ic=ico();
+        box.innerHTML=list.map(p=>{
+            const id=esc(p.id);
+            const photo=p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.nom||'Plat')}">`:'<div class="rp-ph">Photo</div>';
+            return `<article class="rp-card" data-id="${id}">
+                ${photo}
+                <div class="rp-body"><b class="rp-name">${esc(p.nom||'—')}</b><span class="rp-price">${money(p.prix||0)}</span></div>
+                <div class="rp-act ba-actions">
+                    ${can('restau-carte','voir')?`<button type="button" class="bc-ico" title="Voir" onclick="RESTAU.viewPlat('${id}')">${ic.voir||''}</button>`:''}
+                    ${can('restau-carte','modifier')?`<button type="button" class="bc-ico" title="Modifier" onclick="RESTAU.editPlat('${id}')">${ic.edit||''}</button>`:''}
+                    ${can('restau-carte','supprimer')?`<button type="button" class="bc-ico" title="Supprimer" onclick="RESTAU.delPlat('${id}')">${ic.del||''}</button>`:''}
+                </div>
+            </article>`;
+        }).join('');
+    }
+    function fillPlat(p,ro){
+        platId=p?.id||null;
+        document.getElementById('rpPanelTitle').textContent=ro?'Plat':(platId?'Modifier le plat':'Nouveau plat');
+        document.getElementById('rp_nom').value=p?.nom||'';
+        document.getElementById('rp_prix').value=p&&p.prix!=null?Number(p.prix).toFixed(2):'';
+        setPhoto('rp_photo','rpPhotoPrev',p?.photo||'');
+        lockPlat(ro);
+        openModal('rpModal');
+    }
+    function newPlat(){
+        if(!can('restau-carte','saisir')){deny();return;}
+        fillPlat(null,false);
+    }
+    function editPlat(id){
+        if(!can('restau-carte','modifier')){deny();return;}
+        const p=live(load(KP)).find(x=>x.id===id);
+        if(p)fillPlat(p,false);
+    }
+    function viewPlat(id){
+        if(!can('restau-carte','voir')){deny();return;}
+        const p=live(load(KP)).find(x=>x.id===id);
+        if(p)fillPlat(p,true);
+    }
+    function savePlat(){
+        if(platRo)return;
+        if(platId?!can('restau-carte','modifier'):!can('restau-carte','saisir')){deny();return;}
+        const nom=(document.getElementById('rp_nom')?.value||'').trim();
+        const prix=Number(document.getElementById('rp_prix')?.value);
+        const photo=document.getElementById('rp_photo')?.value||'';
+        if(!nom){alert('Indiquez le nom du plat.');return;}
+        if(!(prix>=0)||document.getElementById('rp_prix')?.value===''){alert('Indiquez le prix du plat.');return;}
+        if(!photo){alert('Ajoutez la photo du plat.');return;}
+        const list=load(KP);
+        if(platId){
+            const i=list.findIndex(x=>x.id===platId);
+            if(i<0)return;
+            list[i]={...list[i],nom,prix,photo};
+        }else{
+            list.push({id:nextId(list,'RP'),nom,prix,photo});
+        }
+        save(KP,list);
+        closeModal('rpModal');
+        renderPlats();
+    }
+    function delPlat(id){
+        if(!can('restau-carte','supprimer')){deny();return;}
+        if(!confirm('Supprimer ce plat ?'))return;
+        const list=load(KP);
+        const i=list.findIndex(x=>x.id===id);
+        if(i<0)return;
+        list[i]={id:list[i].id,nom:list[i].nom,_deleted:true};
+        save(KP,list);
+        renderPlats();
+    }
+
+    function recIso(v){
+        return typeof ajIso==='function'?ajIso(v||''):String(v||'');
+    }
+    function filteredRecettes(){
+        const from=recIso(document.getElementById('rrFrom')?.value||'');
+        const to=recIso(document.getElementById('rrTo')?.value||'');
+        const month=document.getElementById('rrMonth')?.value||'';
+        const mntQ=(document.getElementById('rrMntQ')?.value||'').trim().replace(',','.');
+        return live(load(KR)).filter(r=>{
+            const iso=recIso(r.date||'');
+            if(from&&iso<from)return false;
+            if(to&&iso>to)return false;
+            if(month&&iso.slice(0,7)!==month)return false;
+            if(mntQ&&!String(Number(r.montant||0).toFixed(2)).includes(mntQ)&&!String(r.montant||'').includes(mntQ))return false;
+            return true;
+        }).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.num||'').localeCompare(String(a.num||'')));
+    }
+    function renderRecettes(){
+        const tb=document.getElementById('rr_tbody');
+        const cards=document.getElementById('rrCards');
+        if(!tb)return;
+        applyAuth();
+        const list=filteredRecettes();
+        const total=list.reduce((s,r)=>s+Number(r.montant||0),0);
+        const cEl=document.getElementById('rrKpiCount');
+        const tEl=document.getElementById('rrKpiTotal');
+        if(cEl)cEl.textContent=String(list.length);
+        if(tEl)tEl.textContent=money(total);
+        const ic=ico();
+        const actions=id=>`<div class="ba-actions">
+            ${can('restau-recette','voir')?`<button type="button" class="bc-ico" title="Voir" onclick="RESTAU.viewRec('${id}')">${ic.voir||''}</button>`:''}
+            ${can('restau-recette','modifier')?`<button type="button" class="bc-ico" title="Modifier" onclick="RESTAU.editRec('${id}')">${ic.edit||''}</button>`:''}
+            ${can('restau-recette','supprimer')?`<button type="button" class="bc-ico" title="Supprimer" onclick="RESTAU.delRec('${id}')">${ic.del||''}</button>`:''}
+        </div>`;
+        tb.innerHTML=list.length?list.map(r=>{
+            const id=esc(r.id);
+            const thumb=r.photo?`<img id="rrThumb" src="${esc(r.photo)}" alt="Reçu ${esc(r.num||'')}">`:'—';
+            return `<tr>
+                <td>${esc(showDate(r.date))}</td>
+                <td>${esc(r.num||'—')}</td>
+                <td>${thumb}</td>
+                <td>${money(r.montant||0)}</td>
+                <td class="no-print">${actions(id)}</td>
+            </tr>`;
+        }).join(''):'<tr class="empty-row"><td colspan="5">Aucun reçu enregistré.</td></tr>';
+        if(cards){
+            cards.innerHTML=list.length?list.map(r=>{
+                const id=esc(r.id);
+                return `<article class="frns-m-card">
+                    <div class="frns-m-head"><span class="frns-m-kicker">${esc(showDate(r.date))}</span><b class="frns-m-title">${esc(r.num||'Reçu')}</b></div>
+                    ${r.photo?`<img src="${esc(r.photo)}" alt="Reçu" style="width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:10px">`:''}
+                    <div class="frns-m-grid"><div class="frns-m-cell"><span>Montant</span><b>${money(r.montant||0)}</b></div></div>
+                    <div class="frns-m-act ba-actions">${actions(id)}</div>
+                </article>`;
+            }).join(''):'<p class="frns-m-empty">Aucun reçu enregistré.</p>';
+        }
+    }
+    function fillRec(r,ro){
+        recId=r?.id||null;
+        document.getElementById('rrPanelTitle').textContent=ro?'Reçu restauration':(recId?'Modifier le reçu':'Nouveau reçu');
+        const iso=r?.date||today();
+        document.getElementById('rr_date').value=showDate(iso)==='—'?showDate(today()):showDate(iso);
+        document.getElementById('rr_num').value=r?.num||nextNum(load(KR),'RC');
+        document.getElementById('rr_montant').value=r&&r.montant!=null?Number(r.montant).toFixed(2):'';
+        setPhoto('rr_photo','rrPhotoPrev',r?.photo||'');
+        lockRec(ro);
+        openModal('rrModal');
+    }
+    function newRec(){
+        if(!can('restau-recette','saisir')){deny();return;}
+        fillRec(null,false);
+    }
+    function editRec(id){
+        if(!can('restau-recette','modifier')){deny();return;}
+        const r=live(load(KR)).find(x=>x.id===id);
+        if(r)fillRec(r,false);
+    }
+    function viewRec(id){
+        if(!can('restau-recette','voir')){deny();return;}
+        const r=live(load(KR)).find(x=>x.id===id);
+        if(r)fillRec(r,true);
+    }
+    function saveRec(){
+        if(recRo)return;
+        if(recId?!can('restau-recette','modifier'):!can('restau-recette','saisir')){deny();return;}
+        const date=typeof ajIso==='function'?ajIso(document.getElementById('rr_date')?.value||''):'';
+        const montant=Number(document.getElementById('rr_montant')?.value);
+        const photo=document.getElementById('rr_photo')?.value||'';
+        if(!date){alert('Indiquez la date du reçu.');return;}
+        if(!(montant>0)){alert('Indiquez le montant du reçu.');return;}
+        if(!photo){alert('Scannez ou importez la photo du reçu.');return;}
+        const list=load(KR);
+        if(recId){
+            const i=list.findIndex(x=>x.id===recId);
+            if(i<0)return;
+            list[i]={...list[i],date,montant,photo};
+        }else{
+            list.push({id:nextId(list,'RR'),num:nextNum(list,'RC'),date,montant,photo});
+        }
+        save(KR,list);
+        closeModal('rrModal');
+        renderRecettes();
+    }
+    function delRec(id){
+        if(!can('restau-recette','supprimer')){deny();return;}
+        if(!confirm('Supprimer ce reçu ?'))return;
+        const list=load(KR);
+        const i=list.findIndex(x=>x.id===id);
+        if(i<0)return;
+        list[i]={id:list[i].id,num:list[i].num,date:list[i].date,montant:list[i].montant,_deleted:true};
+        save(KR,list);
+        renderRecettes();
+    }
+    function bindPhoto(btnId,fileId,hiddenId,imgId){
+        document.getElementById(btnId)?.addEventListener('click',()=>document.getElementById(fileId)?.click());
+        document.getElementById(fileId)?.addEventListener('change',e=>{
+            const file=e.target.files&&e.target.files[0];
+            e.target.value='';
+            takePhoto(file,hiddenId,imgId);
+        });
+    }
+    function bind(){
+        if(document.getElementById('restau-carte')?.dataset.bound)return;
+        if(document.getElementById('restau-carte'))document.getElementById('restau-carte').dataset.bound='1';
+        document.getElementById('rpAdd')?.addEventListener('click',newPlat);
+        document.getElementById('rrAdd')?.addEventListener('click',newRec);
+        document.getElementById('rpSaveBtn')?.addEventListener('click',savePlat);
+        document.getElementById('rrSaveBtn')?.addEventListener('click',saveRec);
+        document.getElementById('rpCloseBtn')?.addEventListener('click',()=>closeModal('rpModal'));
+        document.getElementById('rrCloseBtn')?.addEventListener('click',()=>closeModal('rrModal'));
+        document.getElementById('rpNom')?.addEventListener('input',renderPlats);
+        ['rrFrom','rrTo','rrMonth','rrMntQ'].forEach(id=>{
+            const el=document.getElementById(id);
+            if(!el)return;
+            el.addEventListener('input',renderRecettes);
+            el.addEventListener('change',renderRecettes);
+            el.addEventListener('focusout',renderRecettes);
+        });
+        bindPhoto('rpScanBtn','rpScanFile','rp_photo','rpPhotoPrev');
+        bindPhoto('rpPhotoBtn','rpPhotoFile','rp_photo','rpPhotoPrev');
+        bindPhoto('rrScanBtn','rrScanFile','rr_photo','rrPhotoPrev');
+        bindPhoto('rrPhotoBtn','rrPhotoFile','rr_photo','rrPhotoPrev');
+        document.getElementById('rpModal')?.addEventListener('click',e=>{if(e.target.id==='rpModal')closeModal('rpModal');});
+        document.getElementById('rrModal')?.addEventListener('click',e=>{if(e.target.id==='rrModal')closeModal('rrModal');});
+    }
+    function init(){bind();applyAuth();renderPlats();renderRecettes();}
+    return {init,renderPlats,renderRecettes,newPlat,editPlat,viewPlat,savePlat,delPlat,newRec,editRec,viewRec,saveRec,delRec};
+})();
+window.RESTAU=RESTAU;
+RESTAU.init();
 </script>
 
 <script>window.AJ_HOTEL_DEFAULTS=@json(config('hotel_rooms'));</script>
@@ -14446,12 +14910,18 @@ const CFG=(function(){
         {id:'dash-rooms',label:'Cadres chambres',section:'Tableau de bord',hint:'Aperçu visuel des chambres'},
         {id:'ch-reservations',label:'Réservations',section:'Pilotage',hint:'Liste et suivi des réservations'},
         {id:'ch-occupees',label:'C-Occupées',section:'Pilotage',hint:'Chambres actuellement occupées'},
+        {id:'bell-web',label:'Réservations en ligne',section:'Cloches',hint:'Cochez Voir pour afficher la cloche verte'},
+        {id:'bell-msg',label:'Messages admin',section:'Cloches',hint:'Cochez Voir pour afficher la cloche jaune'},
+        {id:'bell-chef',label:'Chef cuisine',section:'Cloches',hint:'Cochez Voir pour afficher la cloche camion'},
+        {id:'bell-alertes',label:'Notifications',section:'Cloches',hint:'Cochez Voir pour afficher la cloche rouge'},
         {id:'fiche',label:'Fiche fournisseur',section:'Achats & Stock',hint:'Fiches fournisseurs'},
         {id:'stock-etat',label:'État commande',section:'Achats & Stock',hint:'Saisir = envoyer · Modifier = valider ou convertir'},
         {id:'bon',label:'Bon d\'achat',section:'Achats & Stock',hint:'Bons d\'achat issus d\'un état commande validé'},
         {id:'regl',label:'Règlement achats',section:'Achats & Stock',hint:'Paiements fournisseurs'},
         {id:'balance',label:'Balance',section:'Achats & Stock',hint:'Soldes achats'},
         {id:'stock-mouvement',label:'Mouvement stock',section:'Achats & Stock',hint:'Entrées / sorties stock'},
+        {id:'restau-carte',label:'Carte Plats',section:'Restau',hint:'Plats, photos et prix'},
+        {id:'restau-recette',label:'Recette',section:'Restau',hint:'Reçus clients, montants et total'},
         {id:'fact-frns',label:'Facture Fournisseur',section:'Facturation',hint:'Factures reçues'},
         {id:'regl-frns',label:'Règl Fournisseur',section:'Facturation',hint:'Règlements fournisseurs'},
         {id:'releve-frns',label:'Relevé Compte Frns',section:'Facturation',hint:'Relevé compte fournisseur'},
@@ -16577,10 +17047,12 @@ if(window.AJ_SESSION&&typeof window.AJ_SESSION==='object'){
     window.AJ_SESSION=window.AJ_KEEPALIVE;
 }
 window.AJ_BELL=(function(){
+    const wrap=document.getElementById('ajBellWrap');
     const btn=document.getElementById('ajBellBtn');
     const dot=document.getElementById('ajBellDot');
     const panel=document.getElementById('ajBellPanel');
     const list=document.getElementById('ajBellList');
+    if(!btn||wrap?.hidden)return{refresh(){},toggle(){},ping(){}};
     let open=false;
     let pollTimer=null;
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
@@ -16735,9 +17207,11 @@ window.AJ_BELL=(function(){
     return{refresh,toggle,ping};
 })();
 window.AJ_WEB_BELL=(function(){
+    const wrap=document.getElementById('ajWebBellWrap');
     const API=window.AJ_WEB_RESA_API;
     const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
     const btn=document.getElementById('ajWebBellBtn');
+    if(!btn||wrap?.hidden)return{refresh(){},toggle(){}};
     const dot=document.getElementById('ajWebBellDot');
     const panel=document.getElementById('ajWebBellPanel');
     const list=document.getElementById('ajWebBellList');
@@ -16964,8 +17438,10 @@ window.AJ_WEB_BELL=(function(){
     return{refresh,toggle};
 })();
 window.AJ_CHEF_BELL=(function(){
+    const wrap=document.getElementById('ajChefBellWrap');
     const SEEN='aj_chef_cuisine_seen';
     const btn=document.getElementById('ajChefBellBtn');
+    if(!btn||wrap?.hidden)return{refresh(){},toggle(){},ping(){}};
     const dot=document.getElementById('ajChefBellDot');
     const panel=document.getElementById('ajChefBellPanel');
     const list=document.getElementById('ajChefBellList');
@@ -23608,41 +24084,101 @@ window.FICHEARCH=(function(){
         return label||'—';
     };
     const printIco=(window.AJ_ICO||{}).print||'Imprimer';
-    const sheets={
-        events:{title:'Réservations et mouvements',key:'events'},
-        occupees:{title:'C-Occupées actuelles',key:'occupees'},
-        balance:{title:'Balance séjours clôturés',key:'balance_sejours'}
-    };
-    let lastData={events:[],occupees:[],balance_sejours:[]};
-    document.querySelectorAll('#adm-fiche-archive [data-fa-sheet]').forEach(btn=>{btn.innerHTML=printIco;});
-    function rowsHtml(list, withArchive){
-        const cols=withArchive?12:11;
+    const stayCols=[
+        {k:'ref',l:'Réf'},{k:'num',l:'Chambre'},{k:'nom',l:'Client'},{k:'responsable',l:'Responsable'},
+        {k:'origine',l:'Origine',fmt:origineOf},{k:'date',l:'Arrivée',fmt:r=>showDate(r.date)},
+        {k:'depart',l:'Départ',fmt:r=>showDate(r.depart)},{k:'status',l:'Statut'},
+        {k:'montant',l:'Montant',fmt:r=>money(r.montant)},{k:'paye',l:'Payé',fmt:r=>money(r.paye)},
+        {k:'solde',l:'Solde',fmt:r=>money(r.solde)}
+    ];
+    const sheets=[
+        {id:'reservations',title:'Réservations confirmées',key:'reservations',cols:stayCols},
+        {id:'events',title:'Réservations et mouvements',key:'events',cols:stayCols.concat([{k:'archive',l:'Archive'}]),miss:true},
+        {id:'occupees',title:'C-Occupées',key:'occupees',cols:stayCols},
+        {id:'balance',title:'Balance séjours',key:'balance_sejours',cols:stayCols},
+        {id:'paiement',title:'Balance paiement',key:'balance_paiement',cols:[
+            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'ref',l:'Réf'},{k:'nom',l:'Client'},
+            {k:'montant',l:'Montant',fmt:r=>money(r.montant)},{k:'type',l:'Type'},{k:'nreg',l:'N° rég'},
+            {k:'bnq',l:'Banque'},{k:'tire',l:'Tiré'},{k:'encaisse',l:'Encaissé',fmt:r=>showDate(r.encaisse)},
+            {k:'solde',l:'Solde',fmt:r=>money(r.solde)}
+        ]},
+        {id:'clients',title:'Balance clients',key:'balance_clients',cols:[
+            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'ref',l:'Réf'},{k:'nom',l:'Client'},{k:'num',l:'Chambre'},
+            {k:'nuits',l:'Nuits'},{k:'tarif',l:'Tarif',fmt:r=>money(r.tarif)},{k:'montant',l:'Total',fmt:r=>money(r.montant)},
+            {k:'paye',l:'Payé',fmt:r=>money(r.paye)},{k:'type',l:'Type'},{k:'solde',l:'Solde',fmt:r=>money(r.solde)}
+        ]},
+        {id:'fiches',title:'Fiche clients',key:'fiches_clients',cols:[
+            {k:'nom',l:'Client'},{k:'cin',l:'CIN'},{k:'nationalite',l:'Nationalité'},{k:'tel',l:'Tél'},
+            {k:'num',l:'Chambre'},{k:'date',l:'Arrivée',fmt:r=>showDate(r.date)},{k:'depart',l:'Départ',fmt:r=>showDate(r.depart)},
+            {k:'responsable',l:'Responsable'}
+        ]},
+        {id:'factures',title:'Factures clients',key:'factures_clients',cols:[
+            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'num',l:'N° facture'},{k:'nom',l:'Client'},{k:'cin',l:'CIN'},
+            {k:'chambre',l:'Chambre'},{k:'arrDate',l:'Arrivée',fmt:r=>showDate(r.arrDate)},{k:'depDate',l:'Départ',fmt:r=>showDate(r.depDate)},
+            {k:'nuits',l:'Nuits'},{k:'total',l:'Total',fmt:r=>money(r.total)},{k:'type',l:'Type'}
+        ]},
+        {id:'web',title:'Réservations en ligne',key:'reservations_web',cols:[
+            {k:'ref',l:'Réf'},{k:'nom',l:'Client'},{k:'num',l:'Chambre'},{k:'date',l:'Arrivée',fmt:r=>showDate(r.date)},
+            {k:'depart',l:'Départ',fmt:r=>showDate(r.depart)},{k:'tel',l:'Tél'},{k:'status',l:'Statut'},
+            {k:'montant',l:'Montant',fmt:r=>money(r.montant)}
+        ]},
+        {id:'recettes',title:'Recette',key:'recettes',cols:[
+            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'num',l:'N° reçu'},{k:'montant',l:'Montant',fmt:r=>money(r.montant)}
+        ]},
+        {id:'etats',title:'État commande',key:'etats_commande',cols:[
+            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'numEtat',l:'N° état'},{k:'frnsNom',l:'Fournisseur'},
+            {k:'qte',l:'Qté'},{k:'montant',l:'Montant',fmt:r=>money(r.montant)},{k:'statut',l:'Statut'},{k:'envoyePar',l:'Envoyé par'}
+        ]},
+        {id:'bons',title:'Bons d\'achat',key:'bons',cols:[
+            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'num',l:'N° bon'},{k:'etatNum',l:'État'},{k:'frnsNom',l:'Fournisseur'},
+            {k:'total',l:'Total',fmt:r=>money(r.total)},{k:'typeRegl',l:'Type rég'},{k:'echeance',l:'Échéance'}
+        ]},
+        {id:'reglements',title:'Règlements achats',key:'reglements_achats',cols:[
+            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'ref',l:'Réf'},{k:'type',l:'Type'},{k:'num',l:'N°'},
+            {k:'banq',l:'Banque'},{k:'tire',l:'Tiré'},{k:'montant',l:'Montant',fmt:r=>money(r.montant)},{k:'statut',l:'Statut'}
+        ]},
+        {id:'stock',title:'Mouvement stock',key:'mouvements_stock',cols:[
+            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'produit',l:'Produit'},{k:'qte',l:'Qté'},
+            {k:'type',l:'Type'},{k:'frnsNom',l:'Fournisseur'}
+        ]}
+    ];
+    let lastData={};
+    function cell(row,col){
+        const raw=col.fmt?col.fmt(row):(row?.[col.k]);
+        return raw==null||raw===''?'—':raw;
+    }
+    function rowsHtml(list,sheet){
+        const cols=sheet.cols.length;
         if(!Array.isArray(list)||!list.length)return '<tr class="empty-row"><td colspan="'+cols+'">Aucune donnée sur cette période.</td></tr>';
         return list.map(r=>{
-            const miss=withArchive&&r.archive==='Non confirmée serveur';
-            return '<tr'+(miss?' class="fa-miss"':'')+'>'
-            +'<td>'+esc(r.ref||'—')+'</td>'
-            +'<td>'+esc(r.num||'—')+'</td>'
-            +'<td>'+esc(r.nom||'—')+'</td>'
-            +'<td>'+esc(r.responsable||'—')+'</td>'
-            +'<td>'+esc(origineOf(r))+'</td>'
-            +'<td>'+esc(showDate(r.date))+'</td>'
-            +'<td>'+esc(showDate(r.depart))+'</td>'
-            +'<td>'+esc(r.status||'—')+'</td>'
-            +'<td>'+esc(money(r.montant))+'</td>'
-            +'<td>'+esc(money(r.paye))+'</td>'
-            +'<td>'+esc(money(r.solde))+'</td>'
-            +(withArchive?'<td>'+esc(r.archive||'Confirmée')+'</td>':'')
-            +'</tr>';
+            const miss=sheet.miss&&r.archive==='Non confirmée serveur';
+            return '<tr'+(miss?' class="fa-miss"':'')+'>'+sheet.cols.map(c=>'<td>'+esc(cell(r,c))+'</td>').join('')+'</tr>';
+        }).join('');
+    }
+    function paintSheets(){
+        const host=document.getElementById('faSheets');
+        if(!host)return;
+        host.innerHTML=sheets.map((sheet,idx)=>{
+            const list=Array.isArray(lastData[sheet.key])?lastData[sheet.key]:[];
+            return '<div class="block bc-table-card">'
+                +'<div class="fa-sheet-head"'+(idx===0?' style="margin-top:0"':'')+'>'
+                +'<h3 class="serif">'+esc(sheet.title)+'</h3>'
+                +'<button type="button" class="fa-print-ico" data-fa-sheet="'+esc(sheet.id)+'" title="Imprimer '+esc(sheet.title)+'" aria-label="Imprimer '+esc(sheet.title)+'">'+printIco+'</button>'
+                +'</div>'
+                +'<div class="table-wrap"><table class="arch-table" style="min-width:980px"><thead><tr>'
+                +sheet.cols.map(c=>'<th>'+esc(c.l)+'</th>').join('')
+                +'</tr></thead><tbody>'+rowsHtml(list,sheet)+'</tbody></table></div></div>';
         }).join('');
     }
     function faQuery(){
         const q=new URLSearchParams();
+        const jour=document.getElementById('faJour')?.value||'';
         const from=document.getElementById('faFrom')?.value||'';
         const to=document.getElementById('faTo')?.value||'';
         const month=document.getElementById('faMonth')?.value||'';
         const client=document.getElementById('faClient')?.value||'';
         const responsable=document.getElementById('faResp')?.value||'';
+        if(jour)q.set('jour',jour);
         if(from)q.set('from',from);
         if(to)q.set('to',to);
         if(month)q.set('month',month);
@@ -23652,30 +24188,15 @@ window.FICHEARCH=(function(){
         return s?('?'+s):'';
     }
     function printSheet(id){
-        const sheet=sheets[id];
+        const sheet=sheets.find(s=>s.id===id);
         if(!sheet)return;
         const list=Array.isArray(lastData[sheet.key])?lastData[sheet.key]:[];
-        const withArchive=sheet.key==='events';
         const w=window.open('','_blank','width=980,height=720');
         if(!w)return;
         const body=list.length
-            ? list.map(r=>'<tr>'
-                +'<td>'+esc(r.ref||'—')+'</td>'
-                +'<td>'+esc(r.num||'—')+'</td>'
-                +'<td>'+esc(r.nom||'—')+'</td>'
-                +'<td>'+esc(r.responsable||'—')+'</td>'
-                +'<td>'+esc(origineOf(r))+'</td>'
-                +'<td>'+esc(showDate(r.date))+'</td>'
-                +'<td>'+esc(showDate(r.depart))+'</td>'
-                +'<td>'+esc(r.status||'—')+'</td>'
-                +'<td>'+esc(money(r.montant))+'</td>'
-                +'<td>'+esc(money(r.paye))+'</td>'
-                +'<td>'+esc(money(r.solde))+'</td>'
-                +(withArchive?'<td>'+esc(r.archive||'Confirmée')+'</td>':'')
-                +'</tr>').join('')
-            : '<tr><td colspan="'+(withArchive?12:11)+'">Aucune donnée sur cette période.</td></tr>';
-        const archiveHead=withArchive?'<th>Archive</th>':'';
-        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Fiche Archive · '+esc(sheet.title)+'</title><style>body{font-family:Georgia,serif;padding:28px;color:#1a2332;text-transform:uppercase}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}h2{margin:18px 0 10px;font-size:18px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #d9d0bc;padding:8px 10px;text-align:left;font-size:12px}th{background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Fiche Archive</p><h2>'+esc(sheet.title)+'</h2><table><thead><tr><th>Réf</th><th>Chambre</th><th>Client</th><th>Responsable</th><th>Origine</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Montant</th><th>Payé</th><th>Solde</th>'+archiveHead+'</tr></thead><tbody>'+body+'</tbody></table></body></html>');
+            ? list.map(r=>'<tr>'+sheet.cols.map(c=>'<td>'+esc(cell(r,c))+'</td>').join('')+'</tr>').join('')
+            : '<tr><td colspan="'+sheet.cols.length+'">Aucune donnée sur cette période.</td></tr>';
+        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Fiche Archive · '+esc(sheet.title)+'</title><style>body{font-family:Georgia,serif;padding:28px;color:#1a2332;text-transform:uppercase}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}h2{margin:18px 0 10px;font-size:18px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #d9d0bc;padding:8px 10px;text-align:left;font-size:12px}th{background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Fiche Archive</p><h2>'+esc(sheet.title)+'</h2><table><thead><tr>'+sheet.cols.map(c=>'<th>'+esc(c.l)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></body></html>');
         w.document.close();
         w.focus();
         w.print();
@@ -23691,35 +24212,45 @@ window.FICHEARCH=(function(){
             }
             if(!res.ok)throw new Error('archive');
             const data=await res.json();
-            document.getElementById('faCountEvents').textContent=String(data?.counts?.events||0);
+            lastData=data&&typeof data==='object'?data:{};
+            document.getElementById('faCountResa').textContent=String(data?.counts?.reservations||0);
             document.getElementById('faCountOcc').textContent=String(data?.counts?.occupees||0);
             document.getElementById('faCountBal').textContent=String(data?.counts?.balance_sejours||0);
-            lastData={
-                events:Array.isArray(data.events)?data.events:[],
-                occupees:Array.isArray(data.occupees)?data.occupees:[],
-                balance_sejours:Array.isArray(data.balance_sejours)?data.balance_sejours:[]
-            };
-            document.getElementById('faEventsBody').innerHTML=rowsHtml(lastData.events,true);
-            document.getElementById('faOccBody').innerHTML=rowsHtml(lastData.occupees,false);
-            document.getElementById('faBalBody').innerHTML=rowsHtml(lastData.balance_sejours,false);
+            document.getElementById('faCountRec').textContent=String(data?.counts?.recettes||0);
+            document.getElementById('faCountAch').textContent=String((data?.counts?.bons||0)+(data?.counts?.reglements_achats||0)+(data?.counts?.etats_commande||0));
+            paintSheets();
             if(meta){
                 const miss=Number(data?.counts?.non_confirmees||0);
-                meta.textContent=(data.range==='24h'?'Journal des 24 dernières heures. ':'Résultat de recherche. ')+'Généré le '+(data.generated_at||'')+'. '+(miss?miss+' saisie(s) non confirmée(s) par le serveur.':'Toutes les saisies affichées sont confirmées.');
+                const label=data.range==='jour'?'Journal du jour. ':(data.range==='24h'?'Journal des 24 dernières heures. ':'Résultat de recherche. ');
+                meta.textContent=label+'Généré le '+(data.generated_at||'')+'. '+(miss?miss+' saisie(s) non confirmée(s) par le serveur.':'Toutes les saisies affichées sont confirmées.');
             }
         }catch(e){
             if(meta)meta.textContent='Impossible de charger la Fiche Archive pour le moment.';
         }
     }
     document.getElementById('faSearch')?.addEventListener('click',()=>render());
+    document.getElementById('faJour')?.addEventListener('change',()=>{
+        const jour=document.getElementById('faJour')?.value||'';
+        if(!jour)return;
+        const from=document.getElementById('faFrom');
+        const to=document.getElementById('faTo');
+        const month=document.getElementById('faMonth');
+        if(from)from.value=jour;
+        if(to)to.value=jour;
+        if(month)month.value='';
+        render();
+    });
     document.getElementById('faReset')?.addEventListener('click',()=>{
-        ['faFrom','faTo','faMonth','faClient','faResp'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+        ['faJour','faFrom','faTo','faMonth','faClient','faResp'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
         render();
     });
     document.getElementById('faMonth')?.addEventListener('change',()=>{
         const month=document.getElementById('faMonth')?.value||'';
         if(!month)return;
+        const jour=document.getElementById('faJour');
         const from=document.getElementById('faFrom');
         const to=document.getElementById('faTo');
+        if(jour)jour.value='';
         if(from)from.value=month+'-01';
         if(to){
             const end=new Date(Number(month.slice(0,4)), Number(month.slice(5,7)), 0);
@@ -23738,11 +24269,14 @@ window.FICHEARCH=(function(){
         const btn=e.target.closest('[data-fa-sheet]');
         if(btn)printSheet(btn.getAttribute('data-fa-sheet'));
     });
+    paintSheets();
     return{render};
 })();
 
 window.MSGBELL=(function(){
+    const wrap=document.getElementById('ajMsgBellWrap');
     const btn=document.getElementById('ajMsgBellBtn');
+    if(!btn||wrap?.hidden)return{refresh(){}};
     const dot=document.getElementById('ajMsgBellDot');
     const panel=document.getElementById('ajMsgBellPanel');
     const list=document.getElementById('ajMsgBellList');

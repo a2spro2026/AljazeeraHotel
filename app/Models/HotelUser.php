@@ -13,13 +13,14 @@ class HotelUser extends Model
         'S. Commercial',
         'House Keeping',
         'S. Technique',
+        'Restau',
     ];
 
     public const COMM_PROFILS = ['Accueil', 'Administration', 'Facturation', 'Service Achats', 'Service Technique'];
 
     public const PROFILS = [
         'Direction', 'Administration', 'Réception', 'S. Commercial', 'House Keeping', 'S. Technique',
-        'Comptabilité', 'Commercial', 'Maintenance', 'Restauration',
+        'Comptabilité', 'Commercial', 'Maintenance', 'Restauration', 'Restau',
         'Accueil', 'Facturation', 'Service Achats', 'Service Technique',
     ];
 
@@ -31,7 +32,7 @@ class HotelUser extends Model
 
     /** Profils autorisés à ouvrir chaque espace. */
     public const SPACE_PROFILS = [
-        'admin' => ['Direction', 'Administration', 'Réception', 'House Keeping', 'Maintenance', 'Restauration'],
+        'admin' => ['Direction', 'Administration', 'Réception', 'House Keeping', 'Maintenance', 'Restauration', 'Restau'],
         'facturation' => ['Direction', 'Administration', 'Comptabilité', 'Facturation'],
         'commercial' => ['Direction', 'Administration', 'S. Commercial', 'Commercial', 'Accueil', 'Facturation', 'Service Achats', 'S. Technique', 'Service Technique'],
         'administration' => ['Direction', 'Administration'],

@@ -25,6 +25,8 @@ class HotelState
         'aj_pers',
         'aj_ch_hist',
         'aj_ch_status_log',
+        'aj_restau_plats',
+        'aj_restau_recettes',
     ];
 
     public const PUBLIC_KEYS = [
@@ -427,7 +429,7 @@ class HotelState
 
             $changed = false;
             $nowMs = (int) round(microtime(true) * 1000);
-            $listKeys = ['aj_frns', 'aj_bons', 'aj_regls', 'aj_fact_clt', 'aj_pers', 'aj_ch_hist', 'aj_stock_mv', 'aj_etat_cmd'];
+            $listKeys = ['aj_frns', 'aj_bons', 'aj_regls', 'aj_fact_clt', 'aj_pers', 'aj_ch_hist', 'aj_stock_mv', 'aj_etat_cmd', 'aj_restau_plats', 'aj_restau_recettes'];
             $mapKeys = ['aj_bc_meta', 'aj_bp_meta', 'aj_stock_etat'];
 
             foreach (self::ALLOWED_KEYS as $k) {

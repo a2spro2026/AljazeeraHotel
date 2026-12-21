@@ -51,6 +51,11 @@ class HotelAdminMessageController extends Controller
     private function authorizeSpace(Request $request): void
     {
         abort_unless($request->session()->get('space_admin'), 403, 'Connexion admin requise.');
+        abort_unless(
+            \App\Support\AdminAccess::canReadMenus($request, ['bell-msg']),
+            403,
+            'Autorisation insuffisante pour les messages admin.'
+        );
     }
 
     private function authorizeDeveloper(Request $request): void

@@ -16,6 +16,7 @@ class StaffWelcome
             'commercial' => $hello.'bienvenue au Service Commercial. Nous vous souhaitons une belle journée, pleine d’échanges utiles et de belles réservations.',
             'housekeeping' => $hello.'bienvenue en House Keeping. Merci pour votre soin : chaque chambre préparée fait la différence pour nos clients.',
             'technique' => $hello.'bienvenue au Service Technique. Merci pour votre vigilance : votre travail garde l’hôtel confortable et sûr.',
+            'restau' => $hello.'bienvenue au Restau. Nous vous souhaitons un service soigné et une belle journée en salle.',
             'facturation' => $hello.'bienvenue en Facturation. Nous vous souhaitons une journée précise et sereine.',
             default => $hello.'bienvenue dans l’espace '.$role.'. Nous sommes heureux de vous accueillir.',
         };
@@ -46,6 +47,7 @@ class StaffWelcome
             'commercial' => 'Bienvenue, Service Commercial. Nous sommes heureux de vous accueillir.',
             'housekeeping' => 'Bienvenue, House Keeping. Nous sommes heureux de vous accueillir.',
             'technique' => 'Bienvenue, Service Technique. Nous sommes heureux de vous accueillir.',
+            'restau' => 'Bienvenue, Restau. Nous sommes heureux de vous accueillir.',
             default => 'Bienvenue sur Al Jazeera Hotel. Nous sommes heureux de vous accueillir.',
         };
     }
@@ -75,6 +77,7 @@ class StaffWelcome
             str_contains($value, 'commercial') => 'commercial',
             str_contains($value, 'house') || str_contains($value, 'keeping') => 'housekeeping',
             str_contains($value, 'technique') || str_contains($value, 'maintenance') => 'technique',
+            $value === 'restau' => 'restau',
             str_contains($value, 'facturation') || str_contains($value, 'comptab') => 'facturation',
             default => 'autre',
         };

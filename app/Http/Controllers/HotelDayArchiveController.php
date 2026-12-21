@@ -16,6 +16,7 @@ class HotelDayArchiveController extends Controller
         $filters = $request->validate([
             'from' => ['nullable', 'date'],
             'to' => ['nullable', 'date'],
+            'jour' => ['nullable', 'date'],
             'month' => ['nullable', 'regex:/^\d{4}-\d{2}$/'],
             'client' => ['nullable', 'string', 'max:80'],
             'responsable' => ['nullable', 'string', 'max:80'],

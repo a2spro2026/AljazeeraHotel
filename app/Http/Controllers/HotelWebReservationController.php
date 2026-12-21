@@ -112,5 +112,10 @@ class HotelWebReservationController extends Controller
     private function authorizeSpace(Request $request): void
     {
         abort_unless($request->session()->get('space_admin'), 403, 'Connexion admin requise.');
+        abort_unless(
+            \App\Support\AdminAccess::canReadMenus($request, ['bell-web', 'ch-reservations']),
+            403,
+            'Autorisation insuffisante pour les réservations en ligne.'
+        );
     }
 }

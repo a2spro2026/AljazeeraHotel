@@ -205,6 +205,60 @@ class AdminApiAccessTest extends TestCase
         $this->assertIsArray($keys);
         $this->assertArrayNotHasKey('aj_frns', $keys);
         $this->assertArrayNotHasKey('aj_pers', $keys);
+        $this->assertArrayNotHasKey('aj_restau_plats', $keys);
+        $this->assertArrayNotHasKey('aj_restau_recettes', $keys);
+    }
+
+    public function test_restau_with_recette_write_can_save_receipts(): void
+    {
+        HotelUser::create([
+            'code' => 'Ut0109',
+            'nom' => 'Chef Restau',
+            'profil' => 'Restau',
+            'login' => 'restau.ok',
+            'password' => 'Secret1234',
+            'autorisations' => [
+                'restau-recette' => ['saisir' => true, 'modifier' => true, 'supprimer' => false, 'imprimer' => true, 'voir' => true],
+            ],
+        ]);
+
+        $this->withSession([
+            'space_admin' => true,
+            'space_admin_login' => 'restau.ok',
+            'space_admin_profil' => 'Restau',
+        ])->postJson('/admin/api/state', [
+            'keys' => [
+                'aj_restau_recettes' => [
+                    ['id' => 'RR0001', 'num' => 'RC0001', 'date' => '2026-12-21', 'montant' => 120.5],
+                ],
+            ],
+        ])->assertOk();
+    }
+
+    public function test_reception_cannot_overwrite_restau_receipts(): void
+    {
+        HotelUser::create([
+            'code' => 'Ut0110',
+            'nom' => 'Recep Restau',
+            'profil' => 'Réception',
+            'login' => 'recep.restau',
+            'password' => 'Secret1234',
+            'autorisations' => [
+                'ch-occupees' => ['saisir' => true, 'modifier' => true, 'supprimer' => false, 'imprimer' => true, 'voir' => true],
+            ],
+        ]);
+
+        $this->withSession([
+            'space_admin' => true,
+            'space_admin_login' => 'recep.restau',
+            'space_admin_profil' => 'Réception',
+        ])->postJson('/admin/api/state', [
+            'keys' => [
+                'aj_restau_recettes' => [
+                    ['id' => 'RR0001', 'montant' => 10],
+                ],
+            ],
+        ])->assertForbidden();
     }
 
     public function test_administration_without_matrix_keeps_full_access_on_login(): void
@@ -239,6 +293,83 @@ class AdminApiAccessTest extends TestCase
             ])
             ->assertStatus(422)
             ->assertJsonValidationErrors('password');
+    }
+
+    public function test_user_without_web_bell_cannot_read_web_reservations(): void
+    {
+        HotelUser::create([
+            'code' => 'Ut0111',
+            'nom' => 'Sans Cloche Web',
+            'profil' => 'Réception',
+            'login' => 'sans.cloche.web',
+            'password' => 'Secret1234',
+            'autorisations' => [
+                'dashboard' => ['saisir' => false, 'modifier' => false, 'supprimer' => false, 'imprimer' => false, 'voir' => true],
+            ],
+        ]);
+
+        $this->withSession([
+            'space_admin' => true,
+            'space_admin_login' => 'sans.cloche.web',
+            'space_admin_profil' => 'Réception',
+        ])->getJson('/admin/api/web-reservations')->assertForbidden();
+    }
+
+    public function test_user_with_web_bell_can_read_web_reservations(): void
+    {
+        HotelUser::create([
+            'code' => 'Ut0112',
+            'nom' => 'Cloche Web',
+            'profil' => 'Réception',
+            'login' => 'cloche.web',
+            'password' => 'Secret1234',
+            'autorisations' => [
+                'bell-web' => ['saisir' => false, 'modifier' => false, 'supprimer' => false, 'imprimer' => false, 'voir' => true],
+            ],
+        ]);
+
+        $this->withSession([
+            'space_admin' => true,
+            'space_admin_login' => 'cloche.web',
+            'space_admin_profil' => 'Réception',
+        ])->getJson('/admin/api/web-reservations')->assertOk();
+    }
+
+    public function test_chef_bell_can_read_order_state_keys(): void
+    {
+        HotelUser::create([
+            'code' => 'Ut0113',
+            'nom' => 'Cloche Chef',
+            'profil' => 'Réception',
+            'login' => 'cloche.chef',
+            'password' => 'Secret1234',
+            'autorisations' => [
+                'bell-chef' => ['saisir' => false, 'modifier' => false, 'supprimer' => false, 'imprimer' => false, 'voir' => true],
+            ],
+        ]);
+
+        $session = [
+            'space_admin' => true,
+            'space_admin_login' => 'cloche.chef',
+            'space_admin_profil' => 'Réception',
+            'space_admin_auth' => [
+                'bell-chef' => ['voir' => true],
+            ],
+        ];
+
+        $keys = $this->withSession($session)->getJson('/admin/api/state')->assertOk()->json('keys');
+        $this->assertIsArray($keys);
+        $this->assertArrayNotHasKey('aj_frns', $keys);
+
+        $request = \Illuminate\Http\Request::create('/admin/api/state', 'GET');
+        $request->setLaravelSession($this->app['session.store']);
+        foreach ($session as $key => $value) {
+            $request->session()->put($key, $value);
+        }
+        $this->assertTrue(\App\Support\AdminAccess::canReadStateKey($request, 'aj_etat_cmd'));
+        $this->assertTrue(\App\Support\AdminAccess::canReadStateKey($request, 'aj_bons'));
+        $this->assertFalse(\App\Support\AdminAccess::canWriteStateKey($request, 'aj_etat_cmd'));
+        $this->assertFalse(\App\Support\AdminAccess::canWriteStateKey($request, 'aj_bons'));
     }
 
     public function test_user_photo_over_400ko_is_rejected(): void

@@ -28,11 +28,14 @@ class AdminAccess
         'aj_pers' => ['pers-fiche'],
         'aj_ch_hist' => ['adm-archive', 'ch-occupees'],
         'aj_ch_status_log' => ['ch-etat', 'ch-occupees', 'adm-chambres'],
+        'aj_restau_plats' => ['restau-carte'],
+        'aj_restau_recettes' => ['restau-recette'],
     ];
 
     public const RESERVATION_MENUS = [
         'dashboard', 'ch-reservations', 'ch-occupees', 'ch-etat', 'ch-calendrier',
         'adm-archive', 'adm-vue', 'fact-clt', 'adm-balance-clients', 'adm-balance-paiement',
+        'bell-alertes',
     ];
 
     public static function refreshSession(Request $request): void
@@ -173,6 +176,9 @@ class AdminAccess
     public static function canReadStateKey(Request $request, string $key): bool
     {
         $menus = self::STATE_KEY_MENUS[$key] ?? [];
+        if (in_array($key, ['aj_etat_cmd', 'aj_bons'], true)) {
+            $menus[] = 'bell-chef';
+        }
         if ($menus === []) {
             return self::isFullAccess($request);
         }

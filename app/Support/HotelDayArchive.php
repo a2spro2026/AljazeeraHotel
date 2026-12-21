@@ -5,7 +5,7 @@ namespace App\Support;
 class HotelDayArchive
 {
     /**
-     * @param  array{from?: string, to?: string, month?: string, client?: string, responsable?: string}  $filters
+     * @param  array{from?: string, to?: string, month?: string, jour?: string, client?: string, responsable?: string}  $filters
      */
     public static function build(?int $nowMs = null, array $filters = []): array
     {
@@ -19,6 +19,7 @@ class HotelDayArchive
         $log = is_array($payload['log'] ?? null) ? $payload['log'] : [];
         $resas = self::asMap($payload['resas'] ?? []);
         $serverIds = self::serverIds($log, $resas);
+        $state = (array) (HotelState::load()['keys'] ?? []);
 
         $events = [];
         $seen = [];
@@ -41,6 +42,8 @@ class HotelDayArchive
         }
 
         $closed = [];
+        $confirmed = [];
+        $confirmedSeen = [];
         foreach ($log as $row) {
             if (! is_array($row)) {
                 continue;
@@ -55,6 +58,13 @@ class HotelDayArchive
             if (self::closedInWindow($row, $fromMs, $toMs) && self::matches($presented, $fromMs, $toMs, $client, $responsable, $namedSearch, '')) {
                 $closed[] = $presented;
             }
+            if (self::isConfirmedStay($row) && self::stayTouchesWindow($row, $fromMs, $toMs, $rangeLabel) && self::namesMatch($presented, $client, $responsable)) {
+                $id = HotelFicheJournal::identity($presented);
+                if (! isset($confirmedSeen[$id])) {
+                    $confirmed[] = $presented;
+                    $confirmedSeen[$id] = true;
+                }
+            }
         }
 
         $occupied = [];
@@ -63,16 +73,117 @@ class HotelDayArchive
                 continue;
             }
             $st = (string) ($resa['statusChambre'] ?? '');
+            $presented = HotelFicheJournal::present($resa + ['num' => (string) $num]);
+            $presented['archive'] = 'Confirmée';
             if (! empty($resa['validated']) && in_array($st, ['occupee', 'reservee'], true)) {
-                $presented = HotelFicheJournal::present($resa + ['num' => (string) $num]);
-                $presented['archive'] = 'Confirmée';
                 $keepOccupied = $rangeLabel === '24h'
-                    ? self::matches($presented, 0, $toMs, $client, $responsable, true, '')
-                    : self::matches($presented, $fromMs, $toMs, $client, $responsable, $namedSearch, '');
+                    ? self::namesMatch($presented, $client, $responsable)
+                    : (self::stayOverlapsWindow($resa, $fromMs, $toMs) && self::namesMatch($presented, $client, $responsable));
                 if ($keepOccupied) {
                     $occupied[] = $presented;
                 }
             }
+            if (self::isConfirmedStay($resa) && self::stayTouchesWindow($resa, $fromMs, $toMs, $rangeLabel) && self::namesMatch($presented, $client, $responsable)) {
+                $id = HotelFicheJournal::identity($presented);
+                if (! isset($confirmedSeen[$id])) {
+                    $confirmed[] = $presented;
+                    $confirmedSeen[$id] = true;
+                }
+            }
+        }
+
+        $stays = self::stayRecords($log, $resas);
+        $bcMeta = self::asMap($state['aj_bc_meta'] ?? []);
+        $bpMeta = self::asMap($state['aj_bp_meta'] ?? []);
+
+        $balanceClients = [];
+        $balancePaiement = [];
+        $fichesClients = [];
+        $clientSeen = [];
+        foreach ($stays as $stay) {
+            if (! self::stayTouchesWindow($stay, $fromMs, $toMs, $rangeLabel)) {
+                continue;
+            }
+            $presented = HotelFicheJournal::present($stay);
+            if (! self::namesMatch($presented, $client, $responsable)) {
+                continue;
+            }
+            $uid = (string) ($stay['uid'] ?? ($stay['id'] ?? ''));
+            $meta = $bcMeta[$uid] ?? $bcMeta[(string) ($stay['id'] ?? '')] ?? [];
+            if (! empty($meta['deleted'])) {
+                continue;
+            }
+            $balanceClients[] = [
+                'date' => (string) ($stay['date'] ?? ''),
+                'ref' => (string) ($presented['ref'] ?? ''),
+                'nom' => (string) ($presented['nom'] ?? ''),
+                'num' => (string) ($presented['num'] ?? ''),
+                'nuits' => $stay['nuits'] ?? '',
+                'tarif' => $stay['tarif'] ?? '',
+                'montant' => $presented['montant'] ?? '',
+                'paye' => $meta['paye'] ?? ($presented['paye'] ?? ''),
+                'type' => (string) ($meta['type'] ?? ($stay['type'] ?? '')),
+                'solde' => $presented['solde'] ?? '',
+            ];
+            $hidePay = $bpMeta[$uid] ?? $bpMeta[(string) ($stay['id'] ?? '')] ?? [];
+            if (empty($hidePay['deleted'])) {
+                $balancePaiement[] = [
+                    'date' => (string) ($stay['date'] ?? ''),
+                    'ref' => (string) ($presented['ref'] ?? ''),
+                    'nom' => (string) ($presented['nom'] ?? ''),
+                    'montant' => $meta['paye'] ?? ($presented['paye'] ?? ''),
+                    'type' => (string) ($meta['type'] ?? ($stay['type'] ?? '')),
+                    'nreg' => (string) ($stay['nreg'] ?? ''),
+                    'bnq' => (string) ($stay['bnq'] ?? ''),
+                    'tire' => (string) ($stay['tire'] ?? ''),
+                    'encaisse' => (string) ($stay['encaisse'] ?? ''),
+                    'solde' => $presented['solde'] ?? '',
+                ];
+            }
+            $clientKey = mb_strtolower(trim((string) ($stay['cin'] ?? '')).'|'.trim((string) ($presented['nom'] ?? '')));
+            if ($clientKey !== '|' && ! isset($clientSeen[$clientKey])) {
+                $clientSeen[$clientKey] = true;
+                $fichesClients[] = [
+                    'nom' => (string) ($presented['nom'] ?? ''),
+                    'cin' => (string) ($stay['cin'] ?? ''),
+                    'nationalite' => (string) ($stay['nationalite'] ?? ''),
+                    'tel' => (string) ($stay['tel'] ?? ''),
+                    'num' => (string) ($presented['num'] ?? ''),
+                    'date' => (string) ($stay['date'] ?? ''),
+                    'depart' => (string) ($stay['depart'] ?? ''),
+                    'responsable' => (string) ($presented['responsable'] ?? ''),
+                ];
+            }
+        }
+
+        $factures = self::filterList($state['aj_fact_clt'] ?? [], $fromMs, $toMs, $client, ['date', 'arrDate'], ['nom']);
+        $recettes = self::filterList($state['aj_restau_recettes'] ?? [], $fromMs, $toMs, '', ['date']);
+        $etats = self::filterList($state['aj_etat_cmd'] ?? [], $fromMs, $toMs, $client, ['date'], ['frnsNom', 'envoyePar']);
+        $bons = self::filterList($state['aj_bons'] ?? [], $fromMs, $toMs, $client, ['date'], ['frnsNom']);
+        $reglements = self::filterList($state['aj_regls'] ?? [], $fromMs, $toMs, $client, ['date'], ['tire', 'ref']);
+        $stock = self::filterList($state['aj_stock_mv'] ?? [], $fromMs, $toMs, $client, ['date'], ['produit', 'frnsNom', 'nom']);
+        $web = [];
+        foreach (HotelWebReservations::load()['items'] as $item) {
+            if (! is_array($item)) {
+                continue;
+            }
+            $day = (string) ($item['arrivee'] ?? ($item['date'] ?? ($item['at'] ?? '')));
+            if (! self::dateInWindow($day, $fromMs, $toMs) && ! self::dateInWindow((string) ($item['at'] ?? ''), $fromMs, $toMs)) {
+                continue;
+            }
+            if ($client !== '' && ! str_contains(mb_strtolower((string) ($item['nom'] ?? '')), $client)) {
+                continue;
+            }
+            $web[] = [
+                'ref' => (string) ($item['ref'] ?? ($item['id'] ?? '')),
+                'nom' => (string) ($item['nom'] ?? ''),
+                'num' => (string) ($item['num'] ?? ''),
+                'date' => (string) ($item['arrivee'] ?? ($item['date'] ?? '')),
+                'depart' => (string) ($item['depart'] ?? ''),
+                'tel' => (string) ($item['tel'] ?? ''),
+                'status' => (string) ($item['status'] ?? ''),
+                'montant' => $item['price'] ?? '',
+            ];
         }
 
         return [
@@ -83,27 +194,55 @@ class HotelDayArchive
             'range' => $rangeLabel,
             'source' => 'server',
             'events' => $events,
+            'reservations' => $confirmed,
             'occupees' => $occupied,
             'balance_sejours' => $closed,
+            'balance_paiement' => $balancePaiement,
+            'balance_clients' => $balanceClients,
+            'fiches_clients' => $fichesClients,
+            'factures_clients' => $factures,
+            'recettes' => $recettes,
+            'etats_commande' => $etats,
+            'bons' => $bons,
+            'reglements_achats' => $reglements,
+            'mouvements_stock' => $stock,
+            'reservations_web' => $web,
             'counts' => [
                 'events' => count($events),
+                'reservations' => count($confirmed),
                 'occupees' => count($occupied),
                 'balance_sejours' => count($closed),
+                'balance_paiement' => count($balancePaiement),
+                'balance_clients' => count($balanceClients),
+                'fiches_clients' => count($fichesClients),
+                'factures_clients' => count($factures),
+                'recettes' => count($recettes),
+                'etats_commande' => count($etats),
+                'bons' => count($bons),
+                'reglements_achats' => count($reglements),
+                'mouvements_stock' => count($stock),
+                'reservations_web' => count($web),
                 'non_confirmees' => count(array_filter($events, fn ($row) => ($row['archive'] ?? '') === 'Non confirmée serveur')),
             ],
         ];
     }
 
     /**
-     * @param  array{from?: string, to?: string, month?: string, client?: string, responsable?: string}  $filters
+     * @param  array{from?: string, to?: string, month?: string, jour?: string, client?: string, responsable?: string}  $filters
      * @return array{0: int, 1: int, 2: string}
      */
     private static function range(array $filters, int $nowMs): array
     {
+        $jour = trim((string) ($filters['jour'] ?? ''));
         $from = trim((string) ($filters['from'] ?? ''));
         $to = trim((string) ($filters['to'] ?? ''));
         $month = trim((string) ($filters['month'] ?? ''));
         $named = trim((string) ($filters['client'] ?? '')) !== '' || trim((string) ($filters['responsable'] ?? '')) !== '';
+
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $jour) === 1) {
+            $from = $jour;
+            $to = $jour;
+        }
 
         if (preg_match('/^\d{4}-\d{2}$/', $month) === 1 && $from === '' && $to === '') {
             $from = $month.'-01';
@@ -120,7 +259,7 @@ class HotelDayArchive
                 [$fromMs, $toMs] = [$toMs, $fromMs];
             }
 
-            return [$fromMs, $toMs, 'periode'];
+            return [$fromMs, $toMs, $jour !== '' ? 'jour' : 'periode'];
         }
 
         if ($named) {
@@ -128,6 +267,21 @@ class HotelDayArchive
         }
 
         return [$nowMs - (24 * 60 * 60 * 1000), $nowMs, '24h'];
+    }
+
+    /**
+     * @param  array<string, mixed>  $row
+     */
+    private static function namesMatch(array $row, string $client, string $responsable): bool
+    {
+        if ($client !== '' && ! str_contains(mb_strtolower((string) ($row['nom'] ?? '')), $client)) {
+            return false;
+        }
+        if ($responsable !== '' && ! str_contains(mb_strtolower((string) ($row['responsable'] ?? '')), $responsable)) {
+            return false;
+        }
+
+        return true;
     }
 
     /**
@@ -271,5 +425,151 @@ class HotelDayArchive
         }
 
         return $stamp >= $fromMs && $stamp <= $nowMs + 60_000;
+    }
+
+    /**
+     * @param  array<string, mixed>  $row
+     */
+    private static function isConfirmedStay(array $row): bool
+    {
+        if (! empty($row['cancelled'])) {
+            return false;
+        }
+
+        return ! empty($row['validated']) || ! empty($row['closed']) || (($row['statusChambre'] ?? '') === 'terminee');
+    }
+
+    /**
+     * @param  array<string, mixed>  $row
+     */
+    private static function stayTouchesWindow(array $row, int $fromMs, int $toMs, string $rangeLabel): bool
+    {
+        if ($rangeLabel === '24h') {
+            return self::touchedInWindow($row, $fromMs, $toMs) || self::stayOverlapsWindow($row, $fromMs, $toMs);
+        }
+
+        return self::stayOverlapsWindow($row, $fromMs, $toMs) || self::touchedInWindow($row, $fromMs, $toMs);
+    }
+
+    /**
+     * @param  array<string, mixed>  $row
+     */
+    private static function stayOverlapsWindow(array $row, int $fromMs, int $toMs): bool
+    {
+        $start = self::dayStartMs((string) ($row['date'] ?? ''));
+        $endRaw = trim((string) ($row['depart'] ?? ''));
+        $end = $endRaw !== '' ? self::dayStartMs($endRaw) : $toMs;
+        if ($start <= 0) {
+            return self::touchedInWindow($row, $fromMs, $toMs);
+        }
+        if ($end < $start) {
+            $end = $start;
+        }
+
+        return $start <= $toMs && $end >= $fromMs;
+    }
+
+    private static function dayStartMs(string $value): int
+    {
+        if (preg_match('/^\d{4}-\d{2}-\d{2}/', $value) === 1) {
+            return (int) (strtotime(substr($value, 0, 10).' 00:00:00') * 1000);
+        }
+        $parsed = strtotime($value);
+
+        return $parsed ? $parsed * 1000 : 0;
+    }
+
+    private static function dateInWindow(string $value, int $fromMs, int $toMs): bool
+    {
+        $stamp = self::dayStartMs($value);
+        if ($stamp <= 0) {
+            $parsed = strtotime($value);
+            $stamp = $parsed ? $parsed * 1000 : 0;
+        }
+        if ($stamp <= 0) {
+            return false;
+        }
+
+        return $stamp >= $fromMs && $stamp <= $toMs;
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $log
+     * @param  array<string, array<string, mixed>>  $resas
+     * @return list<array<string, mixed>>
+     */
+    private static function stayRecords(array $log, array $resas): array
+    {
+        $rows = [];
+        $seen = [];
+        foreach ($resas as $num => $resa) {
+            if (! is_array($resa) || ! self::isConfirmedStay($resa)) {
+                continue;
+            }
+            $resa['num'] = (string) ($resa['num'] ?? $num);
+            $id = HotelFicheJournal::identity(HotelFicheJournal::present($resa));
+            $rows[] = $resa;
+            $seen[$id] = true;
+        }
+        foreach ($log as $row) {
+            if (! is_array($row) || ! self::isConfirmedStay($row)) {
+                continue;
+            }
+            $id = HotelFicheJournal::identity(HotelFicheJournal::present($row));
+            if (isset($seen[$id])) {
+                continue;
+            }
+            $rows[] = $row;
+            $seen[$id] = true;
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @param  list<string>  $dateKeys
+     * @param  list<string>  $nameKeys
+     * @return list<array<string, mixed>>
+     */
+    private static function filterList(mixed $raw, int $fromMs, int $toMs, string $needle, array $dateKeys, array $nameKeys = []): array
+    {
+        if (is_object($raw)) {
+            $raw = (array) $raw;
+        }
+        if (! is_array($raw)) {
+            return [];
+        }
+        $out = [];
+        foreach ($raw as $row) {
+            if (! is_array($row) || ! empty($row['_deleted'])) {
+                continue;
+            }
+            $inWindow = false;
+            foreach ($dateKeys as $key) {
+                if (self::dateInWindow((string) ($row[$key] ?? ''), $fromMs, $toMs)) {
+                    $inWindow = true;
+                    break;
+                }
+            }
+            if (! $inWindow) {
+                continue;
+            }
+            if ($needle !== '' && $nameKeys !== []) {
+                $hit = false;
+                foreach ($nameKeys as $key) {
+                    if (str_contains(mb_strtolower((string) ($row[$key] ?? '')), $needle)) {
+                        $hit = true;
+                        break;
+                    }
+                }
+                if (! $hit) {
+                    continue;
+                }
+            }
+            unset($row['photo'], $row['photos'], $row['idDoc']);
+            $out[] = $row;
+        }
+
+        return $out;
     }
 }

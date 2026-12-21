@@ -47,7 +47,11 @@ class EnsureAdminApiAccess
         }
 
         if (str_starts_with($path, '/admin/api/admin-messages')) {
-            abort_unless(AdminAccess::canUseAdmin($request), 403, 'Autorisation insuffisante.');
+            abort_unless(
+                AdminAccess::canReadMenus($request, ['bell-msg']),
+                403,
+                'Autorisation insuffisante pour les messages admin.'
+            );
 
             return $next($request);
         }
@@ -113,7 +117,8 @@ class EnsureAdminApiAccess
 
         if (str_starts_with($path, '/admin/api/web-reservations')) {
             abort_unless(
-                AdminAccess::canWriteMenus($request, ['ch-reservations', 'dashboard']),
+                AdminAccess::canWriteMenus($request, ['ch-reservations', 'dashboard'])
+                    || AdminAccess::canReadMenus($request, ['bell-web']),
                 403,
                 'Autorisation insuffisante pour les réservations en ligne.'
             );
@@ -129,13 +134,19 @@ class EnsureAdminApiAccess
     private function canReadPath(Request $request, string $path): bool
     {
         if (str_starts_with($path, '/admin/api/reservations')
-            || str_starts_with($path, '/admin/api/fiche-archive')
-            || str_starts_with($path, '/admin/api/web-reservations')) {
+            || str_starts_with($path, '/admin/api/fiche-archive')) {
             return AdminAccess::canReadMenus($request, AdminAccess::RESERVATION_MENUS);
         }
 
+        if (str_starts_with($path, '/admin/api/web-reservations')) {
+            return AdminAccess::canReadMenus($request, array_merge(AdminAccess::RESERVATION_MENUS, ['bell-web']));
+        }
+
+        if (str_starts_with($path, '/admin/api/admin-messages')) {
+            return AdminAccess::canReadMenus($request, ['bell-msg']);
+        }
+
         if (str_starts_with($path, '/admin/api/state')
-            || str_starts_with($path, '/admin/api/admin-messages')
             || str_starts_with($path, '/admin/api/appreciations')
             || str_starts_with($path, '/admin/api/presence')) {
             return AdminAccess::canUseAdmin($request);

@@ -57,7 +57,10 @@ class HotelAdminMessageTest extends TestCase
             'space_admin' => true,
             'space_admin_login' => 'chef',
             'space_admin_profil' => 'Réception',
-            'space_admin_auth' => ['dashboard' => ['voir' => true]],
+            'space_admin_auth' => [
+                'dashboard' => ['voir' => true],
+                'bell-msg' => ['voir' => true],
+            ],
         ];
 
         $this->withSession($staff)

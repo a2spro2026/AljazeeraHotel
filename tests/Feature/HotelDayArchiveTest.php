@@ -75,7 +75,12 @@ class HotelDayArchiveTest extends TestCase
             ->assertOk()
             ->assertJsonPath('ok', true)
             ->assertJsonPath('source', 'server')
-            ->assertJsonStructure(['events', 'occupees', 'balance_sejours', 'counts', 'generated_at']);
+            ->assertJsonStructure([
+                'events', 'reservations', 'occupees', 'balance_sejours', 'balance_paiement',
+                'balance_clients', 'fiches_clients', 'factures_clients', 'recettes',
+                'etats_commande', 'bons', 'reglements_achats', 'mouvements_stock',
+                'reservations_web', 'counts', 'generated_at',
+            ]);
 
         $occupees = $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
             ->getJson('/admin/api/fiche-archive')
@@ -134,6 +139,28 @@ class HotelDayArchiveTest extends TestCase
             'space_admin_auth' => ['ch-etat' => ['voir' => true]],
         ])->postJson('/admin/api/fiche-archive', ['resas' => [], 'log' => []])
             ->assertForbidden();
+
+        $this->assertSame($before, $this->reservationsHash());
+    }
+
+    public function test_fiche_archive_filters_hotel_activity_by_day(): void
+    {
+        config(['admin_spaces.developer_login' => 'zerragui']);
+        $before = $this->reservationsHash();
+
+        $payload = $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+            ->getJson('/admin/api/fiche-archive?jour=2026-12-20')
+            ->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('range', 'jour')
+            ->json();
+
+        foreach (['recettes', 'etats_commande', 'bons', 'reglements_achats'] as $key) {
+            $this->assertIsArray($payload[$key] ?? null);
+            foreach ($payload[$key] as $row) {
+                $this->assertSame('2026-12-20', substr((string) ($row['date'] ?? ''), 0, 10));
+            }
+        }
 
         $this->assertSame($before, $this->reservationsHash());
     }

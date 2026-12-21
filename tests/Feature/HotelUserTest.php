@@ -81,6 +81,19 @@ class HotelUserTest extends TestCase
             ->assertJsonPath('user.remu_dest', 'Vir');
     }
 
+    public function test_direction_can_create_restau_user(): void
+    {
+        $this->asDirection()->postJson('/admin/api/users', $this->payload([
+            'nom' => 'Responsable Restau',
+            'profil' => 'Restau',
+            'login' => 'restau1',
+        ]))->assertOk()->assertJsonPath('users.0.profil', 'Restau');
+
+        $this->post('/espace/admin/login', ['login' => 'restau1', 'password' => 'Secret1234'])
+            ->assertRedirect(route('admin'))
+            ->assertSessionHas('space_admin_profil', 'Restau');
+    }
+
     public function test_login_must_be_unique(): void
     {
         $this->asDirection()->postJson('/admin/api/users', $this->payload())->assertOk();

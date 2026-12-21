@@ -74,66 +74,55 @@
         .mega-veil.open{opacity:1;visibility:visible;pointer-events:auto}
         .mega{
             position:fixed;top:50%;left:50%;z-index:90;
-            width:min(460px,94vw);
+            width:min(560px,94vw);max-height:min(92vh,820px);overflow:auto;
             transform:translate(-50%,-46%) scale(.96);
             background:
-                radial-gradient(120% 80% at 50% -10%,rgba(212,176,106,.28),transparent 55%),
-                linear-gradient(165deg,#0b1a3a 0%,#071228 48%,#0a1736 100%);
-            border:1px solid rgba(197,160,89,.42);
-            border-radius:22px;padding:28px 26px 22px;
-            box-shadow:
-                0 30px 80px rgba(0,0,0,.45),
-                0 0 0 1px rgba(255,255,255,.04) inset,
-                0 0 60px rgba(197,160,89,.18);
+                linear-gradient(180deg,rgba(212,176,106,.12),transparent 28%),
+                linear-gradient(165deg,#0c1c3d 0%,#081326 52%,#0a1736 100%);
+            border:1px solid rgba(197,160,89,.38);
+            border-radius:24px;padding:26px 24px 20px;
+            box-shadow:0 28px 70px rgba(0,0,0,.46),0 0 0 1px rgba(255,255,255,.04) inset;
             opacity:0;visibility:hidden;pointer-events:none;
             transition:opacity .35s ease,transform .35s cubic-bezier(.34,1.2,.64,1),visibility .35s;
         }
         .mega.open{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
-        .login-panel{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+        .login-panel{display:flex;flex-direction:column;align-items:stretch;gap:16px;text-align:left}
+        .login-head{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid rgba(197,160,89,.22)}
         .login-logo{
-            width:72px;height:72px;border-radius:18px;object-fit:cover;
+            width:64px;height:64px;border-radius:16px;object-fit:cover;flex-shrink:0;
             border:1px solid rgba(197,160,89,.45);
-            box-shadow:0 0 0 4px rgba(197,160,89,.1),0 10px 28px rgba(0,0,0,.35);
+            box-shadow:0 8px 20px rgba(0,0,0,.28);
             background:#fff;
         }
-        .login-mark{display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1}
-        .login-mark .stars{color:var(--gold);letter-spacing:3px;font-size:11px;text-shadow:0 0 12px rgba(212,176,106,.7)}
+        .login-mark{display:flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1;min-width:0}
+        .login-mark .stars{color:var(--gold);letter-spacing:3px;font-size:10px}
         .login-title{
-            font-family:'Cinzel',serif;font-weight:700;font-size:clamp(22px,5vw,28px);
-            letter-spacing:.18em;text-transform:uppercase;color:#fff;
-            text-shadow:
-                0 0 8px rgba(255,255,255,.35),
-                0 0 22px rgba(212,176,106,.55),
-                0 0 42px rgba(197,160,89,.35);
-            animation:loginGlow 3.6s ease-in-out infinite;
+            font-family:'Cinzel',serif;font-weight:700;font-size:clamp(20px,4.4vw,26px);
+            letter-spacing:.16em;text-transform:uppercase;color:#fff;
         }
-        .login-title span{display:block;margin-top:6px;font-size:.42em;letter-spacing:.42em;color:var(--gold-light)}
-        @keyframes loginGlow{
-            0%,100%{text-shadow:0 0 8px rgba(255,255,255,.3),0 0 20px rgba(212,176,106,.45),0 0 36px rgba(197,160,89,.25)}
-            50%{text-shadow:0 0 12px rgba(255,255,255,.5),0 0 28px rgba(232,201,120,.75),0 0 52px rgba(197,160,89,.45)}
-        }
+        .login-title span{display:block;margin-top:5px;font-size:.42em;letter-spacing:.38em;color:var(--gold-light)}
         .login-welcome{
-            font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;
-            color:rgba(243,228,168,.92);letter-spacing:.3px;margin:2px 0 4px;
+            font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;
+            color:rgba(243,228,168,.9);letter-spacing:.2px;margin:4px 0 0;text-align:left;
         }
-        .login-form{width:100%;display:flex;flex-direction:column;gap:11px;margin-top:4px}
-        .login-form label.lbl{
+        .login-form{width:100%;display:flex;flex-direction:column;gap:12px}
+        .login-form label.lbl,.login-form .lbl{
             display:block;text-align:left;font-size:10px;font-weight:700;letter-spacing:1.4px;
-            text-transform:uppercase;color:rgba(212,176,106,.9);margin:0 0 5px 2px;
+            text-transform:uppercase;color:rgba(212,176,106,.92);margin:0 0 6px 2px;
         }
         .login-form .field{
             display:flex;align-items:center;gap:10px;
-            border:1px solid rgba(197,160,89,.35);
-            border-radius:11px;padding:11px 13px;
-            background:rgba(255,255,255,.06);
+            border:1px solid rgba(197,160,89,.32);
+            border-radius:12px;padding:12px 13px;
+            background:rgba(255,255,255,.05);
             transition:border-color .2s,box-shadow .2s,background .2s;
         }
         .login-form .field:focus-within{
-            border-color:rgba(212,176,106,.75);
-            background:rgba(255,255,255,.1);
-            box-shadow:0 0 0 3px rgba(197,160,89,.18),0 0 20px rgba(197,160,89,.12);
+            border-color:rgba(212,176,106,.78);
+            background:rgba(255,255,255,.09);
+            box-shadow:0 0 0 3px rgba(197,160,89,.16);
         }
-        .login-form .field .fi{color:var(--gold);opacity:.85;font-size:14px;line-height:1}
+        .login-form .field .fi{color:var(--gold);opacity:.9;font-size:14px;line-height:1}
         .login-form .field input{
             border:none;outline:none;width:100%;min-width:0;
             font:inherit;font-size:14px;color:#fff;background:transparent;
@@ -143,67 +132,65 @@
             display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
         }
         .login-statut{
-            --st:#c5a059;
-            position:relative;display:flex;align-items:center;gap:9px;
-            width:100%;padding:10px 11px;border-radius:12px;cursor:pointer;
-            border:1px solid color-mix(in srgb,var(--st) 45%,transparent);
-            background:linear-gradient(135deg,color-mix(in srgb,var(--st) 22%,transparent),rgba(255,255,255,.04));
+            position:relative;display:flex;align-items:center;gap:10px;
+            width:100%;padding:10px 12px;border-radius:12px;cursor:pointer;
+            border:1px solid rgba(197,160,89,.22);
+            background:rgba(255,255,255,.04);
             color:#fff;text-align:left;font:inherit;
-            transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;
+            transition:border-color .18s,box-shadow .18s,background .18s;
         }
         .login-statut:hover{
-            transform:translateY(-1px);
-            border-color:color-mix(in srgb,var(--st) 75%,#fff);
-            box-shadow:0 8px 18px rgba(0,0,0,.22),0 0 18px color-mix(in srgb,var(--st) 28%,transparent);
+            border-color:rgba(212,176,106,.55);
+            background:rgba(197,160,89,.1);
         }
         .login-statut.is-on{
-            border-color:var(--st);
-            background:linear-gradient(135deg,color-mix(in srgb,var(--st) 38%,#0a1736),color-mix(in srgb,var(--st) 14%,#071228));
-            box-shadow:0 0 0 1px color-mix(in srgb,var(--st) 55%,transparent),0 10px 22px color-mix(in srgb,var(--st) 28%,transparent);
+            border-color:rgba(212,176,106,.9);
+            background:linear-gradient(135deg,rgba(197,160,89,.28),rgba(15,42,92,.55));
+            box-shadow:0 8px 18px rgba(0,0,0,.22);
         }
-        .login-statut .dot{
-            width:10px;height:10px;border-radius:50%;flex-shrink:0;
-            background:var(--st);box-shadow:0 0 0 3px color-mix(in srgb,var(--st) 25%,transparent),0 0 12px var(--st);
+        .login-statut .ico{
+            width:32px;height:32px;border-radius:9px;flex-shrink:0;
+            display:flex;align-items:center;justify-content:center;
+            background:rgba(197,160,89,.12);color:var(--gold-light);
+            border:1px solid rgba(197,160,89,.22);
         }
-        .login-statut .meta{display:flex;flex-direction:column;gap:1px;min-width:0}
+        .login-statut .ico svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        .login-statut.is-on .ico{background:rgba(212,176,106,.22);color:#f3e4a8;border-color:rgba(212,176,106,.45)}
+        .login-statut .meta{display:flex;flex-direction:column;gap:2px;min-width:0}
         .login-statut .meta b{
             font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
             color:#fff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
         }
         .login-statut .meta small{
-            font-size:10px;color:rgba(255,255,255,.62);letter-spacing:.2px;
+            font-size:10px;color:rgba(255,255,255,.62);letter-spacing:.2px;text-transform:none;
             white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
         }
-        .login-statut.is-on .meta b{color:#fff;text-shadow:0 0 12px color-mix(in srgb,var(--st) 55%,transparent)}
-        .login-statut[data-key="direction"]{--st:#e0b43a}
-        .login-statut[data-key="administration"]{--st:#5b8def}
-        .login-statut[data-key="reception"]{--st:#2fa864}
-        .login-statut[data-key="commercial"]{--st:#e07a3b}
-        .login-statut[data-key="housekeeping"]{--st:#8b7cf6}
-        .login-statut[data-key="technique"]{--st:#2eb7c9}
+        .login-statut[data-key="restau"]{grid-column:1 / -1}
         .mega-error{
             width:100%;background:rgba(180,40,40,.18);color:#ffb4b4;
             border:1px solid rgba(240,120,120,.35);padding:9px 11px;border-radius:9px;
             font-size:12px;text-align:center;line-height:1.35;
         }
         .mega-btn{
-            width:100%;margin-top:4px;
+            width:100%;margin-top:2px;
             background:linear-gradient(135deg,#e0b43a,#c5a059 45%,#d4b06a);
             color:#1a1304;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;font-size:12px;
-            padding:13px;border:none;border-radius:11px;cursor:pointer;
-            box-shadow:0 8px 22px rgba(197,160,89,.35);
+            padding:13px;border:none;border-radius:12px;cursor:pointer;
+            box-shadow:0 8px 22px rgba(197,160,89,.28);
             transition:transform .2s,box-shadow .2s;
         }
-        .mega-btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(197,160,89,.45)}
+        .mega-btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(197,160,89,.4)}
         .login-credit{
-            margin-top:8px;font-size:10px;letter-spacing:.6px;text-transform:uppercase;
-            color:rgba(185,191,208,.72);line-height:1.5;
+            margin-top:2px;font-size:10px;letter-spacing:.6px;text-transform:uppercase;
+            color:rgba(185,191,208,.72);line-height:1.5;text-align:center;
         }
         .login-credit b{color:rgba(212,176,106,.85);font-weight:600}
-        @media(max-width:480px){
-            .mega{padding:24px 18px 18px;width:min(100%,94vw)}
-            .login-logo{width:64px;height:64px}
+        @media(max-width:520px){
+            .mega{padding:20px 16px 16px;width:min(100%,94vw)}
+            .login-head{align-items:flex-start}
+            .login-logo{width:56px;height:56px}
             .login-statuts{grid-template-columns:1fr}
+            .login-statut[data-key="restau"]{grid-column:auto}
         }
 
         /* ---------- FOOTER ---------- */
@@ -352,12 +339,13 @@
     <div class="mega-veil" id="adminVeil" hidden></div>
     @php
         $loginSpaces = [
-            'direction' => ['label' => 'Direction', 'hint' => 'Pilotilotage hôtel', 'space' => 'admin'],
-            'administration' => ['label' => 'Administration', 'hint' => 'Bureau & gestion', 'space' => 'administration'],
-            'reception' => ['label' => 'Réception', 'hint' => 'Accueil clients', 'space' => 'admin'],
-            'commercial' => ['label' => 'S. Commercial', 'hint' => 'Ventes & résas', 'space' => 'commercial'],
-            'housekeeping' => ['label' => 'House Keeping', 'hint' => 'Étages & ménage', 'space' => 'admin'],
-            'technique' => ['label' => 'S. Technique', 'hint' => 'Maintenance', 'space' => 'commercial'],
+            'direction' => ['label' => 'Direction', 'hint' => 'Pilotage hôtel', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/></svg>'],
+            'administration' => ['label' => 'Administration', 'hint' => 'Bureau & gestion', 'space' => 'administration', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>'],
+            'reception' => ['label' => 'Réception', 'hint' => 'Accueil clients', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M6 19V9l6-4 6 4v10"/><path d="M10 19v-4h4v4"/></svg>'],
+            'commercial' => ['label' => 'S. Commercial', 'hint' => 'Ventes & résas', 'space' => 'commercial', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="M8 12h8"/></svg>'],
+            'housekeeping' => ['label' => 'House Keeping', 'hint' => 'Étages & ménage', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20V9l5-4 5 4v11"/><path d="M10 13h4"/></svg>'],
+            'technique' => ['label' => 'S. Technique', 'hint' => 'Maintenance', 'space' => 'commercial', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 01-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 015.4-5.4z"/></svg>'],
+            'restau' => ['label' => 'Restau', 'hint' => 'Carte & recettes', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a4 4 0 008 0V3"/><path d="M8 11v10"/><path d="M16 3v18"/><path d="M16 8h4"/></svg>'],
         ];
         $loginErrorSpace = session('login_space');
         $loginSelected = collect($loginSpaces)->search(fn ($s) => $s['space'] === $loginErrorSpace) ?: 'direction';
@@ -365,12 +353,14 @@
     @endphp
     <div class="mega" id="adminMega" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
         <div class="login-panel">
-            <img class="login-logo" src="{{ asset('apple-touch-icon.png') }}" alt="Al Jazeera Hotel" width="72" height="72">
-            <div class="login-mark">
-                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <h2 class="login-title" id="loginTitle">Al Jazeera<span>Hotel</span></h2>
+            <div class="login-head">
+                <img class="login-logo" src="{{ asset('apple-touch-icon.png') }}" alt="Al Jazeera Hotel" width="64" height="64">
+                <div class="login-mark">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <h2 class="login-title" id="loginTitle">Al Jazeera<span>Hotel</span></h2>
+                    <p class="login-welcome" id="loginWelcome">{{ \App\Support\StaffWelcome::loginHint($loginSelected) }}</p>
+                </div>
             </div>
-            <p class="login-welcome" id="loginWelcome">{{ \App\Support\StaffWelcome::loginHint($loginSelected) }}</p>
             <form class="login-form js-nomem-login" id="spaceLoginForm" method="POST" action="{{ $loginAction }}" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other">
                 @csrf
                 <input type="hidden" name="login" value="">
@@ -389,7 +379,7 @@
                                 data-space="{{ $space['space'] }}"
                                 role="radio"
                                 aria-checked="{{ $loginSelected === $key ? 'true' : 'false' }}">
-                                <span class="dot" aria-hidden="true"></span>
+                                <span class="ico" aria-hidden="true">{!! $space['icon'] !!}</span>
                                 <span class="meta">
                                     <b>{{ $space['label'] }}</b>
                                     <small>{{ $space['hint'] }}</small>
@@ -439,6 +429,7 @@
                 'commercial' => \App\Support\StaffWelcome::loginHint('commercial'),
                 'housekeeping' => \App\Support\StaffWelcome::loginHint('housekeeping'),
                 'technique' => \App\Support\StaffWelcome::loginHint('technique'),
+                'restau' => \App\Support\StaffWelcome::loginHint('restau'),
             ];
         @endphp
         const welcomeHints=@json($loginWelcomeHints);
