@@ -26,7 +26,9 @@ chmod 750 "$DEST" 2>/dev/null || true
 
 read_env() {
   local key="$1"
-  grep -E "^${key}=" "$APP_DIR/.env" | head -1 | cut -d= -f2- | tr -d '\r' | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//"
+  local line
+  line="$(grep -E "^${key}=" "$APP_DIR/.env" | head -1 || true)"
+  printf '%s' "$line" | cut -d= -f2- | tr -d '\r' | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//"
 }
 
 DB_CONNECTION="$(read_env DB_CONNECTION)"

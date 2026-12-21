@@ -50,7 +50,7 @@ if [ -z "${BACKUP_OFFSITE:-}" ] && [ -f /etc/aljazeera-backup.env ]; then
     . /etc/aljazeera-backup.env
 fi
 if [ -z "${BACKUP_OFFSITE:-}" ]; then
-    BACKUP_OFFSITE="$(grep -E '^BACKUP_OFFSITE=' .env | head -1 | cut -d= -f2- | tr -d '\r' | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//")"
+    BACKUP_OFFSITE="$(grep -E '^BACKUP_OFFSITE=' .env | head -1 | cut -d= -f2- | tr -d '\r' | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//" || true)"
 fi
 if [ -z "${BACKUP_OFFSITE:-}" ]; then
     echo "ATTENTION : BACKUP_OFFSITE n'est pas défini. La copie hors serveur reste à brancher." >&2
