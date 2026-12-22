@@ -35,6 +35,28 @@ class RestauAppTest extends TestCase
         $this->assertFileExists(public_path('images/restau/share.jpg'));
     }
 
+    public function test_page_installation_et_lien_a_envoyer(): void
+    {
+        $this->get('/app-restau?utm_source=whatsapp')
+            ->assertStatus(301)
+            ->assertRedirect(route('restau.install').'?utm_source=whatsapp');
+
+        $this->get('/restau-aljazeera/installer')
+            ->assertOk()
+            ->assertSee('restau-aljazeera.webmanifest', false)
+            ->assertSee('/images/restau/share-app.jpg', false)
+            ->assertSee('id="installBtn"', false)
+            ->assertSee('beforeinstallprompt', false);
+
+        $this->get('/restau-aljazeera')
+            ->assertOk()
+            ->assertSee('data-url="'.route('restau.install.short').'"', false);
+
+        $this->get('/')->assertSee(route('restau.install'), false);
+        $this->assertFileExists(public_path('images/restau/share-app.jpg'));
+        $this->assertFileExists(public_path('images/restau/qr-app.png'));
+    }
+
     public function test_page_manifeste_et_service_worker(): void
     {
         $this->get('/restau-aljazeera')

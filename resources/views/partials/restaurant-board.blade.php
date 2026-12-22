@@ -161,14 +161,18 @@
     <div class="rb-frame">
         <div class="rb-top">
             <div class="rb-apps">
-                <span class="rb-apps-title">Télécharger l’app</span>
+                <span class="rb-apps-title">Installer l’app</span>
                 <div class="rb-apps-row">
-                    <a class="rb-store" href="{{ $appAndroid ?: route('restau.app') }}" target="_blank" rel="noopener" aria-label="{{ $appAndroid ? 'Télécharger sur Google Play' : 'Télécharger l’application Restau-Aljazeera' }}">
+                    <a class="rb-store" href="{{ route('restau.install') }}" aria-label="Installer l’app Restau-Aljazeera sur iPhone ou iPad">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.3z"/></svg>
+                        <span><small>Installer sur</small>iPhone · iPad</span>
+                    </a>
+                    <a class="rb-store" href="{{ $appAndroid ?: route('restau.install') }}" @if($appAndroid) target="_blank" rel="noopener" @endif aria-label="{{ $appAndroid ? 'Télécharger sur Google Play' : 'Installer l’app Restau-Aljazeera sur Android' }}">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5l10.2 8.5L4 20.5z"/><path d="M14.2 12l3.1-2.6 3.2 1.8c.7.4.7 1.2 0 1.6l-3.2 1.8z"/><path d="M4 3.5l13.3 5.9"/><path d="M4 20.5l13.3-5.9"/></svg>
                         @if($appAndroid)
                             <span><small>Disponible sur</small>Google Play</span>
                         @else
-                            <span><small>Télécharger sur</small>Android</span>
+                            <span><small>Installer sur</small>Android</span>
                         @endif
                     </a>
                 </div>

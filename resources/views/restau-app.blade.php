@@ -261,7 +261,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
             Appeler
         </a>
-        <button type="button" class="btn" id="share" data-url="{{ route('restau.short') }}">
+        <button type="button" class="btn" id="share" data-url="{{ route('restau.install.short') }}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
             Partager
         </button>
@@ -687,19 +687,13 @@
             deferred.userChoice.then(function(){ deferred = null; });
             return;
         }
-        var ua = navigator.userAgent || '';
-        var msg;
-        if(/iphone|ipad|ipod/i.test(ua)) msg = 'Dans Safari, appuyez sur « Partager » puis sur « Sur l’écran d’accueil ».';
-        else if(/android/i.test(ua)) msg = 'Dans le menu de Chrome (⋮), choisissez « Installer l’application ».';
-        else msg = 'Dans la barre d’adresse du navigateur, cliquez sur l’icône d’installation.';
-        hint.textContent = msg;
-        hint.classList.add('on');
+        location.href = @json(route('restau.install'));
     });
 
     /* ---------- Partage ---------- */
     var shareBtn = document.getElementById('share');
     var shareUrl = shareBtn.getAttribute('data-url');
-    var shareText = 'Découvrez la carte du Restaurant Aljazeera et commandez depuis votre mobile 🍽️';
+    var shareText = 'Installez gratuitement l’app du Restaurant Aljazeera : la carte en photos et la commande depuis votre mobile 🍽️';
     shareBtn.addEventListener('click', function(){
         if(navigator.share){
             navigator.share({title:'Restaurant Aljazeera', text:shareText, url:shareUrl}).catch(function(){});

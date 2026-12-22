@@ -50,6 +50,20 @@ Route::withoutMiddleware([
         return redirect()->to(route('restau.app').($query ? '?'.$query : ''), 301);
     })->name('restau.short');
 
+    Route::get('/app-restau', function (Request $request) {
+        $query = $request->getQueryString();
+
+        return redirect()->to(route('restau.install').($query ? '?'.$query : ''), 301);
+    })->name('restau.install.short');
+
+    Route::get('/restau-aljazeera/installer', function () {
+        $feed = \App\Support\RestauCarte::feed();
+
+        return response()
+            ->view('restau-install', ['count' => $feed['count'], 'phone' => $feed['phone'], 'phoneHref' => $feed['phone_href']])
+            ->header('Cache-Control', 'no-cache');
+    })->name('restau.install');
+
     Route::get('/restau-aljazeera', function () {
         return response()
             ->view('restau-app', ['feed' => \App\Support\RestauCarte::feed(), 'introVideo' => \App\Support\RestauIntro::url()])
@@ -81,6 +95,7 @@ Route::withoutMiddleware([
             'theme_color' => '#2a0d12',
             'background_color' => '#1a090c',
             'categories' => ['food', 'lifestyle'],
+            'prefer_related_applications' => false,
             'icons' => [
                 ['src' => '/images/restau/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
                 ['src' => '/images/restau/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],            ],
