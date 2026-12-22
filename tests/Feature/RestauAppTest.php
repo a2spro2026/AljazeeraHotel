@@ -97,6 +97,22 @@ class RestauAppTest extends TestCase
             ->assertHeader('Service-Worker-Allowed', '/restau-aljazeera');
     }
 
+    public function test_app_direction_separee_de_app_restaurant(): void
+    {
+        $direction = json_decode(file_get_contents(public_path('site.webmanifest')), true);
+        $restau = $this->get('/restau-aljazeera.webmanifest')->json();
+
+        $this->assertSame('/admin', $direction['scope']);
+        $this->assertSame('/admin-app', $direction['start_url']);
+        $this->assertStringStartsWith($direction['scope'], $direction['start_url']);
+        $this->assertStringStartsNotWith($direction['scope'], $restau['scope']);
+        $this->assertStringStartsNotWith($restau['scope'], $direction['scope']);
+
+        $this->get('/admin-app')->assertOk();
+        $this->get('/app/direction?logout=1')->assertRedirect('/admin-app?logout=1');
+        $this->post('/espace/admin/logout')->assertRedirect('/admin-app?logout=1');
+    }
+
     public function test_routes_publiques_sans_cookie(): void
     {
         foreach (['/restau-aljazeera', '/restau-aljazeera/carte.json', '/restau-aljazeera.webmanifest', '/restau-aljazeera-sw.js'] as $url) {

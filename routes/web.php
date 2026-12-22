@@ -177,7 +177,7 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         );
 
         $appRedirect = trim((string) $request->input('app_redirect', ''));
-        if (in_array($appRedirect, ['/app/direction', '/admin'], true) && in_array($gate, ['admin'], true)) {
+        if (in_array($appRedirect, ['/app/direction', '/admin-app', '/admin'], true) && in_array($gate, ['admin'], true)) {
             return redirect('/admin');
         }
 
@@ -217,7 +217,7 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         );
 
         $appRedirect = trim((string) $request->input('app_redirect', ''));
-        if (in_array($appRedirect, ['/app/direction', '/admin'], true)) {
+        if (in_array($appRedirect, ['/app/direction', '/admin-app', '/admin'], true)) {
             return redirect('/admin');
         }
 
@@ -249,14 +249,14 @@ Route::post('/espace/{space}/logout', function (Request $request, string $space)
     }
 
     $appRedirect = trim((string) $request->input('app_redirect', ''));
-    $toDirection = in_array($appRedirect, ['/app/direction', '/admin'], true) || $space === 'admin';
+    $toDirection = in_array($appRedirect, ['/app/direction', '/admin-app', '/admin'], true) || $space === 'admin';
 
     // Nouvelle session propre : pas de réouverture auto, formulaire login vide
     $request->session()->invalidate();
     $request->session()->regenerateToken();
 
     if ($toDirection) {
-        return redirect('/app/direction?logout=1')
+        return redirect('/admin-app?logout=1')
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
             ->header('Pragma', 'no-cache');
     }
@@ -351,8 +351,9 @@ Route::post('/api/comments', [HotelAppreciationController::class, 'comment'])
     ->middleware('throttle:8,1')
     ->name('comments.store');
 
-/* App Direction (PWA locale) — login puis dashboard admin */
-Route::get('/app/direction', function () {
+/* App Direction (PWA locale) — login puis dashboard admin.
+ * Servie sous /admin-app pour que son périmètre (/admin) ne couvre jamais l'app Restaurant. */
+Route::get('/admin-app', function () {
     if (session('space_admin')) {
         return redirect('/admin');
     }
@@ -361,6 +362,12 @@ Route::get('/app/direction', function () {
         ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
         ->header('Pragma', 'no-cache');
 })->name('app.direction');
+
+Route::get('/app/direction', function (Request $request) {
+    $query = $request->getQueryString();
+
+    return redirect('/admin-app'.($query ? '?'.$query : ''));
+});
 
 // Pages protégées
 $protected = [
