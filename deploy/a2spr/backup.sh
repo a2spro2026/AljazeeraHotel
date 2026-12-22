@@ -47,7 +47,7 @@ echo "dest=${DEST}"
 # 1) JSON métier — copie seule (pas de move / truncate)
 mkdir -p "${DEST}/json"
 copied=0
-for f in hotel_reservations.json hotel_state.json hotel_presence.json hotel_web_reservations.json hotel_fiche_archive.json hotel_appreciations.json; do
+for f in hotel_reservations.json hotel_state.json hotel_presence.json hotel_web_reservations.json hotel_fiche_archive.json hotel_appreciations.json restau_intro.json; do
   src="${APP_DIR}/storage/app/${f}"
   if [[ -f "$src" ]]; then
     # cp puis checksum — ne touche pas au fichier source
@@ -82,6 +82,11 @@ if [[ -d "${APP_DIR}/public/images/rooms" ]]; then
   tar -czf "${DEST}/room-images.tar.gz" -C "${APP_DIR}/public/images" rooms
 fi
 
+# 3b) Médias envoyés depuis l'admin (habillage, vidéos d'ouverture de l'app restau)
+if [[ -d "${APP_DIR}/storage/app/public" ]]; then
+  tar -czf "${DEST}/uploads.tar.gz" -C "${APP_DIR}/storage/app" public
+fi
+
 # 4) MySQL — dump lecture seule
 if [[ "${DB_CONNECTION:-mysql}" == "mysql" || "${DB_CONNECTION:-}" == "mariadb" ]]; then
   if [[ -n "${DB_DATABASE:-}" && -n "${DB_USERNAME:-}" ]]; then
@@ -108,7 +113,7 @@ unset DB_PASSWORD
 # 5) Integrité basique
 (
   cd "$DEST"
-  sha256sum json/* database.sql.gz room-images.tar.gz 2>/dev/null || true
+  sha256sum json/* database.sql.gz room-images.tar.gz uploads.tar.gz 2>/dev/null || true
 ) > "${DEST}/SHA256SUMS" || true
 
 du -sh "${DEST}"/* > "${DEST}/sizes.txt" 2>/dev/null || true
