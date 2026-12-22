@@ -271,6 +271,9 @@ Route::middleware('admin.api')->group(function () {
     Route::get('/admin/api/habillage/restau-video', [RestauIntroController::class, 'show']);
     Route::post('/admin/api/habillage/restau-video', [RestauIntroController::class, 'store']);
     Route::delete('/admin/api/habillage/restau-video', [RestauIntroController::class, 'destroy']);
+    Route::post('/admin/api/habillage/restau-video/{id}/activate', [RestauIntroController::class, 'activate'])->where('id', '[A-Za-z0-9_-]+');
+    Route::post('/admin/api/habillage/restau-video/{id}/schedule', [RestauIntroController::class, 'schedule'])->where('id', '[A-Za-z0-9_-]+');
+    Route::delete('/admin/api/habillage/restau-video/{id}', [RestauIntroController::class, 'remove'])->where('id', '[A-Za-z0-9_-]+');
 
     Route::prefix('admin/api/users')->controller(HotelUserController::class)->group(function () {
         Route::get('/', 'index');

@@ -1020,6 +1020,30 @@
         .hb-rv-actions button.primary{background:linear-gradient(135deg,#c5a059,#e7b15a);color:#1a1304;border-color:transparent}
         .hb-rv-actions button:disabled{opacity:.5;cursor:not-allowed}
         .hb-rv-note{margin-top:10px;font-size:12px;min-height:18px}
+        .hb-rv-mode{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px;font-size:12px;color:#374151}
+        .hb-rv-mode label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+        .hb-rv-mode input[type=datetime-local],.hb-rv-plan input{height:32px;padding:0 8px;border:1px solid rgba(197,160,89,.5);border-radius:8px;font-size:12px}
+        .hb-rv-lib{margin-top:16px}
+        .hb-rv-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+        .hb-rv-tabs button{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(197,160,89,.45);background:#fff;color:#8a6a2f;font-size:12px;font-weight:700;cursor:pointer}
+        .hb-rv-tabs button.on{background:#8a6a2f;color:#fff;border-color:#8a6a2f}
+        .hb-rv-tabs button i{font-style:normal;opacity:.75;margin-left:3px}
+        .hb-rv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+        .hb-rv-item{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:10px;border:1px solid #eee3cc;border-radius:12px;background:#fffdf8}
+        .hb-rv-item.is-live{border-color:#34d399;background:#f2fbf6}
+        .hb-rv-item video{width:72px;height:128px;object-fit:cover;border-radius:8px;background:#12070a;cursor:pointer}
+        .hb-rv-item h5{margin:2px 0 4px;font-size:12.5px;color:#1a2332;word-break:break-word}
+        .hb-rv-item p{margin:0;font-size:11px;color:#6b7280;line-height:1.5}
+        .hb-rv-st{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+        .hb-rv-st.live{background:#d1fae5;color:#047857}
+        .hb-rv-st.pending{background:#fef3c7;color:#92400e}
+        .hb-rv-st.aired{background:#eef0f4;color:#4b5563}
+        .hb-rv-do{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+        .hb-rv-do button{min-height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(197,160,89,.5);background:#fff;color:#8a6a2f;font-size:11px;font-weight:700;cursor:pointer}
+        .hb-rv-do button.go{background:linear-gradient(135deg,#c5a059,#e7b15a);color:#1a1304;border-color:transparent}
+        .hb-rv-do button.del{color:#b91c1c;border-color:#fecaca}
+        .hb-rv-plan{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+        .hb-rv-empty{grid-column:1/-1;padding:18px;text-align:center;color:#6b7280;font-size:12px;border:1px dashed #e5dcc8;border-radius:12px}
         @media(max-width:900px){.hb-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .hb-part{
             padding:12px 12px;border-radius:12px;border:1px solid rgba(197,160,89,.35);
@@ -9981,6 +10005,12 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                             Choisir une nouvelle vidéo
                                             <small>Tous formats vidéo (MP4, MOV, AVI, MKV, WMV, WEBM, 3GP…), 100 Mo max.<br>Convertie automatiquement en MP4 léger pour les mobiles, 20 secondes max (format vertical conseillé).</small>
                                         </label>
+                                        <div class="hb-rv-mode" role="radiogroup" aria-label="Après l'envoi">
+                                            <label><input type="radio" name="hbRvMode" value="now" checked> Diffuser tout de suite</label>
+                                            <label><input type="radio" name="hbRvMode" value="wait"> Garder en attente</label>
+                                            <label><input type="radio" name="hbRvMode" value="plan"> Programmer</label>
+                                            <input type="datetime-local" id="hbRvWhen" hidden>
+                                        </div>
                                         <div class="hb-rv-bar" id="hbRvBar" hidden><i id="hbRvBarFill"></i></div>
                                         <div class="hb-rv-actions">
                                             <button type="button" class="primary" id="hbRvSend" disabled>Envoyer la vidéo</button>
@@ -9990,6 +10020,16 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                         <p class="hb-rv-note" id="hbRvNote"></p>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="hb-card hb-rv-lib">
+                                <div class="hb-card-head"><div><h4>Bibliothèque des vidéos</h4><p id="hbRvLibSum">Toutes les vidéos envoyées sont conservées ici.</p></div></div>
+                                <div class="hb-rv-tabs" id="hbRvTabs">
+                                    <button type="button" class="on" data-rv-filter="all">Toutes <i></i></button>
+                                    <button type="button" data-rv-filter="live">En cours <i></i></button>
+                                    <button type="button" data-rv-filter="pending">En attente <i></i></button>
+                                    <button type="button" data-rv-filter="aired">Déjà diffusées <i></i></button>
+                                </div>
+                                <div class="hb-rv-list" id="hbRvList"></div>
                             </div>
                         </div>
                         <div class="hb-appreciate" id="hbAppreciate" hidden>
@@ -15715,6 +15755,121 @@ const CFG=(function(){
         }
         const reset=document.getElementById('hbRvReset');
         if(reset)reset.disabled=!info.custom;
+        if(Array.isArray(info.library)){hbRvLib=info.library;hbRvLibPaint();}
+    }
+    let hbRvLib=[],hbRvFilter='all';
+    const HB_RV_ST={live:'En cours de diffusion',pending:'En attente',aired:'Déjà diffusée'};
+    function hbRvDate(iso){return iso?new Date(iso).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'';}
+    function hbRvLocalInput(iso){
+        const d=iso?new Date(iso):new Date(Date.now()+3600000);
+        const p=n=>String(n).padStart(2,'0');
+        return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());
+    }
+    function hbRvLibPaint(){
+        const list=document.getElementById('hbRvList');
+        if(!list)return;
+        const count={all:hbRvLib.length,live:0,pending:0,aired:0};
+        hbRvLib.forEach(v=>{count[v.status]=(count[v.status]||0)+1;});
+        document.querySelectorAll('#hbRvTabs [data-rv-filter]').forEach(b=>{
+            b.classList.toggle('on',b.dataset.rvFilter===hbRvFilter);
+            b.querySelector('i').textContent='('+(count[b.dataset.rvFilter]||0)+')';
+        });
+        const total=hbRvLib.filter(v=>!v.builtin).reduce((s,v)=>s+(v.size||0),0);
+        const sum=document.getElementById('hbRvLibSum');
+        if(sum)sum.textContent=(hbRvLib.length-1)+' vidéo(s) envoyée(s)'+(total?' · '+(total/1048576).toFixed(1).replace('.',',')+' Mo':'')+' · la vidéo d\'origine reste toujours disponible.';
+        const items=hbRvLib.filter(v=>hbRvFilter==='all'||v.status===hbRvFilter);
+        if(!items.length){list.innerHTML='<div class="hb-rv-empty">Aucune vidéo dans cette catégorie.</div>';return;}
+        list.innerHTML=items.map(v=>{
+            const lines=[];
+            if(v.builtin)lines.push('Vidéo fournie avec l\'app');
+            else lines.push('Ajoutée le '+hbAppEsc(hbRvDate(v.uploaded_at))+(v.size?' · '+(v.size/1048576).toFixed(1).replace('.',',')+' Mo':''));
+            if(v.status==='live'&&v.started_at)lines.push('À l\'antenne depuis le '+hbAppEsc(hbRvDate(v.started_at)));
+            if(v.status==='aired'&&v.ended_at)lines.push('Dernière diffusion : jusqu\'au '+hbAppEsc(hbRvDate(v.ended_at))+(v.aired>1?' · '+v.aired+' fois':''));
+            if(v.scheduled_at)lines.push('<b style="color:#92400e">Programmée le '+hbAppEsc(hbRvDate(v.scheduled_at))+'</b>');
+            const btn=[];
+            btn.push('<button type="button" data-rv-act="preview">Aperçu</button>');
+            if(v.status!=='live')btn.push('<button type="button" class="go" data-rv-act="activate">Diffuser maintenant</button>');
+            if(!v.builtin&&v.status!=='live')btn.push('<button type="button" data-rv-act="plan">'+(v.scheduled_at?'Changer la date':'Programmer')+'</button>');
+            if(v.scheduled_at)btn.push('<button type="button" data-rv-act="unplan">Annuler la date</button>');
+            if(!v.builtin&&v.status!=='live')btn.push('<button type="button" class="del" data-rv-act="delete">Supprimer</button>');
+            return '<div class="hb-rv-item'+(v.status==='live'?' is-live':'')+'" data-rv-id="'+hbAppEsc(v.id)+'">'
+                +'<video muted playsinline preload="metadata" src="'+hbAppEsc(v.url)+'#t=0.5" data-rv-act="preview"></video>'
+                +'<div><span class="hb-rv-st '+v.status+'">'+HB_RV_ST[v.status]+'</span>'
+                +'<h5>'+hbAppEsc(v.name||'Vidéo')+'</h5><p>'+lines.join('<br>')+'</p>'
+                +'<div class="hb-rv-do">'+btn.join('')+'</div></div></div>';
+        }).join('');
+    }
+    async function hbRvCall(method,path,body){
+        const res=await fetch(HB_RV_API+path,{method,headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]')?.content||'','Accept':'application/json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+        const json=await res.json().catch(()=>({}));
+        if(!res.ok)throw new Error(json.message||'Action impossible.');
+        hbRvPaint(json);
+        return json;
+    }
+    function hbRvLibBind(){
+        document.getElementById('hbRvTabs')?.addEventListener('click',e=>{
+            const b=e.target.closest('[data-rv-filter]');
+            if(!b)return;
+            hbRvFilter=b.dataset.rvFilter;
+            hbRvLibPaint();
+        });
+        document.getElementById('hbRvList')?.addEventListener('click',async e=>{
+            const el=e.target.closest('[data-rv-act]');
+            const card=e.target.closest('[data-rv-id]');
+            if(!el||!card)return;
+            const id=card.dataset.rvId;
+            const v=hbRvLib.find(x=>x.id===id);
+            if(!v)return;
+            const act=el.dataset.rvAct;
+            try{
+                if(act==='preview'){
+                    const pv=document.getElementById('hbRvVideo');
+                    pv.setAttribute('src',v.url);pv.load();pv.play().catch(()=>{});
+                    pv.scrollIntoView({behavior:'smooth',block:'center'});
+                    hbRvNote('Aperçu : '+(v.name||'Vidéo')+(v.status==='live'?'':' (pas encore diffusée sur l\'app)'));
+                    return;
+                }
+                if(act==='activate'){
+                    if(!confirm('Diffuser « '+(v.name||'cette vidéo')+' » maintenant sur l\'app ?'))return;
+                    await hbRvCall('POST','/'+encodeURIComponent(id)+'/activate');
+                    hbRvNote('Vidéo en cours de diffusion sur l\'app.',true);
+                    return;
+                }
+                if(act==='delete'){
+                    if(!confirm('Supprimer définitivement « '+(v.name||'cette vidéo')+' » de la bibliothèque ?'))return;
+                    await hbRvCall('DELETE','/'+encodeURIComponent(id));
+                    hbRvNote('Vidéo supprimée de la bibliothèque.',true);
+                    return;
+                }
+                if(act==='unplan'){
+                    await hbRvCall('POST','/'+encodeURIComponent(id)+'/schedule',{scheduled_at:null});
+                    hbRvNote('Programmation annulée : la vidéo reste en attente.',true);
+                    return;
+                }
+                if(act==='plan'){
+                    const box=card.querySelector('.hb-rv-plan');
+                    if(box){box.remove();return;}
+                    const wrap=document.createElement('div');
+                    wrap.className='hb-rv-plan';
+                    wrap.innerHTML='<input type="datetime-local" value="'+hbRvLocalInput(v.scheduled_at)+'"><button type="button" class="go">Valider</button>';
+                    card.querySelector('.hb-rv-do').after(wrap);
+                    wrap.querySelector('button').addEventListener('click',async()=>{
+                        const val=wrap.querySelector('input').value;
+                        if(!val){hbRvNote('Choisissez une date.',false);return;}
+                        try{
+                            await hbRvCall('POST','/'+encodeURIComponent(id)+'/schedule',{scheduled_at:new Date(val).toISOString()});
+                            hbRvNote('Diffusion programmée le '+hbRvDate(new Date(val).toISOString())+'.',true);
+                        }catch(err){hbRvNote(err.message,false);}
+                    });
+                }
+            }catch(err){hbRvNote(err.message,false);}
+        });
+        document.querySelectorAll('input[name="hbRvMode"]').forEach(r=>r.addEventListener('change',()=>{
+            const when=document.getElementById('hbRvWhen');
+            const plan=document.querySelector('input[name="hbRvMode"]:checked')?.value==='plan';
+            when.hidden=!plan;
+            if(plan&&!when.value)when.value=hbRvLocalInput(null);
+        }));
     }
     async function hbRvLoad(){
         hbRvBind();
@@ -15730,6 +15885,7 @@ const CFG=(function(){
     function hbRvBind(){
         if(hbRvBound)return;
         hbRvBound=true;
+        hbRvLibBind();
         const file=document.getElementById('hbRvFile');
         const send=document.getElementById('hbRvSend');
         file?.addEventListener('change',()=>{
@@ -15742,8 +15898,13 @@ const CFG=(function(){
         send?.addEventListener('click',()=>{
             const f=file.files&&file.files[0];
             if(!f)return;
+            const mode=document.querySelector('input[name="hbRvMode"]:checked')?.value||'now';
+            const whenVal=document.getElementById('hbRvWhen')?.value||'';
+            if(mode==='plan'&&!whenVal){hbRvNote('Choisissez la date de diffusion.',false);return;}
             const fd=new FormData();
             fd.append('video',f);
+            fd.append('mode',mode==='now'?'now':'wait');
+            if(mode==='plan')fd.append('scheduled_at',new Date(whenVal).toISOString());
             const xhr=new XMLHttpRequest();
             const bar=document.getElementById('hbRvBar');
             const fill=document.getElementById('hbRvBarFill');
@@ -15762,8 +15923,11 @@ const CFG=(function(){
                 try{json=JSON.parse(xhr.responseText||'{}');}catch(e){}
                 if(xhr.status>=200&&xhr.status<300){
                     file.value='';
+                    send.disabled=true;
                     hbRvPaint(json);
-                    hbRvNote('Nouvelle vidéo en ligne sur l\'app.',true);
+                    hbRvNote(mode==='now'?'Nouvelle vidéo en ligne sur l\'app.'
+                        :(mode==='plan'?'Vidéo ajoutée à la bibliothèque et programmée le '+hbRvDate(new Date(whenVal).toISOString())+'.'
+                        :'Vidéo ajoutée à la bibliothèque, en attente de diffusion.'),true);
                     return;
                 }
                 send.disabled=false;
@@ -15778,7 +15942,7 @@ const CFG=(function(){
             xhr.send(fd);
         });
         document.getElementById('hbRvReset')?.addEventListener('click',async()=>{
-            if(!confirm('Rétablir la vidéo d\'origine ? La vidéo personnalisée sera supprimée.'))return;
+            if(!confirm('Remettre la vidéo d\'origine à l\'antenne ? La vidéo actuelle reste dans la bibliothèque.'))return;
             try{
                 const res=await fetch(HB_RV_API,{method:'DELETE',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]')?.content||'','Accept':'application/json'}});
                 if(!res.ok)throw new Error();
@@ -15958,6 +16122,16 @@ const CFG=(function(){
             window.AJ_HABILLAGE=json;
             fillHabillage(json);
             if(note){note.style.color='#059669';note.textContent='Habillage enregistré.';}
+            setTimeout(()=>{
+                if(note)note.textContent='';
+                window.AJ_ACTIVATE_PANEL?.('dashboard','Tableau de bord');
+                const t=document.createElement('div');
+                t.setAttribute('role','status');
+                t.textContent='Habillage enregistré : le site est à jour.';
+                t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;padding:12px 20px;border-radius:12px;background:#065f46;color:#fff;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .4s';
+                document.body.appendChild(t);
+                setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),450);},2600);
+            },700);
         }catch(err){
             if(note){note.style.color='#c05050';note.textContent=err.message||'Enregistrement impossible.';}
         }
