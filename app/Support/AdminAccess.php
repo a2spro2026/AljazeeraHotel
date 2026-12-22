@@ -30,6 +30,9 @@ class AdminAccess
         'aj_ch_status_log' => ['ch-etat', 'ch-occupees', 'adm-chambres'],
         'aj_restau_plats' => ['restau-carte'],
         'aj_restau_recettes' => ['restau-recette'],
+        'aj_mon_suivi' => ['mon-tresorerie'],
+        'aj_mon_partenaire' => ['mon-partenaire'],
+        'aj_mon_avances' => ['mon-avances'],
     ];
 
     public const RESERVATION_MENUS = [
@@ -178,6 +181,12 @@ class AdminAccess
         $menus = self::STATE_KEY_MENUS[$key] ?? [];
         if (in_array($key, ['aj_etat_cmd', 'aj_bons'], true)) {
             $menus[] = 'bell-chef';
+        }
+        if ($key === 'aj_pers') {
+            $menus[] = 'mon-avances';
+        }
+        if ($key === 'aj_origines') {
+            $menus[] = 'mon-partenaire';
         }
         if ($menus === []) {
             return self::isFullAccess($request);

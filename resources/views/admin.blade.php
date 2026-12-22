@@ -6746,6 +6746,155 @@
             #restau-recette .rr-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
             #restau-recette .rr-filters > label{width:auto;flex:none}
         }
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances).panel.active{display:block;width:100%;max-width:none}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-head h2{margin:0}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-add{
+            display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 16px;
+            border:1px solid rgba(255,255,255,.35);border-radius:12px;cursor:pointer;
+            background:linear-gradient(135deg,#c5a059 0%,#e7c47c 55%,#c5a059 100%);background-size:200% 100%;
+            color:#1a1304;font:700 12px 'Montserrat',sans-serif;letter-spacing:.8px;text-transform:uppercase;
+            box-shadow:0 6px 16px rgba(197,160,89,.35),inset 0 1px 0 rgba(255,255,255,.45);
+            transition:background-position .35s,transform .15s,box-shadow .2s;
+        }
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-add svg{
+            width:22px;height:22px;padding:4px;border-radius:50%;box-sizing:border-box;
+            background:#0b1b3a;stroke:#f0d48a;stroke-width:3;stroke-linecap:round;fill:none;
+        }
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-add:hover{background-position:100% 0;transform:translateY(-1px);box-shadow:0 10px 22px rgba(197,160,89,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-add:active{transform:translateY(0);box-shadow:0 4px 10px rgba(197,160,89,.35)}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-add:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(11,27,58,.25),0 6px 16px rgba(197,160,89,.35)}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-add[hidden]{display:none}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters select{
+            height:42px;padding:0 38px 0 12px;border:1px solid rgba(197,160,89,.35);border-radius:10px;cursor:pointer;
+            font-family:inherit;font-size:14px;font-weight:600;color:var(--text-dark);
+            -webkit-appearance:none;appearance:none;
+            background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c5a059' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;
+            transition:border-color .15s,box-shadow .15s;
+        }
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters select:hover{border-color:var(--gold)}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,160,89,.15)}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters select.is-on{border-color:var(--gold);background-color:#fbf5e8;color:#8a6a2f}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-cards{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;grid-template-columns:none;margin-bottom:12px}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters > label{flex:0 0 190px;width:190px;min-width:0}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters input,:is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters select{width:100%;text-align:center;text-align-last:center;text-transform:none}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters{justify-content:center}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters > label{text-align:center}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) :is(#ms_table,#mp_table,#ma_table) thead th{position:sticky;top:0;z-index:5}
+        /* Suivi monétaire — titre, KPI, filtres et en-têtes verrouillés ; seules les opérations défilent */
+        @media(min-width:901px){
+            .content:has(:is(#mon-tresorerie,#mon-partenaire,#mon-avances).active){height:calc(100vh - var(--topbar-h));overflow:hidden !important}
+            :is(#mon-tresorerie,#mon-partenaire,#mon-avances).panel.active{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}
+            :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-head,:is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-cards,:is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters{flex:0 0 auto}
+            :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-table-card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-bottom:0}
+            :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .table-wrap{flex:1 1 auto;min-height:0;max-height:none !important;overflow:auto !important;overscroll-behavior:contain}
+        }
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) :is(#ms_table,#mp_table,#ma_table) td,:is(#mon-tresorerie,#mon-partenaire,#mon-avances) :is(#ms_table,#mp_table,#ma_table) th{white-space:nowrap;text-align:center;vertical-align:middle}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) :is(#ms_table,#mp_table,#ma_table) td.ms-text{white-space:normal;min-width:140px;max-width:260px}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) :is(#ms_table,#mp_table,#ma_table) .ba-actions{justify-content:center}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-amt{font-weight:700}
+        :is(#msModal,#mpModal,#maModal) .field label,:is(#msModal,#mpModal,#maModal) .field input,:is(#msModal,#mpModal,#maModal) .field select,:is(#msModal,#mpModal,#maModal) .field textarea{text-align:center;text-align-last:center}
+        :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-wait{color:#b45309;font-weight:600}
+        :is(#msModal,#mpModal,#maModal) .bc-dialog{width:min(820px,100%);max-height:92vh;overflow:auto}
+        :is(#msModal,#mpModal,#maModal) .ms-form{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-bottom:14px}
+        :is(#msModal,#mpModal,#maModal) .ms-form .ms-c3{grid-column:span 3}
+        :is(#msModal,#mpModal,#maModal) .ms-form .ms-c4{grid-column:span 4}
+        :is(#msModal,#mpModal,#maModal) .ms-form .ms-c12{grid-column:1/-1}
+        :is(#msModal,#mpModal,#maModal) .field select{
+            cursor:pointer;-webkit-appearance:none;appearance:none;padding-right:36px;
+            background:#fffdf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c5a059' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;
+        }
+        :is(#msModal,#mpModal,#maModal) .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+        :is(#msModal,#mpModal,#maModal) .field label{display:block;margin:0 0 5px;font:700 10px/1.2 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6254}
+        :is(#msModal,#mpModal,#maModal) .field input,:is(#msModal,#mpModal,#maModal) .field select,:is(#msModal,#mpModal,#maModal) .field textarea{
+            width:100%;box-sizing:border-box;min-height:40px;padding:9px 11px;border-radius:10px;
+            border:1px solid rgba(197,160,89,.45);background:#fffdf8;color:#1a2332;
+            font:500 13px/1.4 'Montserrat',sans-serif;text-transform:none;
+        }
+        :is(#msModal,#mpModal,#maModal) .field textarea{resize:vertical;min-height:60px}
+        :is(#msModal,#mpModal,#maModal) .field input:focus,:is(#msModal,#mpModal,#maModal) .field select:focus,:is(#msModal,#mpModal,#maModal) .field textarea:focus{outline:none;border-color:#c9a15a;box-shadow:0 0 0 3px rgba(201,161,90,.18)}
+        :is(#msModal,#mpModal,#maModal).is-ro .field input,:is(#msModal,#mpModal,#maModal).is-ro .field select,:is(#msModal,#mpModal,#maModal).is-ro .field textarea{background:#f6f3ec}
+        :is(#msModal,#mpModal,#maModal) .field.is-na label{color:#b4ad9e}
+        :is(#msModal,#mpModal,#maModal) .field.is-na input{background:#e9e6df;border-color:#d8d3c6;color:#a39d8e;cursor:not-allowed;box-shadow:none}
+        :is(#msModal,#mpModal,#maModal) .field.is-na input::placeholder{color:#b9b3a4}
+        @media(max-width:900px){
+            :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .bc-cards{grid-template-columns:1fr 1fr}
+            :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+            :is(#mon-tresorerie,#mon-partenaire,#mon-avances) .ms-filters > label{width:auto;flex:none}
+        }
+        @media(max-width:760px){
+            :is(#msModal,#mpModal,#maModal) .ms-form .ms-c3{grid-column:span 6}
+            :is(#msModal,#mpModal,#maModal) .ms-form .ms-c4{grid-column:span 6}
+        }
+        @media(max-width:520px){
+            :is(#msModal,#mpModal,#maModal) .ms-form .ms-c3,:is(#msModal,#mpModal,#maModal) .ms-form .ms-c4{grid-column:1/-1}
+            :is(#msModal,#mpModal,#maModal) .actions .btn{flex:1 1 0}
+        }
+        #mon-partenaire .bc-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+        :is(#mon-partenaire,#mon-avances) .mp-due{color:#b45309;font-weight:700}
+        :is(#mon-partenaire,#mon-avances) .mp-ok{color:#047857;font-weight:700}
+        :is(#mon-partenaire,#mon-avances) .mp-per{display:block;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+        :is(#mpModal,#maModal) .bc-dialog{width:min(960px,100%)}
+        :is(#mpModal,#maModal) .field input[readonly]{background:#f6f3ec;font-weight:700;color:#0b1b3a}
+        :is(#mpModal,#maModal) .mp-pay-head{display:flex;align-items:center;gap:10px;margin:4px 0 10px;font:700 10.5px/1 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a6a2f}
+        :is(#mpModal,#maModal) .mp-pay-head::after{content:'';flex:1;height:1px;background:rgba(197,160,89,.35)}
+        :is(#mpModal,#maModal) .mp-lines{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+        :is(#mpModal,#maModal) .mp-line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:10px;align-items:end;padding:10px;border:1px solid rgba(197,160,89,.25);border-radius:12px;background:#fffdf8}
+        :is(#mpModal,#maModal) .mp-btns{display:flex;gap:6px;padding-bottom:2px}
+        :is(#mpModal,#maModal) .mp-btns button{
+            width:36px;height:36px;border-radius:10px;cursor:pointer;font:700 18px/1 'Montserrat',sans-serif;
+            display:inline-flex;align-items:center;justify-content:center;transition:transform .12s,box-shadow .15s;
+        }
+        :is(#mpModal,#maModal) .mp-plus{border:1px solid #c5a059;background:linear-gradient(135deg,#c5a059,#e7c47c);color:#1a1304}
+        :is(#mpModal,#maModal) .mp-minus{border:1px solid rgba(180,35,24,.35);background:#fff5f4;color:#b42318}
+        :is(#mpModal,#maModal) .mp-btns button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 10px rgba(11,27,58,.15)}
+        :is(#mpModal,#maModal) .mp-btns button:disabled{opacity:.35;cursor:not-allowed}
+        :is(#mpModal,#maModal) .mp-btns[hidden]{display:none}
+        :is(#mpModal,#maModal) .mp-foot{justify-content:center}
+        :is(#mpModal,#maModal) .mp-foot .ms-c4{grid-column:5/span 4}
+        :is(#mpModal,#maModal) .mp-solde input{font-size:16px !important}
+        :is(#mpModal,#maModal) .mp-solde.is-due input{color:#b45309 !important;border-color:#f0c27a}
+        :is(#mpModal,#maModal) .mp-solde.is-ok input{color:#047857 !important;border-color:#86d7b0}
+        :is(#mpModal,#maModal) .mp-hint{margin:-4px 0 10px;text-align:center;font-size:11.5px;color:#8a6a2f}
+        @media(max-width:900px){#mon-partenaire .bc-cards{grid-template-columns:1fr 1fr 1fr}}
+        @media(max-width:760px){
+            :is(#mpModal,#maModal) .mp-line{grid-template-columns:1fr 1fr}
+            :is(#mpModal,#maModal) .mp-btns{grid-column:1/-1;justify-content:center}
+            :is(#mpModal,#maModal) .mp-foot .ms-c4{grid-column:1/-1}
+            #mon-partenaire .bc-cards{grid-template-columns:1fr}
+        }
+        #mon-avances .bc-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+        /* Cartes colorées en entier : argent · vert brillant · jaune doré */
+        #mon-avances .bc-card.ma-silver{background:linear-gradient(145deg,#f7f8fa 0%,#d5d9df 55%,#b4bac3 100%);border-color:#a7aeb9}
+        #mon-avances .bc-card.ma-green{background:linear-gradient(145deg,#7dffa8 0%,#2fe074 55%,#12b956 100%);border-color:#0e9f4a}
+        #mon-avances .bc-card.ma-gold{background:linear-gradient(145deg,#ffe98a 0%,#f5c92e 55%,#d9a21b 100%);border-color:#c28f12}
+        #mon-avances .bc-card.ma-silver .bc-lbl{color:#3f4753}
+        #mon-avances .bc-card.ma-silver .bc-val{color:#1b2230}
+        #mon-avances .bc-card.ma-silver .bc-accent{background:linear-gradient(180deg,#fff,#6b7380)}
+        #mon-avances .bc-card.ma-green .bc-lbl{color:#064e24}
+        #mon-avances .bc-card.ma-green .bc-val{color:#032a12}
+        #mon-avances .bc-card.ma-green .bc-accent{background:linear-gradient(180deg,#d9ffe6,#067a35)}
+        #mon-avances .bc-card.ma-gold .bc-lbl{color:#5a3f00}
+        #mon-avances .bc-card.ma-gold .bc-val{color:#2e2000}
+        #mon-avances .bc-card.ma-gold .bc-accent{background:linear-gradient(180deg,#fff6c9,#8a6200)}
+        #mon-avances .bc-card.ma-silver::after,#mon-avances .bc-card.ma-green::after,#mon-avances .bc-card.ma-gold::after{background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%)}
+        #mon-avances .mp-per{color:#1d4ed8;font-weight:700}
+        #mon-avances td.ma-av,#mon-avances td.ma-av *,#mon-avances .ma-av b{color:#166534 !important;font-weight:800}
+        #mon-avances td.ma-reste,#mon-avances td.ma-reste *,#mon-avances .ma-reste b{color:#c2410c !important;font-weight:800}
+        #maModal .bc-dialog{width:min(880px,100%)}
+        #maModal .ma-info{grid-template-columns:2fr 1fr 1fr 1fr 1fr}
+        #maModal .ma-info .field{grid-column:auto}
+        #maModal .mp-line{grid-template-columns:1fr 1fr 1fr auto}
+        #maModal .ma-foot{grid-template-columns:1fr 1fr;max-width:560px;margin-left:auto;margin-right:auto}
+        #maModal .ma-foot .field{grid-column:auto !important}
+        @media(max-width:760px){
+            #maModal .ma-info{grid-template-columns:1fr 1fr}
+            #maModal .ma-info .field:first-child{grid-column:1/-1}
+            #maModal .mp-line{grid-template-columns:1fr 1fr}
+            #maModal .ma-foot{grid-template-columns:1fr}
+            #mon-avances .bc-cards{grid-template-columns:1fr}
+        }
         #restau-cmd.panel.active{display:block;width:100%;max-width:none}
         #restau-cmd .rc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
         #restau-cmd .rc-head h2{margin:0}
@@ -6949,7 +7098,7 @@ window.AJ_STATE_SYNC=(function(){
         'aj_ch_catalog','aj_ch_floors','aj_cfg_carousel','aj_cfg_hotel',
         'aj_ch_contenu','aj_origines','aj_bc_meta','aj_bp_meta',
         'aj_frns','aj_bons','aj_regls','aj_fact_clt','aj_stock_mv','aj_stock_etat','aj_etat_cmd',
-        'aj_pers','aj_ch_hist','aj_ch_status_log','aj_restau_plats','aj_restau_recettes'
+        'aj_pers','aj_ch_hist','aj_ch_status_log','aj_restau_plats','aj_restau_recettes','aj_mon_suivi','aj_mon_partenaire','aj_mon_avances'
     ]);
     const origSetItem=Storage.prototype.setItem;
     let suppress=false;
@@ -7171,6 +7320,9 @@ window.AJ_STATE_SYNC=(function(){
         window.ETAT?.render?.();
         window.RESTAU?.renderPlats?.();
         window.RESTAU?.renderRecettes?.();
+        window.MONSUIVI?.render?.();
+        window.MONPART?.render?.();
+        window.MONAVANCE?.render?.();
         window.AJ_CHEF_BELL?.ping?.();
         window.PERS?.render?.();
     }
@@ -7717,10 +7869,10 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <span class="caret">&#9662;</span>
                 </div>
                 <div class="sb-sub" id="monSub">
-                    <div class="sb-item" data-target="mon-caisse"><span class="sb-dot"></span><span class="lbl">Caisse</span></div>
-                    <div class="sb-item" data-target="mon-tresorerie"><span class="sb-dot"></span><span class="lbl">Trésorerie</span></div>
-                    <div class="sb-item" data-target="mon-salaires"><span class="sb-dot"></span><span class="lbl">Salaires</span></div>
-                    <div class="sb-item" data-target="mon-charges"><span class="sb-dot"></span><span class="lbl">Charges</span></div>
+                    <div class="sb-item" data-target="mon-tresorerie"><span class="sb-dot"></span><span class="lbl">Suivi monétaire</span></div>
+                    <div class="sb-item" data-target="mon-partenaire"><span class="sb-dot"></span><span class="lbl">Suivi E/ Partenaire</span></div>
+                    <div class="sb-item" data-target="mon-avances"><span class="sb-dot"></span><span class="lbl">Suivi Avan/Perso</span></div>
+                    <div class="sb-item" data-target="mon-caisse"><span class="sb-dot"></span><span class="lbl">Etat Caisse</span></div>
                 </div>
             </div>
 
@@ -8090,42 +8242,13 @@ window.AJ_IS_DEV=@json($isDeveloper);
             </div>
         </div>
 
-        {{-- KPI fixes — Caisse --}}
+        {{-- Trésorerie : 3. Suivi Avan/Perso --}}
+        {{-- Trésorerie : 4. Etat Caisse --}}
         <div class="section-kpi hidden" data-for="mon-caisse" data-cols="3" aria-hidden="true">
             <div class="cards">
-                <div class="card"><div class="n">24 800.00</div><div class="l">Solde caisse</div></div>
-                <div class="card"><div class="n">+15 200.00</div><div class="l">Entrées (jour)</div></div>
-                <div class="card"><div class="n">-8 600.00</div><div class="l">Sorties (jour)</div></div>
-            </div>
-        </div>
-
-        {{-- KPI fixes — Trésorerie --}}
-        <div class="section-kpi hidden" data-for="mon-tresorerie" aria-hidden="true">
-            <div class="cards">
-                <div class="card"><div class="n">486 000.00</div><div class="l">Solde actuel</div></div>
-                <div class="card"><div class="n">+312 500.00</div><div class="l">Entrées (mois)</div></div>
-                <div class="card"><div class="n">-198 700.00</div><div class="l">Sorties (mois)</div></div>
-                <div class="card"><div class="n">+113 800.00</div><div class="l">Résultat net</div></div>
-            </div>
-        </div>
-
-        {{-- KPI fixes — Salaires --}}
-        <div class="section-kpi hidden" data-for="mon-salaires" aria-hidden="true">
-            <div class="cards">
-                <div class="card"><div class="n">48</div><div class="l">Bulletins</div></div>
-                <div class="card"><div class="n">312 000.00</div><div class="l">Masse salariale</div></div>
-                <div class="card"><div class="n">44</div><div class="l">Payés</div></div>
-                <div class="card"><div class="n">4</div><div class="l">En attente</div></div>
-            </div>
-        </div>
-
-        {{-- KPI fixes — Charges --}}
-        <div class="section-kpi hidden" data-for="mon-charges" aria-hidden="true">
-            <div class="cards">
-                <div class="card"><div class="n">198 700.00</div><div class="l">Charges du mois</div></div>
-                <div class="card"><div class="n">62%</div><div class="l">Charges fixes</div></div>
-                <div class="card"><div class="n">38%</div><div class="l">Charges variables</div></div>
-                <div class="card"><div class="n">3</div><div class="l">Échéances proches</div></div>
+                <div class="card"><div class="n">0.00</div><div class="l">Solde caisse</div></div>
+                <div class="card"><div class="n">0.00</div><div class="l">Entrées (jour)</div></div>
+                <div class="card"><div class="n">0.00</div><div class="l">Sorties (jour)</div></div>
             </div>
         </div>
 
@@ -9677,58 +9800,187 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </section>
 
-            {{-- GESTION MONETAIRE --}}
+            {{-- TRÉSORERIE : 1. Suivi monétaire · 2. Suivi E/ Partenaire · 3. Suivi Avan/Perso · 4. Etat Caisse --}}
+            <section class="panel frns-panel frns-compact ba-panel" id="mon-tresorerie">
+                <div class="bc-head">
+                    <div>
+                        <div class="bc-kicker">Trésorerie</div>
+                        <h2 class="serif">Suivi monétaire</h2>
+                    </div>
+                    <div class="frns-head-actions">
+                        <button type="button" class="bc-add" id="msAdd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ajouter</span></button>
+                    </div>
+                </div>
+                <div class="bc-cards">
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Nbrs opérations</div><div class="bc-val" id="msKpiCount">0</div></article>
+                    <article class="bc-card"><span class="bc-accent"></span><div class="bc-lbl">Montant global</div><div class="bc-val" id="msKpiTotal">0.00</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Encaissé</div><div class="bc-val" id="msKpiDone">0.00</div></article>
+                    <article class="bc-card"><span class="bc-accent"></span><div class="bc-lbl">Non encaissé</div><div class="bc-val" id="msKpiWait">0.00</div></article>
+                </div>
+                <div class="bc-filters ms-filters" id="msFilters">
+                    <label>Mois<input type="month" id="msMonth"></label>
+                    <label>Bénéficiaire<input type="search" id="msBenefQ" placeholder="Nom du bénéficiaire" autocomplete="off"></label>
+                    <label>Montant<input type="search" id="msMntQ" placeholder="0.00" autocomplete="off" inputmode="decimal"></label>
+                    <label>Type<select id="msTypeQ"><option value="">Tous</option></select></label>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table id="ms_table">
+                            <thead><tr>
+                                <th>Date</th><th>N°</th><th>Description</th><th>Bénéficiaire</th><th>Type</th><th>Montant</th>
+                                <th>N° Rég</th><th>Bnq</th><th>Nom tiré</th><th>Date encaiss</th><th>Remarque</th><th class="no-print">Action</th>
+                            </tr></thead>
+                            <tbody id="ms_tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="frns-m-cards" id="msCards"></div>
+                </div>
+                <div class="bc-modal" id="msModal" aria-hidden="true">
+                    <div class="bc-dialog" role="dialog" aria-modal="true" aria-labelledby="msPanelTitle">
+                        <h3 id="msPanelTitle">Nouvelle opération</h3>
+                        <div class="ms-form">
+                            <div class="field ms-c4"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="ms_date"></div>
+                            <div class="field ms-c4"><label>N°</label><input type="text" id="ms_num" placeholder="Auto" readonly></div>
+                            <div class="field ms-c4"><label>Source</label><select id="ms_source"></select></div>
+                            <div class="field ms-c12"><label>Description</label><input type="text" id="ms_desc" maxlength="200" autocomplete="off"></div>
+                            <div class="field ms-c4"><label>Bénéficiaire</label><input type="text" id="ms_benef" maxlength="120" autocomplete="off" list="msBenefList"></div>
+                            <div class="field ms-c4"><label>Montant</label><input type="number" id="ms_montant" placeholder="0.00" step="0.01" min="0"></div>
+                            <div class="field ms-c4"><label>Type</label><select id="ms_type"></select></div>
+                            <div class="field ms-c3"><label>N° Rég</label><input type="text" id="ms_reg" maxlength="60" autocomplete="off" placeholder="N° chèque, effet…"></div>
+                            <div class="field ms-c3"><label>Bnq</label><input type="text" id="ms_bnq" maxlength="80" autocomplete="off" list="msBnqList"></div>
+                            <div class="field ms-c3"><label>Nom tiré</label><input type="text" id="ms_tire" maxlength="120" autocomplete="off"></div>
+                            <div class="field ms-c3"><label>Date encaiss</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="ms_encaiss"></div>
+                            <div class="field ms-c12"><label>Remarque</label><textarea id="ms_rem" rows="2" maxlength="300"></textarea></div>
+                        </div>
+                        <datalist id="msBenefList"></datalist>
+                        <datalist id="msBnqList"></datalist>
+                        <div class="actions">
+                            <button type="button" class="btn gold" id="msSaveBtn">Valider</button>
+                            <button type="button" class="btn ghost" id="msCloseBtn">Fermer</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel frns-panel frns-compact ba-panel" id="mon-partenaire">
+                <div class="bc-head">
+                    <div>
+                        <div class="bc-kicker">Trésorerie</div>
+                        <h2 class="serif">Suivi E/ Partenaire</h2>
+                    </div>
+                    <div class="frns-head-actions">
+                        <button type="button" class="bc-add" id="mpAdd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ajouter</span></button>
+                    </div>
+                </div>
+                <div class="bc-cards">
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Montant total</div><div class="bc-val" id="mpKpiTotal">0.00</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Montant payé</div><div class="bc-val" id="mpKpiPaid">0.00</div></article>
+                    <article class="bc-card"><span class="bc-accent"></span><div class="bc-lbl">Solde</div><div class="bc-val" id="mpKpiSolde">0.00</div></article>
+                </div>
+                <div class="bc-filters ms-filters" id="mpFilters">
+                    <label>Mois<input type="month" id="mpMonth"></label>
+                    <label>Partenaire<select id="mpPartQ"><option value="">Tous</option></select></label>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table id="mp_table">
+                            <thead><tr>
+                                <th>Réf</th><th>Nom Partenaire</th><th>Nbrs Client</th><th>Montant total</th><th>Montant payé</th><th>Solde</th><th class="no-print">Action</th>
+                            </tr></thead>
+                            <tbody id="mp_tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="frns-m-cards" id="mpCards"></div>
+                </div>
+                <div class="bc-modal" id="mpModal" aria-hidden="true">
+                    <div class="bc-dialog" role="dialog" aria-modal="true" aria-labelledby="mpPanelTitle">
+                        <h3 id="mpPanelTitle">Nouveau suivi partenaire</h3>
+                        <div class="ms-form">
+                            <div class="field ms-c3"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="mp_date"></div>
+                            <div class="field ms-c3"><label>Origine</label><select id="mp_origine"></select></div>
+                            <div class="field ms-c3"><label>Nbrs client</label><input type="text" id="mp_nb" placeholder="Auto" readonly tabindex="-1"></div>
+                            <div class="field ms-c3"><label>Montant total</label><input type="text" id="mp_total" placeholder="Auto" readonly tabindex="-1"></div>
+                        </div>
+                        <p class="mp-hint" id="mpHint">Nbrs client et montant total sont calculés depuis les fiches de l'origine choisie, sur le mois de la date.</p>
+                        <div class="mp-pay-head">Paiements</div>
+                        <div class="mp-lines" id="mpLines"></div>
+                        <div class="ms-form mp-foot">
+                            <div class="field ms-c4 mp-solde" id="mpSoldeField"><label>Solde</label><input type="text" id="mp_solde" readonly tabindex="-1"></div>
+                        </div>
+                        <datalist id="mpBnqList"></datalist>
+                        <div class="actions">
+                            <button type="button" class="btn gold" id="mpSaveBtn">Valider</button>
+                            <button type="button" class="btn ghost" id="mpCloseBtn">Fermer</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel frns-panel frns-compact ba-panel" id="mon-avances">
+                <div class="bc-head">
+                    <div>
+                        <div class="bc-kicker">Trésorerie</div>
+                        <h2 class="serif">Suivi Avan/Perso</h2>
+                    </div>
+                    <div class="frns-head-actions">
+                        <button type="button" class="bc-add" id="maAdd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ajouter</span></button>
+                    </div>
+                </div>
+                <div class="bc-cards">
+                    <article class="bc-card total ma-silver"><span class="bc-accent"></span><div class="bc-lbl">Nbrs personnels</div><div class="bc-val" id="maKpiCount">0</div></article>
+                    <article class="bc-card paid ma-green"><span class="bc-accent"></span><div class="bc-lbl">Total salaire</div><div class="bc-val" id="maKpiSalaire">0.00</div></article>
+                    <article class="bc-card ma-gold"><span class="bc-accent"></span><div class="bc-lbl">Total des avances</div><div class="bc-val" id="maKpiTotal">0.00</div></article>
+                </div>
+                <div class="bc-filters ms-filters" id="maFilters">
+                    <label>Mois<input type="month" id="maMonth"></label>
+                    <label>Nom personnel<input type="search" id="maNomQ" placeholder="Nom du personnel" autocomplete="off"></label>
+                    <label>Mnt avance<input type="search" id="maMntQ" placeholder="0.00" autocomplete="off" inputmode="decimal"></label>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table id="ma_table">
+                            <thead><tr>
+                                <th>ID</th><th>Nom personnel</th><th>Statut</th><th>Date début</th><th>Salaire</th><th>Avance</th><th>Reste à récupérer</th><th class="no-print">Action</th>
+                            </tr></thead>
+                            <tbody id="ma_tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="frns-m-cards" id="maCards"></div>
+                </div>
+                <div class="bc-modal" id="maModal" aria-hidden="true">
+                    <div class="bc-dialog" role="dialog" aria-modal="true" aria-labelledby="maPanelTitle">
+                        <h3 id="maPanelTitle">Nouvelle avance</h3>
+                        <div class="ms-form ma-info">
+                            <div class="field"><label>Nom personnel</label><select id="ma_pers"></select></div>
+                            <div class="field"><label>ID</label><input type="text" id="ma_id" placeholder="Auto" readonly tabindex="-1"></div>
+                            <div class="field"><label>Statut</label><input type="text" id="ma_statut" placeholder="Auto" readonly tabindex="-1"></div>
+                            <div class="field"><label>Date début</label><input type="text" id="ma_debut" placeholder="Auto" readonly tabindex="-1"></div>
+                            <div class="field"><label>Salaire</label><input type="text" id="ma_salaire" placeholder="Auto" readonly tabindex="-1"></div>
+                        </div>
+                        <div class="mp-pay-head">Avances du mois</div>
+                        <div class="mp-lines" id="maLines"></div>
+                        <div class="ms-form ma-foot">
+                            <div class="field"><label>Total avances</label><input type="text" id="ma_total" readonly tabindex="-1"></div>
+                            <div class="field mp-solde" id="maResteField"><label>Reste à récupérer</label><input type="text" id="ma_reste" readonly tabindex="-1"></div>
+                        </div>
+                        <div class="actions">
+                            <button type="button" class="btn gold" id="maPrintBtn" hidden>Imprimer la fiche à signer</button>
+                            <button type="button" class="btn gold" id="maSaveBtn">Valider</button>
+                            <button type="button" class="btn ghost" id="maCloseBtn">Fermer</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <section class="panel" id="mon-caisse">
-                <h2 class="serif">Caisse</h2>
+                <h2 class="serif">Etat Caisse</h2>
                 <p class="sub">Mouvements de caisse journaliers</p>
                 <div class="block">
                     <div class="row-head"><h3>Mouvements caisse</h3><button class="btn-gold">+ Mouvement</button></div>
                     <table>
                         <thead><tr><th>Date</th><th>Libellé</th><th>Type</th><th>Montant</th></tr></thead>
                         <tbody>
-                            <tr class="empty-row"><td colspan="6">Aucune donnée.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section class="panel" id="mon-tresorerie">
-                <h2 class="serif">Trésorerie</h2>
-                <p class="sub">Suivi des flux financiers</p>
-                <div class="block">
-                    <div class="row-head"><h3>Derniers mouvements</h3><button class="btn-gold">+ Mouvement</button></div>
-                    <table>
-                        <thead><tr><th>Date</th><th>Libellé</th><th>Type</th><th>Montant</th><th>Compte</th></tr></thead>
-                        <tbody>
-                            <tr class="empty-row"><td colspan="6">Aucune donnée.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section class="panel" id="mon-salaires">
-                <h2 class="serif">Salaires</h2>
-                <p class="sub">Bulletins de salaire et versements</p>
-                <div class="block">
-                    <div class="row-head"><h3>Paies du mois</h3><button class="btn-gold">Générer les bulletins</button></div>
-                    <table>
-                        <thead><tr><th>Employé</th><th>Poste</th><th>Salaire brut</th><th>Net à payer</th><th>Statut</th></tr></thead>
-                        <tbody>
-                            <tr class="empty-row"><td colspan="6">Aucune donnée.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section class="panel" id="mon-charges">
-                <h2 class="serif">Charges</h2>
-                <p class="sub">Dépenses et charges fixes / variables</p>
-                <div class="block">
-                    <div class="row-head"><h3>Détail des charges</h3><button class="btn-gold">+ Ajouter une charge</button></div>
-                    <table>
-                        <thead><tr><th>Charge</th><th>Type</th><th>Montant</th><th>Échéance</th><th>Statut</th></tr></thead>
-                        <tbody>
-                            <tr class="empty-row"><td colspan="6">Aucune donnée.</td></tr>
+                            <tr class="empty-row"><td colspan="4">Aucune donnée.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -10732,6 +10984,9 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(targetId==='stock-etat'&&typeof ETAT!=='undefined')ETAT.render();
         if(targetId==='restau-carte'&&window.RESTAU)window.RESTAU.renderPlats();
         if(targetId==='restau-recette'&&window.RESTAU)window.RESTAU.renderRecettes();
+        if(targetId==='mon-tresorerie'&&window.MONSUIVI)window.MONSUIVI.render();
+        if(targetId==='mon-partenaire'&&window.MONPART)window.MONPART.render();
+        if(targetId==='mon-avances'&&window.MONAVANCE)window.MONAVANCE.render();
         if(targetId==='restau-cmd'&&window.RCMD)window.RCMD.render();
         if(targetId==='ch-etat'&&typeof CHETAT!=='undefined')CHETAT.render();
         if(targetId==='ch-etages'&&typeof CHETAT!=='undefined')CHETAT.renderEtages();
@@ -14632,6 +14887,1198 @@ const RESTAU=(function(){
 window.RESTAU=RESTAU;
 RESTAU.init();
 </script>
+<script>
+/* Trésorerie · Suivi monétaire */
+const MONSUIVI=(function(){
+    const K='aj_mon_suivi';
+    const MENU='mon-tresorerie';
+    const TYPES=['Espèces','Chèque','Effet','Virement','Versement','Carte / TPE','Prélèvement'];
+    const SOURCES=['Caisse','Cmpt Ste','Cmpt Pers'];
+    const CASH='Espèces';
+    /* Champs sans objet quand le paiement est en espèces */
+    const BANK_FIELDS=['ms_reg','ms_bnq','ms_tire','ms_encaiss'];
+    const load=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+    const save=v=>localStorage.setItem(K,JSON.stringify(v));
+    const live=list=>list.filter(x=>x&&!x._deleted);
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money=v=>typeof ajMoney==='function'?ajMoney(v):Number(v||0).toFixed(2);
+    const showDate=v=>v?(typeof ajDate==='function'?(ajDate(v)||'—'):v):'—';
+    const toIso=v=>typeof ajIso==='function'?ajIso(v||''):String(v||'');
+    const today=()=>new Date().toISOString().slice(0,10);
+    const can=perm=>typeof window.ajFrnsPerm==='function'?window.ajFrnsPerm(MENU,perm):true;
+    const deny=()=>window.ajFrnsDeny?window.ajFrnsDeny():alert('Autorisation insuffisante.');
+    const ico=()=>window.AJ_ICO||{};
+    const $=id=>document.getElementById(id);
+    let curId=null, ro=false;
+
+    function nextSeq(list,prefix,field){
+        let max=0;
+        list.forEach(x=>{const m=String(x[field]||'').match(new RegExp('^'+prefix+'(\\d+)$','i'));if(m)max=Math.max(max,parseInt(m[1],10));});
+        return prefix+String(max+1).padStart(4,'0');
+    }
+    function fillTypes(){
+        const sel=$('ms_type'), q=$('msTypeQ'), src=$('ms_source');
+        if(sel&&!sel.options.length)sel.innerHTML=TYPES.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
+        if(src&&!src.options.length)src.innerHTML=SOURCES.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
+        if(q&&q.options.length<=1)q.insertAdjacentHTML('beforeend',TYPES.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join(''));
+    }
+    function fillSuggestions(){
+        const list=live(load());
+        const uniq=key=>[...new Set(list.map(x=>String(x[key]||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+        const b=$('msBenefList'), k=$('msBnqList');
+        if(b)b.innerHTML=uniq('benef').map(v=>`<option value="${esc(v)}">`).join('');
+        if(k)k.innerHTML=uniq('bnq').map(v=>`<option value="${esc(v)}">`).join('');
+    }
+    function filtered(){
+        const month=$('msMonth')?.value||'';
+        const benef=String($('msBenefQ')?.value||'').trim().toLowerCase();
+        const mnt=String($('msMntQ')?.value||'').trim().replace(',','.');
+        const type=$('msTypeQ')?.value||'';
+        return live(load()).filter(r=>{
+            if(month&&String(r.date||'').slice(0,7)!==month)return false;
+            if(benef&&!String(r.benef||'').toLowerCase().includes(benef))return false;
+            if(mnt&&!Number(r.montant||0).toFixed(2).includes(mnt))return false;
+            if(type&&r.type!==type)return false;
+            return true;
+        }).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.num||'').localeCompare(String(a.num||'')));
+    }
+    /* Entrées importées des fiches hôtel (Esp → Caisse, autres modes → Compte) moins les sorties saisies ici */
+    function soldes(month){
+        const calc=window.AJ_CALC;
+        const inMonth=d=>!month||String(d||'').slice(0,7)===month;
+        let stays=[];
+        try{stays=calc?.allStays?calc.allStays({includeCancelled:false}):[];}catch(e){stays=[];}
+        const entree=bucket=>calc?.tresoLabel
+            ?stays.filter(r=>inMonth(r.date||r.dateRes)&&calc.tresoLabel(r)===bucket).reduce((s,r)=>s+(Number(r.paye)||0),0)
+            :0;
+        const ops=live(load()).filter(r=>inMonth(r.date));
+        const sortie=src=>ops.filter(r=>r.source===src).reduce((s,r)=>s+(Number(r.montant)||0),0);
+        const r2=v=>Math.round(v*100)/100;
+        const mk=(bucket,src)=>{const e=r2(entree(bucket)),o=r2(sortie(src));return{entrees:e,sorties:o,solde:r2(e-o)};};
+        return{caisse:mk('Caisse','Caisse'),compte:mk('Compte','Cmpt Ste')};
+    }
+    function actions(id){
+        const ic=ico();
+        return `<div class="ba-actions">
+            ${can('voir')?`<button type="button" class="bc-ico" title="Voir" onclick="MONSUIVI.view('${id}')">${ic.voir||''}</button>`:''}
+            ${can('modifier')?`<button type="button" class="bc-ico" title="Modifier" onclick="MONSUIVI.edit('${id}')">${ic.edit||''}</button>`:''}
+            ${can('imprimer')?`<button type="button" class="bc-ico" title="Imprimer" onclick="MONSUIVI.print('${id}')">${ic.print||''}</button>`:''}
+            ${can('imprimer')?`<button type="button" class="bc-ico" title="PDF" onclick="MONSUIVI.pdf('${id}')">${ic.pdf||''}</button>`:''}
+            ${can('supprimer')?`<button type="button" class="bc-ico" title="Supprimer" onclick="MONSUIVI.del('${id}')">${ic.del||''}</button>`:''}
+        </div>`;
+    }
+    function render(){
+        const tb=$('ms_tbody');
+        if(!tb)return;
+        fillTypes();
+        const add=$('msAdd');
+        if(add)add.hidden=!can('saisir');
+        $('msTypeQ')?.classList.toggle('is-on',!!$('msTypeQ').value);
+        const list=filtered();
+        const total=list.reduce((s,r)=>s+Number(r.montant||0),0);
+        const done=list.filter(r=>r.encaiss).reduce((s,r)=>s+Number(r.montant||0),0);
+        $('msKpiCount').textContent=String(list.length);
+        $('msKpiTotal').textContent=money(total);
+        $('msKpiDone').textContent=money(done);
+        $('msKpiWait').textContent=money(total-done);
+        tb.innerHTML=list.length?list.map(r=>{
+            const id=esc(r.id);
+            return `<tr>
+                <td>${esc(showDate(r.date))}</td>
+                <td>${esc(r.num||'—')}</td>
+                <td class="ms-text">${esc(r.desc||'—')}</td>
+                <td class="ms-text">${esc(r.benef||'—')}</td>
+                <td>${esc(r.type||'—')}</td>
+                <td class="ms-amt">${money(r.montant||0)}</td>
+                <td>${esc(r.reg||'—')}</td>
+                <td>${esc(r.bnq||'—')}</td>
+                <td>${esc(r.tire||'—')}</td>
+                <td>${r.encaiss?esc(showDate(r.encaiss)):'<span class="ms-wait">En attente</span>'}</td>
+                <td class="ms-text">${esc(r.rem||'—')}</td>
+                <td class="no-print">${actions(id)}</td>
+            </tr>`;
+        }).join(''):'<tr class="empty-row"><td colspan="12">Aucune opération enregistrée.</td></tr>';
+        const cards=$('msCards');
+        if(cards){
+            cards.innerHTML=list.length?list.map(r=>`<article class="frns-m-card">
+                <div class="frns-m-head"><span class="frns-m-kicker">${esc(showDate(r.date))} · ${esc(r.num||'')}</span><b class="frns-m-title">${esc(r.benef||r.desc||'Opération')}</b></div>
+                <div class="frns-m-grid">
+                    <div class="frns-m-cell"><span>Type</span><b>${esc(r.type||'—')}</b></div>
+                    <div class="frns-m-cell"><span>Montant</span><b>${money(r.montant||0)}</b></div>
+                    <div class="frns-m-cell"><span>N° Rég</span><b>${esc(r.reg||'—')}</b></div>
+                    <div class="frns-m-cell"><span>Encaissement</span><b>${r.encaiss?esc(showDate(r.encaiss)):'En attente'}</b></div>
+                </div>
+                <div class="frns-m-act ba-actions">${actions(esc(r.id))}</div>
+            </article>`).join(''):'<p class="frns-m-empty">Aucune opération enregistrée.</p>';
+        }
+    }
+    const FIELDS=['ms_date','ms_source','ms_desc','ms_benef','ms_montant','ms_type','ms_reg','ms_bnq','ms_tire','ms_encaiss','ms_rem'];
+    function lock(state){
+        ro=!!state;
+        FIELDS.forEach(id=>{const el=$(id);if(el)el.disabled=ro;});
+        $('msSaveBtn').hidden=ro;
+        $('msModal').classList.toggle('is-ro',ro);
+    }
+    /* Type Espèces : N° Rég, Bnq, Nom tiré et Date encaiss sont grisés et vidés */
+    function applyType(clear){
+        const cash=$('ms_type')?.value===CASH;
+        BANK_FIELDS.forEach(id=>{
+            const el=$(id);
+            if(!el)return;
+            el.disabled=ro||cash;
+            if(cash&&clear)el.value='';
+            el.closest('.field')?.classList.toggle('is-na',cash);
+        });
+    }
+    function open(r,readOnly){
+        fillTypes();
+        fillSuggestions();
+        curId=r?.id||null;
+        $('msPanelTitle').textContent=readOnly?'Opération '+(r?.num||''):(curId?'Modifier l\'opération':'Nouvelle opération');
+        $('ms_date').value=showDate(r?.date||today());
+        $('ms_num').value=r?.num||nextSeq(load(),'SM','num');
+        $('ms_source').value=SOURCES.includes(r?.source)?r.source:SOURCES[0];
+        $('ms_desc').value=r?.desc||'';
+        $('ms_benef').value=r?.benef||'';
+        $('ms_type').value=r?.type||TYPES[1];
+        $('ms_montant').value=r&&r.montant!=null?Number(r.montant).toFixed(2):'';
+        $('ms_reg').value=r?.reg||'';
+        $('ms_bnq').value=r?.bnq||'';
+        $('ms_tire').value=r?.tire||'';
+        $('ms_encaiss').value=r?.encaiss?showDate(r.encaiss):'';
+        $('ms_rem').value=r?.rem||'';
+        lock(readOnly);
+        applyType(false);
+        const m=$('msModal');
+        m.classList.add('show');
+        m.setAttribute('aria-hidden','false');
+        if(!readOnly)setTimeout(()=>$('ms_desc')?.focus(),50);
+    }
+    function close(){
+        const m=$('msModal');
+        m.classList.remove('show');
+        m.setAttribute('aria-hidden','true');
+    }
+    const find=id=>live(load()).find(x=>x.id===id);
+    function add(){if(!can('saisir')){deny();return;}open(null,false);}
+    function edit(id){if(!can('modifier')){deny();return;}const r=find(id);if(r)open(r,false);}
+    function view(id){if(!can('voir')){deny();return;}const r=find(id);if(r)open(r,true);}
+    function submit(){
+        if(ro)return;
+        if(curId?!can('modifier'):!can('saisir')){deny();return;}
+        const date=toIso($('ms_date').value);
+        const cash=$('ms_type').value===CASH;
+        const encaissRaw=cash?'':$('ms_encaiss').value.trim();
+        /* Espèces : encaissé le jour même */
+        const encaiss=cash?date:(encaissRaw?toIso(encaissRaw):'');
+        fmtMontant();
+        const montant=Number($('ms_montant').value);
+        const row={
+            date,
+            source:$('ms_source').value,
+            desc:$('ms_desc').value.trim(),
+            benef:$('ms_benef').value.trim(),
+            type:$('ms_type').value,
+            montant:Math.round(montant*100)/100,
+            reg:cash?'':$('ms_reg').value.trim(),
+            bnq:cash?'':$('ms_bnq').value.trim(),
+            tire:cash?'':$('ms_tire').value.trim(),
+            encaiss,
+            rem:$('ms_rem').value.trim()
+        };
+        if(!date){alert('Indiquez la date.');return;}
+        if(encaissRaw&&!encaiss){alert('Date d\'encaissement invalide (jj/mm/aaaa).');return;}
+        if(!row.desc&&!row.benef){alert('Indiquez une description ou un bénéficiaire.');return;}
+        if(!(montant>0)){alert('Indiquez le montant.');return;}
+        const list=load();
+        if(curId){
+            const i=list.findIndex(x=>x.id===curId);
+            if(i<0)return;
+            list[i]={...list[i],...row,updatedAt:new Date().toISOString()};
+        }else{
+            list.push({id:nextSeq(list,'MS','id'),num:nextSeq(list,'SM','num'),...row,createdAt:new Date().toISOString()});
+        }
+        save(list);
+        close();
+        render();
+    }
+    function del(id){
+        if(!can('supprimer')){deny();return;}
+        const r=find(id);
+        if(!r||!confirm('Supprimer l\'opération '+(r.num||'')+' ?'))return;
+        const list=load();
+        const i=list.findIndex(x=>x.id===id);
+        if(i<0)return;
+        list[i]={id:list[i].id,num:list[i].num,date:list[i].date,_deleted:true};
+        save(list);
+        render();
+    }
+    function hotelMeta(){
+        let h={raison:'Al Jazeera Hotel'};
+        try{h={...h,...(JSON.parse(localStorage.getItem('aj_cfg_hotel')||'{}')||{})};}catch(e){}
+        if(window.CFG?.getHotel){try{h={...h,...(window.CFG.getHotel()||{})};}catch(e){}}
+        return h;
+    }
+    /* Montant en toutes lettres (français) : 1500.50 → « Mille cinq cents dirhams et cinquante centimes » */
+    function enLettres(value){
+        const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'];
+        const T=['','','vingt','trente','quarante','cinquante','soixante'];
+        const lt100=n=>{
+            if(n<17)return U[n];
+            if(n<20)return 'dix-'+U[n-10];
+            const t=Math.floor(n/10), u=n%10;
+            if(t===7)return n===71?'soixante et onze':'soixante-'+lt100(n-60);
+            if(t===8)return u?'quatre-vingt-'+U[u]:'quatre-vingts';
+            if(t===9)return 'quatre-vingt-'+lt100(n-80);
+            return T[t]+(u===0?'':u===1?' et un':'-'+U[u]);
+        };
+        const lt1000=n=>{
+            const h=Math.floor(n/100), r=n%100;
+            if(!h)return lt100(r);
+            const c=h===1?'cent':U[h]+' cent'+(r?'':'s');
+            return r?c+' '+lt100(r):c;
+        };
+        const words=n=>{
+            if(n===0)return 'zéro';
+            const out=[];
+            const mi=Math.floor(n/1e6), th=Math.floor(n%1e6/1000), re=n%1000;
+            if(mi)out.push(lt1000(mi)+' million'+(mi>1?'s':''));
+            if(th)out.push(th===1?'mille':lt1000(th).replace(/(cent|vingt)s$/,'$1')+' mille');
+            if(re)out.push(lt1000(re));
+            return out.join(' ');
+        };
+        const v=Math.round(Math.abs(Number(value)||0)*100);
+        const dh=Math.floor(v/100), cts=v%100;
+        let s=words(dh)+(dh>1?' dirhams':' dirham');
+        if(cts)s+=' et '+words(cts)+(cts>1?' centimes':' centime');
+        return s.charAt(0).toUpperCase()+s.slice(1);
+    }
+    const SHEET_CSS=`
+                @page{size:A4;margin:12mm}
+                *{box-sizing:border-box}
+                body{margin:0;background:#fff}
+                .sheet{font-family:Montserrat,'Segoe UI',Arial,sans-serif;color:#13213f;width:100%;max-width:186mm;margin:0 auto;font-size:12px;line-height:1.45}
+                .sheet .hd{display:flex;justify-content:space-between;align-items:stretch;gap:16px;padding-bottom:14px;border-bottom:3px solid #c5a059}
+                .sheet .brand{display:flex;align-items:center;gap:14px}
+                .sheet .brand img{width:64px;height:64px;object-fit:contain}
+                .sheet .brand h1{margin:0;font:700 21px/1.15 Georgia,'Times New Roman',serif;color:#0b1b3a;letter-spacing:.02em}
+                .sheet .brand p{margin:3px 0 0;font-size:10.5px;color:#5b6478}
+                .sheet .doc{min-width:200px;text-align:right;border-left:1px solid #e6dcc6;padding-left:16px;display:flex;flex-direction:column;justify-content:center}
+                .sheet .doc .t{font:700 15px/1.2 Georgia,serif;color:#0b1b3a;text-transform:uppercase;letter-spacing:.06em}
+                .sheet .doc .s{font-size:10px;color:#8a6a2f;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+                .sheet .doc .n{margin-top:8px;font-size:18px;font-weight:800;color:#0b1b3a}
+                .sheet .doc .d{font-size:11px;color:#5b6478}
+                .sheet .st{display:inline-block;margin-top:8px;align-self:flex-end;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+                .sheet .st.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
+                .sheet .st.wait{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+                .sheet h3{margin:18px 0 8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a6a2f;display:flex;align-items:center;gap:8px}
+                .sheet h3::after{content:'';flex:1;height:1px;background:#e6dcc6}
+                .sheet .grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #dfe3ea;border-radius:10px;overflow:hidden}
+                .sheet .grid.g2{grid-template-columns:1fr 2fr}
+                .sheet .kv{padding:9px 12px;border-right:1px solid #eef0f4}
+                .sheet .kv:last-child{border-right:0}
+                .sheet .kv span{display:block;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7b8396;margin-bottom:3px}
+                .sheet .kv b{font-size:12.5px;font-weight:700;color:#13213f;word-break:break-word}
+                .sheet .kv.na b{color:#a3a9b6;font-weight:500}
+                .sheet .amt{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:14px 18px;border-radius:12px;background:linear-gradient(135deg,#0b1b3a,#16305f);color:#fff}
+                .sheet .amt span{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#e7c47c;font-weight:700}
+                .sheet .amt .v{font:800 26px/1 'Segoe UI',Arial,sans-serif;white-space:nowrap}
+                .sheet .amt .v small{font-size:13px;font-weight:700;color:#e7c47c;margin-left:4px}
+                .sheet .amt .w{font-size:11.5px;font-style:italic;color:#f6efdd;margin-top:6px}
+                .sheet .note{min-height:46px;padding:10px 12px;border:1px dashed #d6cbb2;border-radius:10px;background:#fffdf8;white-space:pre-wrap}
+                .sheet .cashnote{margin-top:6px;font-size:10.5px;color:#7b8396;font-style:italic}
+                .sheet .sign{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+                .sheet .sign div{border:1px solid #dfe3ea;border-radius:10px;height:92px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between}
+                .sheet .sign span{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7b8396}
+                .sheet .sign em{font-size:11px;font-style:normal;color:#13213f}
+                .sheet .ft{margin-top:20px;padding-top:10px;border-top:1px solid #e6dcc6;display:flex;justify-content:space-between;gap:12px;font-size:9.5px;color:#7b8396}
+            `;
+    function sheet(r){
+        const h=hotelMeta();
+        const cash=r.type===CASH;
+        const done=!!r.encaiss;
+        const who=window.AJ_SESSION?.nom||window.AJ_SESSION?.login||'';
+        const now=new Date();
+        const logo=location.origin+'/images/logo.png';
+        const cell=(k,v,cls)=>`<div class="kv${cls?' '+cls:''}"><span>${esc(k)}</span><b>${esc(v||'—')}</b></div>`;
+        const coords=[[h.adresse,h.ville].filter(Boolean).join(', '),
+            [h.contact&&'Tél. '+h.contact,h.fixe&&'Fixe '+h.fixe].filter(Boolean).join(' · '),
+            [h.email,h.siteweb].filter(Boolean).join(' · ')].filter(Boolean);
+        const legal=[h.rc&&'RC '+h.rc,h.patente&&'Patente '+h.patente,h.ifiscal&&'IF '+h.ifiscal,h.ice&&'ICE '+h.ice].filter(Boolean).join(' · ');
+        return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Fiche d'opération ${esc(r.num||'')}</title>
+            <style>${SHEET_CSS}</style></head><body><div class="sheet">
+            <div class="hd">
+                <div class="brand">
+                    <img src="${esc(logo)}" alt="" onerror="this.style.display='none'">
+                    <div><h1>${esc(h.raison||'Al Jazeera Hotel')}</h1>${coords.map(c=>`<p>${esc(c)}</p>`).join('')}</div>
+                </div>
+                <div class="doc">
+                    <div class="t">Fiche d'opération</div>
+                    <div class="s">Trésorerie · Suivi monétaire</div>
+                    <div class="n">N° ${esc(r.num||'—')}</div>
+                    <div class="d">Du ${esc(showDate(r.date))}</div>
+                    <span class="st ${done?'ok':'wait'}">${done?'Encaissé':'En attente d\'encaissement'}</span>
+                </div>
+            </div>
+
+            <h3>Opération</h3>
+            <div class="grid">${cell('Date',showDate(r.date))}${cell('N°',r.num)}${cell('Source',r.source)}${cell('Type de paiement',r.type)}</div>
+
+            <h3>Bénéficiaire</h3>
+            <div class="grid g2">${cell('Bénéficiaire',r.benef)}${cell('Description',r.desc)}</div>
+
+            <div class="amt">
+                <div><span>Montant</span><div class="w">${esc(enLettres(r.montant))}</div></div>
+                <div class="v">${money(r.montant||0)}<small>DH</small></div>
+            </div>
+
+            <h3>Règlement</h3>
+            <div class="grid">${cash
+                ?cell('N° Rég','Sans objet','na')+cell('Banque','Sans objet','na')+cell('Nom tiré','Sans objet','na')+cell('Date encaissement',showDate(r.encaiss||r.date))
+                :cell('N° Rég',r.reg)+cell('Banque',r.bnq)+cell('Nom tiré',r.tire)+cell('Date encaissement',done?showDate(r.encaiss):'En attente')}</div>
+            ${cash?'<div class="cashnote">Paiement en espèces : encaissé le jour de l\'opération.</div>':''}
+
+            <h3>Remarque</h3>
+            <div class="note">${esc(r.rem||'—')}</div>
+
+            <div class="sign">
+                <div><span>Établi par</span><em>${esc(who)}</em></div>
+                <div><span>Visa Direction</span><em></em></div>
+                <div><span>Bénéficiaire</span><em>${esc(r.benef||'')}</em></div>
+            </div>
+
+            <div class="ft">
+                <div>${esc(legal||h.raison||'Al Jazeera Hotel')}</div>
+                <div>Édité le ${esc(now.toLocaleDateString('fr-FR'))} à ${esc(now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}${who?' par '+esc(who):''}</div>
+            </div>
+            </div></body></html>`;
+    }
+    function print(id){
+        if(!can('imprimer')){deny();return;}
+        const r=find(id);
+        if(!r)return;
+        openPrint(sheet(r));
+    }
+    function openPrint(html){
+        const w=window.open('','','width=900,height=1000');
+        if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}
+        w.document.write(html);
+        w.document.close();
+        w.focus();
+        const imgs=Array.from(w.document.images||[]);
+        Promise.all(imgs.map(img=>img.complete?null:new Promise(res=>{img.onload=img.onerror=res;})))
+            .then(()=>setTimeout(()=>w.print(),150));
+    }
+    async function pdf(id){
+        if(!can('imprimer')){deny();return;}
+        const r=find(id);
+        if(!r)return;
+        const name='Suivi_monetaire_'+(r.num||r.id);
+        if(typeof window.RESA?.exportReceiptPdf==='function'){await window.RESA.exportReceiptPdf(sheet(r),name);return;}
+        print(id);
+    }
+    /* Montant toujours affiché avec 2 décimales (1500 → 1500.00) */
+    function fmtMontant(){
+        const el=$('ms_montant');
+        if(!el||el.disabled)return;
+        const raw=String(el.value||'').trim().replace(',','.');
+        if(raw==='')return;
+        const n=Number(raw);
+        if(Number.isFinite(n)&&n>=0)el.value=n.toFixed(2);
+    }
+    function bind(){
+        const panel=$('mon-tresorerie');
+        if(!panel||panel.dataset.bound)return;
+        panel.dataset.bound='1';
+        $('ms_type')?.addEventListener('change',()=>applyType(true));
+        $('ms_montant')?.addEventListener('blur',fmtMontant);
+        $('ms_montant')?.addEventListener('change',fmtMontant);
+        $('msAdd')?.addEventListener('click',add);
+        $('msSaveBtn')?.addEventListener('click',submit);
+        $('msCloseBtn')?.addEventListener('click',close);
+        $('msModal')?.addEventListener('click',e=>{if(e.target.id==='msModal')close();});
+        ['msMonth','msBenefQ','msMntQ','msTypeQ'].forEach(id=>{
+            const el=$(id);
+            if(!el)return;
+            el.addEventListener('input',render);
+            el.addEventListener('change',render);
+        });
+    }
+    function init(){bind();render();}
+    return {init,render,add,edit,view,del,print,pdf,soldes,SHEET_CSS,hotelMeta,enLettres,openPrint};
+})();
+window.MONSUIVI=MONSUIVI;
+MONSUIVI.init();
+</script>
+<script>
+/* Trésorerie · Suivi E/ Partenaire */
+const MONPART=(function(){
+    const K='aj_mon_partenaire';
+    const MENU='mon-partenaire';
+    const TYPES=['Espèces','Chèque','Effet','Virement','Versement','Carte / TPE','Prélèvement'];
+    const CASH='Espèces';
+    const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+    const load=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+    const save=v=>localStorage.setItem(K,JSON.stringify(v));
+    const live=list=>list.filter(x=>x&&!x._deleted);
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money=v=>typeof ajMoney==='function'?ajMoney(v):Number(v||0).toFixed(2);
+    const showDate=v=>v?(typeof ajDate==='function'?(ajDate(v)||'—'):v):'—';
+    const toIso=v=>typeof ajIso==='function'?ajIso(v||''):String(v||'');
+    const today=()=>new Date().toISOString().slice(0,10);
+    const r2=v=>Math.round((Number(v)||0)*100)/100;
+    const can=perm=>typeof window.ajFrnsPerm==='function'?window.ajFrnsPerm(MENU,perm):true;
+    const deny=()=>window.ajFrnsDeny?window.ajFrnsDeny():alert('Autorisation insuffisante.');
+    const ico=()=>window.AJ_ICO||{};
+    const $=id=>document.getElementById(id);
+    const origines=()=>typeof window.ajOrigines==='function'?window.ajOrigines():[{id:'commercial',label:'Commercial'},{id:'comptoir',label:'Comptoir'},{id:'booking',label:'Booking'}];
+    const origineLabel=id=>typeof window.ajOrigineLabel==='function'?window.ajOrigineLabel(id):String(id||'—');
+    const moisLabel=m=>{const x=String(m||'').match(/^(\d{4})-(\d{2})$/);return x?MOIS[parseInt(x[2],10)-1]+' '+x[1]:'—';};
+    let curId=null, ro=false;
+
+    function nextSeq(list,prefix,field){
+        let max=0;
+        list.forEach(x=>{const m=String(x[field]||'').match(new RegExp('^'+prefix+'(\\d+)$','i'));if(m)max=Math.max(max,parseInt(m[1],10));});
+        return prefix+String(max+1).padStart(4,'0');
+    }
+    /* Fiches clients (hors annulées) de l'origine choisie, sur le mois donné ; Commercial regroupe tous les commerciaux */
+    function staysFor(origine,mois){
+        if(!origine||!mois)return [];
+        let stays=[];
+        try{stays=window.AJ_CALC?.allStays?window.AJ_CALC.allStays({includeCancelled:false}):[];}catch(e){stays=[];}
+        return stays.filter(s=>String(s.canal||'comptoir')===origine&&String(s.date||s.dateRes||'').slice(0,7)===mois);
+    }
+    function calc(origine,mois){
+        const list=staysFor(origine,mois);
+        return{nb:list.length,total:r2(list.reduce((s,x)=>s+(Number(x.montant)||0),0)),stays:list};
+    }
+    function fillOrigines(){
+        const opts=origines();
+        const sel=$('mp_origine'), q=$('mpPartQ');
+        if(sel){
+            const v=sel.value;
+            sel.innerHTML='<option value="">Choisir…</option>'+opts.map(o=>`<option value="${esc(o.id)}">${esc(o.label)}</option>`).join('');
+            sel.value=v;
+        }
+        if(q){
+            const v=q.value;
+            q.innerHTML='<option value="">Tous</option>'+opts.map(o=>`<option value="${esc(o.id)}">${esc(o.label)}</option>`).join('');
+            q.value=v;
+        }
+    }
+    function filtered(){
+        const month=$('mpMonth')?.value||'';
+        const part=$('mpPartQ')?.value||'';
+        return live(load()).filter(r=>{
+            if(month&&r.mois!==month)return false;
+            if(part&&r.origine!==part)return false;
+            return true;
+        }).sort((a,b)=>String(b.mois||'').localeCompare(String(a.mois||''))||String(b.ref||'').localeCompare(String(a.ref||'')));
+    }
+    function actions(id){
+        const ic=ico();
+        return `<div class="ba-actions">
+            ${can('voir')?`<button type="button" class="bc-ico" title="Voir" onclick="MONPART.view('${id}')">${ic.voir||''}</button>`:''}
+            ${can('modifier')?`<button type="button" class="bc-ico" title="Modifier" onclick="MONPART.edit('${id}')">${ic.edit||''}</button>`:''}
+            ${can('imprimer')?`<button type="button" class="bc-ico" title="Imprimer" onclick="MONPART.print('${id}')">${ic.print||''}</button>`:''}
+            ${can('imprimer')?`<button type="button" class="bc-ico" title="PDF" onclick="MONPART.pdf('${id}')">${ic.pdf||''}</button>`:''}
+        </div>`;
+    }
+    const soldeCell=v=>v>0.009?`<span class="mp-due">${money(v)}</span>`:`<span class="mp-ok">${money(0)}</span>`;
+    function render(){
+        const tb=$('mp_tbody');
+        if(!tb)return;
+        fillOrigines();
+        const add=$('mpAdd');
+        if(add)add.hidden=!can('saisir');
+        $('mpPartQ')?.classList.toggle('is-on',!!$('mpPartQ').value);
+        const list=filtered();
+        const total=r2(list.reduce((s,r)=>s+(Number(r.total)||0),0));
+        const paid=r2(list.reduce((s,r)=>s+(Number(r.paye)||0),0));
+        $('mpKpiTotal').textContent=money(total);
+        $('mpKpiPaid').textContent=money(paid);
+        $('mpKpiSolde').textContent=money(r2(total-paid));
+        tb.innerHTML=list.length?list.map(r=>{
+            const id=esc(r.id);
+            return `<tr>
+                <td>${esc(r.ref||'—')}</td>
+                <td><b>${esc(r.partenaire||origineLabel(r.origine))}</b><span class="mp-per">${esc(moisLabel(r.mois))}</span></td>
+                <td>${esc(String(r.nb||0))}</td>
+                <td class="ms-amt">${money(r.total||0)}</td>
+                <td class="ms-amt">${money(r.paye||0)}</td>
+                <td class="ms-amt">${soldeCell(Number(r.solde)||0)}</td>
+                <td class="no-print">${actions(id)}</td>
+            </tr>`;
+        }).join(''):'<tr class="empty-row"><td colspan="7">Aucun suivi partenaire enregistré.</td></tr>';
+        const cards=$('mpCards');
+        if(cards){
+            cards.innerHTML=list.length?list.map(r=>`<article class="frns-m-card">
+                <div class="frns-m-head"><span class="frns-m-kicker">${esc(r.ref||'')} · ${esc(moisLabel(r.mois))}</span><b class="frns-m-title">${esc(r.partenaire||origineLabel(r.origine))}</b></div>
+                <div class="frns-m-grid">
+                    <div class="frns-m-cell"><span>Nbrs client</span><b>${esc(String(r.nb||0))}</b></div>
+                    <div class="frns-m-cell"><span>Montant total</span><b>${money(r.total||0)}</b></div>
+                    <div class="frns-m-cell"><span>Montant payé</span><b>${money(r.paye||0)}</b></div>
+                    <div class="frns-m-cell"><span>Solde</span><b>${money(r.solde||0)}</b></div>
+                </div>
+                <div class="frns-m-act ba-actions">${actions(esc(r.id))}</div>
+            </article>`).join(''):'<p class="frns-m-empty">Aucun suivi partenaire enregistré.</p>';
+        }
+    }
+
+    /* ---------- Panneau de saisie ---------- */
+    function lineHtml(p){
+        const v=p||{};
+        const type=TYPES.includes(v.type)?v.type:TYPES[1];
+        return `<div class="mp-line">
+            <div class="field"><label>Montant payé</label><input type="number" class="mp-mnt" placeholder="0.00" step="0.01" min="0" value="${v.montant!=null&&v.montant!==''?Number(v.montant).toFixed(2):''}"></div>
+            <div class="field"><label>Type</label><select class="mp-type">${TYPES.map(t=>`<option value="${esc(t)}"${t===type?' selected':''}>${esc(t)}</option>`).join('')}</select></div>
+            <div class="field mp-bank"><label>N° Rég</label><input type="text" class="mp-reg" maxlength="60" autocomplete="off" placeholder="N° chèque, effet…" value="${esc(v.reg||'')}"></div>
+            <div class="field mp-bank"><label>Bnq</label><input type="text" class="mp-bnq" maxlength="80" autocomplete="off" list="mpBnqList" value="${esc(v.bnq||'')}"></div>
+            <div class="field mp-bank"><label>Nom tiré</label><input type="text" class="mp-tire" maxlength="120" autocomplete="off" value="${esc(v.tire||'')}"></div>
+            <div class="mp-btns"><button type="button" class="mp-plus" title="Ajouter un paiement" aria-label="Ajouter un paiement">+</button><button type="button" class="mp-minus" title="Retirer ce paiement" aria-label="Retirer ce paiement">−</button></div>
+        </div>`;
+    }
+    const lines=()=>Array.from($('mpLines')?.querySelectorAll('.mp-line')||[]);
+    /* Type Espèces : N° Rég, Bnq et Nom tiré grisés et vidés */
+    function applyLine(line,clear){
+        const cash=line.querySelector('.mp-type')?.value===CASH;
+        line.querySelectorAll('.mp-bank').forEach(f=>{
+            const el=f.querySelector('input');
+            if(el){el.disabled=ro||cash;if(cash&&clear)el.value='';}
+            f.classList.toggle('is-na',cash);
+        });
+    }
+    function refreshLines(){
+        const all=lines();
+        all.forEach(l=>{
+            l.querySelectorAll('input,select').forEach(el=>{el.disabled=ro;});
+            applyLine(l,false);
+            const b=l.querySelector('.mp-btns');
+            if(b)b.hidden=ro;
+            const minus=l.querySelector('.mp-minus');
+            if(minus)minus.disabled=all.length<=1;
+        });
+        updateSolde();
+    }
+    function readLines(){
+        return lines().map(l=>{
+            const cash=l.querySelector('.mp-type').value===CASH;
+            const m=String(l.querySelector('.mp-mnt').value||'').trim().replace(',','.');
+            return{
+                montant:m===''?'':r2(m),
+                type:l.querySelector('.mp-type').value,
+                reg:cash?'':l.querySelector('.mp-reg').value.trim(),
+                bnq:cash?'':l.querySelector('.mp-bnq').value.trim(),
+                tire:cash?'':l.querySelector('.mp-tire').value.trim()
+            };
+        });
+    }
+    const curTotal=()=>Number($('mp_total').dataset.v||0);
+    function updateSolde(){
+        const paid=r2(readLines().reduce((s,p)=>s+(Number(p.montant)||0),0));
+        const solde=r2(curTotal()-paid);
+        $('mp_solde').value=money(solde);
+        const f=$('mpSoldeField');
+        f?.classList.toggle('is-due',solde>0.009);
+        f?.classList.toggle('is-ok',solde<=0.009&&curTotal()>0);
+    }
+    function recalc(){
+        if(ro)return;
+        const date=toIso($('mp_date').value);
+        const origine=$('mp_origine').value;
+        const c=calc(origine,String(date||'').slice(0,7));
+        $('mp_nb').value=origine&&date?String(c.nb):'';
+        $('mp_total').value=origine&&date?money(c.total):'';
+        $('mp_total').dataset.v=String(c.total);
+        updateSolde();
+    }
+    function fillBanks(){
+        const set=new Set();
+        live(load()).forEach(r=>(r.paiements||[]).forEach(p=>{const b=String(p.bnq||'').trim();if(b)set.add(b);}));
+        const dl=$('mpBnqList');
+        if(dl)dl.innerHTML=[...set].sort((a,b)=>a.localeCompare(b,'fr')).map(v=>`<option value="${esc(v)}">`).join('');
+    }
+    function open(r,readOnly){
+        fillOrigines();
+        fillBanks();
+        curId=r?.id||null;
+        ro=!!readOnly;
+        $('mpPanelTitle').textContent=readOnly?'Suivi partenaire '+(r?.ref||''):(curId?'Modifier le suivi partenaire':'Nouveau suivi partenaire');
+        $('mp_date').value=showDate(r?.date||today());
+        $('mp_origine').value=r?.origine||'';
+        $('mp_date').disabled=ro;
+        $('mp_origine').disabled=ro;
+        $('mp_nb').value=r?String(r.nb||0):'';
+        $('mp_total').value=r?money(r.total||0):'';
+        $('mp_total').dataset.v=String(r?.total||0);
+        const pays=(r?.paiements&&r.paiements.length)?r.paiements:[{}];
+        $('mpLines').innerHTML=pays.map(lineHtml).join('');
+        $('mpSaveBtn').hidden=ro;
+        $('mpHint').hidden=ro;
+        $('mpModal').classList.toggle('is-ro',ro);
+        refreshLines();
+        if(!ro)recalc();
+        const m=$('mpModal');
+        m.classList.add('show');
+        m.setAttribute('aria-hidden','false');
+    }
+    function close(){
+        const m=$('mpModal');
+        m.classList.remove('show');
+        m.setAttribute('aria-hidden','true');
+    }
+    const find=id=>live(load()).find(x=>x.id===id);
+    function add(){if(!can('saisir')){deny();return;}open(null,false);}
+    function edit(id){if(!can('modifier')){deny();return;}const r=find(id);if(r)open(r,false);}
+    function view(id){if(!can('voir')){deny();return;}const r=find(id);if(r)open(r,true);}
+    function submit(){
+        if(ro)return;
+        if(curId?!can('modifier'):!can('saisir')){deny();return;}
+        const date=toIso($('mp_date').value);
+        const origine=$('mp_origine').value;
+        if(!date){alert('Indiquez une date valide (jj/mm/aaaa).');return;}
+        if(!origine){alert('Choisissez l\'origine.');return;}
+        const mois=date.slice(0,7);
+        const list=load();
+        const dup=live(list).find(x=>x.id!==curId&&x.origine===origine&&x.mois===mois);
+        if(dup){alert('Un suivi existe déjà pour '+origineLabel(origine)+' en '+moisLabel(mois)+' ('+dup.ref+'). Modifiez-le plutôt.');return;}
+        const c=calc(origine,mois);
+        const paiements=readLines().filter(p=>Number(p.montant)>0);
+        if(readLines().some(p=>p.montant!==''&&!(Number(p.montant)>=0))){alert('Montant payé invalide.');return;}
+        const paye=r2(paiements.reduce((s,p)=>s+Number(p.montant),0));
+        if(paye>c.total+0.009){alert('Le montant payé ('+money(paye)+') dépasse le montant total ('+money(c.total)+').');return;}
+        const row={date,mois,origine,partenaire:origineLabel(origine),nb:c.nb,total:c.total,paiements,paye,solde:r2(c.total-paye)};
+        if(curId){
+            const i=list.findIndex(x=>x.id===curId);
+            if(i<0)return;
+            list[i]={...list[i],...row,updatedAt:new Date().toISOString()};
+        }else{
+            list.push({id:nextSeq(list,'MP','id'),ref:nextSeq(list,'EP','ref'),...row,createdAt:new Date().toISOString()});
+        }
+        save(list);
+        close();
+        render();
+    }
+
+    /* ---------- Relevé imprimable ---------- */
+    function sheet(r){
+        const MS=window.MONSUIVI||{};
+        const h=MS.hotelMeta?MS.hotelMeta():{raison:'Al Jazeera Hotel'};
+        const lettres=v=>MS.enLettres?MS.enLettres(v):money(v);
+        const who=window.AJ_SESSION?.nom||window.AJ_SESSION?.login||'';
+        const now=new Date();
+        const logo=location.origin+'/images/logo.png';
+        const solde=Number(r.solde)||0;
+        const pays=r.paiements||[];
+        const clients=staysFor(r.origine,r.mois);
+        const cell=(k,v)=>`<div class="kv"><span>${esc(k)}</span><b>${esc(v||'—')}</b></div>`;
+        const coords=[[h.adresse,h.ville].filter(Boolean).join(', '),
+            [h.contact&&'Tél. '+h.contact,h.fixe&&'Fixe '+h.fixe].filter(Boolean).join(' · '),
+            [h.email,h.siteweb].filter(Boolean).join(' · ')].filter(Boolean);
+        const legal=[h.rc&&'RC '+h.rc,h.patente&&'Patente '+h.patente,h.ifiscal&&'IF '+h.ifiscal,h.ice&&'ICE '+h.ice].filter(Boolean).join(' · ');
+        return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Relevé partenaire ${esc(r.ref||'')}</title>
+            <style>${MS.SHEET_CSS||''}
+                .sheet .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#0b1b3a,#16305f);color:#fff}
+                .sheet .sum div{padding:12px 16px;border-right:1px solid rgba(231,196,124,.25)}
+                .sheet .sum div:last-child{border-right:0}
+                .sheet .sum span{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#e7c47c;font-weight:700}
+                .sheet .sum b{display:block;margin-top:4px;font:800 19px/1.1 'Segoe UI',Arial,sans-serif;white-space:nowrap}
+                .sheet .sum b small{font-size:11px;color:#e7c47c;margin-left:3px}
+                .sheet .words{margin-top:6px;font-size:11px;font-style:italic;color:#5b6478}
+                .sheet table.tb{width:100%;border-collapse:collapse;border:1px solid #dfe3ea;border-radius:10px;overflow:hidden;font-size:11.5px}
+                .sheet table.tb th{background:#0b1b3a;color:#f3e6c4;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:8px 8px;text-align:center}
+                .sheet table.tb td{padding:7px 8px;border-top:1px solid #eef0f4;text-align:center}
+                .sheet table.tb td.r{text-align:right;font-weight:700;white-space:nowrap}
+                .sheet table.tb tfoot td{background:#f8f3e8;font-weight:800;color:#0b1b3a}
+                .sheet .empty{padding:12px;text-align:center;color:#7b8396;font-style:italic;border:1px dashed #d6cbb2;border-radius:10px}
+            </style></head><body><div class="sheet">
+            <div class="hd">
+                <div class="brand">
+                    <img src="${esc(logo)}" alt="" onerror="this.style.display='none'">
+                    <div><h1>${esc(h.raison||'Al Jazeera Hotel')}</h1>${coords.map(c=>`<p>${esc(c)}</p>`).join('')}</div>
+                </div>
+                <div class="doc">
+                    <div class="t">Relevé partenaire</div>
+                    <div class="s">Trésorerie · Suivi E/ Partenaire</div>
+                    <div class="n">N° ${esc(r.ref||'—')}</div>
+                    <div class="d">Période : ${esc(moisLabel(r.mois))}</div>
+                    <span class="st ${solde>0.009?'wait':'ok'}">${solde>0.009?'Solde dû':'Soldé'}</span>
+                </div>
+            </div>
+
+            <h3>Partenaire</h3>
+            <div class="grid">${cell('Partenaire',r.partenaire||origineLabel(r.origine))}${cell('Période',moisLabel(r.mois))}${cell('Date',showDate(r.date))}${cell('Nbrs clients',String(r.nb||0))}</div>
+
+            <div class="sum">
+                <div><span>Montant total</span><b>${money(r.total||0)}<small>DH</small></b></div>
+                <div><span>Montant payé</span><b>${money(r.paye||0)}<small>DH</small></b></div>
+                <div><span>Solde</span><b>${money(solde)}<small>DH</small></b></div>
+            </div>
+            <div class="words">Solde : ${esc(lettres(solde))}</div>
+
+            <h3>Détail des paiements</h3>
+            ${pays.length?`<table class="tb"><thead><tr><th>#</th><th>Montant</th><th>Type</th><th>N° Rég</th><th>Banque</th><th>Nom tiré</th></tr></thead><tbody>
+                ${pays.map((p,i)=>`<tr><td>${i+1}</td><td class="r">${money(p.montant||0)}</td><td>${esc(p.type||'—')}</td><td>${esc(p.type===CASH?'Sans objet':(p.reg||'—'))}</td><td>${esc(p.type===CASH?'Sans objet':(p.bnq||'—'))}</td><td>${esc(p.type===CASH?'Sans objet':(p.tire||'—'))}</td></tr>`).join('')}
+                </tbody><tfoot><tr><td>Total</td><td class="r">${money(r.paye||0)}</td><td colspan="4"></td></tr></tfoot></table>`
+                :'<div class="empty">Aucun paiement enregistré.</div>'}
+
+            <h3>Détail des clients (${clients.length})</h3>
+            ${clients.length?`<table class="tb"><thead><tr><th>Réf</th><th>Client</th><th>Chambre</th><th>Arrivée</th><th>Nuits</th><th>Montant</th></tr></thead><tbody>
+                ${clients.map(s=>`<tr><td>${esc(s.ref||'—')}</td><td>${esc(s.nom||s.client||'—')}</td><td>${esc(s.num||'—')}</td><td>${esc(showDate(s.date))}</td><td>${esc(String(s.nuits||'—'))}</td><td class="r">${money(s.montant||0)}</td></tr>`).join('')}
+                </tbody><tfoot><tr><td colspan="5">Total</td><td class="r">${money(clients.reduce((t,s)=>t+(Number(s.montant)||0),0))}</td></tr></tfoot></table>`
+                :'<div class="empty">Aucune fiche client sur cette période.</div>'}
+
+            <div class="sign">
+                <div><span>Établi par</span><em>${esc(who)}</em></div>
+                <div><span>Visa Direction</span><em></em></div>
+                <div><span>Partenaire</span><em>${esc(r.partenaire||'')}</em></div>
+            </div>
+
+            <div class="ft">
+                <div>${esc(legal||h.raison||'Al Jazeera Hotel')}</div>
+                <div>Édité le ${esc(now.toLocaleDateString('fr-FR'))} à ${esc(now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}${who?' par '+esc(who):''}</div>
+            </div>
+            </div></body></html>`;
+    }
+    function print(id){
+        if(!can('imprimer')){deny();return;}
+        const r=find(id);
+        if(!r)return;
+        if(window.MONSUIVI?.openPrint)window.MONSUIVI.openPrint(sheet(r));
+    }
+    async function pdf(id){
+        if(!can('imprimer')){deny();return;}
+        const r=find(id);
+        if(!r)return;
+        if(typeof window.RESA?.exportReceiptPdf==='function'){await window.RESA.exportReceiptPdf(sheet(r),'Releve_partenaire_'+(r.ref||r.id));return;}
+        print(id);
+    }
+
+    function bind(){
+        const panel=$('mon-partenaire');
+        if(!panel||panel.dataset.bound)return;
+        panel.dataset.bound='1';
+        $('mpAdd')?.addEventListener('click',add);
+        $('mpSaveBtn')?.addEventListener('click',submit);
+        $('mpCloseBtn')?.addEventListener('click',close);
+        $('mpModal')?.addEventListener('click',e=>{if(e.target.id==='mpModal')close();});
+        $('mp_origine')?.addEventListener('change',recalc);
+        ['input','change','blur'].forEach(ev=>$('mp_date')?.addEventListener(ev,recalc));
+        const box=$('mpLines');
+        box?.addEventListener('click',e=>{
+            if(ro)return;
+            const line=e.target.closest('.mp-line');
+            if(!line)return;
+            if(e.target.closest('.mp-plus')){
+                line.insertAdjacentHTML('afterend',lineHtml({}));
+                refreshLines();
+                line.nextElementSibling?.querySelector('.mp-mnt')?.focus();
+            }else if(e.target.closest('.mp-minus')&&lines().length>1){
+                line.remove();
+                refreshLines();
+            }
+        });
+        box?.addEventListener('change',e=>{
+            const line=e.target.closest('.mp-line');
+            if(e.target.classList.contains('mp-type')&&line)applyLine(line,true);
+            if(e.target.classList.contains('mp-mnt')){
+                const n=Number(String(e.target.value||'').replace(',','.'));
+                if(e.target.value!==''&&Number.isFinite(n)&&n>=0)e.target.value=n.toFixed(2);
+            }
+            updateSolde();
+        });
+        box?.addEventListener('input',e=>{if(e.target.classList.contains('mp-mnt'))updateSolde();});
+        ['mpMonth','mpPartQ'].forEach(id=>{
+            const el=$(id);
+            if(!el)return;
+            el.addEventListener('input',render);
+            el.addEventListener('change',render);
+        });
+    }
+    function init(){bind();render();}
+    return {init,render,add,edit,view,print,pdf,calc,staysFor};
+})();
+window.MONPART=MONPART;
+MONPART.init();
+</script>
+<script>
+/* Trésorerie · Suivi Avan/Perso */
+const MONAVANCE=(function(){
+    const K='aj_mon_avances';
+    const MENU='mon-avances';
+    const TYPES=['Espèces','Virement','Chèque','Effet','Versement'];
+    const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+    const load=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+    const save=v=>localStorage.setItem(K,JSON.stringify(v));
+    const live=list=>list.filter(x=>x&&!x._deleted);
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money=v=>typeof ajMoney==='function'?ajMoney(v):Number(v||0).toFixed(2);
+    const showDate=v=>v?(typeof ajDate==='function'?(ajDate(v)||'—'):v):'—';
+    const toIso=v=>typeof ajIso==='function'?ajIso(v||''):String(v||'');
+    const today=()=>new Date().toISOString().slice(0,10);
+    const r2=v=>Math.round((Number(v)||0)*100)/100;
+    const can=perm=>typeof window.ajFrnsPerm==='function'?window.ajFrnsPerm(MENU,perm):true;
+    const deny=()=>window.ajFrnsDeny?window.ajFrnsDeny():alert('Autorisation insuffisante.');
+    const ico=()=>window.AJ_ICO||{};
+    const $=id=>document.getElementById(id);
+    const moisLabel=m=>{const x=String(m||'').match(/^(\d{4})-(\d{2})$/);return x?MOIS[parseInt(x[2],10)-1]+' '+x[1]:'—';};
+    let curId=null, ro=false;
+
+    /* Liste du personnel (Administration → Personnel) */
+    function staff(){
+        let v=[];
+        try{v=JSON.parse(localStorage.getItem('aj_pers')||'[]')||[];}catch(e){v=[];}
+        return (Array.isArray(v)?v:[]).filter(p=>p&&!p._deleted&&p.id);
+    }
+    const person=id=>staff().find(p=>p.id===id)||null;
+    /* Infos automatiques : fiche personnel en priorité, sinon valeurs gardées à l'enregistrement */
+    function infos(r){
+        const p=person(r?.persId)||{};
+        const salaire=p.remu!=null&&p.remu!==''?Number(p.remu):Number(r?.salaire||0);
+        return{nom:p.nom||r?.nom||'—',statut:p.profil||r?.statut||'',debut:p.debut||r?.debut||'',salaire:r2(salaire),contrat:p.contrat||r?.contrat||''};
+    }
+    function nextSeq(list,prefix,field){
+        let max=0;
+        list.forEach(x=>{const m=String(x[field]||'').match(new RegExp('^'+prefix+'(\\d+)$','i'));if(m)max=Math.max(max,parseInt(m[1],10));});
+        return prefix+String(max+1).padStart(4,'0');
+    }
+    function filtered(){
+        const month=$('maMonth')?.value||'';
+        const nom=String($('maNomQ')?.value||'').trim().toLowerCase();
+        const mnt=String($('maMntQ')?.value||'').trim().replace(',','.');
+        return live(load()).filter(r=>{
+            if(month&&r.mois!==month)return false;
+            if(nom&&!String(infos(r).nom).toLowerCase().includes(nom))return false;
+            if(mnt&&!Number(r.total||0).toFixed(2).includes(mnt)&&!(r.avances||[]).some(a=>Number(a.montant||0).toFixed(2).includes(mnt)))return false;
+            return true;
+        }).sort((a,b)=>String(b.mois||'').localeCompare(String(a.mois||''))||String(infos(a).nom).localeCompare(String(infos(b).nom),'fr'));
+    }
+    function actions(id){
+        const ic=ico();
+        return `<div class="ba-actions">
+            ${can('voir')?`<button type="button" class="bc-ico" title="Voir" onclick="MONAVANCE.view('${id}')">${ic.voir||''}</button>`:''}
+            ${can('modifier')?`<button type="button" class="bc-ico" title="Modifier" onclick="MONAVANCE.edit('${id}')">${ic.edit||''}</button>`:''}
+            ${can('imprimer')?`<button type="button" class="bc-ico" title="Imprimer" onclick="MONAVANCE.print('${id}')">${ic.print||''}</button>`:''}
+            ${can('imprimer')?`<button type="button" class="bc-ico" title="PDF" onclick="MONAVANCE.pdf('${id}')">${ic.pdf||''}</button>`:''}
+        </div>`;
+    }
+    const resteCell=v=>v<-0.009?`<span class="mp-due">${money(v)}</span>`:`<span class="mp-ok">${money(v)}</span>`;
+    function render(){
+        const tb=$('ma_tbody');
+        if(!tb)return;
+        const add=$('maAdd');
+        if(add)add.hidden=!can('saisir');
+        const list=filtered();
+        const team=staff();
+        $('maKpiCount').textContent=String(team.length);
+        $('maKpiSalaire').textContent=money(r2(team.reduce((s,p)=>s+(Number(p.remu)||0),0)));
+        $('maKpiTotal').textContent=money(r2(list.reduce((s,r)=>s+(Number(r.total)||0),0)));
+        tb.innerHTML=list.length?list.map(r=>{
+            const i=infos(r), id=esc(r.id);
+            return `<tr>
+                <td>${esc(r.persId||'—')}</td>
+                <td><b>${esc(i.nom)}</b><span class="mp-per">${esc(moisLabel(r.mois))}</span></td>
+                <td>${esc(i.statut||'—')}</td>
+                <td>${esc(showDate(i.debut))}</td>
+                <td class="ms-amt">${money(i.salaire)}</td>
+                <td class="ms-amt ma-av">${money(r.total||0)}</td>
+                <td class="ms-amt ma-reste">${resteCell(r2(i.salaire-(Number(r.total)||0)))}</td>
+                <td class="no-print">${actions(id)}</td>
+            </tr>`;
+        }).join(''):'<tr class="empty-row"><td colspan="8">Aucune avance enregistrée.</td></tr>';
+        const cards=$('maCards');
+        if(cards){
+            cards.innerHTML=list.length?list.map(r=>{
+                const i=infos(r);
+                return `<article class="frns-m-card">
+                <div class="frns-m-head"><span class="frns-m-kicker">${esc(r.persId||'')} · ${esc(moisLabel(r.mois))}</span><b class="frns-m-title">${esc(i.nom)}</b></div>
+                <div class="frns-m-grid">
+                    <div class="frns-m-cell"><span>Statut</span><b>${esc(i.statut||'—')}</b></div>
+                    <div class="frns-m-cell"><span>Salaire</span><b>${money(i.salaire)}</b></div>
+                    <div class="frns-m-cell ma-av"><span>Avance</span><b>${money(r.total||0)}</b></div>
+                    <div class="frns-m-cell ma-reste"><span>Reste à récupérer</span><b>${money(r2(i.salaire-(Number(r.total)||0)))}</b></div>
+                </div>
+                <div class="frns-m-act ba-actions">${actions(esc(r.id))}</div>
+            </article>`;}).join(''):'<p class="frns-m-empty">Aucune avance enregistrée.</p>';
+        }
+    }
+
+    /* ---------- Panneau de saisie / détail ---------- */
+    function lineHtml(a){
+        const v=a||{};
+        return `<div class="mp-line">
+            <div class="field"><label>Date</label><input type="text" class="js-date ma-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" value="${esc(v.date?showDate(v.date):'')}"></div>
+            <div class="field"><label>Avance</label><input type="number" class="ma-mnt" placeholder="0.00" step="0.01" min="0" value="${v.montant!=null&&v.montant!==''?Number(v.montant).toFixed(2):''}"></div>
+            <div class="field"><label>Type</label><select class="ma-type">${TYPES.map(t=>`<option value="${esc(t)}"${t===(TYPES.includes(v.type)?v.type:TYPES[0])?' selected':''}>${esc(t)}</option>`).join('')}</select></div>
+            <div class="mp-btns"><button type="button" class="mp-plus" title="Ajouter une avance" aria-label="Ajouter une avance">+</button><button type="button" class="mp-minus" title="Retirer cette avance" aria-label="Retirer cette avance">−</button></div>
+        </div>`;
+    }
+    const lines=()=>Array.from($('maLines')?.querySelectorAll('.mp-line')||[]);
+    function readLines(){
+        return lines().map(l=>{
+            const raw=String(l.querySelector('.ma-date').value||'').trim();
+            const m=String(l.querySelector('.ma-mnt').value||'').trim().replace(',','.');
+            return{raw,date:raw?toIso(raw):'',montant:m===''?'':r2(m),type:l.querySelector('.ma-type').value};
+        });
+    }
+    function refreshLines(){
+        const all=lines();
+        all.forEach(l=>{
+            l.querySelectorAll('input,select').forEach(el=>{el.disabled=ro;if(el.tagName==='INPUT')el.readOnly=ro;});
+            const b=l.querySelector('.mp-btns');
+            if(b)b.hidden=ro;
+            const minus=l.querySelector('.mp-minus');
+            if(minus)minus.disabled=all.length<=1;
+        });
+        updateTotals();
+    }
+    const curSalaire=()=>Number($('ma_salaire').dataset.v||0);
+    function updateTotals(){
+        const total=r2(readLines().reduce((s,a)=>s+(Number(a.montant)||0),0));
+        const reste=r2(curSalaire()-total);
+        $('ma_total').value=money(total);
+        $('ma_reste').value=money(reste);
+        const f=$('maResteField');
+        f?.classList.toggle('is-due',reste<-0.009);
+        f?.classList.toggle('is-ok',reste>=-0.009&&curSalaire()>0);
+    }
+    function fillStaff(selected){
+        const sel=$('ma_pers');
+        if(!sel)return;
+        const list=staff().slice().sort((a,b)=>String(a.nom||'').localeCompare(String(b.nom||''),'fr'));
+        sel.innerHTML='<option value="">Choisir…</option>'+list.map(p=>`<option value="${esc(p.id)}">${esc(p.nom||p.id)}</option>`).join('');
+        if(selected&&!list.some(p=>p.id===selected))sel.insertAdjacentHTML('beforeend',`<option value="${esc(selected)}">${esc(selected)}</option>`);
+        sel.value=selected||'';
+    }
+    function showInfos(r){
+        const i=infos(r);
+        $('ma_id').value=r?.persId||'';
+        $('ma_statut').value=r?.persId?(i.statut||'—'):'';
+        $('ma_debut').value=r?.persId?showDate(i.debut):'';
+        $('ma_salaire').value=r?.persId?money(i.salaire):'';
+        $('ma_salaire').dataset.v=String(r?.persId?i.salaire:0);
+        updateTotals();
+    }
+    /* Ajout : si la personne a déjà des avances ce mois-ci, on les reprend dans le panneau */
+    function onPerson(){
+        if(ro)return;
+        const persId=$('ma_pers').value;
+        if(!curId&&persId){
+            const first=readLines().find(a=>a.date);
+            const mois=(first?.date||today()).slice(0,7);
+            const ex=live(load()).find(x=>x.persId===persId&&x.mois===mois);
+            if(ex){
+                curId=ex.id;
+                const fresh=readLines().filter(a=>a.raw||a.montant!=='').map(a=>({date:a.date,montant:a.montant,type:a.type}));
+                $('maLines').innerHTML=[...(ex.avances||[]),...(fresh.length?fresh:[{date:today()}])].map(lineHtml).join('');
+                $('maPanelTitle').textContent='Avances · '+moisLabel(mois);
+                refreshLines();
+            }
+        }
+        showInfos({persId});
+    }
+    function open(r,readOnly){
+        curId=r?.id||null;
+        ro=!!readOnly;
+        fillStaff(r?.persId||'');
+        $('ma_pers').disabled=ro||!!curId;
+        $('maPanelTitle').textContent=readOnly?'Détail des avances · '+moisLabel(r?.mois):(curId?'Modifier les avances · '+moisLabel(r?.mois):'Nouvelle avance');
+        const av=(r?.avances&&r.avances.length)?r.avances:[{date:today()}];
+        $('maLines').innerHTML=av.map(lineHtml).join('');
+        $('maSaveBtn').hidden=ro;
+        $('maPrintBtn').hidden=!(ro&&curId&&can('imprimer'));
+        $('maModal').classList.toggle('is-ro',ro);
+        showInfos(r||{});
+        refreshLines();
+        const m=$('maModal');
+        m.classList.add('show');
+        m.setAttribute('aria-hidden','false');
+    }
+    function close(){
+        const m=$('maModal');
+        m.classList.remove('show');
+        m.setAttribute('aria-hidden','true');
+    }
+    const find=id=>live(load()).find(x=>x.id===id);
+    function add(){if(!can('saisir')){deny();return;}open(null,false);}
+    function edit(id){if(!can('modifier')){deny();return;}const r=find(id);if(r)open(r,false);}
+    function view(id){if(!can('voir')){deny();return;}const r=find(id);if(r)open(r,true);}
+    function submit(){
+        if(ro)return;
+        if(curId?!can('modifier'):!can('saisir')){deny();return;}
+        const persId=$('ma_pers').value;
+        if(!persId){alert('Choisissez le personnel.');return;}
+        const rows=readLines().filter(a=>a.raw||a.montant!=='');
+        if(!rows.length){alert('Saisissez au moins une avance.');return;}
+        if(rows.some(a=>!a.date)){alert('Date invalide (jj/mm/aaaa).');return;}
+        if(rows.some(a=>!(Number(a.montant)>0))){alert('Indiquez le montant de chaque avance.');return;}
+        const mois=rows[0].date.slice(0,7);
+        if(rows.some(a=>a.date.slice(0,7)!==mois)){alert('Toutes les avances doivent être du même mois ('+moisLabel(mois)+').');return;}
+        const list=load();
+        let targetId=curId;
+        const ex=live(list).find(x=>x.id!==curId&&x.persId===persId&&x.mois===mois);
+        let avances=rows.map(a=>({date:a.date,montant:a.montant,type:a.type}));
+        if(ex){
+            if(curId){alert('Des avances existent déjà pour cette personne en '+moisLabel(mois)+'. Modifiez cette ligne-là.');return;}
+            targetId=ex.id;
+            avances=[...(ex.avances||[]),...avances];
+        }
+        avances.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+        const total=r2(avances.reduce((s,a)=>s+Number(a.montant),0));
+        const i=infos({persId});
+        if(i.salaire>0&&total>i.salaire+0.009&&!confirm('Le total des avances ('+money(total)+') dépasse le salaire ('+money(i.salaire)+'). Enregistrer quand même ?'))return;
+        const row={persId,nom:i.nom,statut:i.statut,debut:i.debut,salaire:i.salaire,contrat:i.contrat,mois,avances,total};
+        if(targetId){
+            const k=list.findIndex(x=>x.id===targetId);
+            if(k<0)return;
+            list[k]={...list[k],...row,updatedAt:new Date().toISOString()};
+        }else{
+            list.push({id:nextSeq(list,'AV','id'),...row,createdAt:new Date().toISOString()});
+        }
+        save(list);
+        close();
+        render();
+    }
+
+    /* ---------- Fiche imprimable ---------- */
+    function sheet(r){
+        const MS=window.MONSUIVI||{};
+        const h=MS.hotelMeta?MS.hotelMeta():{raison:'Al Jazeera Hotel'};
+        const lettres=v=>MS.enLettres?MS.enLettres(v):money(v);
+        const i=infos(r);
+        const total=Number(r.total)||0;
+        const reste=r2(i.salaire-total);
+        const who=window.AJ_SESSION?.nom||window.AJ_SESSION?.login||'';
+        const now=new Date();
+        const logo=location.origin+'/images/logo.png';
+        const av=r.avances||[];
+        const cell=(k,v)=>`<div class="kv"><span>${esc(k)}</span><b>${esc(v||'—')}</b></div>`;
+        const coords=[[h.adresse,h.ville].filter(Boolean).join(', '),
+            [h.contact&&'Tél. '+h.contact,h.fixe&&'Fixe '+h.fixe].filter(Boolean).join(' · '),
+            [h.email,h.siteweb].filter(Boolean).join(' · ')].filter(Boolean);
+        const legal=[h.rc&&'RC '+h.rc,h.patente&&'Patente '+h.patente,h.ifiscal&&'IF '+h.ifiscal,h.ice&&'ICE '+h.ice].filter(Boolean).join(' · ');
+        let cumul=0;
+        return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Fiche avance ${esc(i.nom)} ${esc(moisLabel(r.mois))}</title>
+            <style>${MS.SHEET_CSS||''}
+                .sheet .sum{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#0b1b3a,#16305f);color:#fff}
+                .sheet .sum div{padding:12px 16px;border-right:1px solid rgba(231,196,124,.25)}
+                .sheet .sum div:last-child{border-right:0}
+                .sheet .sum span{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#e7c47c;font-weight:700}
+                .sheet .sum b{display:block;margin-top:4px;font:800 19px/1.1 'Segoe UI',Arial,sans-serif;white-space:nowrap}
+                .sheet .sum b small{font-size:11px;color:#e7c47c;margin-left:3px}
+                .sheet .words{margin-top:6px;font-size:11px;font-style:italic;color:#5b6478}
+                .sheet table.tb{width:100%;border-collapse:collapse;border:1px solid #dfe3ea;font-size:11.5px}
+                .sheet table.tb th{background:#0b1b3a;color:#f3e6c4;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:8px;text-align:center}
+                .sheet table.tb td{padding:7px 8px;border-top:1px solid #eef0f4;text-align:center}
+                .sheet table.tb td.r{text-align:right;font-weight:700;white-space:nowrap}
+                .sheet table.tb tfoot td{background:#f8f3e8;font-weight:800;color:#0b1b3a}
+                .sheet .ack{margin-top:14px;padding:10px 12px;border:1px dashed #d6cbb2;border-radius:10px;background:#fffdf8;font-size:11px;color:#4b5468}
+                .sheet table.tb td.sig{width:150px;height:38px;border-left:1px solid #dfe3ea;background:#fffdf8}
+                .sheet .sign div.me{border:1.5px solid #0b1b3a;background:#fffdf8}
+            </style></head><body><div class="sheet">
+            <div class="hd">
+                <div class="brand">
+                    <img src="${esc(logo)}" alt="" onerror="this.style.display='none'">
+                    <div><h1>${esc(h.raison||'Al Jazeera Hotel')}</h1>${coords.map(c=>`<p>${esc(c)}</p>`).join('')}</div>
+                </div>
+                <div class="doc">
+                    <div class="t">Fiche d'avance</div>
+                    <div class="s">Trésorerie · Suivi Avan/Perso</div>
+                    <div class="n">${esc(r.persId||'—')}</div>
+                    <div class="d">Période : ${esc(moisLabel(r.mois))}</div>
+                    <span class="st ${reste<-0.009?'wait':'ok'}">${reste<-0.009?'Dépasse le salaire':av.length+' avance'+(av.length>1?'s':'')}</span>
+                </div>
+            </div>
+
+            <h3>Personnel</h3>
+            <div class="grid">${cell('ID',r.persId)}${cell('Nom',i.nom)}${cell('Statut',i.statut)}${cell('Date début',showDate(i.debut))}</div>
+
+            <div class="sum">
+                <div><span>Salaire</span><b>${money(i.salaire)}<small>DH</small></b></div>
+                <div><span>Total des avances</span><b>${money(total)}<small>DH</small></b></div>
+                <div><span>Reste à récupérer</span><b>${money(reste)}<small>DH</small></b></div>
+            </div>
+            <div class="words">Total des avances : ${esc(lettres(total))}</div>
+
+            <h3>Détail des avances</h3>
+            <table class="tb"><thead><tr><th>#</th><th>Date</th><th>Type</th><th>Avance</th><th>Cumul</th><th>Reste après avance</th><th>Signature du personnel</th></tr></thead><tbody>
+                ${av.map((a,k)=>{cumul=r2(cumul+(Number(a.montant)||0));return `<tr><td>${k+1}</td><td>${esc(showDate(a.date))}</td><td>${esc(a.type||'—')}</td><td class="r">${money(a.montant||0)}</td><td class="r">${money(cumul)}</td><td class="r">${money(r2(i.salaire-cumul))}</td><td class="sig"></td></tr>`;}).join('')}
+            </tbody><tfoot><tr><td colspan="3">Total</td><td class="r">${money(total)}</td><td></td><td class="r">${money(reste)}</td><td></td></tr></tfoot></table>
+
+            <div class="ack">Je soussigné(e) <b>${esc(i.nom)}</b> reconnais avoir reçu la somme de <b>${money(total)} DH</b> (${esc(lettres(total))}) à titre d'avance sur salaire pour la période de ${esc(moisLabel(r.mois))}, à déduire de ma rémunération.</div>
+
+            <div class="sign">
+                <div><span>Établi par</span><em>${esc(who)}</em></div>
+                <div><span>Visa Direction</span><em></em></div>
+                <div class="me"><span>Signature du personnel · Lu et approuvé</span><em>${esc(i.nom)}</em></div>
+            </div>
+
+            <div class="ft">
+                <div>${esc(legal||h.raison||'Al Jazeera Hotel')}</div>
+                <div>Édité le ${esc(now.toLocaleDateString('fr-FR'))} à ${esc(now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}${who?' par '+esc(who):''}</div>
+            </div>
+            </div></body></html>`;
+    }
+    function print(id){
+        if(!can('imprimer')){deny();return;}
+        const r=find(id);
+        if(!r)return;
+        if(window.MONSUIVI?.openPrint)window.MONSUIVI.openPrint(sheet(r));
+    }
+    async function pdf(id){
+        if(!can('imprimer')){deny();return;}
+        const r=find(id);
+        if(!r)return;
+        const name='Avance_'+String(infos(r).nom||r.persId).replace(/[^\w-]+/g,'_')+'_'+(r.mois||'');
+        if(typeof window.RESA?.exportReceiptPdf==='function'){await window.RESA.exportReceiptPdf(sheet(r),name);return;}
+        print(id);
+    }
+
+    function bind(){
+        const panel=$('mon-avances');
+        if(!panel||panel.dataset.bound)return;
+        panel.dataset.bound='1';
+        $('maAdd')?.addEventListener('click',add);
+        $('maSaveBtn')?.addEventListener('click',submit);
+        $('maPrintBtn')?.addEventListener('click',()=>{if(curId)print(curId);});
+        $('maCloseBtn')?.addEventListener('click',close);
+        $('maModal')?.addEventListener('click',e=>{if(e.target.id==='maModal')close();});
+        $('ma_pers')?.addEventListener('change',onPerson);
+        const box=$('maLines');
+        box?.addEventListener('click',e=>{
+            if(ro)return;
+            const line=e.target.closest('.mp-line');
+            if(!line)return;
+            if(e.target.closest('.mp-plus')){
+                line.insertAdjacentHTML('afterend',lineHtml({date:today()}));
+                refreshLines();
+                line.nextElementSibling?.querySelector('.ma-mnt')?.focus();
+            }else if(e.target.closest('.mp-minus')&&lines().length>1){
+                line.remove();
+                refreshLines();
+            }
+        });
+        box?.addEventListener('change',e=>{
+            if(e.target.classList.contains('ma-mnt')){
+                const n=Number(String(e.target.value||'').replace(',','.'));
+                if(e.target.value!==''&&Number.isFinite(n)&&n>=0)e.target.value=n.toFixed(2);
+            }
+            updateTotals();
+        });
+        box?.addEventListener('input',e=>{if(e.target.classList.contains('ma-mnt'))updateTotals();});
+        ['maMonth','maNomQ','maMntQ'].forEach(id=>{
+            const el=$(id);
+            if(!el)return;
+            el.addEventListener('input',render);
+            el.addEventListener('change',render);
+        });
+    }
+    function init(){bind();render();}
+    return {init,render,add,edit,view,print,pdf};
+})();
+window.MONAVANCE=MONAVANCE;
+MONAVANCE.init();
+</script>
 
 <script>window.AJ_HOTEL_DEFAULTS=@json(config('hotel_rooms'));</script>
 <script src="{{ asset('js/hotel-content.js') }}?v={{ filemtime(public_path('js/hotel-content.js')) }}"></script>
@@ -15472,10 +16919,10 @@ const CFG=(function(){
         {id:'pers-taches',label:'Gestion des Taches',section:'Exploitation',hint:'Affectation des tâches'},
         {id:'pers-suivi',label:'Suivi Journalier',section:'Exploitation',hint:'Suivi quotidien'},
         {id:'pers-paiement',label:'Etat Paiement',section:'Exploitation',hint:'Paiements du personnel'},
-        {id:'mon-caisse',label:'Caisse',section:'Finance',hint:'Mouvements de caisse'},
-        {id:'mon-tresorerie',label:'Trésorerie',section:'Finance',hint:'Suivi trésorerie'},
-        {id:'mon-salaires',label:'Salaires',section:'Finance',hint:'Paie et salaires'},
-        {id:'mon-charges',label:'Charges',section:'Finance',hint:'Charges d’exploitation'},
+        {id:'mon-tresorerie',label:'Suivi monétaire',section:'Trésorerie',hint:'Opérations (source, bénéficiaire, règlement) · Imprimer = fiche et PDF'},
+        {id:'mon-partenaire',label:'Suivi E/ Partenaire',section:'Trésorerie',hint:'Relevés par origine : clients, montant, paiements, solde · Imprimer = relevé et PDF'},
+        {id:'mon-avances',label:'Suivi Avan/Perso',section:'Trésorerie',hint:'Avances sur salaire du personnel · Imprimer = fiche à signer et PDF'},
+        {id:'mon-caisse',label:'Etat Caisse',section:'Trésorerie',hint:'Mouvements de caisse journaliers (page à venir)'},
         {id:'cfg-hotel',label:'Fiche hôtel',section:'Système',hint:'Identité et contacts hôtel'},
         {id:'cfg-carrousel',label:'Carrousel',section:'Système',hint:'Photos du site'},
         {id:'cfg-habillage',label:'Habillage',section:'Système',hint:'Apparence du site'},
