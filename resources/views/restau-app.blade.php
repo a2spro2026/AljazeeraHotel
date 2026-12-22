@@ -153,8 +153,19 @@
         .cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;align-items:center;gap:12px;max-width:736px;margin:0 auto;padding:10px 10px 10px 18px;border-radius:999px;
             border:1px solid #fff1c9;background:linear-gradient(180deg,#4a1219,#2a0d12);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 18px rgba(240,215,160,.25)}
         body.has-cart .cartbar{display:flex}
-        .cartbar span{flex:1;font-size:13px;color:#f3e6c4}
-        .cartbar span b{color:#f6e2a8}
+        .cart-sum{flex:1;min-width:0;padding:0;border:0;background:none;text-align:left;font-size:13px;color:#f3e6c4}
+        .cart-sum b{color:#f6e2a8}
+        .cart-sum small{display:block;font-size:10px;color:#c9b48a;text-decoration:underline}
+        .cart-bin{flex:0 0 40px;width:40px;height:40px;margin-left:-8px;border-radius:50%;border:1px solid rgba(233,201,125,.6);background:rgba(18,7,10,.5);display:grid;place-items:center;transition:background .2s,width .2s}
+        .cart-bin svg,.ct svg,.line-x svg{width:18px;height:18px;stroke:#f3d48a;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+        .cart-bin.ask,.ct.danger.ask{background:#a3262f;border-color:#ffb4a8}
+        .cart-bin.ask svg,.ct.danger.ask svg{stroke:#fff}
+        .cart-tools{display:flex;gap:8px;margin:0 0 12px}
+        .ct{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(233,201,125,.6);background:rgba(240,215,160,.08);color:#fff1c9;font:700 9.5px 'Cinzel',serif;letter-spacing:.08em;text-transform:uppercase}
+        .ct.danger{color:#ffcfc6;border-color:rgba(255,180,168,.55)}
+        .ct.danger svg{stroke:#ffb4a8}
+        .line-x{flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,180,168,.45);background:none;display:grid;place-items:center}
+        .line-x svg{stroke:#ffb4a8;width:16px;height:16px}
         .sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(8,4,4,.7)}
         .sheet.on{display:flex}
         .sheet-box{width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border-top:1px solid #e9c97d;background:linear-gradient(180deg,#3a1014,#1a090c)}
@@ -295,7 +306,10 @@
 </div>
 
 <div class="cartbar" id="cartbar">
-    <span id="cartSum"></span>
+    <button type="button" class="cart-bin" id="cartBarClear" aria-label="Vider le panier">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>
+    </button>
+    <button type="button" class="cart-sum" id="cartSum" aria-label="Voir et modifier le panier"></button>
     <button type="button" class="btn gold" id="cartOpen">Commander</button>
 </div>
 
@@ -308,6 +322,16 @@
         <div id="orderBody">
             <div id="cartLines"></div>
             <div class="cart-total"><span>Total</span><span id="cartTotal"></span></div>
+            <div class="cart-tools">
+                <button type="button" class="ct" id="cartMore">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    Ajouter des plats
+                </button>
+                <button type="button" class="ct danger" id="cartClear">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>
+                    <span>Vider le panier</span>
+                </button>
+            </div>
             <form class="form" id="orderForm" novalidate>
                 <label for="oNom">Nom et prénom</label>
                 <input id="oNom" name="nom" autocomplete="name" maxlength="120" required>
@@ -405,6 +429,7 @@
 
     /* ---------- Panier ---------- */
     var CART = 'restau_cart_v1', ME = 'restau_client_v1';
+    var BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>';
     var cart = {};
     try{ cart = JSON.parse(localStorage.getItem(CART) || '{}') || {}; }catch(e){ cart = {}; }
     function dishes(){
@@ -456,6 +481,7 @@
         sum.textContent = '';
         sum.appendChild(document.createTextNode('Panier · ' + count + ' article' + (count > 1 ? 's' : '') + ' · '));
         sum.appendChild(el('b', null, dh(total)));
+        sum.appendChild(el('small', null, 'Voir / modifier'));
         Array.prototype.forEach.call(document.querySelectorAll('[data-add]'), function(row){
             var it = map[row.getAttribute('data-add')];
             if(it) paintAdd(row, it);
@@ -467,6 +493,12 @@
             n.appendChild(el('small', null, dh(it.amount) + ' l’unité'));
             line.appendChild(n);
             line.appendChild(stepper(it, cart[id]));
+            var x = el('button', 'line-x');
+            x.type = 'button';
+            x.setAttribute('aria-label', 'Retirer ' + it.nom + ' du panier');
+            x.innerHTML = BIN;
+            x.addEventListener('click', function(){ setQty(id, 0); });
+            line.appendChild(x);
             lines.appendChild(line);
         });
         document.getElementById('cartTotal').textContent = dh(total);
@@ -500,6 +532,40 @@
         if(b) setMode(b.getAttribute('data-mode'));
     });
     document.getElementById('cartOpen').addEventListener('click', openSheet);
+    document.getElementById('cartSum').addEventListener('click', openSheet);
+    document.getElementById('cartMore').addEventListener('click', closeSheet);
+
+    /* Vider le panier : un premier toucher demande confirmation, le second vide. */
+    function clearCart(){ cart = {}; saveCart(); paintCart(); closeSheet(); }
+    function confirmTap(btn, askLabel, onAsk, onCancel){
+        var label = btn.querySelector('span'), initial = label ? label.textContent : '', timer = null;
+        btn.addEventListener('click', function(){
+            if(btn.classList.contains('ask')){
+                clearTimeout(timer);
+                btn.classList.remove('ask');
+                if(label) label.textContent = initial;
+                clearCart();
+                return;
+            }
+            btn.classList.add('ask');
+            if(label) label.textContent = askLabel;
+            btn.setAttribute('aria-label', 'Toucher encore pour vider le panier');
+            if(onAsk) onAsk();
+            timer = setTimeout(function(){
+                btn.classList.remove('ask');
+                if(label) label.textContent = initial;
+                btn.setAttribute('aria-label', 'Vider le panier');
+                if(onCancel) onCancel();
+            }, 3000);
+        });
+    }
+    confirmTap(document.getElementById('cartClear'), 'Confirmer : tout vider ?');
+    confirmTap(document.getElementById('cartBarClear'), '', function(){
+        var sum = document.getElementById('cartSum');
+        sum.textContent = '';
+        sum.appendChild(el('b', null, 'Touchez encore la corbeille'));
+        sum.appendChild(el('small', null, 'pour vider le panier'));
+    }, paintCart);
     document.getElementById('sheetX').addEventListener('click', closeSheet);
     document.getElementById('doneOk').addEventListener('click', closeSheet);
     sheet.addEventListener('click', function(e){ if(e.target === sheet) closeSheet(); });
@@ -688,6 +754,7 @@
     }
     RI.bind(btn);
     RI.onInstalled(function(){ btn.hidden = true; });
+    RI.whenInstalled(function(){ btn.hidden = true; });
 
     /* ---------- Partage ---------- */
     var shareBtn = document.getElementById('share');

@@ -139,10 +139,12 @@
     var meta = document.getElementById('installMeta');
     if(RI.isIOS) meta.textContent = RI.inApp ? 'Ouvrez la page dans Safari pour installer' : 'Gratuit · ajout à l’écran d’accueil';
     else if(RI.isAndroid && RI.inApp){ label.textContent = 'Ouvrir dans Chrome'; meta.textContent = 'Puis touchez « Installer l’app »'; }
+    else if(RI.viaChrome){ label.textContent = 'Installer maintenant'; meta.textContent = 'Touchez, puis confirmez « Installer »'; }
     else meta.textContent = 'Gratuit · un toucher, puis « Installer »';
 
     RI.bind(btn);
     RI.onInstalled(function(){ document.body.classList.add('is-done'); });
+    RI.whenInstalled(function(){ document.body.classList.add('is-done'); });
 
     if('serviceWorker' in navigator){
         window.addEventListener('load', function(){

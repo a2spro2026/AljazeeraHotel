@@ -63,6 +63,11 @@ class RestauAppTest extends TestCase
             ->assertSee('window.RestauInstall', false);
         $this->assertFileExists(public_path('images/restau/share-app.jpg'));
         $this->assertFileExists(public_path('images/restau/qr-app.png'));
+        $this->assertFileExists(public_path('images/restau/icon-maskable-512.png'));
+        $this->get('/restau-aljazeera.webmanifest')
+            ->assertOk()
+            ->assertJsonFragment(['purpose' => 'maskable'])
+            ->assertJsonPath('scope', '/restau-aljazeera');
     }
 
     public function test_page_manifeste_et_service_worker(): void

@@ -48,6 +48,9 @@ window.RestauInstall = (function(){
         deferred = e;
         waiters.splice(0).forEach(function(fn){ fn(); });
     });
+    var FLAG = 'restau_installed';
+    function remember(){ try{ localStorage.setItem(FLAG, '1'); }catch(e){} }
+    doneHandlers.push(remember);
     window.addEventListener('appinstalled', function(){ deferred = null; closeGuide(); doneHandlers.forEach(function(fn){ fn(); }); });
 
     var ICON_SHARE = '<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span>';
@@ -85,7 +88,8 @@ window.RestauInstall = (function(){
         if(isAndroid){
             openGuide('Installer depuis Chrome',
                 li(1, 'Touchez ' + ICON_MENU + ' en haut à droite') +
-                li(2, 'Choisissez <b>« Installer l’application »</b>'), 'up');
+                li(2, 'Choisissez <b>« Installer l’application »</b><br><small>ou « Ajouter à l’écran d’accueil »</small>') +
+                li(3, 'Confirmez avec <b>« Installer »</b> ou <b>« Ajouter »</b>'), 'up');
             return;
         }
         openGuide('Installer sur cet ordinateur',
@@ -102,24 +106,62 @@ window.RestauInstall = (function(){
         }).catch(function(){});
     }
 
+    var viaChrome = /[?&]chrome=1\b/.test(location.search);
+
+    function installedApp(){
+        if(!navigator.getInstalledRelatedApps) return Promise.resolve(false);
+        return navigator.getInstalledRelatedApps().then(function(list){ return !!(list && list.length); }).catch(function(){ return false; });
+    }
+
+    /* Ouvre la même page dans le vrai Chrome (WhatsApp, Facebook, etc. ouvrent un mini-navigateur qui ne sait pas installer). */
+    function openInChrome(){
+        var target = location.host + location.pathname + (location.search ? location.search + '&' : '?') + 'chrome=1';
+        location.href = 'intent://' + target + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+    }
+
+    function alreadyInstalled(){
+        openGuide('L’app est déjà installée',
+            '<li><div>L’icône <b>Restau Aljazeera</b> est déjà sur votre téléphone.<br><small>Cherchez-la dans vos applications, ou ouvrez-la ici :</small></div></li>' +
+            '<li><div><a href="' + @json(route('restau.app')) + '" style="color:#fbe3a3;font-weight:700">Ouvrir l’app Restau Aljazeera</a></div></li>', null);
+    }
+
     function run(btn){
         if(deferred) return prompt();
-        if(isAndroid && inApp){
-            location.href = 'intent://' + installUrl.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
-            return;
-        }
         if(isIOS) return guide();
-        /* Chrome peut annoncer l'installation une seconde après l'ouverture : on attend un peu avant le guide. */
+        if(isAndroid && inApp) return openInChrome();
+        /* Chrome peut annoncer l'installation une seconde après l'ouverture : on attend un peu avant de chercher une autre solution. */
         if(btn) btn.classList.add('ri-busy');
         var settled = false;
-        var timer = setTimeout(function(){ if(settled) return; settled = true; if(btn) btn.classList.remove('ri-busy'); guide(); }, 2500);
-        waiters.push(function(){ if(settled) return; settled = true; clearTimeout(timer); if(btn) btn.classList.remove('ri-busy'); prompt(); });
+        function free(){ if(btn) btn.classList.remove('ri-busy'); }
+        var timer = setTimeout(function(){
+            if(settled) return;
+            settled = true;
+            free();
+            installedApp().then(function(yes){
+                if(yes) return alreadyInstalled();
+                if(isAndroid && !viaChrome && !/SamsungBrowser|Firefox|EdgA|OPR\//.test(ua)) return openInChrome();
+                guide();
+            });
+        }, 2500);
+        waiters.push(function(){ if(settled) return; settled = true; clearTimeout(timer); free(); prompt(); });
     }
 
     return {
-        isIOS: isIOS, isAndroid: isAndroid, inApp: inApp, standalone: standalone,
+        isIOS: isIOS, isAndroid: isAndroid, inApp: inApp, standalone: standalone, viaChrome: viaChrome,
         bind: function(btn){ btn.addEventListener('click', function(){ run(btn); }); },
-        onInstalled: function(fn){ doneHandlers.push(fn); }
+        onInstalled: function(fn){ doneHandlers.push(fn); },
+        /* Android sait dire si l'app est installée ; ailleurs on se fie au souvenir de l'installation. */
+        whenInstalled: function(fn){
+            if(standalone()) return fn();
+            if(navigator.getInstalledRelatedApps){
+                installedApp().then(function(yes){
+                    try{ yes ? localStorage.setItem(FLAG, '1') : localStorage.removeItem(FLAG); }catch(e){}
+                    if(yes) fn();
+                });
+                return;
+            }
+            try{ if(localStorage.getItem(FLAG) === '1') fn(); }catch(e){}
+        }
     };
 })();
 </script>

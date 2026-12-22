@@ -98,7 +98,13 @@ Route::withoutMiddleware([
             'prefer_related_applications' => false,
             'icons' => [
                 ['src' => '/images/restau/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
-                ['src' => '/images/restau/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],            ],
+                ['src' => '/images/restau/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],
+                ['src' => '/images/restau/icon-maskable-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'maskable'],
+                ['src' => '/images/restau/icon-maskable-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable'],
+            ],
+            'related_applications' => [
+                ['platform' => 'webapp', 'url' => url('/restau-aljazeera.webmanifest')],
+            ],
         ], 200, ['Content-Type' => 'application/manifest+json; charset=UTF-8', 'Cache-Control' => 'no-cache'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     })->name('restau.manifest');
 
