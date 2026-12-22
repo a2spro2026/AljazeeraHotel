@@ -392,6 +392,22 @@
         #ajWebBellBtn .aj-bell-dot{background:#2f9e57}
         #ajChefBellBtn{border-color:#c46a2c;color:#9a4e16;background:#fff6ee}
         #ajChefBellBtn .aj-bell-dot{background:#c46a2c}
+        #ajRestauBellBtn{border-color:#9b2c3c;color:#7a1626;background:#fdf1f3}
+        #ajRestauBellBtn .aj-bell-dot{background:#9b2c3c}
+        #ajRestauBellPanel{width:min(400px,90vw);max-height:520px}
+        #ajRestauBellPanel .aj-bell-list{max-height:460px}
+        .aj-rc-st{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.3px;vertical-align:middle;background:#eee;color:#444}
+        .aj-rc-st.nouvelle{background:#9b2c3c;color:#fff}
+        .aj-rc-st.en_preparation{background:#e8a33d;color:#2b1a00}
+        .aj-rc-st.prete{background:#2f9e57;color:#fff}
+        .aj-rc-st.servie,.aj-rc-st.annulee{background:#d9d9d9;color:#555}
+        .aj-bell-item.is-done{opacity:.6}
+        .aj-rc-lines{margin:6px 0;padding:6px 8px;border-radius:8px;background:rgba(155,44,60,.06);font-size:12px}
+        .aj-rc-lines div{display:flex;justify-content:space-between;gap:8px}
+        .aj-rc-total{font-weight:700;border-top:1px dashed rgba(155,44,60,.35);margin-top:4px;padding-top:4px}
+        .aj-rc-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+        .aj-rc-acts button{border:1px solid rgba(155,44,60,.45);background:#fff;color:#7a1626;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer}
+        .aj-rc-acts button.go{background:#9b2c3c;color:#fff;border-color:#9b2c3c}
         .aj-session-clock{
             min-width:148px;padding:6px 10px;border-radius:12px;
             border:1px solid rgba(197,160,89,.35);background:rgba(255,255,255,.9);
@@ -407,6 +423,7 @@
         #ajMsgBellBtn.is-alert{border-color:#e0b84a;color:#9a7209;background:#fff8e6;box-shadow:0 0 0 0 rgba(212,160,23,.45)}
         #ajWebBellBtn.is-alert{border-color:#3d9a62;color:#1f7a43;background:#f1fbf4;box-shadow:0 0 0 0 rgba(47,158,87,.45)}
         #ajChefBellBtn.is-alert{border-color:#c46a2c;color:#9a4e16;background:#fff6ee;box-shadow:0 0 0 0 rgba(196,106,44,.45)}
+        #ajRestauBellBtn.is-alert{border-color:#9b2c3c;color:#7a1626;background:#fdf1f3;box-shadow:0 0 0 0 rgba(155,44,60,.45)}
         .aj-bell.is-alert .aj-bell-dot{animation:ajBellBlink .8s ease-in-out infinite}
         @keyframes ajBellPulse{
             0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(196,84,84,.35)}
@@ -6560,17 +6577,114 @@
             #regl .bc-table-card .table-wrap,#balance .bc-table-card .table-wrap,#stock-mouvement .bc-table-card .table-wrap,
             #restau-recette .bc-table-card .table-wrap{display:block!important}
         }
-        .rp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
-        .rp-card{background:#fff;border:1px solid rgba(197,160,89,.28);border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(10,23,54,.05);display:flex;flex-direction:column}
-        .rp-card img,.rp-ph{width:100%;height:140px;object-fit:cover;background:#f4efe4;display:block}
-        .rp-ph{display:flex;align-items:center;justify-content:center;color:#8a7a55;font:700 12px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase}
-        .rp-body{padding:12px 14px 10px}
-        .rp-name{display:block;font:700 14px/1.3 'Montserrat',sans-serif;color:var(--navy-mid);text-transform:uppercase}
-        .rp-price{display:block;margin-top:6px;font:700 22px/1 'Cormorant Garamond',serif;color:#0f2a5c}
-        .rp-act{display:flex;justify-content:center;gap:6px;padding:0 10px 12px}
-        .rp-empty{margin:0;padding:28px 12px;text-align:center;color:var(--muted);font:600 13px/1.4 'Montserrat',sans-serif;background:#fff;border-radius:14px;border:1px solid rgba(197,160,89,.22);grid-column:1/-1}
+        /* Carte Plats — titre, boutons et filtres verrouillés ; les plats défilent */
+        .content:has(#restau-carte.active){
+            height:calc(100vh - var(--topbar-h));
+            overflow:hidden !important;
+            padding:16px 22px 18px;
+            align-items:stretch;
+        }
+        #restau-carte.panel.active{
+            display:flex !important;flex-direction:column;
+            width:100%;max-width:none;height:100%;min-height:0;overflow:hidden;
+        }
+        #restau-carte .bc-head,
+        #restau-carte .bc-filters{flex:0 0 auto}
+        #restau-carte .bc-head{margin:0 0 12px}
+        #restau-carte .bc-filters{margin-bottom:12px}
+        .rp-grid{
+            flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;
+            display:flex;flex-direction:column;gap:18px;
+            padding:18px 18px 22px;border-radius:22px;
+            background:
+                radial-gradient(ellipse at 50% -10%,rgba(120,36,42,.55),transparent 42%),
+                linear-gradient(180deg,#3a1218 0%,#2a0d12 48%,#1c090c 100%);
+            border:2px solid #c9a15a;
+            box-shadow:inset 0 0 0 6px #2a0d12,inset 0 0 0 8px rgba(201,161,90,.55),0 16px 40px rgba(28,9,12,.28);
+        }
+        .rp-fam{
+            background:rgba(28,8,12,.55);
+            border:1px solid rgba(201,161,90,.38);
+            border-radius:18px;
+            padding:12px 14px 10px;
+        }
+        .rp-fam-head{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+        .rp-fam-head img{
+            width:118px;height:78px;object-fit:cover;object-position:center;
+            border-radius:12px;background:#3a1218;
+            border:2px solid #c9a15a;
+            box-shadow:0 0 0 3px #2a0d12,0 0 0 4px rgba(201,161,90,.7);
+        }
+        .rp-fam-head h3{
+            margin:0;padding:7px 16px;border-radius:999px;
+            border:1px solid #c9a15a;background:rgba(80,18,24,.72);
+            font:700 16px/1.1 'Cinzel',serif;letter-spacing:.08em;color:#f0d7a0;
+        }
+        .rp-fam-head span{margin-left:auto;color:#e4c58a;font:700 12px 'Montserrat',sans-serif}
+        .rp-fam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px}
+        .rp-card{
+            background:transparent;border:0;border-radius:0;box-shadow:none;
+            display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
+            min-height:44px;padding:7px 2px;border-bottom:1px solid rgba(201,161,90,.14);
+        }
+        .rp-card img,.rp-ph{
+            width:64px;height:46px;object-fit:cover;object-position:center;border-radius:8px;
+            border:1px solid #c9a15a;background:#3a1218;display:block;grid-column:1;grid-row:1;
+            box-shadow:0 0 0 2px #2a0d12,0 0 0 3px rgba(201,161,90,.45);
+        }
+        .rp-card:has(img){grid-template-columns:64px minmax(0,1fr) auto}
+        .rp-card:has(img) .rp-body{grid-column:2}
+        .rp-card:has(img) .rp-act{grid-column:3}
+        .rp-ph{display:flex;align-items:center;justify-content:center;color:#e4c58a;font:700 9px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+        .rp-body{padding:0;min-width:0;display:flex;align-items:baseline;gap:8px}
+        .rp-name{
+            display:block;min-height:0;flex:0 1 auto;
+            font:600 13px/1.3 'Montserrat',sans-serif;color:#f6ead4;text-transform:uppercase;
+            overflow-wrap:anywhere;
+        }
+        .rp-dots{flex:1 1 18px;min-width:12px;border-bottom:1px dotted rgba(232,196,120,.62);transform:translateY(-3px)}
+        .rp-price{display:block;margin:0;flex:0 0 auto;font:700 16px/1 'Cormorant Garamond',serif;color:#f0d48a;white-space:nowrap}
+        .rp-act{display:flex;justify-content:flex-end;gap:4px;padding:0}
+        #restau-carte .rp-act .bc-ico{color:#e4c58a}
+        #restau-carte .rp-act .bc-ico:hover{color:#fff4d6}
+        .rp-empty{margin:0;padding:28px 12px;text-align:center;color:#e4c58a;font:600 13px/1.4 'Montserrat',sans-serif;background:transparent;border-radius:14px;border:1px solid rgba(201,161,90,.28);grid-column:1/-1}
         .rr-photo-row,.rp-photo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
         .rr-photo-row img,.rp-photo-row img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid rgba(197,160,89,.35);background:#efe8d8}
+        #rpModal .rp-photo-big{
+            display:block;width:100%;height:180px;object-fit:cover;object-position:center;
+            border-radius:12px;border:2px solid #c9a15a;background:#3a1218;margin:0 0 10px;
+        }
+        #rpModal .rp-photo-big[hidden]{display:none}
+        #rpModal .ec-form-one{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:12px}
+        #rpModal .ec-form-one .field:nth-child(3),#rpModal .ec-form-one .field:nth-child(4){grid-column:1/-1}
+        #rpModal .field label{display:block;margin:0 0 5px;font:700 10px/1.2 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6254}
+        #rpModal .field input,#rpModal .field select,#rpModal .field textarea{
+            width:100%;box-sizing:border-box;min-height:40px;padding:9px 11px;border-radius:10px;
+            border:1px solid rgba(197,160,89,.45);background:#fffdf8;color:#1a2332;
+            font:500 13px/1.4 'Montserrat',sans-serif;text-transform:none;
+        }
+        #rpModal .field textarea{resize:vertical;min-height:70px}
+        #rpModal .field input:focus,#rpModal .field select:focus,#rpModal .field textarea:focus{outline:none;border-color:#c9a15a;box-shadow:0 0 0 3px rgba(201,161,90,.18)}
+        @media(max-width:620px){#rpModal .ec-form-one{grid-template-columns:1fr}}
+        .rp-gallery{display:flex;gap:8px;overflow-x:auto;margin:0 0 8px;padding:2px 2px 6px}
+        .rp-gallery:empty{display:none}
+        .rp-shot{
+            position:relative;flex:0 0 auto;width:92px;height:64px;padding:0;border-radius:10px;overflow:hidden;
+            border:2px solid rgba(201,161,90,.55);background:#3a1218;cursor:pointer;
+        }
+        .rp-shot.is-cover{border-color:#c9a15a;box-shadow:0 0 0 2px rgba(201,161,90,.28)}
+        .rp-shot img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+        .rp-shot-del{
+            position:absolute;top:3px;right:3px;width:18px;height:18px;border:0;border-radius:50%;
+            background:rgba(28,9,12,.78);color:#f6ead4;cursor:pointer;font-size:12px;line-height:18px;padding:0;
+        }
+        #rpModal.is-ro .rp-shot-del,#rpModal.is-ro .rp-photo-note{display:none}
+        .rp-photo-note{margin:0 0 10px;color:#6b6254;font:600 11px/1.4 'Montserrat',sans-serif}
+        .rp-count{
+            position:absolute;left:4px;bottom:4px;min-width:18px;padding:1px 5px;border-radius:999px;
+            background:rgba(28,9,12,.82);color:#f0d7a0;font:700 10px 'Montserrat',sans-serif;
+        }
+        .rp-card{position:relative}
         #restau-recette .bc-cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
         #restau-recette .rr-filters{
             display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;gap:12px;
@@ -6585,9 +6699,86 @@
             #restau-recette .rr-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
             #restau-recette .rr-filters > label{width:auto;flex:none}
         }
+        #restau-cmd.panel.active{display:block;width:100%;max-width:none}
+        #restau-cmd .rc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+        #restau-cmd .rc-head h2{margin:0}
+        #restau-cmd .rc-tabs{display:flex;gap:6px;padding:4px;border-radius:12px;background:#fff;border:1px solid var(--border-gold);box-shadow:var(--shadow-soft)}
+        #restau-cmd .rc-tabs button{border:0;background:none;padding:8px 16px;border-radius:9px;font:700 12px 'Montserrat',sans-serif;color:var(--navy-mid);cursor:pointer;letter-spacing:.3px}
+        #restau-cmd .rc-tabs button.on{background:linear-gradient(180deg,#e6c47e,#c5a059);color:#1d1406}
+        #restau-cmd .rc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+        #restau-cmd .rc-kpi{position:relative;padding:12px 14px;border-radius:14px;background:linear-gradient(165deg,#fff,#fbf8f1);border:1px solid var(--border-gold);box-shadow:var(--shadow-soft)}
+        #restau-cmd .rc-kpi span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}
+        #restau-cmd .rc-kpi b{display:block;margin-top:4px;font:600 26px/1.1 'Cormorant Garamond',serif;color:var(--navy-mid)}
+        #restau-cmd .rc-kpi small{display:block;margin-top:2px;font-size:11px;color:var(--muted)}
+        #restau-cmd .rc-filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;padding:12px 14px;margin-bottom:14px;border-radius:14px;background:#fff;border:1px solid var(--border-gold);box-shadow:var(--shadow-soft)}
+        #restau-cmd .rc-filters label{display:flex;flex-direction:column;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+        #restau-cmd .rc-filters input,#restau-cmd .rc-filters select{min-width:140px;height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--border-gold);background:#fff;font:500 13px 'Montserrat',sans-serif;color:var(--navy-mid);text-transform:none}
+        #restau-cmd .rc-q{flex:1 1 200px}
+        #restau-cmd .rc-q input{width:100%}
+        #restau-cmd .rc-btns{display:flex;gap:8px;margin-left:auto}
+        #restau-cmd .rc-table td{vertical-align:top;font-size:12.5px}
+        #restau-cmd .rc-table td.rc-plats{max-width:320px;color:#4a4237}
+        #restau-cmd .rc-st{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;background:#eee;color:#444}
+        #restau-cmd .rc-st.nouvelle{background:#9b2c3c;color:#fff}
+        #restau-cmd .rc-st.en_preparation{background:#f3c776;color:#3b2600}
+        #restau-cmd .rc-st.prete{background:#2f9e57;color:#fff}
+        #restau-cmd .rc-st.servie{background:#dceee2;color:#1f6b3b}
+        #restau-cmd .rc-segs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+        #restau-cmd .rc-segs button{border:1px solid var(--border-gold);background:#fff;border-radius:999px;padding:6px 12px;font:600 12px 'Montserrat',sans-serif;color:var(--navy-mid);cursor:pointer}
+        #restau-cmd .rc-segs button.on{background:var(--navy-mid);color:#fff;border-color:var(--navy-mid)}
+        #restau-cmd .rc-legal{margin:0 0 12px;font-size:11.5px;color:var(--muted)}
+        #restau-cmd .rc-yes{color:#1f7a43;font-weight:700}
+        #restau-cmd .rc-no{color:var(--muted)}
+        #restau-cmd .rc-contact{display:flex;gap:6px;flex-wrap:wrap}
+        #restau-cmd .rc-contact a,#restau-cmd .rc-contact button{display:inline-flex;align-items:center;height:28px;padding:0 9px;border-radius:8px;border:1px solid var(--border-gold);background:#fff;color:var(--navy-mid);font:600 11px 'Montserrat',sans-serif;text-decoration:none;cursor:pointer}
+        #restau-cmd .rc-contact a.wa{background:#25d366;border-color:#25d366;color:#fff}
+        #restau-cmd .rc-yearbar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+        #restau-cmd .rc-yearbar b{font:600 26px 'Cormorant Garamond',serif;color:var(--navy-mid);min-width:70px;text-align:center}
+        #restau-cmd .rc-yearbar .btn{width:38px;height:38px;padding:0;font-size:20px}
+        #restau-cmd .rc-chart{padding:14px 16px;margin-bottom:14px}
+        #restau-cmd .rc-chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+        #restau-cmd .rc-chart-head h3{margin:0;font-size:13px;letter-spacing:.4px;color:var(--navy-mid)}
+        #restau-cmd .rc-legend{font-size:11px;color:var(--muted)}
+        #restau-cmd .rc-legend i{display:inline-block;width:12px;height:8px;margin:0 4px 0 10px;border-radius:2px;vertical-align:middle}
+        #restau-cmd .rc-legend i.b{background:#c5a059}
+        #restau-cmd .rc-legend i.l{height:3px;background:#9b2c3c}
+        #restau-cmd .rc-legend i.p{background:rgba(27,44,82,.18)}
+        #restau-cmd svg{display:block;width:100%;height:auto}
+        #restau-cmd svg text{font-family:'Montserrat',sans-serif}
+        #restau-cmd .rc-grid2{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+        #restau-cmd .rc-bar{display:grid;grid-template-columns:minmax(0,1fr) 110px 34px;align-items:center;gap:8px;margin:5px 0;font-size:12px;color:var(--navy-mid)}
+        #restau-cmd .rc-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        #restau-cmd .rc-bar i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#e6c47e,#9b2c3c)}
+        #restau-cmd .rc-bar b{text-align:right}
+        #restau-cmd .rc-empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}
+        @media(max-width:900px){
+            #restau-cmd .rc-grid2{grid-template-columns:1fr}
+            #restau-cmd .rc-btns{margin-left:0;width:100%}
+            #restau-cmd .rc-filters input,#restau-cmd .rc-filters select{min-width:0;width:100%}
+            #restau-cmd .rc-filters label{flex:1 1 45%}
+        }
+        @media print{
+            body.rc-printing .sidebar,body.rc-printing .topbar,body.rc-printing #restau-cmd .rc-filters,body.rc-printing #restau-cmd .rc-tabs{display:none!important}
+        }
         #rrThumb{width:52px;height:40px;object-fit:cover;border-radius:6px;display:block;margin:0 auto;background:#efe8d8}
+        @media(max-width:900px){
+            .content:has(#restau-carte.active){
+                height:calc(100vh - var(--topbar-h));
+                overflow:hidden !important;
+                padding:12px 14px 12px;
+            }
+            #restau-carte .bc-head{margin:0 0 10px}
+            .rp-grid{padding:12px 10px 16px;border-radius:16px}
+            .rp-fam{padding:10px}
+            .rp-fam-head img{width:92px;height:62px;border-radius:10px}
+            .rp-fam-head h3{font-size:13px;padding:6px 12px}
+            .rp-fam-grid{grid-template-columns:1fr}
+        }
         @media(max-width:560px){
-            .rp-grid{grid-template-columns:1fr 1fr}
+            .rp-fam-grid{grid-template-columns:1fr}
+            .rp-card{min-height:42px}
+            .rp-name{font-size:12px}
+            .rp-price{font-size:15px}
         }
         @media(max-width:1100px){
             .bc-cards,.bc-filters,.bp-filters{grid-template-columns:1fr}
@@ -6931,6 +7122,8 @@ window.AJ_STATE_SYNC=(function(){
         window.FACTCLT?.render?.();
         window.STOCK?.render?.();
         window.ETAT?.render?.();
+        window.RESTAU?.renderPlats?.();
+        window.RESTAU?.renderRecettes?.();
         window.AJ_CHEF_BELL?.ping?.();
         window.PERS?.render?.();
     }
@@ -7432,6 +7625,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 <div class="sb-sub" id="restauSub">
                     <div class="sb-item" data-target="restau-carte"><span class="sb-dot"></span><span class="lbl">Carte Plats</span></div>
                     <div class="sb-item" data-target="restau-recette"><span class="sb-dot"></span><span class="lbl">Recette</span></div>
+                    <div class="sb-item" data-target="restau-cmd"><span class="sb-dot"></span><span class="lbl">Cmd App</span></div>
                 </div>
             </div>
 
@@ -7579,6 +7773,26 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </div>
                         <div class="aj-bell-list" id="ajWebBellList">
                             <p class="aj-bell-empty">Aucune demande en ligne.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="aj-bell-wrap" id="ajRestauBellWrap" @if($menuAuth !== null && empty(array_filter((array)($menuAuth['bell-restau'] ?? []))) && empty(array_filter((array)($menuAuth['restau-carte'] ?? [])))) hidden @endif>
+                    <button type="button" class="aj-bell aj-restau-bell" id="ajRestauBellBtn" aria-label="Commandes restaurant" aria-expanded="false" title="Commandes restaurant">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 18h18"/>
+                            <path d="M5 18a7 7 0 0114 0"/>
+                            <path d="M12 8V6"/>
+                            <path d="M10 6h4"/>
+                        </svg>
+                        <span class="aj-bell-dot" id="ajRestauBellDot" hidden>0</span>
+                    </button>
+                    <div class="aj-bell-panel" id="ajRestauBellPanel" hidden>
+                        <div class="aj-bell-head">
+                            <strong>Commandes restau</strong>
+                            <button type="button" class="aj-bell-mark" id="ajRestauBellMarkAll">Tout lu</button>
+                        </div>
+                        <div class="aj-bell-list" id="ajRestauBellList">
+                            <p class="aj-bell-empty">Aucune commande.</p>
                         </div>
                     </div>
                 </div>
@@ -8225,15 +8439,20 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <div class="bc-dialog" role="dialog" aria-modal="true" aria-labelledby="rpPanelTitle">
                         <h3 id="rpPanelTitle">Plat</h3>
                         <div class="ec-form-one">
-                            <div class="field"><label>Nom du plat</label><input type="text" id="rp_nom" placeholder="Nom du plat" autocomplete="off"></div>
+                            <div class="field"><label>Catégorie</label><select id="rp_cat"></select></div>
+                            <div class="field"><label>Menu</label><input type="text" id="rp_menu" list="rpMenuList" placeholder="Choisir ou saisir un menu" autocomplete="off"><datalist id="rpMenuList"></datalist></div>
+                            <div class="field"><label>Titre du plat</label><input type="text" id="rp_nom" placeholder="Nom du plat" autocomplete="off"></div>
+                            <div class="field"><label>Description</label><textarea id="rp_desc" rows="3" placeholder="Ingrédients, accompagnements…"></textarea></div>
                             <div class="field"><label>Prix</label><input type="number" id="rp_prix" placeholder="0.00" step="0.01" min="0"></div>
                         </div>
+                        <img id="rpPhotoPrev" class="rp-photo-big" alt="" hidden>
+                        <div class="rp-gallery" id="rpGallery"></div>
+                        <p class="rp-photo-note" id="rpPhotoNote">Plusieurs photos possibles. La première est la photo principale. 6 photos maximum.</p>
                         <div class="rp-photo-row">
-                            <img id="rpPhotoPrev" alt="" hidden>
                             <button type="button" class="btn ghost" id="rpScanBtn">Scanner</button>
                             <button type="button" class="btn ghost" id="rpPhotoBtn">Importer</button>
                             <input type="file" id="rpScanFile" accept="image/*" capture="environment" hidden>
-                            <input type="file" id="rpPhotoFile" accept="image/*" hidden>
+                            <input type="file" id="rpPhotoFile" accept="image/*" multiple hidden>
                             <input type="hidden" id="rp_photo">
                         </div>
                         <div class="actions">
@@ -8301,6 +8520,85 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <button type="button" class="btn ghost" id="rrCloseBtn">Fermer</button>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section class="panel" id="restau-cmd">
+                <div class="rc-head">
+                    <div>
+                        <div class="bc-kicker">Restau</div>
+                        <h2 class="serif">Commandes de l’app</h2>
+                    </div>
+                    <div class="rc-tabs" role="tablist">
+                        <button type="button" class="on" data-rc-tab="orders" role="tab">Commandes</button>
+                        <button type="button" data-rc-tab="clients" role="tab">Clients</button>
+                        <button type="button" data-rc-tab="stats" role="tab">Analyse</button>
+                    </div>
+                </div>
+
+                <div class="rc-view" data-rc-view="orders">
+                    <div class="rc-kpis" id="rcKpis"></div>
+                    <div class="rc-filters">
+                        <label>Du<input type="date" id="rcFrom"></label>
+                        <label>Au<input type="date" id="rcTo"></label>
+                        <label>Statut<select id="rcStatus"><option value="">Tous</option><option value="nouvelle">Nouvelle</option><option value="en_preparation">En préparation</option><option value="prete">Prête</option><option value="servie">Servie</option><option value="annulee">Annulée</option></select></label>
+                        <label>Mode<select id="rcMode"><option value="">Tous</option><option value="sur_place">Sur place</option><option value="chambre">Chambre</option><option value="emporter">À emporter</option></select></label>
+                        <label class="rc-q">Recherche<input type="search" id="rcQ" placeholder="Nom, téléphone, N°" maxlength="60"></label>
+                        <div class="rc-btns">
+                            <button type="button" class="btn ghost" id="rcExport">Exporter</button>
+                            <button type="button" class="btn ghost" id="rcPrint">Imprimer</button>
+                        </div>
+                    </div>
+                    <div class="block rc-table">
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Date</th><th>N°</th><th>Client</th><th>Téléphone</th><th>Mode</th><th>Plats</th><th>Total</th><th>Statut</th></tr></thead>
+                                <tbody id="rcTbody"><tr class="empty-row"><td colspan="8">Chargement…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rc-view" data-rc-view="clients" hidden>
+                    <div class="rc-segs" id="rcSegs">
+                        <button type="button" class="on" data-seg="all">Tous</button>
+                        <button type="button" data-seg="fideles">Fidèles (2+ commandes)</button>
+                        <button type="button" data-seg="gros">Gros paniers</button>
+                        <button type="button" data-seg="inactifs">Inactifs 30 j</button>
+                        <button type="button" data-seg="optin">Acceptent les offres</button>
+                        <button type="button" data-seg="exterieurs">Clients extérieurs</button>
+                    </div>
+                    <p class="rc-legal">Seuls les clients qui ont accepté les offres (case cochée dans l’app) peuvent être contactés pour de la publicité — loi 09-08 / CNDP.</p>
+                    <div class="rc-filters rc-filters-c">
+                        <label class="rc-q">Recherche<input type="search" id="rcCq" placeholder="Nom ou téléphone" maxlength="60"></label>
+                        <div class="rc-btns"><button type="button" class="btn ghost" id="rcCExport">Exporter la liste</button></div>
+                    </div>
+                    <div class="block rc-table">
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Client</th><th>Téléphone</th><th>Commandes</th><th>Dépensé</th><th>Dernière</th><th>Plats préférés</th><th>Offres</th><th>Contact</th></tr></thead>
+                                <tbody id="rcCbody"><tr class="empty-row"><td colspan="8">Chargement…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rc-view" data-rc-view="stats" hidden>
+                    <div class="rc-yearbar">
+                        <button type="button" class="btn ghost" id="rcYPrev" aria-label="Année précédente">‹</button>
+                        <b id="rcYear"></b>
+                        <button type="button" class="btn ghost" id="rcYNext" aria-label="Année suivante">›</button>
+                    </div>
+                    <div class="rc-kpis" id="rcSKpis"></div>
+                    <div class="block rc-chart">
+                        <div class="rc-chart-head"><h3>Commandes et chiffre d’affaires par mois</h3><span class="rc-legend"><i class="b"></i>Commandes <i class="l"></i>CA servi (DH) <i class="p"></i>Commandes année précédente</span></div>
+                        <div id="rcChart"></div>
+                    </div>
+                    <div class="rc-grid2">
+                        <div class="block rc-chart"><div class="rc-chart-head"><h3>Type de commande</h3></div><div id="rcModes"></div></div>
+                        <div class="block rc-chart"><div class="rc-chart-head"><h3>Top 10 des plats</h3></div><div id="rcTop"></div></div>
+                    </div>
+                    <div class="block rc-chart"><div class="rc-chart-head"><h3>Jours et heures de pointe</h3></div><div id="rcHeat"></div></div>
                 </div>
             </section>
 
@@ -9983,6 +10281,8 @@ window.AJ_IS_DEV=@json($isDeveloper);
             const wrap=document.getElementById(wrapId);
             if(wrap)wrap.hidden=!show(menu);
         });
+        const restauWrap=document.getElementById('ajRestauBellWrap');
+        if(restauWrap)restauWrap.hidden=!(show('bell-restau')||show('restau-carte'));
     };
     window.ajApplyBellAuth();
     window.ajOccPerm=function(perm){
@@ -10345,6 +10645,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(targetId==='stock-etat'&&typeof ETAT!=='undefined')ETAT.render();
         if(targetId==='restau-carte'&&window.RESTAU)window.RESTAU.renderPlats();
         if(targetId==='restau-recette'&&window.RESTAU)window.RESTAU.renderRecettes();
+        if(targetId==='restau-cmd'&&window.RCMD)window.RCMD.render();
         if(targetId==='ch-etat'&&typeof CHETAT!=='undefined')CHETAT.render();
         if(targetId==='ch-etages'&&typeof CHETAT!=='undefined')CHETAT.renderEtages();
         if(targetId==='ch-dispo'&&typeof CHDISPO!=='undefined')CHDISPO.render();
@@ -13781,6 +14082,8 @@ ETAT.init();
 </script>
 <script>
 const RESTAU=(function(){
+    const RP_CATS=@json(\App\Support\RestauCarte::menus());
+    const RP_RESOLVED=@json((object) \App\Support\RestauCarte::resolved());
     const KP='aj_restau_plats';
     const KR='aj_restau_recettes';
     const load=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
@@ -13793,7 +14096,7 @@ const RESTAU=(function(){
     const can=(menu,perm)=>typeof window.ajFrnsPerm==='function'?window.ajFrnsPerm(menu,perm):true;
     const deny=()=>window.ajFrnsDeny?window.ajFrnsDeny():alert('Autorisation insuffisante.');
     const ico=()=>window.AJ_ICO||{};
-    let platId=null, recId=null, platRo=false, recRo=false;
+    let platId=null, recId=null, platRo=false, recRo=false, platPhotos=[], platShot=0;
 
     function nextNum(list,prefix){
         let max=0;
@@ -13856,8 +14159,42 @@ const RESTAU=(function(){
     }
     function lockPlat(ro){
         platRo=!!ro;
-        ['rp_nom','rp_prix'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=platRo;});
+        ['rp_cat','rp_menu','rp_nom','rp_desc','rp_prix'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=platRo;});
         ['rpScanBtn','rpPhotoBtn','rpSaveBtn'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=platRo;});
+        document.getElementById('rpModal')?.classList.toggle('is-ro',platRo);
+    }
+    function photosOf(p){
+        const list=Array.isArray(p?.photos)?p.photos.filter(Boolean).map(String):[];
+        if(!list.length && p?.photo) list.push(String(p.photo));
+        return list.slice(0,6);
+    }
+    function renderPlatGallery(){
+        const big=document.getElementById('rpPhotoPrev');
+        const box=document.getElementById('rpGallery');
+        const hidden=document.getElementById('rp_photo');
+        if(platShot>=platPhotos.length) platShot=Math.max(0,platPhotos.length-1);
+        const current=platPhotos[platShot]||'';
+        if(hidden) hidden.value=platPhotos[0]||'';
+        if(big){
+            if(current){big.src=current;big.hidden=false;}
+            else{big.hidden=true;big.removeAttribute('src');}
+        }
+        if(!box) return;
+        box.innerHTML=platPhotos.map((src,i)=>`<div class="rp-shot${i===0?' is-cover':''}" data-shot="${i}">
+            <img src="${esc(src)}" alt="">
+            ${platRo?'':`<button type="button" class="rp-shot-del" data-del="${i}" title="Retirer">×</button>`}
+        </div>`).join('');
+    }
+    async function addPlatFiles(files){
+        const list=Array.from(files||[]);
+        if(!list.length) return;
+        for(const file of list){
+            if(platPhotos.length>=6){alert('6 photos maximum par plat.');break;}
+            try{platPhotos.push(await compress(file));}
+            catch(e){alert('Photo illisible.');}
+        }
+        platShot=Math.max(0,platPhotos.length-1);
+        renderPlatGallery();
     }
     function lockRec(ro){
         recRo=!!ro;
@@ -13876,33 +14213,96 @@ const RESTAU=(function(){
         if(!box)return;
         applyAuth();
         const q=(document.getElementById('rpNom')?.value||'').trim().toLowerCase();
-        const list=live(load(KP)).filter(p=>!q||String(p.nom||'').toLowerCase().includes(q));
+        const list=live(load(KP)).filter(p=>{
+            if(!q)return true;
+            return [p.nom,p.famille,p.menu||RP_RESOLVED[p.id]?.menu,p.prixLabel].some(v=>String(v||'').toLowerCase().includes(q));
+        });
         if(!list.length){
             box.innerHTML='<p class="rp-empty">Aucun plat enregistré.</p>';
             return;
         }
         const ic=ico();
-        box.innerHTML=list.map(p=>{
-            const id=esc(p.id);
-            const photo=p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.nom||'Plat')}">`:'<div class="rp-ph">Photo</div>';
-            return `<article class="rp-card" data-id="${id}">
-                ${photo}
-                <div class="rp-body"><b class="rp-name">${esc(p.nom||'—')}</b><span class="rp-price">${money(p.prix||0)}</span></div>
-                <div class="rp-act ba-actions">
-                    ${can('restau-carte','voir')?`<button type="button" class="bc-ico" title="Voir" onclick="RESTAU.viewPlat('${id}')">${ic.voir||''}</button>`:''}
-                    ${can('restau-carte','modifier')?`<button type="button" class="bc-ico" title="Modifier" onclick="RESTAU.editPlat('${id}')">${ic.edit||''}</button>`:''}
-                    ${can('restau-carte','supprimer')?`<button type="button" class="bc-ico" title="Supprimer" onclick="RESTAU.delPlat('${id}')">${ic.del||''}</button>`:''}
-                </div>
-            </article>`;
+        const priceOf=p=>{
+            if(p.prixLabel)return String(p.prixLabel);
+            const n=Number(p.prix||0);
+            return n>0?money(n)+' DH':'Sur commande';
+        };
+        const groups=[];
+        const byFam=new Map();
+        list.forEach(p=>{
+            const fam=String(p.famille||'Carte');
+            if(!byFam.has(fam)){byFam.set(fam,[]);groups.push(fam);}
+            byFam.get(fam).push(p);
+        });
+        box.innerHTML=groups.map(fam=>{
+            const items=byFam.get(fam);
+            const cover=(items.map(photosOf).flat().find(src=>src&&!String(src).startsWith('data:'))||'');
+            const cards=items.map(p=>{
+                const id=esc(p.id);
+                const shots=photosOf(p);
+                const own=shots.length>1 || (shots[0]&&String(shots[0]).startsWith('data:'));
+                const photo=own?`<img src="${esc(shots[0])}" alt="${esc(p.nom||'Plat')}">${shots.length>1?`<span class="rp-count">${shots.length}</span>`:''}`:'';
+                return `<article class="rp-card" data-id="${id}">
+                    ${photo}
+                    <div class="rp-body"><b class="rp-name">${esc(p.nom||'—')}</b><span class="rp-dots" aria-hidden="true"></span><span class="rp-price">${esc(priceOf(p))}</span></div>
+                    <div class="rp-act ba-actions">
+                        ${can('restau-carte','voir')?`<button type="button" class="bc-ico" title="Voir" onclick="RESTAU.viewPlat('${id}')">${ic.voir||''}</button>`:''}
+                        ${can('restau-carte','modifier')?`<button type="button" class="bc-ico" title="Modifier" onclick="RESTAU.editPlat('${id}')">${ic.edit||''}</button>`:''}
+                        ${can('restau-carte','supprimer')?`<button type="button" class="bc-ico" title="Supprimer" onclick="RESTAU.delPlat('${id}')">${ic.del||''}</button>`:''}
+                    </div>
+                </article>`;
+            }).join('');
+            return `<section class="rp-fam"><header class="rp-fam-head">${cover?`<img src="${esc(cover)}" alt="">`:''}<h3>${esc(fam)}</h3><span>${items.length}</span></header><div class="rp-fam-grid">${cards}</div></section>`;
         }).join('');
+    }
+    function catLabels(){
+        const labels=RP_CATS.map(c=>c.label);
+        live(load(KP)).forEach(p=>{
+            const f=String(p.famille||'').trim();
+            if(f&&!labels.includes(f)&&f!=='Carte')labels.push(f);
+        });
+        return labels;
+    }
+    function menusOf(label){
+        const cat=RP_CATS.find(c=>c.label===label);
+        const out=cat?cat.menus.slice():[];
+        live(load(KP)).forEach(p=>{
+            if(String(p.famille||'')!==label)return;
+            const m=String(p.menu||RP_RESOLVED[p.id]?.menu||'').trim();
+            if(m&&!out.includes(m))out.push(m);
+        });
+        return out;
+    }
+    function fillMenuList(label){
+        const dl=document.getElementById('rpMenuList');
+        if(dl)dl.innerHTML=menusOf(label).map(m=>`<option value="${esc(m)}"></option>`).join('');
+    }
+    function catOf(p){
+        if(!p)return RP_CATS[0]?.label||'';
+        const f=String(p.famille||'').trim();
+        if(f&&f!=='Carte')return f;
+        const u=RP_RESOLVED[p.id]?.univers;
+        return RP_CATS.find(c=>c.id===u)?.label||'Carte restaurant';
     }
     function fillPlat(p,ro){
         platId=p?.id||null;
         document.getElementById('rpPanelTitle').textContent=ro?'Plat':(platId?'Modifier le plat':'Nouveau plat');
+        const ref=p?(RP_RESOLVED[p.id]||{}):{};
+        const cat=catOf(p);
+        const sel=document.getElementById('rp_cat');
+        if(sel){
+            sel.innerHTML=catLabels().map(l=>`<option value="${esc(l)}">${esc(l)}</option>`).join('');
+            sel.value=cat;
+        }
+        fillMenuList(cat);
+        document.getElementById('rp_menu').value=p?(p.menu||ref.menu||''):'';
+        document.getElementById('rp_desc').value=p?(p.desc!=null?p.desc:(ref.desc||'')):'';
         document.getElementById('rp_nom').value=p?.nom||'';
         document.getElementById('rp_prix').value=p&&p.prix!=null?Number(p.prix).toFixed(2):'';
-        setPhoto('rp_photo','rpPhotoPrev',p?.photo||'');
+        platPhotos=photosOf(p);
+        platShot=0;
         lockPlat(ro);
+        renderPlatGallery();
         openModal('rpModal');
     }
     function newPlat(){
@@ -13923,20 +14323,29 @@ const RESTAU=(function(){
         if(platRo)return;
         if(platId?!can('restau-carte','modifier'):!can('restau-carte','saisir')){deny();return;}
         const nom=(document.getElementById('rp_nom')?.value||'').trim();
+        const famille=(document.getElementById('rp_cat')?.value||'').trim();
+        const menu=(document.getElementById('rp_menu')?.value||'').trim();
+        const desc=(document.getElementById('rp_desc')?.value||'').trim();
         const prix=Number(document.getElementById('rp_prix')?.value);
-        const photo=document.getElementById('rp_photo')?.value||'';
-        if(!nom){alert('Indiquez le nom du plat.');return;}
+        const photos=platPhotos.filter(Boolean).slice(0,6);
+        const photo=photos[0]||'';
+        if(!famille){alert('Choisissez la catégorie du plat.');return;}
+        if(!menu){alert('Choisissez ou saisissez le menu du plat.');return;}
+        if(!nom){alert('Indiquez le titre du plat.');return;}
         if(!(prix>=0)||document.getElementById('rp_prix')?.value===''){alert('Indiquez le prix du plat.');return;}
-        if(!photo){alert('Ajoutez la photo du plat.');return;}
+        if(!photo){alert('Ajoutez au moins une photo du plat.');return;}
         const list=load(KP);
+        const prixLabel=prix>0?((Math.round(prix)===prix?String(prix):money(prix))+' DH'):'Sur commande';
         if(platId){
             const i=list.findIndex(x=>x.id===platId);
             if(i<0)return;
-            list[i]={...list[i],nom,prix,photo};
+            const keepLabel=Number(list[i].prix)===prix && list[i].prixLabel;
+            list[i]={...list[i],nom,prix,photo,photos,famille,menu,desc,prixLabel:keepLabel||prixLabel};
         }else{
-            list.push({id:nextId(list,'RP'),nom,prix,photo});
+            list.push({id:nextId(list,'RP'),nom,prix,photo,photos,famille,menu,desc,prixLabel});
         }
-        save(KP,list);
+        try{save(KP,list);}
+        catch(e){alert('Enregistrement impossible. Retirez une photo puis validez à nouveau.');return;}
         closeModal('rpModal');
         renderPlats();
     }
@@ -14078,6 +14487,11 @@ const RESTAU=(function(){
         document.getElementById('rpAdd')?.addEventListener('click',newPlat);
         document.getElementById('rrAdd')?.addEventListener('click',newRec);
         document.getElementById('rpSaveBtn')?.addEventListener('click',savePlat);
+        document.getElementById('rp_cat')?.addEventListener('change',e=>{
+            fillMenuList(e.target.value);
+            const menu=document.getElementById('rp_menu');
+            if(menu&&!menusOf(e.target.value).includes(menu.value))menu.value='';
+        });
         document.getElementById('rrSaveBtn')?.addEventListener('click',saveRec);
         document.getElementById('rpCloseBtn')?.addEventListener('click',()=>closeModal('rpModal'));
         document.getElementById('rrCloseBtn')?.addEventListener('click',()=>closeModal('rrModal'));
@@ -14089,8 +14503,37 @@ const RESTAU=(function(){
             el.addEventListener('change',renderRecettes);
             el.addEventListener('focusout',renderRecettes);
         });
-        bindPhoto('rpScanBtn','rpScanFile','rp_photo','rpPhotoPrev');
-        bindPhoto('rpPhotoBtn','rpPhotoFile','rp_photo','rpPhotoPrev');
+        document.getElementById('rpScanBtn')?.addEventListener('click',()=>document.getElementById('rpScanFile')?.click());
+        document.getElementById('rpPhotoBtn')?.addEventListener('click',()=>document.getElementById('rpPhotoFile')?.click());
+        document.getElementById('rpScanFile')?.addEventListener('change',e=>{
+            const files=Array.from(e.target.files||[]);
+            e.target.value='';
+            if(!platRo) addPlatFiles(files);
+        });
+        document.getElementById('rpPhotoFile')?.addEventListener('change',e=>{
+            const files=Array.from(e.target.files||[]);
+            e.target.value='';
+            if(!platRo) addPlatFiles(files);
+        });
+        document.getElementById('rpGallery')?.addEventListener('click',e=>{
+            const del=e.target.closest('[data-del]');
+            if(del){
+                if(platRo) return;
+                platPhotos.splice(Number(del.dataset.del),1);
+                renderPlatGallery();
+                return;
+            }
+            const shot=e.target.closest('[data-shot]');
+            if(!shot) return;
+            const i=Number(shot.dataset.shot);
+            if(platRo){platShot=i;renderPlatGallery();return;}
+            if(i>0){
+                const [chosen]=platPhotos.splice(i,1);
+                platPhotos.unshift(chosen);
+            }
+            platShot=0;
+            renderPlatGallery();
+        });
         bindPhoto('rrScanBtn','rrScanFile','rr_photo','rrPhotoPrev');
         bindPhoto('rrPhotoBtn','rrPhotoFile','rr_photo','rrPhotoPrev');
         document.getElementById('rpModal')?.addEventListener('click',e=>{if(e.target.id==='rpModal')closeModal('rpModal');});
@@ -14913,6 +15356,7 @@ const CFG=(function(){
         {id:'bell-web',label:'Réservations en ligne',section:'Cloches',hint:'Cochez Voir pour afficher la cloche verte'},
         {id:'bell-msg',label:'Messages admin',section:'Cloches',hint:'Cochez Voir pour afficher la cloche jaune'},
         {id:'bell-chef',label:'Chef cuisine',section:'Cloches',hint:'Cochez Voir pour afficher la cloche camion'},
+        {id:'bell-restau',label:'Commandes restau',section:'Cloches',hint:'Cochez Voir pour recevoir les commandes de l’app Restau-Aljazeera'},
         {id:'bell-alertes',label:'Notifications',section:'Cloches',hint:'Cochez Voir pour afficher la cloche rouge'},
         {id:'fiche',label:'Fiche fournisseur',section:'Achats & Stock',hint:'Fiches fournisseurs'},
         {id:'stock-etat',label:'État commande',section:'Achats & Stock',hint:'Saisir = envoyer · Modifier = valider ou convertir'},
@@ -14922,6 +15366,7 @@ const CFG=(function(){
         {id:'stock-mouvement',label:'Mouvement stock',section:'Achats & Stock',hint:'Entrées / sorties stock'},
         {id:'restau-carte',label:'Carte Plats',section:'Restau',hint:'Plats, photos et prix'},
         {id:'restau-recette',label:'Recette',section:'Restau',hint:'Reçus clients, montants et total'},
+        {id:'restau-cmd',label:'Cmd App',section:'Restau',hint:'Historique des commandes de l’app, clients et analyse. Imprimer = export'},
         {id:'fact-frns',label:'Facture Fournisseur',section:'Facturation',hint:'Factures reçues'},
         {id:'regl-frns',label:'Règl Fournisseur',section:'Facturation',hint:'Règlements fournisseurs'},
         {id:'releve-frns',label:'Relevé Compte Frns',section:'Facturation',hint:'Relevé compte fournisseur'},
@@ -16815,6 +17260,7 @@ window.CHDISPO=CHDISPO;
 window.ADMIN_CAN_MANAGE_ROOMS={{ $canManageRooms ? 'true' : 'false' }};
 window.AJ_RESA_API=@json(url('admin/api/reservations'));
 window.AJ_WEB_RESA_API=@json(url('admin/api/web-reservations'));
+window.AJ_RESTAU_ORDERS_API=@json(url('admin/api/restau-orders'));
 window.AJ_SESSION_KEEPALIVE=@json(url('admin/api/session-keepalive'));
 window.AJ_FICHE_ARCHIVE_API=@json(url('admin/api/fiche-archive'));
 window.AJ_ADMIN_MESSAGES_API=@json(url('admin/api/admin-messages'));
@@ -17436,6 +17882,343 @@ window.AJ_WEB_BELL=(function(){
     refresh();
     schedulePoll();
     return{refresh,toggle};
+})();
+window.AJ_RESTAU_BELL=(function(){
+    const wrap=document.getElementById('ajRestauBellWrap');
+    const API=window.AJ_RESTAU_ORDERS_API;
+    const btn=document.getElementById('ajRestauBellBtn');
+    if(!btn||wrap?.hidden||!API)return{refresh(){},toggle(){}};
+    const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
+    const dot=document.getElementById('ajRestauBellDot');
+    const panel=document.getElementById('ajRestauBellPanel');
+    const list=document.getElementById('ajRestauBellList');
+    const markAll=document.getElementById('ajRestauBellMarkAll');
+    const ST={nouvelle:'Nouvelle',en_preparation:'En préparation',prete:'Prête',servie:'Servie',annulee:'Annulée'};
+    const NEXT={nouvelle:[['en_preparation','Accepter',1],['annulee','Annuler',0]],en_preparation:[['prete','Prête',1],['annulee','Annuler',0]],prete:[['servie','Servie',1]]};
+    let items=[],open=false,busy=false,pollTimer=null,lastUnread=null;
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const dh=n=>{const v=Number(n)||0;return (Number.isInteger(v)?String(v):v.toFixed(2))+' DH';};
+    const hhmm=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});};
+    function ding(){
+        try{
+            const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+            const ctx=new A();
+            [880,1320].forEach((f,i)=>{
+                const o=ctx.createOscillator(),g=ctx.createGain();
+                o.frequency.value=f;o.type='sine';
+                g.gain.setValueAtTime(.0001,ctx.currentTime+i*.18);
+                g.gain.exponentialRampToValueAtTime(.25,ctx.currentTime+i*.18+.02);
+                g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.18+.4);
+                o.connect(g);g.connect(ctx.destination);
+                o.start(ctx.currentTime+i*.18);o.stop(ctx.currentTime+i*.18+.45);
+            });
+            setTimeout(()=>ctx.close(),1200);
+        }catch(e){}
+    }
+    function paintBell(n){
+        if(lastUnread!==null&&n>lastUnread)ding();
+        lastUnread=n;
+        btn.classList.toggle('is-alert',n>0);
+        dot.hidden=n<=0;
+        dot.textContent=n>99?'99+':String(n);
+    }
+    function paintList(){
+        if(!items.length){list.innerHTML='<p class="aj-bell-empty">Aucune commande.</p>';return;}
+        const active=items.filter(i=>i.status!=='servie'&&i.status!=='annulee');
+        const done=items.filter(i=>i.status==='servie'||i.status==='annulee');
+        list.innerHTML=active.concat(done).slice(0,60).map(o=>{
+            const c=o.client||{};
+            const isDone=o.status==='servie'||o.status==='annulee';
+            const lieu=c.lieu?` ${esc(c.mode==='chambre'?'n° ':'table ')}${esc(c.lieu)}`:'';
+            const lines=(o.items||[]).map(l=>`<div><span>${esc(l.qty)} × ${esc(l.nom)}</span><span>${esc(dh(l.total))}</span></div>`).join('');
+            const acts=(NEXT[o.status]||[]).map(([s,label,go])=>`<button type="button" class="${go?'go':''}" data-st="${s}">${esc(label)}</button>`).join('')
+                +(isDone?'<button type="button" data-rm="1">Retirer</button>':'');
+            return `<article class="aj-bell-item${!o.read?' is-unread':''}${isDone?' is-done':''}" data-id="${esc(o.id)}">
+                <b>${esc(o.num)} · ${esc(c.mode_label||'')}${lieu}<span class="aj-rc-st ${esc(o.status)}">${esc(ST[o.status]||o.status)}</span></b>
+                <span>${esc(c.nom||'Client')} · <a href="tel:${esc(String(c.tel||'').replace(/[^0-9+]/g,''))}">${esc(c.tel||'')}</a> · ${esc(hhmm(o.at))}</span>
+                <div class="aj-rc-lines">${lines}<div class="aj-rc-total"><span>Total</span><span>${esc(dh(o.total))}</span></div></div>
+                ${c.note?`<span>Note : ${esc(c.note)}</span>`:''}
+                <div class="aj-rc-acts">${acts}</div>
+            </article>`;
+        }).join('');
+    }
+    async function post(path,body){
+        try{
+            await fetch(API+path,{method:'POST',credentials:'same-origin',
+                headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':csrf()},
+                body:JSON.stringify(body)});
+        }catch(e){}
+        await refresh(true);
+    }
+    async function refresh(force){
+        if(busy&&!force)return;
+        busy=true;
+        try{
+            const res=await fetch(API,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
+            if(!res.ok)return;
+            const data=await res.json();
+            items=Array.isArray(data.items)?data.items:[];
+            paintBell(Number(data.unread)||0);
+            if(open)paintList();
+        }catch(e){}finally{busy=false;}
+    }
+    function toggle(force){
+        open=typeof force==='boolean'?force:!open;
+        panel.hidden=!open;
+        btn.setAttribute('aria-expanded',open?'true':'false');
+        if(open){
+            window.AJ_BELL?.toggle?.(false);
+            window.AJ_WEB_BELL?.toggle?.(false);
+            window.AJ_CHEF_BELL?.toggle?.(false);
+            paintList();
+            refresh();
+        }
+    }
+    function schedulePoll(){
+        clearInterval(pollTimer);
+        pollTimer=setInterval(refresh,document.hidden?12000:4000);
+    }
+    btn.addEventListener('click',e=>{e.stopPropagation();toggle();});
+    markAll?.addEventListener('click',e=>{e.stopPropagation();post('/read',{});});
+    list.addEventListener('click',e=>{
+        const item=e.target.closest('.aj-bell-item');
+        if(!item)return;
+        const st=e.target.closest('[data-st]');
+        if(st){e.stopPropagation();post('/status',{id:item.dataset.id,status:st.dataset.st});return;}
+        if(e.target.closest('[data-rm]')){e.stopPropagation();post('/remove',{ids:[item.dataset.id]});return;}
+        if(item.classList.contains('is-unread'))post('/read',{ids:[item.dataset.id]});
+    });
+    document.addEventListener('click',e=>{
+        if(!open||e.target.closest('#ajRestauBellWrap'))return;
+        toggle(false);
+    });
+    document.addEventListener('visibilitychange',()=>{schedulePoll();if(!document.hidden)refresh();});
+    window.addEventListener('focus',()=>refresh());
+    refresh();
+    schedulePoll();
+    return{refresh,toggle};
+})();
+window.RCMD=(function(){
+    const API=window.AJ_RESTAU_ORDERS_API;
+    const root=document.getElementById('restau-cmd');
+    if(!root||!API)return{render(){}};
+    const $=id=>document.getElementById(id);
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const num=n=>Number(n||0).toLocaleString('fr-FR',{maximumFractionDigits:2});
+    const dh=n=>num(n)+' DH';
+    const pad=n=>String(n).padStart(2,'0');
+    const fmt=iso=>{const d=new Date(iso);return isNaN(d)?'—':`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;};
+    const day=iso=>{const d=new Date(iso);return isNaN(d)?'—':`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;};
+    const ST={nouvelle:'Nouvelle',en_preparation:'En préparation',prete:'Prête',servie:'Servie',annulee:'Annulée'};
+    const MODES={sur_place:'Sur place',chambre:'Chambre',emporter:'À emporter'};
+    const MONTHS=['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
+    const perm=p=>window.AJ_IS_DEV===true||window.AJ_MENU_AUTH==null||(typeof window.ajFrnsPerm==='function'&&window.ajFrnsPerm('restau-cmd',p));
+    let tab='orders',orders=[],clients=[],seg='all',year=new Date().getFullYear(),stats=null,timer=null;
+
+    async function get(path,params){
+        const u=new URL(API+path,location.origin);
+        Object.entries(params||{}).forEach(([k,v])=>{if(v!==''&&v!=null)u.searchParams.set(k,v);});
+        const r=await fetch(u,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
+        if(!r.ok)throw new Error(String(r.status));
+        return r.json();
+    }
+    const kpi=(label,val,sub)=>`<div class="rc-kpi"><span>${esc(label)}</span><b>${esc(val)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>`;
+    const waNum=tel=>{let d=String(tel||'').replace(/\D+/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d.startsWith('0'))d='212'+d.slice(1);return d;};
+    function csv(name,head,rows){
+        const cell=v=>{const s=String(v??'');return /[";\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+        const text='\ufeff'+[head].concat(rows).map(r=>r.map(cell).join(';')).join('\r\n');
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+        a.download=name;document.body.appendChild(a);a.click();
+        setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+    }
+
+    /* ---------- Commandes ---------- */
+    async function loadOrders(){
+        const tb=$('rcTbody');
+        try{
+            const data=await get('/history',{from:$('rcFrom').value,to:$('rcTo').value,status:$('rcStatus').value,mode:$('rcMode').value,q:$('rcQ').value.trim()});
+            orders=data.items||[];
+            const k=data.kpis||{};
+            $('rcKpis').innerHTML=kpi('Commandes',num(k.count))+kpi('CA servi',dh(k.ca))+kpi('En cours',dh(k.encours))
+                +kpi('Panier moyen',dh(k.panier))+kpi('Annulation',num(k.annulation)+' %')+kpi('Clients distincts',num(k.clients));
+            if(!orders.length){tb.innerHTML='<tr class="empty-row"><td colspan="8">Aucune commande pour ces filtres.</td></tr>';return;}
+            tb.innerHTML=orders.map(o=>{
+                const c=o.client||{};
+                const lieu=c.lieu?(c.mode==='chambre'?' n° ':' table ')+c.lieu:'';
+                const plats=(o.items||[]).map(i=>`${i.qty} × ${i.nom}`).join(', ');
+                return `<tr><td>${esc(fmt(o.at))}</td><td><b>${esc(o.num)}</b></td><td>${esc(c.nom)}${c.note?`<br><small>${esc(c.note)}</small>`:''}</td>
+                    <td><a href="tel:${esc(String(c.tel||'').replace(/[^0-9+]/g,''))}">${esc(c.tel)}</a></td><td>${esc((MODES[c.mode]||c.mode)+lieu)}</td>
+                    <td class="rc-plats">${esc(plats)}</td><td><b>${esc(dh(o.total))}</b></td><td><span class="rc-st ${esc(o.status)}">${esc(ST[o.status]||o.status)}</span></td></tr>`;
+            }).join('');
+        }catch(e){
+            tb.innerHTML=`<tr class="empty-row"><td colspan="8">${e.message==='403'?'Accès non autorisé.':'Chargement impossible.'}</td></tr>`;
+        }
+    }
+
+    /* ---------- Clients ---------- */
+    function segment(list){
+        const now=Date.now();
+        if(seg==='fideles')return list.filter(c=>c.orders>=2);
+        if(seg==='inactifs')return list.filter(c=>now-new Date(c.last_at).getTime()>30*864e5);
+        if(seg==='optin')return list.filter(c=>c.optin);
+        if(seg==='exterieurs')return list.filter(c=>!c.hotel);
+        if(seg==='gros'){
+            const paid=list.filter(c=>c.spent>0).sort((a,b)=>b.spent-a.spent);
+            return paid.slice(0,Math.max(1,Math.ceil(paid.length*0.2)));
+        }
+        return list;
+    }
+    function visibleClients(){
+        const q=$('rcCq').value.trim().toLowerCase();
+        return segment(clients).filter(c=>!q||String(c.nom).toLowerCase().includes(q)||String(c.tel).includes(q));
+    }
+    function paintClients(){
+        const tb=$('rcCbody'),list=visibleClients(),canOpt=perm('modifier');
+        if(!list.length){tb.innerHTML='<tr class="empty-row"><td colspan="8">Aucun client dans ce groupe.</td></tr>';return;}
+        tb.innerHTML=list.map(c=>{
+            const tel=String(c.tel||'').replace(/[^0-9+]/g,'');
+            const contact=`<a href="tel:${esc(tel)}">Appeler</a>`
+                +(c.optin?`<a class="wa" href="https://wa.me/${esc(waNum(c.tel))}" target="_blank" rel="noopener">WhatsApp</a>`:'')
+                +(c.optin&&canOpt?`<button type="button" data-optout="${esc(c.key)}">Désinscrire</button>`:'');
+            return `<tr><td><b>${esc(c.nom)}</b>${c.hotel?'<br><small>Client hôtel</small>':''}</td><td>${esc(c.tel)}</td><td>${esc(c.orders)}</td>
+                <td>${esc(dh(c.spent))}</td><td>${esc(day(c.last_at))}</td><td>${esc((c.favoris||[]).join(', '))}</td>
+                <td>${c.optin?'<span class="rc-yes">Oui</span>':'<span class="rc-no">Non</span>'}</td><td><div class="rc-contact">${contact}</div></td></tr>`;
+        }).join('');
+    }
+    async function loadClients(){
+        try{
+            clients=(await get('/clients')).items||[];
+            paintClients();
+        }catch(e){
+            $('rcCbody').innerHTML=`<tr class="empty-row"><td colspan="8">${e.message==='403'?'Accès non autorisé.':'Chargement impossible.'}</td></tr>`;
+        }
+    }
+
+    /* ---------- Analyse ---------- */
+    function chartMonths(s){
+        const W=900,H=300,L=44,R=64,T=16,B=34,iw=W-L-R,ih=H-T-B,step=iw/12;
+        const maxC=Math.max(4,...s.months.map(m=>m.count),...s.prev.map(m=>m.count));
+        const maxA=Math.max(100,...s.months.map(m=>m.ca));
+        const y=v=>T+ih-(v/maxC)*ih, ya=v=>T+ih-(v/maxA)*ih;
+        let g='';
+        for(let i=0;i<=4;i++){
+            const v=Math.round(maxC*i/4),yy=y(maxC*i/4);
+            g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(27,44,82,.08)"/><text x="${L-8}" y="${yy+4}" font-size="11" text-anchor="end" fill="#8a8170">${v}</text>`;
+            g+=`<text x="${W-R+8}" y="${yy+4}" font-size="11" fill="#9b2c3c">${num(Math.round(maxA*i/4))}</text>`;
+        }
+        let bars='',pts=[];
+        s.months.forEach((m,i)=>{
+            const x=L+i*step,bw=step*0.42,p=s.prev[i];
+            bars+=`<rect x="${x+step*0.12}" y="${y(p.count)}" width="${bw}" height="${T+ih-y(p.count)}" rx="3" fill="rgba(27,44,82,.16)"><title>${MONTHS[i]} ${s.year-1} : ${p.count} commande(s)</title></rect>`;
+            bars+=`<rect x="${x+step*0.46}" y="${y(m.count)}" width="${bw}" height="${T+ih-y(m.count)}" rx="3" fill="#c5a059"><title>${MONTHS[i]} ${s.year} : ${m.count} commande(s), ${dh(m.ca)} servis</title></rect>`;
+            g+=`<text x="${x+step/2}" y="${H-12}" font-size="11" text-anchor="middle" fill="#6b6254">${MONTHS[i]}</text>`;
+            pts.push([x+step/2,ya(m.ca),m.ca,i]);
+        });
+        const line=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="#9b2c3c" stroke-width="2.5" stroke-linejoin="round"/>`
+            +pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#9b2c3c" stroke-width="2"><title>${MONTHS[p[3]]} : ${dh(p[2])}</title></circle>`).join('');
+        return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Commandes et chiffre d'affaires par mois">${g}${bars}${line}</svg>`;
+    }
+    function chartModes(m){
+        const items=[['sur_place','Sur place','#c5a059'],['chambre','Chambre (hôtel)','#1b2c52'],['emporter','À emporter','#9b2c3c']];
+        const total=items.reduce((a,[k])=>a+(m[k]||0),0);
+        if(!total)return '<p class="rc-empty">Aucune commande cette année.</p>';
+        let a=-Math.PI/2,arcs='';
+        items.forEach(([k,label,col])=>{
+            const v=m[k]||0;if(!v)return;
+            const f=v/total,b=a+f*Math.PI*2,large=f>.5?1:0;
+            const p=(ang,r)=>[100+r*Math.cos(ang),100+r*Math.sin(ang)];
+            const [x1,y1]=p(a,80),[x2,y2]=p(b-0.0001,80);
+            arcs+=`<path d="M${x1} ${y1} A80 80 0 ${large} 1 ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="34"><title>${label} : ${v} (${Math.round(f*100)} %)</title></path>`;
+            a=b;
+        });
+        const legend=items.map(([k,label,col])=>`<div class="rc-bar" style="grid-template-columns:14px minmax(0,1fr) 70px"><i style="width:14px;height:14px;border-radius:4px;background:${col}"></i><span>${esc(label)}</span><b>${m[k]||0} · ${Math.round((m[k]||0)*100/total)} %</b></div>`).join('');
+        return `<svg viewBox="0 0 200 200" style="max-width:200px;margin:0 auto">${arcs}<text x="100" y="98" text-anchor="middle" font-size="26" font-weight="700" fill="#1b2c52">${total}</text><text x="100" y="118" text-anchor="middle" font-size="11" fill="#8a8170">commandes</text></svg>${legend}`;
+    }
+    function chartTop(top){
+        if(!top.length)return '<p class="rc-empty">Aucun plat commandé cette année.</p>';
+        const max=top[0].qty||1;
+        return top.map(t=>`<div class="rc-bar"><span title="${esc(t.nom)}">${esc(t.nom)}</span><i style="width:${Math.max(6,Math.round(t.qty*100/max))}%"></i><b>${t.qty}</b></div>`).join('');
+    }
+    function chartHeat(h){
+        const days=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],H0=7,H1=24,cw=34,ch=24,L=40,T=18;
+        const max=Math.max(1,...h.flat());
+        let s='';
+        for(let hr=H0;hr<H1;hr++)s+=`<text x="${L+(hr-H0)*cw+cw/2}" y="12" font-size="10" text-anchor="middle" fill="#8a8170">${hr}h</text>`;
+        h.forEach((row,d)=>{
+            s+=`<text x="${L-8}" y="${T+d*ch+16}" font-size="11" text-anchor="end" fill="#6b6254">${days[d]}</text>`;
+            for(let hr=H0;hr<H1;hr++){
+                const v=row[hr]||0,o=v?0.15+0.85*v/max:0.04;
+                s+=`<rect x="${L+(hr-H0)*cw+1}" y="${T+d*ch+1}" width="${cw-2}" height="${ch-2}" rx="4" fill="rgba(155,44,60,${o.toFixed(2)})"><title>${days[d]} ${hr}h : ${v} commande(s)</title></rect>`;
+            }
+        });
+        return `<svg viewBox="0 0 ${L+(H1-H0)*cw} ${T+7*ch+4}" role="img" aria-label="Jours et heures de pointe">${s}</svg>`;
+    }
+    async function loadStats(){
+        $('rcYear').textContent=year;
+        try{
+            stats=await get('/stats',{year});
+            const k=stats.kpis,ext=k.hotel+k.exterieurs;
+            $('rcSKpis').innerHTML=kpi('Commandes',num(k.count))+kpi('CA servi',dh(k.ca))+kpi('Panier moyen',dh(k.panier))
+                +kpi('Annulation',num(k.annulation)+' %')+kpi('Nouveaux clients',num(k.nouveaux))+kpi('Clients revenus',num(k.fideles))
+                +kpi('Clients extérieurs',ext?Math.round(k.exterieurs*100/ext)+' %':'—',`${k.exterieurs} ext. · ${k.hotel} hôtel`)
+                +kpi('Part de la recette',k.part_recette==null?'—':num(k.part_recette)+' %',k.recette?'Recette '+dh(k.recette):'Aucune recette saisie');
+            $('rcChart').innerHTML=chartMonths(stats);
+            $('rcModes').innerHTML=chartModes(stats.modes);
+            $('rcTop').innerHTML=chartTop(stats.top);
+            $('rcHeat').innerHTML=chartHeat(stats.heat);
+            $('rcYPrev').disabled=year<=stats.years.min;
+            $('rcYNext').disabled=year>=new Date().getFullYear();
+        }catch(e){
+            $('rcChart').innerHTML=`<p class="rc-empty">${e.message==='403'?'Accès non autorisé.':'Chargement impossible.'}</p>`;
+        }
+    }
+
+    /* ---------- Navigation ---------- */
+    function show(t){
+        tab=t;
+        root.querySelectorAll('[data-rc-tab]').forEach(b=>b.classList.toggle('on',b.dataset.rcTab===t));
+        root.querySelectorAll('[data-rc-view]').forEach(v=>{v.hidden=v.dataset.rcView!==t;});
+        if(t==='orders')loadOrders();
+        if(t==='clients')loadClients();
+        if(t==='stats')loadStats();
+    }
+    root.querySelector('.rc-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-rc-tab]');if(b)show(b.dataset.rcTab);});
+    ['rcFrom','rcTo','rcStatus','rcMode'].forEach(id=>$(id).addEventListener('change',loadOrders));
+    $('rcQ').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(loadOrders,300);});
+    $('rcCq').addEventListener('input',paintClients);
+    $('rcSegs').addEventListener('click',e=>{
+        const b=e.target.closest('[data-seg]');if(!b)return;
+        seg=b.dataset.seg;
+        $('rcSegs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+        paintClients();
+    });
+    $('rcCbody').addEventListener('click',async e=>{
+        const b=e.target.closest('[data-optout]');if(!b)return;
+        if(!confirm('Ce client ne recevra plus d’offres. Confirmer la désinscription ?'))return;
+        try{
+            await fetch(API+'/optout',{method:'POST',credentials:'same-origin',
+                headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]')?.content||''},
+                body:JSON.stringify({key:b.dataset.optout})});
+        }catch(err){}
+        loadClients();
+    });
+    $('rcYPrev').addEventListener('click',()=>{year--;loadStats();});
+    $('rcYNext').addEventListener('click',()=>{year++;loadStats();});
+    const canExport=perm('imprimer');
+    ['rcExport','rcPrint','rcCExport'].forEach(id=>{$(id).hidden=!canExport;});
+    $('rcExport').addEventListener('click',()=>csv('commandes-app.csv',
+        ['Date','N°','Client','Téléphone','Mode','Table/Chambre','Plats','Total (DH)','Statut','Note'],
+        orders.map(o=>[fmt(o.at),o.num,o.client.nom,o.client.tel,MODES[o.client.mode]||o.client.mode,o.client.lieu,(o.items||[]).map(i=>i.qty+' x '+i.nom).join(', '),String(o.total).replace('.',','),ST[o.status]||o.status,o.client.note])));
+    $('rcCExport').addEventListener('click',()=>csv('clients-app.csv',
+        ['Client','Téléphone','Commandes','Dépensé (DH)','Première','Dernière','Plats préférés','Accepte les offres','Client hôtel'],
+        visibleClients().map(c=>[c.nom,c.tel,c.orders,String(c.spent).replace('.',','),day(c.first_at),day(c.last_at),(c.favoris||[]).join(', '),c.optin?'Oui':'Non',c.hotel?'Oui':'Non'])));
+    $('rcPrint').addEventListener('click',()=>{
+        document.body.classList.add('rc-printing');
+        window.print();
+        setTimeout(()=>document.body.classList.remove('rc-printing'),500);
+    });
+    return{render(){show(tab);}};
 })();
 window.AJ_CHEF_BELL=(function(){
     const wrap=document.getElementById('ajChefBellWrap');
