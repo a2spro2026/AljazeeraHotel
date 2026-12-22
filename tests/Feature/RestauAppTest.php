@@ -52,7 +52,15 @@ class RestauAppTest extends TestCase
             ->assertOk()
             ->assertSee('data-url="'.route('restau.install.short').'"', false);
 
-        $this->get('/')->assertSee(route('restau.install'), false);
+        $this->get('/')
+            ->assertSee(route('restau.install'), false)
+            ->assertDontSee('site.webmanifest', false)
+            ->assertDontSee('AJ Direction', false);
+
+        $this->get('/restau-aljazeera')
+            ->assertSee('id="install"', false)
+            ->assertSee('class="quick"', false)
+            ->assertSee('window.RestauInstall', false);
         $this->assertFileExists(public_path('images/restau/share-app.jpg'));
         $this->assertFileExists(public_path('images/restau/qr-app.png'));
     }

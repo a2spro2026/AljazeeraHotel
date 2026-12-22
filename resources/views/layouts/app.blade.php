@@ -8,12 +8,15 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
-    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <meta name="theme-color" content="#0a1736">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="AJ Direction">
-    <script src="{{ asset('js/aj-pwa.js') }}" data-sw="{{ asset('sw.js') }}" defer></script>
+    @if(request()->is('facturation', 'commercial'))
+        {{-- L'app Direction ne doit jamais être proposée aux visiteurs du site public. --}}
+        <link rel="manifest" href="{{ asset('site.webmanifest') }}">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-title" content="AJ Direction">
+        <script src="{{ asset('js/aj-pwa.js') }}" data-sw="{{ asset('sw.js') }}" defer></script>
+    @endif
     <script src="{{ asset('js/aj-dates.js') }}"></script>
     <script src="{{ asset('js/aj-money.js') }}"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">

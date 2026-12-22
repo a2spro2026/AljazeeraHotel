@@ -81,28 +81,6 @@
         body.is-desktop .qr{display:block}
         .foot{margin-top:26px;color:#c9b48a;font-size:11px}
 
-        /* Guide pas à pas */
-        .guide{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(8,4,5,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-        .guide.on{display:flex}
-        .guide-box{position:relative;width:100%;max-width:460px;margin:0 10px calc(96px + env(safe-area-inset-bottom));padding:22px 18px 18px;border:1px solid #e9c97d;border-radius:20px;
-            background:linear-gradient(180deg,#3a1014,#1d0a0d);box-shadow:0 20px 50px rgba(0,0,0,.6);animation:up .35s ease-out}
-        .guide.top{align-items:flex-start}
-        .guide.top .guide-box{margin:calc(16px + env(safe-area-inset-top)) 10px 0}
-        @keyframes up{from{transform:translateY(30px);opacity:0}}
-        .guide h2{font:700 15px 'Cinzel',serif;letter-spacing:.08em;color:#fbe3a3;text-align:center}
-        .guide ol{list-style:none;margin-top:14px}
-        .guide li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(201,161,90,.18);font-size:14px;color:#f3e6c4;text-align:left}
-        .guide li:first-child{border-top:0}
-        .guide li .n{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f8e6ac,#c4943f);color:#2a0d12;font:700 13px 'Montserrat',sans-serif}
-        .guide li .ic{display:inline-grid;place-items:center;width:30px;height:30px;margin:0 2px;border-radius:8px;background:#f7f2e8;vertical-align:middle}
-        .guide li .ic svg{width:18px;height:18px;stroke:#1a73e8;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-        .guide li b{color:#fbe3a3}
-        .guide .close{display:block;width:100%;margin-top:12px;min-height:44px;border:1px solid rgba(233,201,125,.6);border-radius:999px;background:none;color:#fff1c9;font:700 10px 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase}
-        .arrow{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:41;display:none;width:54px;height:72px;margin-left:-27px;animation:bob 1.1s ease-in-out infinite}
-        .arrow svg{width:100%;height:100%;stroke:#f3d48a;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(243,212,138,.8))}
-        .guide.on ~ .arrow.show{display:block}
-        .arrow.up{top:calc(8px + env(safe-area-inset-top));bottom:auto;left:auto;right:18px;margin:0;transform:rotate(180deg)}
-        @keyframes bob{50%{translate:0 10px}}
     </style>
 </head>
 <body>
@@ -149,117 +127,22 @@
     <div class="foot">Restaurant Al Jazeera · <a href="{{ $phoneHref }}">{{ $phone }}</a></div>
 </div>
 
-<div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
-    <div class="guide-box">
-        <h2 id="guideTitle">Installer en 3 gestes</h2>
-        <ol id="guideSteps"></ol>
-        <button type="button" class="close" id="guideClose">J’ai compris</button>
-    </div>
-</div>
-<div class="arrow" id="arrow" aria-hidden="true"><svg viewBox="0 0 54 72"><path d="M27 4v58"/><path d="M10 46l17 18 17-18"/></svg></div>
-
+@include('partials.restau-install-kit')
 <script>
 (function(){
-    var ua = navigator.userAgent || '';
-    var appUrl = @json(route('restau.app'));
-    var pageUrl = @json(route('restau.install'));
-    var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var isIPad = /ipad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var isAndroid = /android/i.test(ua);
-    var inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua);
-    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-    if(standalone){ location.replace(appUrl); return; }
-    if(!isIOS && !isAndroid && !/mobile|tablet/i.test(ua)) document.body.classList.add('is-desktop');
+    var RI = window.RestauInstall;
+    if(RI.standalone()){ location.replace(@json(route('restau.app'))); return; }
+    if(!RI.isIOS && !RI.isAndroid && !/mobile|tablet/i.test(navigator.userAgent)) document.body.classList.add('is-desktop');
 
     var btn = document.getElementById('installBtn');
     var label = document.getElementById('installLabel');
     var meta = document.getElementById('installMeta');
-    var guide = document.getElementById('guide');
-    var steps = document.getElementById('guideSteps');
-    var arrow = document.getElementById('arrow');
-    var deferred = null;
+    if(RI.isIOS) meta.textContent = RI.inApp ? 'Ouvrez la page dans Safari pour installer' : 'Gratuit · ajout à l’écran d’accueil';
+    else if(RI.isAndroid && RI.inApp){ label.textContent = 'Ouvrir dans Chrome'; meta.textContent = 'Puis touchez « Installer l’app »'; }
+    else meta.textContent = 'Gratuit · un toucher, puis « Installer »';
 
-    var ICON_SHARE = '<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span>';
-    var ICON_ADD = '<span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span>';
-    var ICON_MENU = '<span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg></span>';
-
-    function li(n, html){ return '<li><span class="n">' + n + '</span><div>' + html + '</div></li>'; }
-    function openGuide(html, title, arrowMode){
-        steps.innerHTML = html;
-        document.getElementById('guideTitle').textContent = title || 'Installer en 3 gestes';
-        guide.classList.toggle('top', arrowMode === 'up');
-        arrow.className = 'arrow' + (arrowMode ? ' show' : '') + (arrowMode === 'up' ? ' up' : '');
-        guide.classList.add('on');
-    }
-    document.getElementById('guideClose').addEventListener('click', function(){ guide.classList.remove('on'); });
-    guide.addEventListener('click', function(e){ if(e.target === guide) guide.classList.remove('on'); });
-
-    function iosGuide(){
-        if(inApp){
-            openGuide(
-                li(1, 'Touchez ' + ICON_MENU + ' ou <b>•••</b> en haut de l’écran') +
-                li(2, 'Choisissez <b>« Ouvrir dans Safari »</b>') +
-                li(3, 'Touchez à nouveau <b>« Installer l’app »</b>'),
-                'Ouvrez d’abord Safari', 'up');
-            return;
-        }
-        openGuide(
-            li(1, 'Touchez ' + ICON_SHARE + ' <b>Partager</b> ' + (isIPad ? 'en haut de l’écran' : 'en bas de l’écran') + ' <small>(ou ••• puis Partager)</small>') +
-            li(2, 'Choisissez ' + ICON_ADD + ' <b>« Sur l’écran d’accueil »</b>') +
-            li(3, 'Touchez <b>« Ajouter »</b> : l’icône Restau Aljazeera apparaît'),
-            'Installer en 3 gestes', isIPad ? 'up' : 'down');
-    }
-
-    function androidGuide(){
-        if(inApp){
-            location.href = 'intent://' + pageUrl.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
-            return;
-        }
-        openGuide(
-            li(1, 'Touchez ' + ICON_MENU + ' en haut à droite de Chrome') +
-            li(2, 'Choisissez <b>« Installer l’application »</b> ou <b>« Ajouter à l’écran d’accueil »</b>') +
-            li(3, 'Confirmez avec <b>« Installer »</b>'),
-            'Installer en 3 gestes', 'up');
-    }
-
-    function installed(){
-        document.body.classList.add('is-done');
-        guide.classList.remove('on');
-    }
-
-    window.addEventListener('beforeinstallprompt', function(e){
-        e.preventDefault();
-        deferred = e;
-        label.textContent = 'Installer l’app';
-        meta.textContent = 'Gratuit · un toucher, puis « Installer »';
-    });
-    window.addEventListener('appinstalled', installed);
-
-    if(isIOS){
-        meta.textContent = inApp ? 'Ouvrez la page dans Safari pour installer' : 'Gratuit · 3 gestes dans Safari';
-    } else if(isAndroid && inApp){
-        label.textContent = 'Ouvrir dans Chrome';
-        meta.textContent = 'Puis touchez « Installer l’app »';
-    }
-
-    btn.addEventListener('click', function(){
-        if(deferred){
-            var prompt = deferred;
-            deferred = null;
-            prompt.prompt();
-            prompt.userChoice.then(function(choice){
-                if(choice && choice.outcome === 'accepted') installed();
-            }).catch(function(){});
-            return;
-        }
-        if(isIOS) return iosGuide();
-        if(isAndroid) return androidGuide();
-        openGuide(
-            li(1, 'Cliquez sur l’icône d’installation ' + ICON_ADD + ' dans la barre d’adresse') +
-            li(2, 'Confirmez avec <b>« Installer »</b>') +
-            li(3, 'Ou scannez le QR code avec votre téléphone'),
-            'Installer sur cet ordinateur', null);
-    });
+    RI.bind(btn);
+    RI.onInstalled(function(){ document.body.classList.add('is-done'); });
 
     if('serviceWorker' in navigator){
         window.addEventListener('load', function(){
@@ -268,5 +151,6 @@
     }
 })();
 </script>
+
 </body>
 </html>

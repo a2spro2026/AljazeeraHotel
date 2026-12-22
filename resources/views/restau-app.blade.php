@@ -58,9 +58,16 @@
         }
         .btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
         .btn.gold{color:#2a0d12;border-color:#fff1c9;background:linear-gradient(180deg,#f8e6ac,#d9b05c 55%,#b98a3a)}
-        .hint{display:none;margin:8px auto 0;max-width:520px;padding:10px 14px;border:1px solid rgba(201,161,90,.55);border-radius:12px;
-            background:rgba(18,7,10,.7);color:#f3e6c4;font-size:12px;text-align:center}
-        .hint.on{display:block}
+        .install{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px;min-height:52px;margin:14px auto 0;padding:0 18px;
+            border:1px solid #fff1c9;border-radius:999px;background:linear-gradient(180deg,#f8e6ac,#d9b05c 55%,#b98a3a);color:#2a0d12;
+            font:700 12px 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 24px rgba(217,176,92,.3),0 0 0 4px rgba(240,215,160,.1)}
+        .install svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2}
+        .install[hidden]{display:none}
+        .quick{display:flex;justify-content:center;gap:26px;margin:16px 0 4px}
+        .q{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:#f3e6c4;font:700 9.5px 'Cinzel',serif;letter-spacing:.1em;text-transform:uppercase}
+        .q i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1px solid #e9c97d;background:rgba(240,215,160,.1);box-shadow:0 0 14px rgba(240,215,160,.2)}
+        .q svg{width:21px;height:21px;stroke:#f3d48a;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+        .q[hidden]{display:none}
         .offline{display:none;margin:8px auto 0;padding:6px 12px;border-radius:999px;text-align:center;font-size:11px;color:#f0d7a0;border:1px solid rgba(201,161,90,.4);max-width:max-content}
         .offline.on{display:block}
         .cats-title{margin:16px 0 10px;text-align:center;color:#e4c27a;font:700 10px 'Cinzel',serif;letter-spacing:.28em;text-transform:uppercase}
@@ -101,7 +108,6 @@
         .shot{flex:0 0 auto;width:104px;height:72px;padding:0;border:1px solid #c9a15a;border-radius:8px;overflow:hidden;background:#1a090c}
         .shot img{width:100%;height:100%;object-fit:cover;display:block}
         .foot{margin:22px 0 28px;text-align:center;color:#e7d3a1;font-size:12px}
-        .foot .actions{margin-bottom:12px}
         .lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,6,4,.92)}
         .lb.on{display:flex}
         .lb img{max-width:100%;max-height:76vh;object-fit:contain;border:2px solid #c9a15a;background:#1c090c;touch-action:pan-y}
@@ -180,6 +186,7 @@
     </style>
 </head>
 <body>
+@include('partials.restau-install-kit')
 <div class="intro out" id="intro" aria-hidden="true">
     <video id="introVideo" muted playsinline preload="none" data-src="{{ $introVideo ?? asset('videos/restau-intro.mp4') }}"></video>
     <div class="intro-brand">
@@ -252,21 +259,24 @@
         <small>Cuisine marocaine authentique</small>
     </header>
 
-    <div class="actions">
-        <button type="button" class="btn gold" id="install">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
-            Installer l’application
-        </button>
-        <a class="btn" href="{{ $feed['phone_href'] }}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+    <button type="button" class="install" id="install">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+        Installer l’application
+    </button>
+    <div class="quick">
+        <a class="q" href="{{ $feed['phone_href'] }}">
+            <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></i>
             Appeler
         </a>
-        <button type="button" class="btn" id="share" data-url="{{ route('restau.install.short') }}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <button type="button" class="q" id="share" data-url="{{ route('restau.install.short') }}">
+            <i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></i>
             Partager
         </button>
+        <a class="q" id="dlCarte" href="{{ $feed['download'] }}" download="carte-restau-aljazeera.html">
+            <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 17h5"/></svg></i>
+            La carte
+        </a>
     </div>
-    <div class="hint" id="hint"></div>
     <div class="offline" id="offline">Carte enregistrée sur votre téléphone</div>
 
     <div class="cats-title">Nos catégories</div>
@@ -280,12 +290,6 @@
     <main id="menu"></main>
 
     <div class="foot">
-        <div class="actions">
-            <a class="btn" href="{{ $feed['download'] }}" download="carte-restau-aljazeera.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
-                Télécharger la carte
-            </a>
-        </div>
         <div>Restaurant Al Jazeera · <a href="{{ $feed['phone_href'] }}">{{ $feed['phone'] }}</a></div>
     </div>
 </div>
@@ -676,19 +680,14 @@
         });
 
     /* ---------- Installation ---------- */
-    var btn = document.getElementById('install'), hint = document.getElementById('hint'), deferred = null;
-    function standalone(){ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
-    if(standalone()) btn.hidden = true;
-    window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
-    window.addEventListener('appinstalled', function(){ btn.hidden = true; hint.classList.remove('on'); });
-    btn.addEventListener('click', function(){
-        if(deferred){
-            deferred.prompt();
-            deferred.userChoice.then(function(){ deferred = null; });
-            return;
-        }
-        location.href = @json(route('restau.install'));
-    });
+    var btn = document.getElementById('install');
+    var RI = window.RestauInstall;
+    if(RI.standalone()){
+        btn.hidden = true;
+        document.getElementById('dlCarte').hidden = true;
+    }
+    RI.bind(btn);
+    RI.onInstalled(function(){ btn.hidden = true; });
 
     /* ---------- Partage ---------- */
     var shareBtn = document.getElementById('share');
