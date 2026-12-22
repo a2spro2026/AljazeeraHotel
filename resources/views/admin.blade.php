@@ -19154,13 +19154,35 @@ window.AJ_KEEPALIVE=(function(){
             });
         }catch(e){}
     }
-    async function lockExpired(kind){
+    async function lockNow(kind){
         const idle=kind==='idle';
-        showLock(idle?'idle':'expired', idle
-            ? EXPIRED_MSG
-            : EXPIRED_MSG, {lock:true});
+        showLock(idle?'idle':'expired',EXPIRED_MSG,{lock:true});
         lastCheck={ok:false,reason:'expired'};
         if(idle)await closeServerSession();
+    }
+    let deniedBannerAt=0;
+    function notifyDenied(){
+        if(Date.now()-deniedBannerAt<60000)return;
+        deniedBannerAt=Date.now();
+        banner('Action non autorisée pour votre profil. Votre session reste active.','err');
+        setTimeout(()=>{if(!locked)banner('');},5000);
+    }
+    /* Un 401/403 d'API peut être un simple refus de droit : on ne verrouille que si la session est vraiment fermée. */
+    async function lockExpired(kind){
+        if(kind==='idle')return lockNow('idle');
+        if(locked)return;
+        try{
+            const res=await fetch(window.AJ_SESSION_KEEPALIVE,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
+            const data=res.ok?await res.json().catch(()=>null):null;
+            if(data&&data.ok===true){
+                if(data.csrf)setCsrf(data.csrf);
+                lastCheck={ok:true,reason:'ok'};
+                notifyDenied();
+                return;
+            }
+            if(res.status!==401&&res.status!==403)return;
+        }catch(e){return;}
+        return lockNow('expired');
     }
     function confirmPresence(){
         lastActivity=Date.now();
@@ -19207,7 +19229,7 @@ window.AJ_KEEPALIVE=(function(){
             const res=await fetch(window.AJ_SESSION_KEEPALIVE,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
             if(res.status===403||res.status===401){
                 lastCheck={ok:false,reason:'expired'};
-                await lockExpired('expired');
+                await lockNow('expired');
                 return false;
             }
             if(res.status===419){
@@ -20313,6 +20335,9 @@ window.AJ_RESA_SYNC=(function(){
         try{localStorage.setItem(PENDING_KEY,String(localWriteAt));}catch(e){}
     };
     const clearPending=()=>{try{localStorage.removeItem(PENDING_KEY);}catch(e){}};
+    /* Même règle que le serveur (EnsureAdminApiAccess) : écrire C-Réser ou Chambres occupées. */
+    const canWriteResas=()=>typeof window.ajFrnsPerm!=='function'
+        ||['ch-reservations','ch-occupees'].some(m=>['saisir','modifier','supprimer'].some(p=>window.ajFrnsPerm(m,p)));
     const touchLocal=()=>{markPending();};
     const isReady=()=>pulledOnce;
     function hasOpenModal(){
@@ -20388,6 +20413,10 @@ window.AJ_RESA_SYNC=(function(){
     async function push(retried){
         /* Protection : jamais écraser le serveur avant le 1er pull initial */
         if(!pulledOnce)return false;
+        if(!canWriteResas()){
+            clearPending();
+            return false;
+        }
         if(window.AJ_SESSION?.isBlocked?.()){
             markPending();
             return false;
@@ -20432,7 +20461,8 @@ window.AJ_RESA_SYNC=(function(){
             }
             if(res.status===403||res.status===401){
                 markPending();
-                window.AJ_SESSION?.lockExpired?.('expired');
+                await window.AJ_SESSION?.lockExpired?.('expired');
+                if(!window.AJ_SESSION?.isBlocked?.())clearPending();
                 return false;
             }
             if(res.ok){

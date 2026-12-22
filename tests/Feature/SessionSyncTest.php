@@ -64,6 +64,38 @@ class SessionSyncTest extends TestCase
         }
     }
 
+    public function test_read_only_profile_is_refused_on_write_but_session_stays_alive(): void
+    {
+        $before = $this->reservationsHash();
+        $session = [
+            'space_admin' => true,
+            'space_admin_login' => 'mustapha',
+            'space_admin_profil' => 'Réception',
+            'space_admin_auth' => ['ch-occupees' => ['voir' => true]],
+        ];
+
+        $this->withSession($session)
+            ->postJson('/admin/api/reservations', ['resas' => ['101' => ['nom' => 'X']], 'log' => [], 'statuses' => []])
+            ->assertForbidden();
+
+        $this->withSession($session)
+            ->getJson('/admin/api/session-keepalive')
+            ->assertOk()
+            ->assertJsonPath('ok', true);
+
+        $this->assertSame($before, $this->reservationsHash());
+    }
+
+    public function test_permission_refusal_does_not_lock_the_session_in_the_page(): void
+    {
+        $source = file_get_contents(resource_path('views/admin.blade.php'));
+        $this->assertNotFalse($source);
+        $this->assertStringContainsString('async function lockExpired(kind){', $source);
+        $this->assertStringContainsString('notifyDenied();', $source);
+        $this->assertStringContainsString('if(!canWriteResas()){', $source);
+        $this->assertStringContainsString("if(!window.AJ_SESSION?.isBlocked?.())clearPending();", $source);
+    }
+
     public function test_csrf_expired_message_no_longer_promises_automatic_reconnect(): void
     {
         $source = file_get_contents(base_path('bootstrap/app.php'));
