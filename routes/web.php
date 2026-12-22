@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HabillageController;
+use App\Http\Controllers\RestauIntroController;
 use App\Http\Controllers\HotelAppreciationController;
 use App\Http\Controllers\HotelAdminMessageController;
 use App\Http\Controllers\HotelDayArchiveController;
@@ -45,7 +46,7 @@ Route::withoutMiddleware([
     /* Application mobile Restau-Aljazeera (PWA installable depuis un lien) */
     Route::get('/restau-aljazeera', function () {
         return response()
-            ->view('restau-app', ['feed' => \App\Support\RestauCarte::feed()])
+            ->view('restau-app', ['feed' => \App\Support\RestauCarte::feed(), 'introVideo' => \App\Support\RestauIntro::url()])
             ->header('Cache-Control', 'no-cache');
     })->name('restau.app');
 
@@ -232,6 +233,9 @@ Route::post('/espace/{space}/logout', function (Request $request, string $space)
 Route::middleware('admin.api')->group(function () {
     Route::post('/admin/api/habillage', [HabillageController::class, 'update']);
     Route::delete('/admin/api/habillage', [HabillageController::class, 'destroy']);
+    Route::get('/admin/api/habillage/restau-video', [RestauIntroController::class, 'show']);
+    Route::post('/admin/api/habillage/restau-video', [RestauIntroController::class, 'store']);
+    Route::delete('/admin/api/habillage/restau-video', [RestauIntroController::class, 'destroy']);
 
     Route::prefix('admin/api/users')->controller(HotelUserController::class)->group(function () {
         Route::get('/', 'index');

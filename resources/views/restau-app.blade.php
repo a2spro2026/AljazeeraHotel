@@ -102,7 +102,14 @@
         .intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
         .intro video.on{opacity:1}
         .intro::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,rgba(18,7,10,.15),rgba(18,7,10,.75) 75%);pointer-events:none}
-        .intro-brand{position:relative;z-index:2;text-align:center;opacity:0;transform:translateY(14px) scale(.96)}
+        .intro-brand{position:relative;z-index:2;text-align:center;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .5s ease,transform .5s ease}
+        .intro.gate .intro-brand{opacity:1;transform:none}
+        .intro-enter{display:none;margin:26px auto 0;min-height:50px;padding:0 38px;border:0;border-radius:999px;background:linear-gradient(135deg,#f6dc93,#c99a3c);color:#2a0d12;font:700 14px 'Cinzel',serif;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 1px rgba(255,230,170,.5) inset;animation:introPulse 2s ease-in-out infinite}
+        .intro.gate .intro-enter{display:inline-flex;align-items:center;gap:10px}
+        .intro-enter svg{width:18px;height:18px}
+        .intro-hint{display:none;margin-top:12px;color:rgba(240,226,189,.75);font:500 11px 'Montserrat',sans-serif;letter-spacing:.12em}
+        .intro.gate .intro-hint{display:block}
+        @keyframes introPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
         .intro.brand .intro-brand{animation:introBrand 1.4s cubic-bezier(.2,.7,.2,1) forwards}
         .intro.novideo .intro-brand{animation:introBrand 1.2s .2s cubic-bezier(.2,.7,.2,1) forwards}
         .intro-brand img{width:170px;height:auto;filter:drop-shadow(0 6px 22px rgba(0,0,0,.7))}
@@ -159,12 +166,17 @@
 </head>
 <body>
 <div class="intro out" id="intro" aria-hidden="true">
-    <video id="introVideo" muted playsinline preload="none" data-src="{{ asset('videos/restau-intro.mp4') }}"></video>
+    <video id="introVideo" muted playsinline preload="none" data-src="{{ $introVideo ?? asset('videos/restau-intro.mp4') }}"></video>
     <div class="intro-brand">
         <img src="{{ asset('images/restau/icon-192.png') }}" alt="">
         <em>Restaurant</em>
         <strong>ALJAZEERA</strong>
         <small>Cuisine marocaine authentique</small>
+        <button type="button" class="intro-enter" id="introEnter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
+            Entrer
+        </button>
+        <span class="intro-hint">Avec musique</span>
     </div>
     <button type="button" class="intro-skip" id="introSkip">Passer</button>
 </div>
@@ -186,21 +198,34 @@
         document.documentElement.style.overflow = '';
         setTimeout(function(){ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} }, 800);
     }
-    function noVideo(){ intro.classList.add('novideo'); setTimeout(close, 2600); }
+    var started = false;
+    function noVideo(){ if(closed) return; intro.classList.remove('gate'); intro.classList.add('novideo'); setTimeout(close, 2600); }
     document.getElementById('introSkip').addEventListener('click', close);
     v.addEventListener('playing', function(){
+        if(v.classList.contains('on')) return;
         v.classList.add('on');
-        setTimeout(function(){ intro.classList.add('brand'); }, 1700);
+        setTimeout(function(){ intro.classList.add('brand'); }, Math.max(1700, ((v.duration || 10) - 2.6) * 1000));
     });
-    v.addEventListener('ended', function(){ setTimeout(close, 1500); });
-    v.addEventListener('error', noVideo, true);
-    v.muted = true;
+    v.addEventListener('ended', function(){ setTimeout(close, 1200); });
+    v.addEventListener('error', function(){ if(started) noVideo(); }, true);
     v.preload = 'auto';
     v.src = v.getAttribute('data-src');
-    var p = v.play();
-    if(p && p.catch) p.catch(noVideo);
-    setTimeout(function(){ if(!v.classList.contains('on') && !closed) noVideo(); }, 2500);
-    setTimeout(close, 9000);
+    intro.classList.add('gate');
+    document.getElementById('introEnter').addEventListener('click', function(){
+        if(started) return;
+        started = true;
+        intro.classList.remove('gate');
+        v.muted = false;
+        v.volume = 0.8;
+        var p = v.play();
+        if(p && p.catch) p.catch(function(){
+            v.muted = true;
+            var q = v.play();
+            if(q && q.catch) q.catch(noVideo);
+        });
+        setTimeout(function(){ if(!v.classList.contains('on') && !closed) noVideo(); }, 4000);
+        setTimeout(close, 15000);
+    });
 })();
 </script>
 <div class="wrap">

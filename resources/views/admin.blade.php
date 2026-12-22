@@ -883,6 +883,7 @@
         }
         body.hb-lock #cfg-habillage.hb-avis .hb-workspace{display:none!important}
         body.hb-lock #cfg-habillage.hb-avis .hb-appreciate{display:block}
+        body.hb-lock #cfg-habillage.hb-restau .hb-workspace{display:none!important}
         body.hb-lock .hb-save-bar{
             position:fixed;left:calc(var(--sb-w) + 24px);right:24px;bottom:14px;
             z-index:120;margin:0;width:auto;
@@ -996,7 +997,29 @@
         }
         .hb-card-head h4{margin:0;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#1a2332}
         .hb-card-head p{margin:0;font-size:11px;color:#6b7280}
-        .hb-parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+        .hb-parts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}
+        #cfg-habillage.hb-restau .hb-workspace{display:none!important}
+        .hb-rv[hidden]{display:none!important}
+        .hb-rv{flex:1 1 0;min-height:0;overflow:auto}
+        .hb-rv-grid{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:start}
+        @media(max-width:900px){.hb-rv-grid{grid-template-columns:1fr}}
+        .hb-rv-phone{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#12070a;border:6px solid #1a1320;box-shadow:0 14px 34px rgba(10,23,54,.25)}
+        .hb-rv-phone video{width:100%;height:100%;object-fit:cover;display:block}
+        .hb-rv-meta{margin:0 0 12px;font-size:12px;color:#4b5563;line-height:1.6}
+        .hb-rv-meta b{color:#1a2332}
+        .hb-rv-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:#f6efe0;color:#8a6a2f}
+        .hb-rv-badge.is-custom{background:#e7f6ee;color:#047857}
+        .hb-rv-drop{display:block;padding:18px;border:2px dashed rgba(197,160,89,.55);border-radius:14px;background:#fffdf8;text-align:center;cursor:pointer;color:#8a6a2f;font-size:13px;font-weight:600}
+        .hb-rv-drop:hover{background:#fbf5e8}
+        .hb-rv-drop input{display:none}
+        .hb-rv-drop small{display:block;margin-top:6px;font-weight:400;color:#6b7280;font-size:11px}
+        .hb-rv-bar{height:8px;border-radius:999px;background:#f1ead9;overflow:hidden;margin-top:12px}
+        .hb-rv-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c5a059,#e7b15a);transition:width .2s}
+        .hb-rv-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+        .hb-rv-actions button{min-height:38px;padding:0 16px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid rgba(197,160,89,.5);background:#fff;color:#8a6a2f}
+        .hb-rv-actions button.primary{background:linear-gradient(135deg,#c5a059,#e7b15a);color:#1a1304;border-color:transparent}
+        .hb-rv-actions button:disabled{opacity:.5;cursor:not-allowed}
+        .hb-rv-note{margin-top:10px;font-size:12px;min-height:18px}
         @media(max-width:900px){.hb-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .hb-part{
             padding:12px 12px;border-radius:12px;border:1px solid rgba(197,160,89,.35);
@@ -9736,6 +9759,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <button type="button" class="hb-part" data-hb-part="chambres"><b>3. Chambres</b><span>Bloc chambres</span></button>
                             <button type="button" class="hb-part" data-hb-part="bas"><b>4. Bas de page</b><span>Services, à propos</span></button>
                             <button type="button" class="hb-part" data-hb-part="avis"><b>5. Appréciations</b><span>Cœurs et messages</span></button>
+                            <button type="button" class="hb-part" data-hb-part="restau"><b>6. App restau</b><span>Vidéo d'ouverture</span></button>
                         </div>
                         <div class="hb-workspace">
                             <div class="hb-liveview" id="hbLive">
@@ -9943,6 +9967,29 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                     </div>
                                 </div>
                             </div>
+                            </div>
+                        </div>
+                        <div class="hb-rv" id="hbRestauVideo" hidden>
+                            <div class="hb-card">
+                                <div class="hb-card-head"><div><h4>Vidéo d'ouverture de l'app Restau-Aljazeera</h4><p>Jouée quand le client touche « Entrer »</p></div></div>
+                                <div class="hb-rv-grid">
+                                    <div class="hb-rv-phone"><video id="hbRvVideo" controls playsinline preload="metadata"></video></div>
+                                    <div>
+                                        <p class="hb-rv-meta" id="hbRvMeta">Chargement…</p>
+                                        <label class="hb-rv-drop">
+                                            <input type="file" id="hbRvFile" accept="video/*,.mp4,.m4v,.mov,.webm,.avi,.mkv,.wmv,.flv,.3gp,.3g2,.mpg,.mpeg,.ogv,.ts,.mts,.m2ts,.vob,.asf">
+                                            Choisir une nouvelle vidéo
+                                            <small>Tous formats vidéo (MP4, MOV, AVI, MKV, WMV, WEBM, 3GP…), 100 Mo max.<br>Convertie automatiquement en MP4 léger pour les mobiles, 20 secondes max (format vertical conseillé).</small>
+                                        </label>
+                                        <div class="hb-rv-bar" id="hbRvBar" hidden><i id="hbRvBarFill"></i></div>
+                                        <div class="hb-rv-actions">
+                                            <button type="button" class="primary" id="hbRvSend" disabled>Envoyer la vidéo</button>
+                                            <button type="button" id="hbRvReset">Rétablir la vidéo d'origine</button>
+                                            <a href="/restau-aljazeera" target="_blank" rel="noopener" class="hb-rv-badge" style="align-self:center;text-decoration:none">Voir l'app</a>
+                                        </div>
+                                        <p class="hb-rv-note" id="hbRvNote"></p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="hb-appreciate" id="hbAppreciate" hidden>
@@ -15512,7 +15559,8 @@ const CFG=(function(){
         offres:{zones:['offres'],focus:'offres',label:'Offres'},
         chambres:{zones:['chambres'],focus:'chambres',label:'Chambres'},
         bas:{zones:['services','promos','confiance','apropos'],focus:'services',label:'Bas de page'},
-        avis:{zones:[],focus:'services',label:'Appréciations'}
+        avis:{zones:[],focus:'services',label:'Appréciations'},
+        restau:{zones:[],focus:'services',label:'App restau'}
     };
     const hbPartOfZone=zone=>{
         for(const [key,part] of Object.entries(HB_PARTS)){
@@ -15624,10 +15672,18 @@ const CFG=(function(){
         document.getElementById('cfg-habillage')?.classList.toggle('hb-avis', avis);
         const appreciate=document.getElementById('hbAppreciate');
         if(appreciate)appreciate.hidden=!avis;
+        const restau=part==='restau';
+        document.getElementById('cfg-habillage')?.classList.toggle('hb-restau', restau);
+        const rv=document.getElementById('hbRestauVideo');
+        if(rv)rv.hidden=!restau;
         document.querySelectorAll('#hbParts .hb-part').forEach(b=>b.classList.toggle('is-on', b.dataset.hbPart===part));
         document.querySelectorAll('.hb-part-panel').forEach(p=>p.classList.toggle('is-on', p.dataset.hbPanel===part));
         if(avis){
             paintHbAppreciate();
+            return;
+        }
+        if(restau){
+            hbRvLoad();
             return;
         }
         const zones=HB_PARTS[part].zones;
@@ -15637,6 +15693,99 @@ const CFG=(function(){
         }
         focusHbPart();
         paintHabillagePreview();
+    }
+    const HB_RV_API='/admin/api/habillage/restau-video';
+    let hbRvBound=false;
+    function hbRvNote(msg,ok){
+        const n=document.getElementById('hbRvNote');
+        if(n){n.style.color=ok===false?'#b91c1c':(ok?'#059669':'#6b7280');n.textContent=msg||'';}
+    }
+    function hbRvPaint(info){
+        const v=document.getElementById('hbRvVideo');
+        const meta=document.getElementById('hbRvMeta');
+        if(v && info.url && v.getAttribute('src')!==info.url){v.setAttribute('src',info.url);v.load();}
+        if(meta){
+            const size=info.size?(info.size/1048576).toFixed(1).replace('.',',')+' Mo':'';
+            const when=info.updated_at?new Date(info.updated_at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'';
+            meta.innerHTML=(info.custom
+                ? '<span class="hb-rv-badge is-custom">Vidéo personnalisée</span><br><b>'+hbAppEsc(info.name||'Vidéo')+'</b>'+(when?' · envoyée le '+hbAppEsc(when):'')
+                : '<span class="hb-rv-badge">Vidéo d\'origine</span><br><b>Tajine, thé à la menthe et table marocaine, avec musique</b>')
+                +(size?'<br>Poids : '+size:'')
+                +(info.convert===false?'<br><span style="color:#b45309">Conversion indisponible sur ce serveur : envoyez du MP4, WEBM ou MOV.</span>':'');
+        }
+        const reset=document.getElementById('hbRvReset');
+        if(reset)reset.disabled=!info.custom;
+    }
+    async function hbRvLoad(){
+        hbRvBind();
+        try{
+            const res=await fetch(HB_RV_API,{headers:{'Accept':'application/json'}});
+            if(!res.ok)throw new Error();
+            hbRvPaint(await res.json());
+        }catch(e){
+            const meta=document.getElementById('hbRvMeta');
+            if(meta)meta.textContent='Impossible de charger la vidéo actuelle.';
+        }
+    }
+    function hbRvBind(){
+        if(hbRvBound)return;
+        hbRvBound=true;
+        const file=document.getElementById('hbRvFile');
+        const send=document.getElementById('hbRvSend');
+        file?.addEventListener('change',()=>{
+            const f=file.files&&file.files[0];
+            send.disabled=!f;
+            if(!f){hbRvNote('');return;}
+            if(f.size>100*1048576){send.disabled=true;hbRvNote('La vidéo dépasse 100 Mo.',false);return;}
+            hbRvNote('Prête : '+f.name+' ('+(f.size/1048576).toFixed(1).replace('.',',')+' Mo). Cliquez sur « Envoyer la vidéo ».');
+        });
+        send?.addEventListener('click',()=>{
+            const f=file.files&&file.files[0];
+            if(!f)return;
+            const fd=new FormData();
+            fd.append('video',f);
+            const xhr=new XMLHttpRequest();
+            const bar=document.getElementById('hbRvBar');
+            const fill=document.getElementById('hbRvBarFill');
+            send.disabled=true;
+            bar.hidden=false;fill.style.width='0';
+            hbRvNote('Envoi en cours…');
+            xhr.upload.onprogress=e=>{
+                if(!e.lengthComputable)return;
+                const pct=Math.round(e.loaded/e.total*100);
+                fill.style.width=pct+'%';
+                if(pct>=100)hbRvNote('Conversion pour les mobiles… (quelques secondes)');
+            };
+            xhr.onload=()=>{
+                bar.hidden=true;
+                let json={};
+                try{json=JSON.parse(xhr.responseText||'{}');}catch(e){}
+                if(xhr.status>=200&&xhr.status<300){
+                    file.value='';
+                    hbRvPaint(json);
+                    hbRvNote('Nouvelle vidéo en ligne sur l\'app.',true);
+                    return;
+                }
+                send.disabled=false;
+                const msg=xhr.status===413?'Vidéo trop lourde pour le serveur.'
+                    :(json.errors?.video?.[0]||json.message||'Envoi impossible.');
+                hbRvNote(msg,false);
+            };
+            xhr.onerror=()=>{bar.hidden=true;send.disabled=false;hbRvNote('Connexion interrompue. Réessayez.',false);};
+            xhr.open('POST',HB_RV_API);
+            xhr.setRequestHeader('X-CSRF-TOKEN',document.querySelector('meta[name="csrf-token"]')?.content||'');
+            xhr.setRequestHeader('Accept','application/json');
+            xhr.send(fd);
+        });
+        document.getElementById('hbRvReset')?.addEventListener('click',async()=>{
+            if(!confirm('Rétablir la vidéo d\'origine ? La vidéo personnalisée sera supprimée.'))return;
+            try{
+                const res=await fetch(HB_RV_API,{method:'DELETE',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]')?.content||'','Accept':'application/json'}});
+                if(!res.ok)throw new Error();
+                hbRvPaint(await res.json());
+                hbRvNote('Vidéo d\'origine rétablie.',true);
+            }catch(e){hbRvNote('Impossible de rétablir la vidéo.',false);}
+        });
     }
     function hbAppEsc(s){
         return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
