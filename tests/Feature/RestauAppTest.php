@@ -21,6 +21,20 @@ class RestauAppTest extends TestCase
         $this->assertStringStartsWith('http', $first['photo']);
     }
 
+    public function test_lien_court_et_apercu_de_partage(): void
+    {
+        $this->get('/restau?utm_source=whatsapp')
+            ->assertStatus(301)
+            ->assertRedirect(route('restau.app').'?utm_source=whatsapp');
+
+        $this->get('/restau-aljazeera')
+            ->assertOk()
+            ->assertSee('property="og:image"', false)
+            ->assertSee('/images/restau/share.jpg', false)
+            ->assertSee('id="share"', false);
+        $this->assertFileExists(public_path('images/restau/share.jpg'));
+    }
+
     public function test_page_manifeste_et_service_worker(): void
     {
         $this->get('/restau-aljazeera')

@@ -44,6 +44,12 @@ Route::withoutMiddleware([
     })->where(['id' => 'RP\d+', 'index' => '[0-5]'])->name('restaurant.photo');
 
     /* Application mobile Restau-Aljazeera (PWA installable depuis un lien) */
+    Route::get('/restau', function (Request $request) {
+        $query = $request->getQueryString();
+
+        return redirect()->to(route('restau.app').($query ? '?'.$query : ''), 301);
+    })->name('restau.short');
+
     Route::get('/restau-aljazeera', function () {
         return response()
             ->view('restau-app', ['feed' => \App\Support\RestauCarte::feed(), 'introVideo' => \App\Support\RestauIntro::url()])

@@ -4,8 +4,23 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Restau-Aljazeera — La carte</title>
-    <meta name="description" content="La carte du restaurant Al Jazeera : plats, prix et photos.">
+    <meta name="description" content="Tajines, grillades, pizzas, sushis, desserts et boissons : la carte du Restaurant Aljazeera, à commander depuis votre mobile.">
     <meta name="theme-color" content="#2a0d12">
+    <link rel="canonical" href="{{ route('restau.app') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Restaurant Aljazeera">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Restaurant Aljazeera · La carte sur votre mobile">
+    <meta property="og:description" content="Tajines, grillades, pizzas, sushis, desserts et boissons. Découvrez la carte et commandez depuis votre téléphone.">
+    <meta property="og:url" content="{{ route('restau.app') }}">
+    <meta property="og:image" content="{{ url('images/restau/share.jpg') }}?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Restaurant Aljazeera : la carte et la commande sur mobile">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Restaurant Aljazeera · La carte sur votre mobile">
+    <meta name="twitter:description" content="Découvrez la carte et commandez depuis votre téléphone.">
+    <meta name="twitter:image" content="{{ url('images/restau/share.jpg') }}?v=1">
     <link rel="manifest" href="{{ route('restau.manifest') }}">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/restau/icon-192.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/restau/icon-192.png') }}">
@@ -246,6 +261,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
             Appeler
         </a>
+        <button type="button" class="btn" id="share" data-url="{{ route('restau.short') }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            Partager
+        </button>
     </div>
     <div class="hint" id="hint"></div>
     <div class="offline" id="offline">Carte enregistrée sur votre téléphone</div>
@@ -675,6 +694,18 @@
         else msg = 'Dans la barre d’adresse du navigateur, cliquez sur l’icône d’installation.';
         hint.textContent = msg;
         hint.classList.add('on');
+    });
+
+    /* ---------- Partage ---------- */
+    var shareBtn = document.getElementById('share');
+    var shareUrl = shareBtn.getAttribute('data-url');
+    var shareText = 'Découvrez la carte du Restaurant Aljazeera et commandez depuis votre mobile 🍽️';
+    shareBtn.addEventListener('click', function(){
+        if(navigator.share){
+            navigator.share({title:'Restaurant Aljazeera', text:shareText, url:shareUrl}).catch(function(){});
+            return;
+        }
+        window.open('https://wa.me/?text=' + encodeURIComponent(shareText + '\n' + shareUrl), '_blank', 'noopener');
     });
 
     if('serviceWorker' in navigator){
