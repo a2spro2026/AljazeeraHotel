@@ -196,7 +196,7 @@
         .done strong{color:#fff1c9}
     </style>
 </head>
-<body>
+<body{!! !empty($fromApp) ? ' class="is-app"' : '' !!}>
 @include('partials.restau-install-kit')
 <div class="intro out" id="intro" aria-hidden="true">
     <video id="introVideo" muted playsinline preload="none" data-src="{{ $introVideo ?? asset('videos/restau-intro.mp4') }}"></video>
@@ -270,9 +270,9 @@
         <small>Cuisine marocaine authentique</small>
     </header>
 
-    <button type="button" class="install" id="install">
+    <button type="button" class="install" id="install"@if(!empty($fromApp)) hidden @endif>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
-        Installer l’application
+        <span>Installer l’application</span>
     </button>
     <div class="quick">
         <a class="q" href="{{ $feed['phone_href'] }}">
@@ -283,7 +283,7 @@
             <i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></i>
             Partager
         </button>
-        <a class="q" id="dlCarte" href="{{ $feed['download'] }}" download="carte-restau-aljazeera.html">
+        <a class="q" id="dlCarte" href="{{ $feed['download'] }}" download="carte-restau-aljazeera.html"@if(!empty($fromApp)) hidden @endif>
             <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 17h5"/></svg></i>
             La carte
         </a>
@@ -748,13 +748,15 @@
     /* ---------- Installation ---------- */
     var btn = document.getElementById('install');
     var RI = window.RestauInstall;
-    if(RI.standalone()){
+    function hideInstall(){
+        document.body.classList.add('is-app');
         btn.hidden = true;
         document.getElementById('dlCarte').hidden = true;
     }
+    if(RI.standalone()) hideInstall();
     RI.bind(btn);
-    RI.onInstalled(function(){ btn.hidden = true; });
-    RI.whenInstalled(function(){ btn.hidden = true; });
+    RI.onInstalled(hideInstall);
+    RI.whenInstalled(hideInstall);
 
     /* ---------- Partage ---------- */
     var shareBtn = document.getElementById('share');
@@ -767,12 +769,6 @@
         }
         window.open('https://wa.me/?text=' + encodeURIComponent(shareText + '\n' + shareUrl), '_blank', 'noopener');
     });
-
-    if('serviceWorker' in navigator){
-        window.addEventListener('load', function(){
-            navigator.serviceWorker.register('/restau-aljazeera-sw.js', {scope:'/restau-aljazeera'}).catch(function(){});
-        });
-    }
 })();
 </script>
 </body>

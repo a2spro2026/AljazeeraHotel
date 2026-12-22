@@ -61,6 +61,14 @@ class RestauAppTest extends TestCase
             ->assertSee('id="install"', false)
             ->assertSee('class="quick"', false)
             ->assertSee('window.RestauInstall', false);
+
+        $this->get('/restau-aljazeera?source=app')
+            ->assertOk()
+            ->assertSee('<body class="is-app">', false)
+            ->assertSee('id="install" hidden', false);
+
+        $this->get('/restau-aljazeera/installer?source=app')
+            ->assertRedirect(route('restau.app').'?source=app');
         $this->assertFileExists(public_path('images/restau/share-app.jpg'));
         $this->assertFileExists(public_path('images/restau/qr-app.png'));
         $this->assertFileExists(public_path('images/restau/icon-maskable-512.png'));

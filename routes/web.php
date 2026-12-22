@@ -56,7 +56,11 @@ Route::withoutMiddleware([
         return redirect()->to(route('restau.install').($query ? '?'.$query : ''), 301);
     })->name('restau.install.short');
 
-    Route::get('/restau-aljazeera/installer', function () {
+    Route::get('/restau-aljazeera/installer', function (Request $request) {
+        if ($request->query('source') === 'app') {
+            return redirect()->to(route('restau.app').'?source=app');
+        }
+
         $feed = \App\Support\RestauCarte::feed();
 
         return response()
@@ -64,9 +68,13 @@ Route::withoutMiddleware([
             ->header('Cache-Control', 'no-cache');
     })->name('restau.install');
 
-    Route::get('/restau-aljazeera', function () {
+    Route::get('/restau-aljazeera', function (Request $request) {
         return response()
-            ->view('restau-app', ['feed' => \App\Support\RestauCarte::feed(), 'introVideo' => \App\Support\RestauIntro::url()])
+            ->view('restau-app', [
+                'feed' => \App\Support\RestauCarte::feed(),
+                'introVideo' => \App\Support\RestauIntro::url(),
+                'fromApp' => $request->query('source') === 'app',
+            ])
             ->header('Cache-Control', 'no-cache');
     })->name('restau.app');
 
@@ -82,7 +90,7 @@ Route::withoutMiddleware([
 
     Route::get('/restau-aljazeera.webmanifest', function () {
         return response()->json([
-            'id' => '/restau-aljazeera',
+            'id' => '/restau-aljazeera-v2',
             'name' => 'Restau-Aljazeera',
             'short_name' => 'Restau Aljazeera',
             'description' => 'La carte du restaurant Al Jazeera : plats, prix et photos.',

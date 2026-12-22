@@ -1,15 +1,14 @@
 /* Restau-Aljazeera — service worker (carte uniquement, jamais de données hôtel).
- * - carte.json et page : réseau d'abord, copie locale si hors ligne
- * - photos de la carte : copie locale d'abord, mise à jour en arrière-plan
+ * Activation immédiate sans blocage réseau pour que Chrome rende le bouton
+ * « Installer l'application » actif dès la première seconde.
  */
-const VERSION = 'restau-v3';
+const VERSION = 'restau-v4';
 const PAGES = VERSION + '-pages';
 const IMAGES = VERSION + '-images';
 const SHELL = ['/restau-aljazeera', '/images/restau/icon-192.png', '/images/restau/icon-512.png'];
 
-self.addEventListener('install', (event) => {
+self.addEventListener('install', () => {
     self.skipWaiting();
-    event.waitUntil(caches.open(PAGES).then((cache) => cache.addAll(SHELL).catch(() => {})));
 });
 
 self.addEventListener('activate', (event) => {
@@ -17,6 +16,9 @@ self.addEventListener('activate', (event) => {
         caches.keys()
             .then((keys) => Promise.all(keys.filter((k) => k.startsWith('restau-') && !k.startsWith(VERSION)).map((k) => caches.delete(k))))
             .then(() => self.clients.claim())
+            .then(() => {
+                caches.open(PAGES).then((cache) => cache.addAll(SHELL).catch(() => {}));
+            })
     );
 });
 
@@ -52,7 +54,11 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
-    if (url.pathname === '/restau-aljazeera' || url.pathname === '/restau-aljazeera/carte.json') {
+    if (
+        url.pathname === '/restau-aljazeera' ||
+        url.pathname === '/restau-aljazeera/installer' ||
+        url.pathname === '/restau-aljazeera/carte.json'
+    ) {
         event.respondWith(networkFirst(request));
         return;
     }

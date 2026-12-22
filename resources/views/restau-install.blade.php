@@ -144,13 +144,7 @@
 
     RI.bind(btn);
     RI.onInstalled(function(){ document.body.classList.add('is-done'); });
-    RI.whenInstalled(function(){ document.body.classList.add('is-done'); });
-
-    if('serviceWorker' in navigator){
-        window.addEventListener('load', function(){
-            navigator.serviceWorker.register('/restau-aljazeera-sw.js', {scope:'/restau-aljazeera'}).catch(function(){});
-        });
-    }
+    RI.whenInstalled(function(){ document.body.classList.add('is-done'); }, {strict: true});
 })();
 </script>
 
