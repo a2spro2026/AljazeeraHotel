@@ -568,6 +568,8 @@
         border:1px solid rgba(197,160,89,.4);
         box-shadow:0 8px 18px rgba(197,160,89,.18), inset 0 1px 0 rgba(255,255,255,.8);
     }
+    a.home-svc,button.home-svc{display:block;color:inherit;text-decoration:none}
+    button.home-svc{font:inherit;cursor:pointer;appearance:none}
     .home-svc > span{
         display:block;font-size:12px;font-weight:700;color:#0a1736;letter-spacing:.7px;
         text-transform:uppercase;line-height:1.35;transition:color .3s;
@@ -789,6 +791,13 @@
         <h2 class="serif">Nos Services Premium</h2>
         <div class="home-services-grid" id="homeServicesGrid">
             @foreach($hbVisibleServices as $svc)
+                @php $svcMenu = !$hbEdit && ($svc['id'] ?? '') === 'restaurant'; @endphp
+                @if($svcMenu)
+                <button type="button" class="home-svc{{ ($svc['visible'] ?? true) ? '' : ' is-off' }}" data-svc-id="{{ $svc['id'] }}" data-open-carte>
+                    <div class="ico">{{ $svc['icon'] }}</div>
+                    <span>{{ $svc['label'] }}</span>
+                </button>
+                @else
                 <div class="home-svc{{ ($svc['visible'] ?? true) ? '' : ' is-off' }}" data-svc-id="{{ $svc['id'] }}">
                     @if($hbEdit)
                         <button type="button" class="home-svc-eye" data-svc-toggle="{{ $svc['id'] }}" title="{{ ($svc['visible'] ?? true) ? 'Masquer' : 'Afficher' }}" aria-label="{{ ($svc['visible'] ?? true) ? 'Masquer' : 'Afficher' }}">{{ ($svc['visible'] ?? true) ? '👁' : '🙈' }}</button>
@@ -796,12 +805,16 @@
                     <div class="ico">{{ $svc['icon'] }}</div>
                     <span>{{ $svc['label'] }}</span>
                 </div>
+                @endif
             @endforeach
         </div>
     </div>
     @include('partials.hb-writings', ['zone' => 'services'])
 </section>
 @endif
+@unless(request()->boolean('hb-edit'))
+    @include('partials.restaurant-board')
+@endunless
 
 <section class="home-promos" data-hb-zone="promos">
     <div class="home-promos-grid">

@@ -115,6 +115,26 @@ class EnsureAdminApiAccess
             return $next($request);
         }
 
+        if (str_starts_with($path, '/admin/api/restau-orders/optout')) {
+            abort_unless(
+                AdminAccess::canWriteMenus($request, ['restau-cmd']),
+                403,
+                'Autorisation insuffisante pour modifier le fichier clients.'
+            );
+
+            return $next($request);
+        }
+
+        if (str_starts_with($path, '/admin/api/restau-orders')) {
+            abort_unless(
+                AdminAccess::canReadMenus($request, ['bell-restau', 'restau-carte', 'restau-cmd']),
+                403,
+                'Autorisation insuffisante pour les commandes restaurant.'
+            );
+
+            return $next($request);
+        }
+
         if (str_starts_with($path, '/admin/api/web-reservations')) {
             abort_unless(
                 AdminAccess::canWriteMenus($request, ['ch-reservations', 'dashboard'])
@@ -144,6 +164,14 @@ class EnsureAdminApiAccess
 
         if (str_starts_with($path, '/admin/api/admin-messages')) {
             return AdminAccess::canReadMenus($request, ['bell-msg']);
+        }
+
+        if (preg_match('#^/admin/api/restau-orders/(history|clients|stats)#', $path)) {
+            return AdminAccess::canReadMenus($request, ['restau-cmd']);
+        }
+
+        if (str_starts_with($path, '/admin/api/restau-orders')) {
+            return AdminAccess::canReadMenus($request, ['bell-restau', 'restau-carte', 'restau-cmd']);
         }
 
         if (str_starts_with($path, '/admin/api/state')

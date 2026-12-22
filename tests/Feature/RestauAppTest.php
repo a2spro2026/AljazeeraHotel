@@ -1,0 +1,49 @@
+<?php
+
+namespace Tests\Feature;
+
+use Tests\TestCase;
+
+class RestauAppTest extends TestCase
+{
+    public function test_carte_feed_est_publique_et_complete(): void
+    {
+        $res = $this->getJson('/restau-aljazeera/carte.json');
+        $res->assertOk();
+        $json = $res->json();
+
+        $this->assertNotEmpty($json['version']);
+        $this->assertGreaterThan(100, $json['count']);
+        $this->assertCount(8, $json['universes']);
+        $first = $json['universes'][0]['groups'][0];
+        $this->assertArrayHasKey('gallery', $first);
+        $this->assertArrayHasKey('prix', $first['items'][0]);
+        $this->assertStringStartsWith('http', $first['photo']);
+    }
+
+    public function test_page_manifeste_et_service_worker(): void
+    {
+        $this->get('/restau-aljazeera')
+            ->assertOk()
+            ->assertSee('restau-aljazeera.webmanifest', false)
+            ->assertSee('Installer l’application', false);
+
+        $manifest = $this->get('/restau-aljazeera.webmanifest');
+        $manifest->assertOk();
+        $m = $manifest->json();
+        $this->assertSame('/restau-aljazeera', $m['scope']);
+        $this->assertSame('standalone', $m['display']);
+        $this->assertNotSame('/app/direction', $m['id']);
+
+        $this->get('/restau-aljazeera-sw.js')
+            ->assertOk()
+            ->assertHeader('Service-Worker-Allowed', '/restau-aljazeera');
+    }
+
+    public function test_routes_publiques_sans_cookie(): void
+    {
+        foreach (['/restau-aljazeera', '/restau-aljazeera/carte.json', '/restau-aljazeera.webmanifest', '/restau-aljazeera-sw.js'] as $url) {
+            $this->assertCount(0, $this->get($url)->headers->getCookies(), $url);
+        }
+    }
+}

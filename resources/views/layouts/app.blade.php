@@ -490,7 +490,7 @@
         <ul class="footer-nav">
             <li><a href="{{ url('/') }}">Accueil</a></li>
             <li><a href="{{ url('/chambres') }}">Chambres</a></li>
-            <li><a href="{{ url('/restaurant') }}">Restaurant</a></li>
+            <li><a href="{{ request()->routeIs('home') || request()->routeIs('services') ? '#carte-restau' : url('/#carte-restau') }}" @if(request()->routeIs('home') || request()->routeIs('services')) data-open-carte @endif>Restaurant</a></li>
             <li><a href="{{ url('/services') }}">Services</a></li>
             <li><a href="{{ url('/galerie') }}">Galerie</a></li>
             <li><a href="{{ url('/apropos') }}">À propos</a></li>

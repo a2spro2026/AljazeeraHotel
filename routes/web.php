@@ -18,7 +18,77 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'home')->name('home');
 Route::view('/chambres', 'chambres')->name('chambres');
 Route::view('/services', 'services')->name('services');
-Route::view('/restaurant', 'restaurant')->name('restaurant');
+Route::get('/restaurant/telecharger', function () {
+    return response()
+        ->view('restaurant-download')
+        ->header('Content-Type', 'text/html; charset=UTF-8')
+        ->header('Content-Disposition', 'attachment; filename="carte-restau-aljazeera.html"');
+})->name('restaurant.download');
+/* Lecture publique (carte, photos, application Restau) : pas de session ni de cookie. */
+Route::withoutMiddleware([
+    \Illuminate\Session\Middleware\StartSession::class,
+    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+    \Illuminate\Cookie\Middleware\EncryptCookies::class,
+    \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
+])->group(function () {
+    Route::get('/restaurant/photo/{id}/{index}', function (string $id, int $index) {
+        $photo = \App\Support\RestauCarte::photoData($id, $index);
+        abort_unless($photo, 404);
+
+        return response($photo['body'], 200, [
+            'Content-Type' => $photo['type'],
+            'Cache-Control' => 'public, max-age=604800',
+        ]);
+    })->where(['id' => 'RP\d+', 'index' => '[0-5]'])->name('restaurant.photo');
+
+    /* Application mobile Restau-Aljazeera (PWA installable depuis un lien) */
+    Route::get('/restau-aljazeera', function () {
+        return response()
+            ->view('restau-app', ['feed' => \App\Support\RestauCarte::feed()])
+            ->header('Cache-Control', 'no-cache');
+    })->name('restau.app');
+
+    Route::get('/restau-aljazeera/carte.json', function () {
+        return response()
+            ->json(\App\Support\RestauCarte::feed(), 200, [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+            ->header('Cache-Control', 'no-cache');
+    })->middleware('throttle:60,1')->name('restau.feed');
+
+    Route::post('/restau-aljazeera/commande', [\App\Http\Controllers\RestauOrderController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('restau.order');
+
+    Route::get('/restau-aljazeera.webmanifest', function () {
+        return response()->json([
+            'id' => '/restau-aljazeera',
+            'name' => 'Restau-Aljazeera',
+            'short_name' => 'Restau Aljazeera',
+            'description' => 'La carte du restaurant Al Jazeera : plats, prix et photos.',
+            'lang' => 'fr',
+            'dir' => 'ltr',
+            'start_url' => '/restau-aljazeera?source=app',
+            'scope' => '/restau-aljazeera',
+            'display' => 'standalone',
+            'orientation' => 'portrait',
+            'theme_color' => '#2a0d12',
+            'background_color' => '#1a090c',
+            'categories' => ['food', 'lifestyle'],
+            'icons' => [
+                ['src' => '/images/restau/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
+                ['src' => '/images/restau/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],            ],
+        ], 200, ['Content-Type' => 'application/manifest+json; charset=UTF-8', 'Cache-Control' => 'no-cache'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    })->name('restau.manifest');
+
+    Route::get('/restau-aljazeera-sw.js', function () {
+        return response(file_get_contents(resource_path('js/restau-sw.js')), 200, [
+            'Content-Type' => 'application/javascript; charset=UTF-8',
+            'Service-Worker-Allowed' => '/restau-aljazeera',
+            'Cache-Control' => 'no-cache',
+        ]);
+    })->name('restau.sw');
+});
+Route::redirect('/restaurant', '/#carte-restau')->name('restaurant');
 Route::view('/galerie', 'galerie')->name('galerie');
 Route::view('/apropos', 'apropos')->name('apropos');
 Route::view('/calendrier', 'calendrier')->name('calendrier');
@@ -213,6 +283,17 @@ Route::middleware('admin.api')->group(function () {
         Route::get('/unread', 'unread');
         Route::post('/read', 'markRead');
         Route::post('/remove', 'remove');
+    });
+
+    Route::prefix('admin/api/restau-orders')->controller(\App\Http\Controllers\RestauOrderController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::post('/read', 'markRead');
+        Route::post('/status', 'status');
+        Route::post('/remove', 'remove');
+        Route::get('/history', 'history');
+        Route::get('/clients', 'clients');
+        Route::get('/stats', 'stats');
+        Route::post('/optout', 'optout');
     });
 
     Route::get('/admin/api/appreciations', [HotelAppreciationController::class, 'adminIndex']);

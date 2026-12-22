@@ -1,0 +1,485 @@
+<?php
+
+return [
+    'phone' => '06 66 35 23 39',
+    'phone_href' => 'tel:+212666352339',
+    // Lien Google Play (ou lien de téléchargement Google) de l'application Restau-Aljazeera.
+    'app_android' => '',
+    'signatures' => [
+        ['nom' => 'You and me', 'prix' => '149 DH', 'note' => 'Petit-déjeuner à partager', 'href' => '#petit-dejeuner', 'photo' => 'petit-dejeuner.jpg'],
+        ['nom' => 'Pastilla fruits de mer', 'prix' => '65 DH', 'note' => 'Saveur marocaine', 'href' => '#marocain', 'photo' => 'pastilla.jpg'],
+        ['nom' => 'Maguro 20 p', 'prix' => '140 DH', 'note' => 'Assortiment à partager', 'href' => '#asiatique', 'photo' => 'sushi-bateau.jpg'],
+        ['nom' => 'Grillade mixte', 'prix' => '100 DH', 'note' => 'Saveurs de viandes', 'href' => '#grillades', 'photo' => 'grillade.jpg'],
+    ],
+    'moments' => [
+        ['jour' => 'Chaque mercredi', 'nom' => 'Rfissa traditionnelle au poulet', 'prix' => '50 DH', 'href' => '#marocain'],
+        ['jour' => 'Chaque vendredi', 'nom' => 'Couscous aux sept légumes / Tfaya', 'prix' => 'dès 40 DH', 'href' => '#marocain'],
+        ['jour' => 'Sur commande', 'nom' => 'Grillade mixte royal et bentos', 'prix' => 'Sur commande', 'href' => '#grillades'],
+    ],
+    'universes' => [
+        [
+            'id' => 'petit-dejeuner',
+            'label' => 'Petit-déjeuner',
+            'kicker' => 'Le matin',
+            'photo' => 'petit-dejeuner.jpg',
+            'lead' => 'Tous nos petits déjeuners sont servis avec soupe du jour, boisson chaude, jus d’orange et eau minérale.',
+            'groups' => [
+                [
+                    'title' => 'Nos petits déjeuners',
+                    'items' => [
+                        ['nom' => 'Le Quik', 'desc' => 'Trio mini viennoiseries, pain pistolet, portion beurre confiture.', 'prix' => '35 DH'],
+                        ['nom' => 'Kasbah', 'desc' => 'Tajine de khliee fassi aux œufs au plat ou omelettes aux choix, olives noires marinées, yaourt maison aux céréales. Pain pistolet, assortiments de galettes marocaines (harcha, rghifa). Accompagner de portions beurre, confiture, amlou.', 'prix' => '60 DH'],
+                        ['nom' => 'London', 'desc' => 'Saucisses de bœuf, haricot blanc, œuf au plats sautée de potatos, salade de fruits, pancakes nutella, pain pistolet.', 'prix' => '55 DH'],
+                        ['nom' => 'Catalagne', 'desc' => 'Tortilla de pommes de terre, deux brochettas tartinées, salade verte, olives noir, huile.', 'prix' => '55 DH'],
+                        ['nom' => 'Healty time', 'desc' => '2 tartines healthy, œufs brouillés, croissant américain, bowl yaourt chia, granola, detox au choix.', 'prix' => '60 DH'],
+                        ['nom' => 'Shakshouka', 'desc' => 'M9ila de shakshouka aux œufs, pain pistolet maison, yaourt aux céréales, 3 mini pancakes au nutella et fruits.', 'prix' => '60 DH'],
+                        ['nom' => 'Amiral', 'desc' => 'Deux bruschettas, fingers de poulet pané, frensh toast, croquettes de pommes de terre, assortiment de fromages variés, œufs brouillés, tapenade, yaourt aux céréales.', 'prix' => '75 DH'],
+                        ['nom' => 'You and me', 'desc' => 'Quatro de mini viennoiseries, deux tartines salées et deux sucrées, 2 tagine de œufs aux khliee fassi, pain pistolet, croquettes de pommes de terre, fromage, galettes marocaines avec deux accompagnements, tapenade, 2 yaourts maison, 2 jus d’oranges, 2 boissons chaudes, 2 eaux minérales.', 'prix' => '149 DH', 'badge' => 'À partager'],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => 'marocain',
+            'label' => 'Marocain',
+            'kicker' => 'Saveurs de grillades',
+            'photo' => 'pastilla.jpg',
+            'lead' => 'Tajines, pastillas, paella, et les plats du jour : rfissa le mercredi, couscous le vendredi.',
+            'groups' => [
+                [
+                    'title' => 'Nos plats marocain',
+                    'items' => [
+                        ['nom' => 'Tagine de poulet au citron et aux olives maslala', 'prix' => '40 DH'],
+                        ['nom' => 'Tagine de veau aux pruneaux et aux œufs de caille', 'prix' => '65 DH', 'badge' => 'Signature'],
+                        ['nom' => 'Tagine de kefta aux œufs', 'prix' => '45 DH'],
+                        ['nom' => 'Tagine a l’oil', 'prix' => '50 DH'],
+                        ['nom' => 'Tagine pil pil au sauce tomate', 'prix' => '55 DH'],
+                        ['nom' => 'Paella fruits de mer', 'prix' => '65 DH'],
+                        ['nom' => 'Pastilla fruits de mer', 'prix' => '65 DH'],
+                        ['nom' => 'Pastilla poulet aux amandes', 'prix' => '55 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Couscous aux sept légumes / Tfaya',
+                    'note' => 'Couscous chaque vendredi. Rfissa chaque mercredi.',
+                    'items' => [
+                        ['nom' => 'Poulet', 'prix' => '40 DH', 'badge' => 'Vendredi'],
+                        ['nom' => 'Rfissa traditionnelle au poulet', 'desc' => 'Chaque mercredi.', 'prix' => '50 DH', 'badge' => 'Mercredi'],
+                        ['nom' => 'Viande', 'prix' => '60 DH', 'badge' => 'Vendredi'],
+                        ['nom' => 'Tagine de poisson menu de joure salade', 'prix' => '60 DH'],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => 'grillades',
+            'label' => 'Grillades & mer',
+            'kicker' => 'Saveurs de grillades',
+            'photo' => 'poisson.jpg',
+            'lead' => 'Poissons grillés, plats savoureux et grillades mixtes. Les formules royales se préparent sur commande.',
+            'groups' => [
+                [
+                    'title' => 'Nos saveurs de la mer',
+                    'items' => [
+                        ['nom' => 'Brochette de corbine', 'prix' => '100 DH'],
+                        ['nom' => 'Pavee de courbine', 'prix' => '120 DH'],
+                        ['nom' => 'Gambas panné (12p)', 'prix' => '120 DH'],
+                        ['nom' => 'Gambas a la planche (10p)', 'prix' => '75 DH'],
+                        ['nom' => 'Sepia griller', 'prix' => '70 DH'],
+                        ['nom' => 'Gambas / sepia griller', 'prix' => '80 DH'],
+                        ['nom' => 'Calamr farcer', 'prix' => '90 DH'],
+                        ['nom' => 'Poisson griller a la plancha', 'prix' => '95 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos savoureux plats',
+                    'items' => [
+                        ['nom' => 'Émincee de poulet à la créme aux champignons', 'prix' => '60 DH'],
+                        ['nom' => 'Brochettes de poulet a l’oriental', 'prix' => '55 DH'],
+                        ['nom' => 'Filet de veau', 'prix' => '100 DH'],
+                        ['nom' => 'Émincee de bœuf sauce au poivre', 'prix' => '75 DH'],
+                        ['nom' => 'Steak de bœuf', 'prix' => '80 DH'],
+                        ['nom' => 'Steak de poulet', 'prix' => '65 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos saveurs de viandes',
+                    'items' => [
+                        ['nom' => 'Grillade mixte', 'desc' => 'مشوات مختلطة (ميكس).', 'prix' => '100 DH'],
+                        ['nom' => 'Grillade mixte royal 2P', 'desc' => 'مشوات مختلطة (شخصان). Sur commande.', 'prix' => '250 DH', 'badge' => 'Sur commande'],
+                        ['nom' => 'Grillade mixte royal 4P', 'desc' => 'مشوات مختلطة (4 أشخاص). Sur commande.', 'prix' => '500 DH', 'badge' => 'Sur commande'],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => 'restaurant',
+            'label' => 'Carte restaurant',
+            'kicker' => 'Salades, pizzas, pâtes',
+            'photo' => 'pizza.jpg',
+            'lead' => 'Salades, soupes, pizzas, pâtes au choix tagliatelle, pennées ou spaghettis, et risottos.',
+            'groups' => [
+                [
+                    'title' => 'Nos salades',
+                    'items' => [
+                        ['nom' => 'Salade niçoise', 'desc' => 'Pomme de terre, betterave, carotte, thon, maïs, riz, tomate, œuf dur, sauce pesto, vinaigrette.', 'prix' => '40 DH'],
+                        ['nom' => 'Salade russe façon du chef', 'desc' => 'Pomme de terre, carotte, cornichons, thon, petit pois.', 'prix' => '40 DH'],
+                        ['nom' => 'Salade marina', 'desc' => 'Sepia, crevettes, calamar, surimi, tomate cerise, salade, gombas.', 'prix' => '70 DH'],
+                        ['nom' => 'Salade césar', 'desc' => 'Salade romaine, poulet grillé, crouton, parmesan, tomate cerise, œuf dur, sauce césar.', 'prix' => '50 DH'],
+                        ['nom' => 'Salade avocat aux crvettes', 'desc' => 'Avocats, crevettes, sauce cocktails, mangue, poisson, tomate, ognions.', 'prix' => '70 DH'],
+                        ['nom' => 'Salade du chef', 'desc' => 'Salade, thon entier, avocat, mozzarella, fromage rouge, ananas, mangue, noix, raisin sec œuf dur, tomate cerise, sauce du chef.', 'prix' => '75 DH', 'badge' => 'Chef'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos soupes',
+                    'items' => [
+                        ['nom' => 'Crème veloutée de volaille', 'prix' => '35 DH'],
+                        ['nom' => 'Marmite asiatique', 'prix' => '40 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos pizzas',
+                    'items' => [
+                        ['nom' => 'Pizza margarita', 'desc' => 'Olives noires, basilic, mozzarella, origan, coulis de tomates.', 'prix' => '45 DH'],
+                        ['nom' => 'Pizza diavola', 'desc' => 'Jambon de dinde, champignons de Paris, mozzarella, origan, coulis de tomates.', 'prix' => '55 DH'],
+                        ['nom' => 'Pizza tuna', 'desc' => 'Thon, poivrons, capre, mozzarella, origan, oignions, coulis de tomates.', 'prix' => '50 DH'],
+                        ['nom' => 'Pizza verdura', 'desc' => 'Légumes de saison, roquette, mozzarella, origan, champignons, coulis de tomates.', 'prix' => '45 DH'],
+                        ['nom' => 'Pizza dallas', 'desc' => 'Viande hachée, poivrons, champignons de Paris, mozzarella, origan, coulis de tomates.', 'prix' => '50 DH'],
+                        ['nom' => 'Pizza al pollo', 'desc' => 'Blanc de poulet, champignons de Paris, mozzarella, origan, coulis de tomates.', 'prix' => '50 DH'],
+                        ['nom' => 'Pizza césar', 'desc' => 'Sauce césar, mozzarella, poulet grillé, salade romaine, parmesan, sauce de tomate.', 'prix' => '55 DH'],
+                        ['nom' => 'Pizza cheezy', 'desc' => 'Sauce blanche, mozzarella, edam, crème cheese, parmesan, sauce de tomate.', 'prix' => '65 DH'],
+                        ['nom' => 'Pizza frutti di mar', 'desc' => 'Cocktails de fruits de mer, mixte de poivrons, mozzarella, origan, coulis de tomates.', 'prix' => '65 DH'],
+                        ['nom' => 'Pizza calzone', 'desc' => 'Chausson de pate garni d’un mélange à base de mozzarella, origan, coulis de tomates. Garniture au choix : poulet, viande hachée or mixte.', 'prix' => '70 DH'],
+                        ['nom' => 'Pizza 4 saison', 'desc' => 'Blanc de poulet, viande hachée, thon, fruits de mer, sauce de tomate, mozzarella.', 'prix' => '60 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos pastas',
+                    'note' => 'Tagliatelle, pennées, spaghettis.',
+                    'items' => [
+                        ['nom' => 'Arrabiata', 'desc' => 'Sauce tomate, piment, basilic, parmesan.', 'prix' => '35 DH'],
+                        ['nom' => 'Alfredo', 'desc' => 'Sauce crème, poulets, champignons, fromage.', 'prix' => '50 DH'],
+                        ['nom' => 'Al thono', 'desc' => 'Sauce tomate, thon, tomates cerises, olives noirs, fromage.', 'prix' => '45 DH'],
+                        ['nom' => 'Bolognaise', 'desc' => 'Sauce tomate, viande hachée, fromage parmesan.', 'prix' => '55 DH'],
+                        ['nom' => 'Carbonara', 'desc' => 'Sauce crème, jambon de dinde fumée, jaune d’œuf, fromage.', 'prix' => '50 DH'],
+                        ['nom' => 'Fruit de mer', 'desc' => 'Sauce crème, crevettes, calamars, fromage.', 'prix' => '65 DH'],
+                        ['nom' => 'Lasagne bolognaise', 'prix' => '60 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos risottos',
+                    'items' => [
+                        ['nom' => 'Risotto fruits de mer', 'prix' => '70 DH'],
+                        ['nom' => 'Risotto poulet champignon', 'prix' => '55 DH'],
+                        ['nom' => 'Risotto quatro fromage', 'prix' => '60 DH'],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => 'fast-food',
+            'label' => 'Fast food',
+            'kicker' => 'Station fast food',
+            'photo' => 'burger.jpg',
+            'lead' => 'Burgers bœuf et poulet, sandwiches, tacos et fajitas.',
+            'groups' => [
+                [
+                    'title' => 'Beef burgers',
+                    'items' => [
+                        ['nom' => 'Delice burger', 'desc' => 'Laitue, tomate fraiche, oignons caramélisés, viande hachée, fromage cheddar, sauce maison.', 'prix' => '40 DH'],
+                        ['nom' => 'Mexicain burger', 'desc' => 'Guacamole, viande hachée, cornichon, cheddar, sauce maison.', 'prix' => '45 DH'],
+                        ['nom' => 'Douceur burger', 'desc' => 'Laitue, tomate fraiche, oignons caramélisés, viande hachée, œuf, dinde fumée, fromage cheddar, cornichons, sauce maison.', 'prix' => '50 DH'],
+                        ['nom' => 'Smatch burger', 'desc' => 'Oignons grillées, double viande hachée, sauce fromagère, laitue, tomate fraiche.', 'prix' => '60 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Chicken burgers',
+                    'items' => [
+                        ['nom' => 'Chicken burger', 'desc' => 'Laitue, tomate fraiche, oignons caramélisés, chicken pané, fromage cheddar, biggy sauce.', 'prix' => '35 DH'],
+                        ['nom' => 'Chili chicken burger', 'desc' => 'Laitue, tomate fraiche, oignons caramélisés, chicken pané, œuf, fromage cheddar, chili sauce.', 'prix' => '40 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Sandwichs',
+                    'items' => [
+                        ['nom' => 'Le gourmet', 'desc' => 'Pain sandwich, sauce maison, poulets marinées, sauce fromagère, potatos, oignions rings, salad tomate.', 'prix' => '35 DH'],
+                        ['nom' => 'Le fermier', 'desc' => 'Pain sandwich, sauce maison, émincé de bœuf, sauce fromagère, potatos, oignions rings, salad tomate.', 'prix' => '55 DH'],
+                        ['nom' => 'Chicago delice', 'desc' => 'Merguez de bœuf, oignons caramélisés, sauté de poivrons mixte, sauce fromagère, potatos, oignions rings, salad tomate.', 'prix' => '40 DH'],
+                        ['nom' => 'Le villageois', 'desc' => 'Pain sandwich, laitue, tomates fraiches, jambon de dinde fumée, thon, œuf dur, potatos, oignions rings, salad tomate.', 'prix' => '45 DH'],
+                        ['nom' => 'Le capitano', 'desc' => 'Pain sandwich, sauce maison, fruits de mer, sauce fromagère, potatos, oignions rings, salad tomate.', 'prix' => '50 DH'],
+                        ['nom' => 'Festival', 'desc' => 'Pain sandwich, sauce maison, poulets, vainde haché, sauce fromagère, potatos, oignions rings, salad tomate.', 'prix' => '55 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Mexicain tacos',
+                    'items' => [
+                        ['nom' => 'Burritos viande hachée', 'prix' => '40 DH'],
+                        ['nom' => 'Burritos poulet', 'prix' => '40 DH'],
+                        ['nom' => 'Fajitas viande hachée', 'prix' => '45 DH'],
+                        ['nom' => 'Fajitas poulet', 'prix' => '45 DH'],
+                        ['nom' => 'Mexicain tacos', 'prix' => '50 DH'],
+                        ['nom' => 'Tacos royal', 'prix' => '70 DH', 'badge' => 'Royal'],
+                        ['nom' => 'Tacos junior', 'prix' => '35 DH'],
+                        ['nom' => 'Tacos viande hachée', 'prix' => '40 DH'],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => 'asiatique',
+            'label' => 'Asiatique',
+            'kicker' => 'Sélection asiatique',
+            'photo' => 'sushi-bateau.jpg',
+            'lead' => 'Assortiments à partager, rolls 4 ou 8 pièces, makis, poke bowls et bentos sur commande.',
+            'groups' => [
+                [
+                    'title' => 'Nos assortiments',
+                    'items' => [
+                        ['nom' => 'Maguro 20 p', 'prix' => '140 DH'],
+                        ['nom' => 'Tokyo 50 p', 'prix' => '350 DH'],
+                        ['nom' => 'Akita 80 p', 'prix' => '560 DH'],
+                        ['nom' => 'Anago 30 p', 'prix' => '210 DH'],
+                        ['nom' => 'Kyoto 60 p', 'prix' => '420 DH'],
+                        ['nom' => 'Okinawa 120 p', 'prix' => '840 DH', 'badge' => 'À partager'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos speciaux rolls',
+                    'note' => 'Prix 4 pièces / 8 pièces.',
+                    'items' => [
+                        ['nom' => 'California ebi fry', 'desc' => 'Crevette, mangue.', 'prix' => '35 / 65 DH'],
+                        ['nom' => 'California chi tobiko', 'desc' => 'Crevette, cream cheese, avocat.', 'prix' => '50 / 85 DH'],
+                        ['nom' => 'California cream cheese', 'desc' => 'Surimi, avocat, saumon, tobiko, cream cheese.', 'prix' => '40 / 75 DH'],
+                        ['nom' => 'California exotique', 'desc' => 'Crevette, avocat, mangue, cream cheese.', 'prix' => '40 / 70 DH'],
+                        ['nom' => 'California classic', 'desc' => 'Surimi, concombre, avocat.', 'prix' => '35 / 70 DH'],
+                        ['nom' => 'California roll saumon', 'desc' => 'Saumon, avocat, sesame.', 'prix' => '55 / 85 DH'],
+                        ['nom' => 'California saumon épicé', 'desc' => 'Saumon, avocat, shishimi.', 'prix' => '50 / 85 DH'],
+                        ['nom' => 'California thon', 'desc' => 'Avocat, thon, sesame.', 'prix' => '45 / 75 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos frys 5 p',
+                    'items' => [
+                        ['nom' => 'Frit crunhy', 'desc' => 'Crevette, cream cheese, surimi.', 'prix' => '49 DH'],
+                        ['nom' => 'Frit fry ebi fry', 'desc' => 'Crevette, cream cheese.', 'prix' => '50 DH'],
+                        ['nom' => 'Aromaki pané', 'desc' => 'Saumon, surimi, avocat, cream cheese, galette de riz.', 'prix' => '45 DH'],
+                        ['nom' => 'Frit Casablanca', 'desc' => 'Crevette, ananas, cream cheese.', 'prix' => '55 DH'],
+                        ['nom' => 'Saumon burger', 'desc' => 'Saumon pané, fromage cheddar.', 'prix' => '80 DH'],
+                        ['nom' => 'Crevette burger', 'desc' => 'Crevette pané, fromage cheddar.', 'prix' => '70 DH'],
+                        ['nom' => 'Pizza sushi 8 p', 'desc' => 'Saumon, avocat, tobiko, ciboulette, surimi.', 'prix' => '80 DH'],
+                        ['nom' => 'Pizza sushi mozzarelle 8 p', 'desc' => 'Surimi pané, avocat, crevette pané.', 'prix' => '70 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos poke bowls',
+                    'items' => [
+                        ['nom' => 'Poke saumon', 'desc' => 'Riz, saumon, concombre, mangue, avocat, goma wakami.', 'prix' => '75 DH'],
+                        ['nom' => 'Poke beef', 'desc' => 'Riz, émincé de bœuf, mangue, avocat, surimi.', 'prix' => '70 DH'],
+                        ['nom' => 'Poke crevette', 'desc' => 'Riz, crevette pané, surimi pané, mangue, avocat.', 'prix' => '70 DH'],
+                        ['nom' => 'Poke poulet crispy', 'desc' => 'Riz, poulet pané, concombre, mangue, avocat.', 'prix' => '65 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos makis 6 p',
+                    'items' => [
+                        ['nom' => 'Maki saumon cheese', 'prix' => '40 DH'],
+                        ['nom' => 'Maki saumon avocat', 'prix' => '45 DH'],
+                        ['nom' => 'Maki concombre', 'prix' => '35 DH'],
+                        ['nom' => 'Maki thon', 'prix' => '45 DH'],
+                        ['nom' => 'Maki crevette', 'prix' => '45 DH'],
+                        ['nom' => 'Maki surimi', 'prix' => '40 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos futomaki 5 p',
+                    'items' => [
+                        ['nom' => 'Futomaki crevette', 'desc' => 'Crevette, cream cheese, surimi, avocat, tobiko.', 'prix' => '45 DH'],
+                        ['nom' => 'Futomaki saumon', 'desc' => 'Saumon, cream cheese, surimi, avocat, tobik.', 'prix' => '50 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos harumakis 6 p',
+                    'items' => [
+                        ['nom' => 'Harumaki végétarien', 'desc' => 'Concombre, carotte, avocat, laitue, cream cheese.', 'prix' => '55 DH'],
+                        ['nom' => 'Harumaki crevette', 'desc' => 'Crevette, avocat, surimi pané, cream cheese, tobiko.', 'prix' => '65 DH'],
+                        ['nom' => 'Harumaki exotique', 'desc' => 'Crevette, mangue, avocat, cream cheese, tobiko.', 'prix' => '65 DH'],
+                        ['nom' => 'Harumaki saumon', 'desc' => 'Saumon, avocat, surimi, cream cheese, tobiko.', 'prix' => '75 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos speciaux bentos',
+                    'note' => 'Sur commande.',
+                    'items' => [
+                        ['nom' => 'Bento spécial', 'desc' => 'Formule bento préparée sur commande.', 'prix' => 'Sur commande', 'badge' => 'Sur commande'],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => 'desserts',
+            'label' => 'Desserts',
+            'kicker' => 'Sucré',
+            'photo' => 'crepe.jpg',
+            'lead' => 'Crêpes sucrées et salées, gaufres, et desserts individuels.',
+            'groups' => [
+                [
+                    'title' => 'Crêpes sucrées',
+                    'items' => [
+                        ['nom' => 'Kounafa pistache', 'desc' => 'Kounafa, crème pistache, nutella, sauce chocolat blanc.', 'prix' => '35 DH'],
+                        ['nom' => 'Crêpe fruits de saison', 'desc' => 'Nutella, fruits de saison.', 'prix' => '45 DH'],
+                        ['nom' => 'Crêpe choco love', 'desc' => 'Sauce chocolat noir et blanc, nutella, kit kat, oreo, kinder, cookies.', 'prix' => '40 DH'],
+                        ['nom' => 'Crêpe lotus', 'desc' => 'Tartine de crème lotus, fruits sec, sauce crème pistache.', 'prix' => '55 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Crêpes salées',
+                    'items' => [
+                        ['nom' => 'Crêpes savogarde', 'desc' => 'Pomme de terre, jambom, creme f, fromage.', 'prix' => '40 DH'],
+                        ['nom' => 'Crêpes paresien', 'desc' => 'Champignon, dinde fumeé, creame f, fromage.', 'prix' => '45 DH'],
+                        ['nom' => 'Crêpes al pollo', 'desc' => 'Sauce chocolat noir et blanc, nutella, kit kat, oreo, kinder, cookies.', 'prix' => '50 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos gaufres',
+                    'items' => [
+                        ['nom' => 'Gaufre royal chocolat', 'desc' => 'Crème pistache, nutella, oreo, cookies, fruits sec, chantilly.', 'prix' => '45 DH'],
+                        ['nom' => 'Gaufre caramela', 'desc' => 'Sauce caramel maison, kitkat, snickers, fruits de saison, chantilly.', 'prix' => '50 DH'],
+                        ['nom' => 'Gaufre pistaccio', 'desc' => 'Crème de pistache, kounafa, nutella, chocolat blanc.', 'prix' => '40 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Nos desserts individuels',
+                    'items' => [
+                        ['nom' => 'Tranche cake', 'prix' => '20 DH'],
+                        ['nom' => 'Tremp l oil', 'prix' => '35 DH'],
+                        ['nom' => 'Mille feuille', 'prix' => '15 DH'],
+                        ['nom' => 'Cheesecake', 'prix' => '20 DH'],
+                        ['nom' => 'Fondant', 'prix' => '15 DH'],
+                        ['nom' => 'Cake american', 'prix' => '20 DH'],
+                        ['nom' => 'Saint Sebastien', 'prix' => '30 DH', 'badge' => 'Signature'],
+                        ['nom' => 'Cookies americane', 'prix' => '15 DH'],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => 'boissons',
+            'label' => 'Café & boissons',
+            'kicker' => 'Coffee & restaurant',
+            'photo' => 'cafe.jpg',
+            'lead' => 'Cafés, frappuccinos, milkshakes, boissons fraîches, detox, mojitos, cocktails, jus, eaux et sodas.',
+            'groups' => [
+                [
+                    'title' => 'Cafés',
+                    'items' => [
+                        ['nom' => 'Espresso', 'prix' => '15 DH'],
+                        ['nom' => 'Américano', 'prix' => '15 DH'],
+                        ['nom' => 'Café au lait', 'prix' => '15 DH'],
+                        ['nom' => 'Café latté', 'prix' => '15 DH'],
+                        ['nom' => 'Thé marocain', 'prix' => '15 DH'],
+                        ['nom' => 'Lait au chocolat', 'prix' => '18 DH'],
+                        ['nom' => 'Lait froid', 'prix' => '18 DH'],
+                        ['nom' => 'Macchiato', 'prix' => '20 DH'],
+                        ['nom' => 'Mokaccino', 'prix' => '20 DH'],
+                        ['nom' => 'Café aromatisé', 'prix' => '20 DH'],
+                        ['nom' => 'Café doppio', 'prix' => '20 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Frappuccino ice coffée',
+                    'items' => [
+                        ['nom' => 'Ice coffée normal', 'prix' => '25 DH'],
+                        ['nom' => 'Ice coffée oreo', 'prix' => '30 DH'],
+                        ['nom' => 'Ice coffée kitkat', 'prix' => '30 DH'],
+                        ['nom' => 'Ice coffée snickers', 'prix' => '30 DH'],
+                        ['nom' => 'Ice coffée kinder bueno', 'prix' => '30 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Milkshake',
+                    'items' => [
+                        ['nom' => 'Milkshake normal', 'prix' => '25 DH'],
+                        ['nom' => 'Milkshake oreo', 'prix' => '30 DH'],
+                        ['nom' => 'Milkshake kitkat', 'prix' => '30 DH'],
+                        ['nom' => 'Milkshake nutella', 'prix' => '30 DH'],
+                        ['nom' => 'Milkshake snikers', 'prix' => '30 DH'],
+                        ['nom' => 'Milkshake kinder bueno', 'prix' => '30 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Boissons rafraîchissantes',
+                    'items' => [
+                        ['nom' => 'Ice sheken datte', 'prix' => '38 DH'],
+                        ['nom' => 'Ice sheken pistacio', 'prix' => '38 DH'],
+                        ['nom' => 'Mango ice mocka', 'prix' => '40 DH'],
+                        ['nom' => 'Ice americano cold foam', 'prix' => '36 DH'],
+                        ['nom' => 'Ice latte cold foam', 'prix' => '36 DH'],
+                        ['nom' => 'Biscoff cream latte', 'prix' => '36 DH'],
+                        ['nom' => 'Matcha cream', 'prix' => '40 DH'],
+                        ['nom' => 'Matcha latte cold faom', 'prix' => '40 DH'],
+                        ['nom' => 'Strawberry matcha cream', 'prix' => '40 DH'],
+                        ['nom' => 'Bleu burry milk cthocolat', 'prix' => '38 DH'],
+                        ['nom' => 'Bleu spanish latte', 'prix' => '38 DH'],
+                        ['nom' => 'Bleu vanilla latte', 'prix' => '38 DH'],
+                        ['nom' => 'Magical iced latte', 'prix' => '40 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Detox',
+                    'items' => [
+                        ['nom' => 'Vert vitaminé', 'desc' => 'Citron, gingembre, concombre, menthe.', 'prix' => '38 DH'],
+                        ['nom' => 'Good morning', 'desc' => 'Orange, carotte, betterave, gingembre.', 'prix' => '38 DH'],
+                        ['nom' => 'Le régulateur', 'desc' => 'Tomates, carottes, concombre, persil.', 'prix' => '38 DH'],
+                        ['nom' => 'Infusions', 'desc' => 'Lipton, verveine, citron, vanille, pêche.', 'prix' => '18 DH'],
+                        ['nom' => 'Chocolats à l’ancienne', 'desc' => 'Classique, vanille, orange, noisette, fraise, framboise.', 'prix' => '24 DH'],
+                        ['nom' => 'Cappuccinos', 'desc' => 'Classique, vanille, noisette, caramel.', 'prix' => '20 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Mojitos',
+                    'items' => [
+                        ['nom' => 'Virgin mojito', 'prix' => '30 DH'],
+                        ['nom' => 'Passion fruts mojito', 'prix' => '35 DH'],
+                        ['nom' => 'Bleu burry mojito', 'prix' => '35 DH'],
+                        ['nom' => 'Bleu sky mojito', 'prix' => '35 DH'],
+                        ['nom' => 'Green mango mojito', 'prix' => '35 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Cocktails',
+                    'items' => [
+                        ['nom' => 'Suite pink', 'prix' => '35 DH'],
+                        ['nom' => 'Blue motion', 'prix' => '35 DH'],
+                        ['nom' => 'Bob marley', 'prix' => '35 DH'],
+                        ['nom' => 'Red honey moon', 'prix' => '35 DH'],
+                        ['nom' => 'Pina colada', 'prix' => '35 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Jus',
+                    'items' => [
+                        ['nom' => 'Oranges', 'prix' => '25 DH'],
+                        ['nom' => 'Bananes', 'prix' => '25 DH'],
+                        ['nom' => 'Pommes', 'prix' => '25 DH'],
+                        ['nom' => 'Citron', 'prix' => '30 DH'],
+                        ['nom' => 'Citron gingembre', 'prix' => '30 DH'],
+                        ['nom' => 'Mangues', 'prix' => '30 DH'],
+                        ['nom' => 'Fraises', 'prix' => '30 DH'],
+                        ['nom' => 'Avocats', 'prix' => '30 DH'],
+                    ],
+                ],
+                [
+                    'title' => 'Eaux et sodas',
+                    'items' => [
+                        ['nom' => 'Eau minéral 50 cl', 'prix' => '10 DH'],
+                        ['nom' => 'Eau gazeuse 50 cl', 'prix' => '12 DH'],
+                        ['nom' => 'Soda 33 cl', 'prix' => '12 DH'],
+                        ['nom' => 'Eau minéral 1,5 l', 'prix' => '15 DH'],
+                        ['nom' => 'Oulmes 1 l', 'prix' => '18 DH'],
+                        ['nom' => 'Soda 1 l', 'desc' => 'Schweppes citron, Hawaï, Coca Zero, Coca.', 'prix' => '18 DH'],
+                    ],
+                ],
+            ],
+        ],
+    ],
+];
