@@ -4698,7 +4698,7 @@
             display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:13px;font-weight:700;
         }
         #adm-fiche-archive .fa-sheet-head{
-            display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 10px;
+            display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 10px;flex-wrap:wrap;
         }
         #adm-fiche-archive .fa-sheet-head h3{margin:0}
         #adm-fiche-archive .fa-print-ico{
@@ -4720,7 +4720,40 @@
         }
         #adm-fiche-archive .fa-filters .btn-ghost{border:1px solid rgba(197,160,89,.35);background:#fff;color:#8a6a2f}
         #adm-fiche-archive tr.fa-miss td{background:#fff4f1;color:#8a2b22}
-        @media(max-width:1100px){#adm-fiche-archive .fa-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        /* Titre et cartes KPI fixes : seule la zone des tableaux (#faSheets) défile. .content est une colonne flex. */
+        #adm-fiche-archive.panel.active{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden}
+        #adm-fiche-archive > .bc-head,#adm-fiche-archive .fa-kpis{flex:0 0 auto}
+        #adm-fiche-archive #faSheets{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+        #adm-fiche-archive #faSheets .bc-table-card:first-child{margin-top:0}
+        #adm-fiche-archive .fa-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+        @media(max-width:900px),(max-height:620px){
+            #adm-fiche-archive.panel.active{display:block;overflow:visible}
+            #adm-fiche-archive #faSheets{overflow:visible}
+        }
+        @media print{
+            #adm-fiche-archive.panel.active{display:block;overflow:visible}
+            #adm-fiche-archive #faSheets{overflow:visible}
+        }
+        #adm-fiche-archive .fa-kpis .bc-card{padding:14px 16px 12px 20px;border:1px solid var(--fa-bd);background:linear-gradient(135deg,var(--fa-bg) 0%,#fff 75%)}
+        #adm-fiche-archive .fa-kpis .bc-accent{background:var(--fa-c)!important}
+        #adm-fiche-archive .fa-kpis .bc-lbl{color:var(--fa-c)}
+        #adm-fiche-archive .fa-kpis .bc-val{font-size:28px;white-space:nowrap;color:var(--fa-ink)}
+        #adm-fiche-archive .fa-c-total{--fa-c:#b8862e;--fa-bg:#fbf3df;--fa-bd:#ecd9a8;--fa-ink:#6b4a10}
+        #adm-fiche-archive .fa-c-occ{--fa-c:#2563eb;--fa-bg:#e7efff;--fa-bd:#c4d6fb;--fa-ink:#1e3a8a}
+        #adm-fiche-archive .fa-c-ach{--fa-c:#ea580c;--fa-bg:#ffeddf;--fa-bd:#fbcfae;--fa-ink:#9a3412}
+        #adm-fiche-archive .fa-c-paye{--fa-c:#16a34a;--fa-bg:#e5f7ea;--fa-bd:#bde8c9;--fa-ink:#14532d}
+        #adm-fiche-archive .fa-c-esp{--fa-c:#0d9488;--fa-bg:#e0f5f2;--fa-bd:#b2e4dd;--fa-ink:#134e4a}
+        #adm-fiche-archive .fa-c-solde{--fa-c:#dc2626;--fa-bg:#fde8e8;--fa-bd:#f6c4c4;--fa-ink:#7f1d1d}
+        #adm-fiche-archive .fa-sub{margin-top:6px;font-size:11px;line-height:1.35;color:var(--muted);text-transform:none;letter-spacing:0}
+        #adm-fiche-archive .fa-per{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        #adm-fiche-archive .fa-per select{
+            height:36px;border:1px solid rgba(197,160,89,.35);border-radius:10px;padding:0 10px;background:#fff;
+            font-family:inherit;font-size:12px;font-weight:700;color:#0a1736;cursor:pointer;
+        }
+        #adm-fiche-archive .fa-count{font-size:11px;font-weight:700;color:#8a6a2f;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+        #adm-fiche-archive tfoot td{font-weight:800;background:#faf6ea;color:#0a1736}
+        @media(max-width:1100px){#adm-fiche-archive .fa-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:640px){#adm-fiche-archive .fa-kpis{grid-template-columns:1fr}}
         @media print{
             body.fa-print .sidebar, body.fa-print .topbar, body.fa-print .sb-item, body.fa-print #faPrint, body.fa-print .fa-print-ico{display:none!important}
             body.fa-print .panel{display:none!important}
@@ -9413,28 +9446,17 @@ window.AJ_IS_DEV=@json($isDeveloper);
             <section class="panel" id="adm-fiche-archive">
                 <div class="bc-head bc-head-row">
                     <div>
-                        <div class="bc-kicker">Développeur</div>
                         <h2 class="serif">Fiche Archive</h2>
-                        <p id="faMeta" style="margin:6px 0 0;font-size:12px;color:#6b7280">Journal de toute l’activité de l’hôtel. Recherche par jour, copies conservées même si le serveur n’a pas confirmé.</p>
                     </div>
                     <button type="button" class="btn-gold arch-print-btn" id="faPrint" title="Imprimer / PDF">Imprimer / PDF</button>
                 </div>
-                <div class="fa-filters">
-                    <label>Jour <input type="date" id="faJour"></label>
-                    <label>De <input type="date" id="faFrom"></label>
-                    <label>À <input type="date" id="faTo"></label>
-                    <label>Mois <input type="month" id="faMonth"></label>
-                    <label>Nom client <input type="search" id="faClient" placeholder="Nom du client"></label>
-                    <label>Nom responsable <input type="search" id="faResp" placeholder="Nom du responsable"></label>
-                    <button type="button" class="btn-gold" id="faSearch">Rechercher</button>
-                    <button type="button" class="btn-ghost" id="faReset">24 h</button>
-                </div>
-                <div class="bc-cards">
-                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Réservations</div><div class="bc-val" id="faCountResa">0</div></article>
-                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">C-Occupées</div><div class="bc-val" id="faCountOcc">0</div></article>
-                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Balance séjours</div><div class="bc-val" id="faCountBal">0</div></article>
-                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Recettes</div><div class="bc-val" id="faCountRec">0</div></article>
-                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Achats</div><div class="bc-val" id="faCountAch">0</div></article>
+                <div class="bc-cards fa-kpis">
+                    <article class="bc-card fa-c-total"><span class="bc-accent"></span><div class="bc-lbl">Montant total</div><div class="bc-val" id="faKTotal">0.00</div><div class="fa-sub">Séjours clôturés + C-occupées + recettes restau</div></article>
+                    <article class="bc-card fa-c-occ"><span class="bc-accent"></span><div class="bc-lbl">Total C-occupées</div><div class="bc-val" id="faKOcc">0.00</div><div class="fa-sub" id="faKOccSub">&nbsp;</div></article>
+                    <article class="bc-card fa-c-ach"><span class="bc-accent"></span><div class="bc-lbl">Total achats</div><div class="bc-val" id="faKAch">0.00</div><div class="fa-sub" id="faKAchSub">&nbsp;</div></article>
+                    <article class="bc-card fa-c-paye"><span class="bc-accent"></span><div class="bc-lbl">Total payé</div><div class="bc-val" id="faKPaye">0.00</div><div class="fa-sub">Séjours + recettes restau</div></article>
+                    <article class="bc-card fa-c-esp"><span class="bc-accent"></span><div class="bc-lbl">Total Esp</div><div class="bc-val" id="faKEsp">0.00</div><div class="fa-sub">Espèces (recettes restau comptées en espèces)</div></article>
+                    <article class="bc-card fa-c-solde"><span class="bc-accent"></span><div class="bc-lbl">Total solde</div><div class="bc-val" id="faKSolde">0.00</div><div class="fa-sub">Reste à payer sur les séjours</div></article>
                 </div>
                 <div id="faSheets"></div>
             </section>
@@ -27509,121 +27531,138 @@ window.FICHEARCH=(function(){
         {k:'montant',l:'Montant',fmt:r=>money(r.montant)},{k:'paye',l:'Payé',fmt:r=>money(r.paye)},
         {k:'solde',l:'Solde',fmt:r=>money(r.solde)}
     ];
+    /* 5 tableaux ; chacun a son propre filtre Mois / Année (date utilisée : dateKey). sum = colonnes totalisées en pied de tableau. */
+    const ORDER_ST={nouvelle:'Nouvelle',en_preparation:'En préparation',prete:'Prête',servie:'Servie',annulee:'Annulée'};
     const sheets=[
-        {id:'reservations',title:'Réservations confirmées',key:'reservations',cols:stayCols},
-        {id:'events',title:'Réservations et mouvements',key:'events',cols:stayCols.concat([{k:'archive',l:'Archive'}]),miss:true},
-        {id:'occupees',title:'C-Occupées',key:'occupees',cols:stayCols},
-        {id:'balance',title:'Balance séjours',key:'balance_sejours',cols:stayCols},
-        {id:'paiement',title:'Balance paiement',key:'balance_paiement',cols:[
-            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'ref',l:'Réf'},{k:'nom',l:'Client'},
-            {k:'montant',l:'Montant',fmt:r=>money(r.montant)},{k:'type',l:'Type'},{k:'nreg',l:'N° rég'},
-            {k:'bnq',l:'Banque'},{k:'tire',l:'Tiré'},{k:'encaisse',l:'Encaissé',fmt:r=>showDate(r.encaisse)},
-            {k:'solde',l:'Solde',fmt:r=>money(r.solde)}
-        ]},
-        {id:'clients',title:'Balance clients',key:'balance_clients',cols:[
-            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'ref',l:'Réf'},{k:'nom',l:'Client'},{k:'num',l:'Chambre'},
-            {k:'nuits',l:'Nuits'},{k:'tarif',l:'Tarif',fmt:r=>money(r.tarif)},{k:'montant',l:'Total',fmt:r=>money(r.montant)},
-            {k:'paye',l:'Payé',fmt:r=>money(r.paye)},{k:'type',l:'Type'},{k:'solde',l:'Solde',fmt:r=>money(r.solde)}
-        ]},
-        {id:'fiches',title:'Fiche clients',key:'fiches_clients',cols:[
-            {k:'nom',l:'Client'},{k:'cin',l:'CIN'},{k:'nationalite',l:'Nationalité'},{k:'tel',l:'Tél'},
-            {k:'num',l:'Chambre'},{k:'date',l:'Arrivée',fmt:r=>showDate(r.date)},{k:'depart',l:'Départ',fmt:r=>showDate(r.depart)},
-            {k:'responsable',l:'Responsable'}
-        ]},
-        {id:'factures',title:'Factures clients',key:'factures_clients',cols:[
-            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'num',l:'N° facture'},{k:'nom',l:'Client'},{k:'cin',l:'CIN'},
-            {k:'chambre',l:'Chambre'},{k:'arrDate',l:'Arrivée',fmt:r=>showDate(r.arrDate)},{k:'depDate',l:'Départ',fmt:r=>showDate(r.depDate)},
-            {k:'nuits',l:'Nuits'},{k:'total',l:'Total',fmt:r=>money(r.total)},{k:'type',l:'Type'}
-        ]},
-        {id:'web',title:'Réservations en ligne',key:'reservations_web',cols:[
-            {k:'ref',l:'Réf'},{k:'nom',l:'Client'},{k:'num',l:'Chambre'},{k:'date',l:'Arrivée',fmt:r=>showDate(r.date)},
-            {k:'depart',l:'Départ',fmt:r=>showDate(r.depart)},{k:'tel',l:'Tél'},{k:'status',l:'Statut'},
-            {k:'montant',l:'Montant',fmt:r=>money(r.montant)}
-        ]},
-        {id:'recettes',title:'Recette',key:'recettes',cols:[
-            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'num',l:'N° reçu'},{k:'montant',l:'Montant',fmt:r=>money(r.montant)}
-        ]},
-        {id:'etats',title:'État commande',key:'etats_commande',cols:[
-            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'numEtat',l:'N° état'},{k:'frnsNom',l:'Fournisseur'},
-            {k:'qte',l:'Qté'},{k:'montant',l:'Montant',fmt:r=>money(r.montant)},{k:'statut',l:'Statut'},{k:'envoyePar',l:'Envoyé par'}
-        ]},
-        {id:'bons',title:'Bons d\'achat',key:'bons',cols:[
+        {id:'occupees',title:'Réservations confirmées (C-occupées actuelles)',key:'occupees',dateKey:'date',cols:stayCols,sum:['montant','paye','solde']},
+        {id:'balance',title:'Balance séjours',key:'balance_sejours',dateKey:'date',cols:stayCols,sum:['montant','paye','solde']},
+        {id:'bons',title:'Achats',key:'bons',dateKey:'date',cols:[
             {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'num',l:'N° bon'},{k:'etatNum',l:'État'},{k:'frnsNom',l:'Fournisseur'},
-            {k:'total',l:'Total',fmt:r=>money(r.total)},{k:'typeRegl',l:'Type rég'},{k:'echeance',l:'Échéance'}
-        ]},
-        {id:'reglements',title:'Règlements achats',key:'reglements_achats',cols:[
-            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'ref',l:'Réf'},{k:'type',l:'Type'},{k:'num',l:'N°'},
-            {k:'banq',l:'Banque'},{k:'tire',l:'Tiré'},{k:'montant',l:'Montant',fmt:r=>money(r.montant)},{k:'statut',l:'Statut'}
-        ]},
-        {id:'stock',title:'Mouvement stock',key:'mouvements_stock',cols:[
-            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'produit',l:'Produit'},{k:'qte',l:'Qté'},
-            {k:'type',l:'Type'},{k:'frnsNom',l:'Fournisseur'}
-        ]}
+            {k:'typeRegl',l:'Type rég'},{k:'echeance',l:'Échéance'},
+            {k:'total',l:'Total',fmt:r=>money(r.total)},{k:'paye',l:'Payé',fmt:r=>money(r.paye)},{k:'solde',l:'Solde',fmt:r=>money(r.solde)}
+        ],sum:['total','paye','solde']},
+        {id:'recettes',title:'Recettes restau',key:'recettes',dateKey:'date',cols:[
+            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'num',l:'N° reçu'},{k:'montant',l:'Montant',fmt:r=>money(r.montant)}
+        ],sum:['montant']},
+        {id:'app',title:'Commandes en ligne depuis l’app',key:'commandes_app',dateKey:'date',cols:[
+            {k:'date',l:'Date',fmt:r=>showDate(r.date)},{k:'num',l:'N° commande'},{k:'nom',l:'Client'},{k:'tel',l:'Tél'},
+            {k:'mode',l:'Mode'},{k:'lieu',l:'Table / chambre / adresse'},{k:'status',l:'Statut',fmt:r=>ORDER_ST[r.status]||r.status||'—'},
+            {k:'montant',l:'Montant',fmt:r=>money(r.montant)}
+        ],sum:['montant']}
     ];
+    const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+    const nowYm=(()=>{const d=new Date();return {y:String(d.getFullYear()),m:String(d.getMonth()+1).padStart(2,'0')};})();
+    const per={};
+    sheets.forEach(s=>{per[s.id]={y:nowYm.y,m:nowYm.m};});
+    const num=v=>{const n=Number(String(v==null?'':v).replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:0;};
     let lastData={};
     function cell(row,col){
         const raw=col.fmt?col.fmt(row):(row?.[col.k]);
         return raw==null||raw===''?'—':raw;
     }
+    const listOf=sheet=>Array.isArray(lastData[sheet.key])?lastData[sheet.key]:[];
+    /* Lignes du tableau pour le mois / l'année choisis (vide = tous). */
+    function filtered(sheet){
+        const p=per[sheet.id]||{y:'',m:''};
+        return listOf(sheet).filter(r=>{
+            const d=String(r?.[sheet.dateKey]||'').slice(0,10);
+            if(p.y&&d.slice(0,4)!==p.y)return false;
+            if(p.m&&d.slice(5,7)!==p.m)return false;
+            return true;
+        }).sort((a,b)=>String(b?.[sheet.dateKey]||'').localeCompare(String(a?.[sheet.dateKey]||'')));
+    }
+    function yearsOf(sheet){
+        const ys=new Set([nowYm.y]);
+        listOf(sheet).forEach(r=>{const y=String(r?.[sheet.dateKey]||'').slice(0,4);if(/^\d{4}$/.test(y))ys.add(y);});
+        return Array.from(ys).sort().reverse();
+    }
     function rowsHtml(list,sheet){
         const cols=sheet.cols.length;
-        if(!Array.isArray(list)||!list.length)return '<tr class="empty-row"><td colspan="'+cols+'">Aucune donnée sur cette période.</td></tr>';
-        return list.map(r=>{
-            const miss=sheet.miss&&r.archive==='Non confirmée serveur';
-            return '<tr'+(miss?' class="fa-miss"':'')+'>'+sheet.cols.map(c=>'<td>'+esc(cell(r,c))+'</td>').join('')+'</tr>';
-        }).join('');
+        if(!list.length)return '<tr class="empty-row"><td colspan="'+cols+'">Aucune donnée sur cette période.</td></tr>';
+        return list.map(r=>'<tr>'+sheet.cols.map(c=>'<td>'+esc(cell(r,c))+'</td>').join('')+'</tr>').join('');
+    }
+    function footHtml(list,sheet){
+        if(!sheet.sum||!list.length)return '';
+        return '<tfoot><tr>'+sheet.cols.map((c,i)=>{
+            if(sheet.sum.includes(c.k))return '<td>'+esc(money(list.reduce((s,r)=>s+num(r?.[c.k]),0)))+'</td>';
+            return '<td>'+(i===0?'TOTAL':'')+'</td>';
+        }).join('')+'</tr></tfoot>';
+    }
+    function perHtml(sheet){
+        const p=per[sheet.id];
+        return '<div class="fa-per">'
+            +'<select data-fa-m="'+esc(sheet.id)+'" aria-label="Mois"><option value="">Tous les mois</option>'
+            +MONTHS.map((l,i)=>{const v=String(i+1).padStart(2,'0');return '<option value="'+v+'"'+(p.m===v?' selected':'')+'>'+l+'</option>';}).join('')
+            +'</select>'
+            +'<select data-fa-y="'+esc(sheet.id)+'" aria-label="Année"><option value="">Toutes les années</option>'
+            +yearsOf(sheet).map(y=>'<option value="'+y+'"'+(p.y===y?' selected':'')+'>'+y+'</option>').join('')
+            +'</select>'
+            +'<span class="fa-count" data-fa-c="'+esc(sheet.id)+'"></span>'
+            +'<button type="button" class="fa-print-ico" data-fa-sheet="'+esc(sheet.id)+'" title="Imprimer '+esc(sheet.title)+'" aria-label="Imprimer '+esc(sheet.title)+'">'+printIco+'</button>'
+            +'</div>';
+    }
+    function paintTable(sheet){
+        const box=document.querySelector('#faSheets [data-fa-box="'+sheet.id+'"]');
+        if(!box)return;
+        const list=filtered(sheet);
+        box.innerHTML='<table class="arch-table" style="min-width:980px"><thead><tr>'
+            +sheet.cols.map(c=>'<th>'+esc(c.l)+'</th>').join('')
+            +'</tr></thead><tbody>'+rowsHtml(list,sheet)+'</tbody>'+footHtml(list,sheet)+'</table>';
+        const c=document.querySelector('#faSheets [data-fa-c="'+sheet.id+'"]');
+        if(c)c.textContent=list.length+' ligne'+(list.length>1?'s':'');
     }
     function paintSheets(){
         const host=document.getElementById('faSheets');
         if(!host)return;
-        host.innerHTML=sheets.map((sheet,idx)=>{
-            const list=Array.isArray(lastData[sheet.key])?lastData[sheet.key]:[];
-            return '<div class="block bc-table-card">'
-                +'<div class="fa-sheet-head"'+(idx===0?' style="margin-top:0"':'')+'>'
-                +'<h3 class="serif">'+esc(sheet.title)+'</h3>'
-                +'<button type="button" class="fa-print-ico" data-fa-sheet="'+esc(sheet.id)+'" title="Imprimer '+esc(sheet.title)+'" aria-label="Imprimer '+esc(sheet.title)+'">'+printIco+'</button>'
-                +'</div>'
-                +'<div class="table-wrap"><table class="arch-table" style="min-width:980px"><thead><tr>'
-                +sheet.cols.map(c=>'<th>'+esc(c.l)+'</th>').join('')
-                +'</tr></thead><tbody>'+rowsHtml(list,sheet)+'</tbody></table></div></div>';
-        }).join('');
+        host.innerHTML=sheets.map((sheet,idx)=>'<div class="block bc-table-card">'
+            +'<div class="fa-sheet-head"'+(idx===0?' style="margin-top:0"':'')+'>'
+            +'<h3 class="serif">'+esc(sheet.title)+'</h3>'+perHtml(sheet)
+            +'</div>'
+            +'<div class="table-wrap" data-fa-box="'+esc(sheet.id)+'"></div></div>').join('');
+        sheets.forEach(paintTable);
     }
-    function faQuery(){
-        const q=new URLSearchParams();
-        const jour=document.getElementById('faJour')?.value||'';
-        const from=document.getElementById('faFrom')?.value||'';
-        const to=document.getElementById('faTo')?.value||'';
-        const month=document.getElementById('faMonth')?.value||'';
-        const client=document.getElementById('faClient')?.value||'';
-        const responsable=document.getElementById('faResp')?.value||'';
-        if(jour)q.set('jour',jour);
-        if(from)q.set('from',from);
-        if(to)q.set('to',to);
-        if(month)q.set('month',month);
-        if(client.trim())q.set('client',client.trim());
-        if(responsable.trim())q.set('responsable',responsable.trim());
-        const s=q.toString();
-        return s?('?'+s):'';
+    /* KPI : toujours sur toute la période (depuis le début). */
+    function paintKpis(){
+        const sum=(list,k)=>list.reduce((s,r)=>s+num(r?.[k]),0);
+        const occ=Array.isArray(lastData.occupees)?lastData.occupees:[];
+        const closed=Array.isArray(lastData.balance_sejours)?lastData.balance_sejours:[];
+        const rec=Array.isArray(lastData.recettes)?lastData.recettes:[];
+        const bons=Array.isArray(lastData.bons)?lastData.bons:[];
+        const stays=occ.concat(closed);
+        const totalRec=sum(rec,'montant');
+        const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=money(v);};
+        set('faKTotal',sum(closed,'montant')+sum(occ,'montant')+totalRec);
+        set('faKOcc',sum(occ,'montant'));
+        set('faKAch',sum(bons,'total'));
+        set('faKPaye',sum(stays,'paye')+totalRec);
+        set('faKEsp',sum(stays,'esp')+totalRec);
+        set('faKSolde',sum(stays,'solde'));
+        const occSub=document.getElementById('faKOccSub');
+        if(occSub)occSub.textContent=occ.length+' chambre'+(occ.length>1?'s':'')+' en cours';
+        const achSub=document.getElementById('faKAchSub');
+        if(achSub)achSub.textContent='Payé '+money(sum(bons,'paye'))+' · Solde '+money(sum(bons,'solde'));
     }
     function printSheet(id){
         const sheet=sheets.find(s=>s.id===id);
         if(!sheet)return;
-        const list=Array.isArray(lastData[sheet.key])?lastData[sheet.key]:[];
+        const list=filtered(sheet);
+        const p=per[sheet.id]||{};
+        const period=(p.m?MONTHS[Number(p.m)-1]+' ':'')+(p.y||(p.m?'':'Toutes périodes'));
         const w=window.open('','_blank','width=980,height=720');
         if(!w)return;
         const body=list.length
             ? list.map(r=>'<tr>'+sheet.cols.map(c=>'<td>'+esc(cell(r,c))+'</td>').join('')+'</tr>').join('')
             : '<tr><td colspan="'+sheet.cols.length+'">Aucune donnée sur cette période.</td></tr>';
-        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Fiche Archive · '+esc(sheet.title)+'</title><style>body{font-family:Georgia,serif;padding:28px;color:#1a2332;text-transform:uppercase}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}h2{margin:18px 0 10px;font-size:18px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #d9d0bc;padding:8px 10px;text-align:left;font-size:12px}th{background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase}</style></head><body><h1>Al Jazeera Hotel</h1><p>Fiche Archive</p><h2>'+esc(sheet.title)+'</h2><table><thead><tr>'+sheet.cols.map(c=>'<th>'+esc(c.l)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></body></html>');
+        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Fiche Archive · '+esc(sheet.title)+'</title><style>body{font-family:Georgia,serif;padding:28px;color:#1a2332;text-transform:uppercase}h1{text-align:center;font-size:26px;margin:0}p{text-align:center;color:#6b7280}h2{margin:18px 0 10px;font-size:18px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #d9d0bc;padding:8px 10px;text-align:left;font-size:12px}th{background:#0a1736;color:#f6efdd;font-family:Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase}tfoot td{font-weight:700;background:#faf6ea}</style></head><body><h1>Al Jazeera Hotel</h1><p>Fiche Archive · '+esc(period)+'</p><h2>'+esc(sheet.title)+'</h2><table><thead><tr>'+sheet.cols.map(c=>'<th>'+esc(c.l)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody>'+footHtml(list,sheet)+'</table></body></html>');
         w.document.close();
         w.focus();
         w.print();
     }
     async function render(){
         if(window.AJ_IS_DEV!==true)return;
-        const meta=document.getElementById('faMeta');
         try{
-            const res=await fetch(window.AJ_FICHE_ARCHIVE_API+faQuery(),{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
+            /* Toute l'archive depuis le début : les KPI la totalisent, chaque tableau filtre ensuite par mois / année. */
+            const res=await fetch(window.AJ_FICHE_ARCHIVE_API+'?from=2000-01-01&to='+(Number(nowYm.y)+5)+'-12-31',{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
             if(res.status===403||res.status===401){
                 window.AJ_SESSION?.lockExpired?.('expired');
                 return;
@@ -27631,52 +27670,21 @@ window.FICHEARCH=(function(){
             if(!res.ok)throw new Error('archive');
             const data=await res.json();
             lastData=data&&typeof data==='object'?data:{};
-            document.getElementById('faCountResa').textContent=String(data?.counts?.reservations||0);
-            document.getElementById('faCountOcc').textContent=String(data?.counts?.occupees||0);
-            document.getElementById('faCountBal').textContent=String(data?.counts?.balance_sejours||0);
-            document.getElementById('faCountRec').textContent=String(data?.counts?.recettes||0);
-            document.getElementById('faCountAch').textContent=String((data?.counts?.bons||0)+(data?.counts?.reglements_achats||0)+(data?.counts?.etats_commande||0));
+            paintKpis();
             paintSheets();
-            if(meta){
-                const miss=Number(data?.counts?.non_confirmees||0);
-                const label=data.range==='jour'?'Journal du jour. ':(data.range==='24h'?'Journal des 24 dernières heures. ':'Résultat de recherche. ');
-                meta.textContent=label+'Généré le '+(data.generated_at||'')+'. '+(miss?miss+' saisie(s) non confirmée(s) par le serveur.':'Toutes les saisies affichées sont confirmées.');
-            }
         }catch(e){
-            if(meta)meta.textContent='Impossible de charger la Fiche Archive pour le moment.';
+            const host=document.getElementById('faSheets');
+            if(host)host.innerHTML='<div class="block bc-table-card"><p class="empty-row" style="margin:0;padding:14px">Impossible de charger la Fiche Archive pour le moment.</p></div>';
         }
     }
-    document.getElementById('faSearch')?.addEventListener('click',()=>render());
-    document.getElementById('faJour')?.addEventListener('change',()=>{
-        const jour=document.getElementById('faJour')?.value||'';
-        if(!jour)return;
-        const from=document.getElementById('faFrom');
-        const to=document.getElementById('faTo');
-        const month=document.getElementById('faMonth');
-        if(from)from.value=jour;
-        if(to)to.value=jour;
-        if(month)month.value='';
-        render();
-    });
-    document.getElementById('faReset')?.addEventListener('click',()=>{
-        ['faJour','faFrom','faTo','faMonth','faClient','faResp'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-        render();
-    });
-    document.getElementById('faMonth')?.addEventListener('change',()=>{
-        const month=document.getElementById('faMonth')?.value||'';
-        if(!month)return;
-        const jour=document.getElementById('faJour');
-        const from=document.getElementById('faFrom');
-        const to=document.getElementById('faTo');
-        if(jour)jour.value='';
-        if(from)from.value=month+'-01';
-        if(to){
-            const end=new Date(Number(month.slice(0,4)), Number(month.slice(5,7)), 0);
-            to.value=month+'-'+String(end.getDate()).padStart(2,'0');
-        }
-    });
-    ['faClient','faResp'].forEach(id=>{
-        document.getElementById(id)?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();render();}});
+    document.getElementById('faSheets')?.addEventListener('change',e=>{
+        const t=e.target;
+        const id=t.getAttribute('data-fa-m')||t.getAttribute('data-fa-y');
+        const sheet=sheets.find(s=>s.id===id);
+        if(!sheet)return;
+        if(t.hasAttribute('data-fa-m'))per[id].m=t.value;
+        else per[id].y=t.value;
+        paintTable(sheet);
     });
     document.getElementById('faPrint')?.addEventListener('click',()=>{
         document.body.classList.add('fa-print');

@@ -56,6 +56,7 @@ class HotelDayArchive
                 $seen[$key] = true;
             }
             if (self::closedInWindow($row, $fromMs, $toMs) && self::matches($presented, $fromMs, $toMs, $client, $responsable, $namedSearch, '')) {
+                $presented['esp'] = self::espOf($row);
                 $closed[] = $presented;
             }
             if (self::isConfirmedStay($row) && self::stayTouchesWindow($row, $fromMs, $toMs, $rangeLabel) && self::namesMatch($presented, $client, $responsable)) {
@@ -80,6 +81,7 @@ class HotelDayArchive
                     ? self::namesMatch($presented, $client, $responsable)
                     : (self::stayOverlapsWindow($resa, $fromMs, $toMs) && self::namesMatch($presented, $client, $responsable));
                 if ($keepOccupied) {
+                    $presented['esp'] = self::espOf($resa);
                     $occupied[] = $presented;
                 }
             }
@@ -161,6 +163,58 @@ class HotelDayArchive
         $etats = self::filterList($state['aj_etat_cmd'] ?? [], $fromMs, $toMs, $client, ['date'], ['frnsNom', 'envoyePar']);
         $bons = self::filterList($state['aj_bons'] ?? [], $fromMs, $toMs, $client, ['date'], ['frnsNom']);
         $reglements = self::filterList($state['aj_regls'] ?? [], $fromMs, $toMs, $client, ['date'], ['tire', 'ref']);
+
+        // Payé / solde de chaque bon d'achat : tous les règlements payés rattachés au bon, quelle que soit leur date.
+        $paidByBon = [];
+        $allRegls = $state['aj_regls'] ?? [];
+        foreach (is_array($allRegls) ? $allRegls : (array) $allRegls as $regl) {
+            if (! is_array($regl) || ! empty($regl['_deleted']) || (string) ($regl['bonId'] ?? '') === '') {
+                continue;
+            }
+            if ((string) ($regl['statut'] ?? 'paye') !== 'paye') {
+                continue;
+            }
+            $paidByBon[(string) $regl['bonId']] = ($paidByBon[(string) $regl['bonId']] ?? 0) + (float) ($regl['montant'] ?? 0);
+        }
+        foreach ($bons as $i => $bon) {
+            $total = (float) ($bon['total'] ?? 0);
+            $paid = min($total, (float) ($paidByBon[(string) ($bon['id'] ?? '')] ?? 0));
+            $bons[$i]['paye'] = round($paid, 2);
+            $bons[$i]['solde'] = round($total - $paid, 2);
+            unset($bons[$i]['lines']);
+        }
+
+        $commandesApp = [];
+        try {
+            // Toutes les commandes de la période, archivées comprises (la cloche, elle, n'affiche que les récentes).
+            $orders = \App\Models\RestauOrder::query()
+                ->whereBetween('ordered_at', [date('Y-m-d H:i:s', (int) floor($fromMs / 1000)), date('Y-m-d H:i:s', (int) floor($toMs / 1000))])
+                ->orderByDesc('ordered_at')->limit(5000)->get()
+                ->map(fn ($o) => RestauOrders::toArray($o))->all();
+        } catch (\Throwable) {
+            $orders = [];
+        }
+        foreach ($orders as $order) {
+            $at = (string) ($order['at'] ?? '');
+            $day = $at !== '' ? \Illuminate\Support\Carbon::parse($at)->setTimezone('Africa/Casablanca')->format('Y-m-d') : '';
+            if ($day === '') {
+                continue;
+            }
+            $cl = is_array($order['client'] ?? null) ? $order['client'] : [];
+            if ($client !== '' && ! str_contains(mb_strtolower((string) ($cl['nom'] ?? '')), $client)) {
+                continue;
+            }
+            $commandesApp[] = [
+                'date' => $day,
+                'num' => (string) ($order['num'] ?? ''),
+                'nom' => (string) ($cl['nom'] ?? ''),
+                'tel' => (string) ($cl['tel'] ?? ''),
+                'mode' => (string) ($cl['mode_label'] ?? ($cl['mode'] ?? '')),
+                'lieu' => trim((string) ($cl['lieu'] ?? '').' '.(string) ($cl['note'] ?? '')),
+                'montant' => $order['total'] ?? 0,
+                'status' => (string) ($order['status'] ?? ''),
+            ];
+        }
         $stock = self::filterList($state['aj_stock_mv'] ?? [], $fromMs, $toMs, $client, ['date'], ['produit', 'frnsNom', 'nom']);
         $web = [];
         foreach (HotelWebReservations::load()['items'] as $item) {
@@ -207,7 +261,9 @@ class HotelDayArchive
             'reglements_achats' => $reglements,
             'mouvements_stock' => $stock,
             'reservations_web' => $web,
+            'commandes_app' => $commandesApp,
             'counts' => [
+                'commandes_app' => count($commandesApp),
                 'events' => count($events),
                 'reservations' => count($confirmed),
                 'occupees' => count($occupied),
@@ -377,6 +433,29 @@ class HotelDayArchive
         }
 
         return $out;
+    }
+
+    /**
+     * Part d'un séjour réglée en espèces : lignes de paiement « Esp / Espèces », sinon le type global du séjour.
+     *
+     * @param  array<string, mixed>  $row
+     */
+    private static function espOf(array $row): float
+    {
+        $isEsp = fn ($t): bool => preg_match('/^esp/iu', trim((string) $t)) === 1;
+        $lines = is_array($row['paiements'] ?? null) ? $row['paiements'] : [];
+        if ($lines !== []) {
+            $sum = 0.0;
+            foreach ($lines as $line) {
+                if (is_array($line) && $isEsp($line['type'] ?? '')) {
+                    $sum += (float) ($line['montant'] ?? 0);
+                }
+            }
+
+            return round($sum, 2);
+        }
+
+        return $isEsp($row['type'] ?? '') ? round((float) ($row['paye'] ?? ($row['mnt'] ?? 0)), 2) : 0.0;
     }
 
     private static function stampMs(mixed $value): int

@@ -143,6 +143,56 @@ class HotelDayArchiveTest extends TestCase
         $this->assertSame($before, $this->reservationsHash());
     }
 
+    public function test_fiche_archive_full_period_gives_kpi_fields(): void
+    {
+        config(['admin_spaces.developer_login' => 'zerragui']);
+        $before = $this->reservationsHash();
+
+        $payload = $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+            ->getJson('/admin/api/fiche-archive?from=2000-01-01&to=2031-12-31')
+            ->assertOk()
+            ->assertJsonStructure(['occupees', 'balance_sejours', 'bons', 'recettes', 'commandes_app', 'counts' => ['commandes_app']])
+            ->json();
+
+        foreach (array_merge($payload['occupees'], $payload['balance_sejours']) as $stay) {
+            $this->assertArrayHasKey('esp', $stay);
+            $this->assertGreaterThanOrEqual(0, (float) $stay['esp']);
+        }
+        foreach ($payload['bons'] as $bon) {
+            $this->assertArrayHasKey('paye', $bon);
+            $this->assertArrayHasKey('solde', $bon);
+            $this->assertEqualsWithDelta((float) ($bon['total'] ?? 0), (float) $bon['paye'] + (float) $bon['solde'], 0.01);
+        }
+        foreach ($payload['commandes_app'] as $order) {
+            $this->assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}$/', (string) $order['date']);
+            $this->assertArrayHasKey('montant', $order);
+        }
+
+        $this->assertSame($before, $this->reservationsHash());
+    }
+
+    public function test_fiche_archive_page_has_six_kpis_and_no_global_filters(): void
+    {
+        config(['admin_spaces.developer_login' => 'zerragui']);
+        $this->assertSame(':memory:', config('database.connections.sqlite.database'));
+        $this->artisan('migrate')->assertSuccessful();
+
+        $html = $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+            ->get('/admin')
+            ->assertOk()
+            ->getContent();
+
+        foreach (['faKTotal', 'faKOcc', 'faKAch', 'faKPaye', 'faKEsp', 'faKSolde'] as $id) {
+            $this->assertStringContainsString('id="'.$id.'"', $html);
+        }
+        foreach (['faJour', 'faFrom', 'faTo', 'faMonth', 'faClient', 'faResp', 'faSearch'] as $id) {
+            $this->assertStringNotContainsString('id="'.$id.'"', $html);
+        }
+        $kpis = strpos($html, 'id="faKTotal"');
+        $this->assertNotFalse($kpis);
+        $this->assertLessThan(strpos($html, 'id="faSheets"'), $kpis);
+    }
+
     public function test_fiche_archive_filters_hotel_activity_by_day(): void
     {
         config(['admin_spaces.developer_login' => 'zerragui']);
