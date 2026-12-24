@@ -9,6 +9,9 @@ use Illuminate\Http\Request;
 
 class HotelPresenceController extends Controller
 {
+    /** Fuseau horaire de l'hôtel (Laâyoune / Maroc : gère UTC+1 et Ramadan automatiquement). */
+    private const HOTEL_TZ = 'Africa/Casablanca';
+
     public function index(Request $request): JsonResponse
     {
         $this->authorizeSpace($request);
@@ -31,7 +34,8 @@ class HotelPresenceController extends Controller
             'peId' => ['required', 'string', 'max:40'],
             'nom' => ['required', 'string', 'max:120'],
             'date' => ['required', 'date_format:Y-m-d'],
-            'arrivee' => ['required', 'string', 'max:40'],
+            'statut' => ['nullable', 'string', 'in:'.implode(',', HotelPresence::STATUTS)],
+            'arrivee' => ['nullable', 'string', 'max:40'],
             'depart' => ['nullable', 'string', 'max:40'],
             'remarque' => ['nullable', 'string', 'max:500'],
             'saisiParLogin' => ['nullable', 'string', 'max:80'],
@@ -39,15 +43,27 @@ class HotelPresenceController extends Controller
         ]);
 
         $date = (string) $data['date'];
-        $arrRaw = trim((string) $data['arrivee']);
-        if (preg_match('/^\d{2}:\d{2}$/', $arrRaw)) {
-            $arrRaw = $date.' '.$arrRaw;
+        abort_if(
+            HotelPresence::isClosed($date) && ! $this->isDirection($request),
+            423,
+            'Journée clôturée : seule la Direction peut corriger cette feuille.'
+        );
+        $statut = (string) ($data['statut'] ?? 'present');
+        $travail = in_array($statut, HotelPresence::STATUTS_TRAVAIL, true);
+
+        $arriveeIso = null;
+        $arrRaw = trim((string) ($data['arrivee'] ?? ''));
+        if ($travail) {
+            abort_unless($arrRaw !== '', 422, 'Heure d\'arrivée obligatoire.');
+            if (preg_match('/^\d{2}:\d{2}$/', $arrRaw)) {
+                $arrRaw = $date.' '.$arrRaw;
+            }
+            $arriveeIso = $this->parseLocalDateTime($arrRaw);
+            abort_unless($arriveeIso !== null, 422, 'Heure d\'arrivée invalide.');
         }
-        $arriveeIso = $this->parseLocalDateTime($arrRaw);
-        abort_unless($arriveeIso !== null, 422, 'Heure d\'arrivée invalide.');
 
         $departIso = null;
-        $depRaw = trim((string) ($data['depart'] ?? ''));
+        $depRaw = $travail ? trim((string) ($data['depart'] ?? '')) : '';
         if ($depRaw !== '') {
             if (preg_match('/^\d{2}:\d{2}$/', $depRaw)) {
                 $depRaw = $date.' '.$depRaw;
@@ -66,8 +82,40 @@ class HotelPresenceController extends Controller
             $departIso,
             isset($data['remarque']) ? (string) $data['remarque'] : null,
             $saisiLogin !== '' ? $saisiLogin : null,
-            $saisiNom !== '' ? $saisiNom : null
+            $saisiNom !== '' ? $saisiNom : null,
+            $statut
         ));
+    }
+
+    public function vu(Request $request): JsonResponse
+    {
+        $this->authorizeDirection($request);
+        $data = $request->validate(['date' => ['required', 'date_format:Y-m-d']]);
+
+        return response()->json(HotelPresence::markSeen($data['date']));
+    }
+
+    public function cloture(Request $request): JsonResponse
+    {
+        $this->authorizePointage($request);
+
+        $data = $request->validate([
+            'date' => ['required', 'date_format:Y-m-d'],
+            'peIds' => ['present', 'array', 'max:500'],
+            'peIds.*' => ['string', 'max:40'],
+        ]);
+        abort_if(HotelPresence::isClosed($data['date']), 409, 'Cette journée est déjà clôturée.');
+
+        [$login, $nom] = $this->resolveSaisiPar($request, []);
+        $result = HotelPresence::closeDay($data['date'], $data['peIds'], $login, $nom);
+        if (! $result['ok']) {
+            return response()->json([
+                'message' => 'Il reste du personnel non pointé.',
+                'missing' => $result['missing'],
+            ], 422);
+        }
+
+        return response()->json($result['data']);
     }
 
     public function update(Request $request): JsonResponse
@@ -144,8 +192,11 @@ class HotelPresenceController extends Controller
             if (preg_match('/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}$/', $raw)) {
                 $raw = str_replace('T', ' ', $raw).':00';
             }
+            if (preg_match('/(Z|[+-]\d{2}:?\d{2})$/i', $raw)) {
+                return Carbon::parse($raw)->setTimezone(self::HOTEL_TZ)->toIso8601String();
+            }
 
-            return Carbon::parse($raw, config('app.timezone'))->toIso8601String();
+            return Carbon::parse($raw, self::HOTEL_TZ)->toIso8601String();
         } catch (\Throwable $e) {
             return null;
         }
@@ -159,13 +210,18 @@ class HotelPresenceController extends Controller
     private function authorizeDirection(Request $request): void
     {
         $this->authorizeSpace($request);
+        abort_unless($this->isDirection($request), 403, 'Réservé à la Direction.');
+    }
+
+    private function isDirection(Request $request): bool
+    {
         $profil = (string) $request->session()->get('space_admin_profil', '');
         $login = (string) $request->session()->get('space_admin_login', '');
         $devLogin = (string) config('admin_spaces.developer_login', '');
-        $ok = $profil === 'Direction'
+
+        return $profil === 'Direction'
             || strcasecmp($login, 'Direction') === 0
             || ($devLogin !== '' && strcasecmp($login, $devLogin) === 0);
-        abort_unless($ok, 403, 'Réservé à la Direction.');
     }
 
     /** Direction / accès total, ou droit saisir/modifier sur pers-pointage. */

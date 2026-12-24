@@ -287,6 +287,8 @@ Route::middleware('admin.api')->group(function () {
         Route::get('/', 'index');
         Route::post('/heartbeat', 'heartbeat');
         Route::post('/pointage', 'pointage');
+        Route::post('/cloture', 'cloture');
+        Route::post('/vu', 'vu');
         Route::post('/update', 'update');
     });
 

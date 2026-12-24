@@ -6,6 +6,11 @@ use Illuminate\Support\Facades\File;
 
 class HotelPresence
 {
+    /** Statuts de la feuille de présence ; seuls les deux premiers portent des heures. */
+    public const STATUTS = ['present', 'retard', 'absent', 'conge', 'repos', 'maladie'];
+
+    public const STATUTS_TRAVAIL = ['present', 'retard'];
+
     public static function path(): string
     {
         return storage_path('app/hotel_presence.json');
@@ -56,7 +61,7 @@ class HotelPresence
     {
         $path = self::path();
         if (! File::exists($path)) {
-            return ['entries' => [], 'updated_at' => null];
+            return ['entries' => [], 'closed' => (object) [], 'updated_at' => null];
         }
         $data = json_decode(File::get($path), true) ?: [];
         $entries = is_array($data['entries'] ?? null) ? array_values($data['entries']) : [];
@@ -65,8 +70,47 @@ class HotelPresence
 
         return [
             'entries' => $entries,
+            'closed' => self::closedFrom($data),
             'updated_at' => $data['updated_at'] ?? null,
         ];
+    }
+
+    private static function closedFrom(array $data): object
+    {
+        return (object) (is_array($data['closed'] ?? null) ? $data['closed'] : []);
+    }
+
+    /** La Direction a consulté la feuille clôturée (retire la notification). */
+    public static function markSeen(string $date): array
+    {
+        $date = substr(trim($date), 0, 10);
+        $lock = @fopen(self::path().'.lock', 'c');
+        if ($lock) {
+            @flock($lock, LOCK_EX);
+        }
+        try {
+            $loaded = self::load();
+            $closed = (array) $loaded['closed'];
+            if (! isset($closed[$date]) || ! empty($closed[$date]['vuDirection'])) {
+                return $loaded;
+            }
+            $closed[$date]['vuDirection'] = true;
+            $closed[$date]['vuAt'] = now()->toIso8601String();
+
+            return self::writeEntries(self::indexById($loaded['entries']), $closed);
+        } finally {
+            if ($lock) {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+            }
+        }
+    }
+
+    public static function isClosed(string $date): bool
+    {
+        $closed = (array) self::load()['closed'];
+
+        return isset($closed[substr(trim($date), 0, 10)]);
     }
 
     /** Ligne issue du Pointage (ID Pe…) — exclut les restes login / édition sans fiche. */
@@ -94,7 +138,7 @@ class HotelPresence
         try {
             $path = self::path();
             if (! File::exists($path)) {
-                return ['entries' => [], 'updated_at' => null];
+                return ['entries' => [], 'closed' => (object) [], 'updated_at' => null];
             }
             $data = json_decode(File::get($path), true) ?: [];
             $entries = is_array($data['entries'] ?? null) ? array_values($data['entries']) : [];
@@ -104,6 +148,7 @@ class HotelPresence
             if (count($kept) === count($entries)) {
                 return [
                     'entries' => $kept,
+                    'closed' => self::closedFrom($data),
                     'updated_at' => $data['updated_at'] ?? null,
                 ];
             }
@@ -166,8 +211,12 @@ class HotelPresence
         }
     }
 
-    private static function writeEntries(array $byId): array
+    private static function writeEntries(array $byId, ?array $closed = null): array
     {
+        if ($closed === null) {
+            $current = File::exists(self::path()) ? (json_decode(File::get(self::path()), true) ?: []) : [];
+            $closed = (array) self::closedFrom($current);
+        }
         self::snapshotCurrent();
         $entries = array_values($byId);
         usort($entries, function ($a, $b) {
@@ -179,8 +228,10 @@ class HotelPresence
 
             return strcmp((string) ($a['nom'] ?? $a['login'] ?? ''), (string) ($b['nom'] ?? $b['login'] ?? ''));
         });
+        ksort($closed);
         $data = [
             'entries' => $entries,
+            'closed' => (object) $closed,
             'updated_at' => now()->toIso8601String(),
         ];
         $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
@@ -288,16 +339,23 @@ class HotelPresence
         string $peId,
         string $nom,
         string $date,
-        string $arriveeIso,
+        ?string $arriveeIso,
         ?string $departIso = null,
         ?string $remarque = null,
         ?string $saisiParLogin = null,
-        ?string $saisiParNom = null
+        ?string $saisiParNom = null,
+        ?string $statut = null
     ): array {
         $peId = trim($peId);
         $nom = trim($nom);
         $date = substr(trim($date), 0, 10);
-        if ($peId === '' || $nom === '' || ! preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || $arriveeIso === '') {
+        $statut = in_array($statut, self::STATUTS, true) ? $statut : 'present';
+        $travail = in_array($statut, self::STATUTS_TRAVAIL, true);
+        if (! $travail) {
+            $arriveeIso = null;
+            $departIso = null;
+        }
+        if ($peId === '' || $nom === '' || ! preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || ($travail && (string) $arriveeIso === '')) {
             return self::load();
         }
         $lock = @fopen(self::path().'.lock', 'c');
@@ -329,14 +387,26 @@ class HotelPresence
             $id = $foundId ?: $targetId;
             $prev = $byId[$id] ?? null;
             $row = is_array($prev) ? $prev : [];
+            if (is_array($prev) && isset(((array) $loaded['closed'])[$date])) {
+                $row['corrections'] = array_values(array_merge(is_array($row['corrections'] ?? null) ? $row['corrections'] : [], [[
+                    'at' => now()->toIso8601String(),
+                    'par' => trim((string) ($saisiParNom ?: $saisiParLogin)),
+                    'avant' => [
+                        'statut' => $prev['statut'] ?? 'present',
+                        'arrivee' => $prev['arrivee'] ?? null,
+                        'depart' => $prev['depart'] ?? null,
+                    ],
+                ]]));
+            }
             $row['id'] = $id;
             $row['date'] = $date;
             $row['peId'] = $peId;
             $row['login'] = (string) ($row['login'] ?? $peId);
             $row['nom'] = $nom;
-            $row['arrivee'] = $arriveeIso;
+            $row['statut'] = $statut;
+            $row['arrivee'] = $arriveeIso ?: null;
             $row['depart'] = $departIso ?: null;
-            $row['lastSeen'] = $departIso ?: $arriveeIso;
+            $row['lastSeen'] = $departIso ?: ($arriveeIso ?: now()->toIso8601String());
             $row['remarque'] = $remarque !== null ? trim($remarque) : ($row['remarque'] ?? '');
             $row['source'] = 'pointage';
             $row['editedAt'] = now()->toIso8601String();
@@ -359,6 +429,67 @@ class HotelPresence
             $byId[$id] = $row;
 
             return self::writeEntries($byId);
+        } finally {
+            if ($lock) {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+            }
+        }
+    }
+
+    /**
+     * Clôture de la feuille du jour : chaque personne attendue doit avoir un statut.
+     *
+     * @param  array<int,string>  $peIds  effectif attendu (fiche personnel active)
+     * @return array{ok:bool, missing?:array<int,string>, data?:array}
+     */
+    public static function closeDay(string $date, array $peIds, string $parLogin, string $parNom): array
+    {
+        $date = substr(trim($date), 0, 10);
+        $peIds = array_values(array_unique(array_filter(array_map(fn ($v) => trim((string) $v), $peIds))));
+        $lock = @fopen(self::path().'.lock', 'c');
+        if ($lock) {
+            @flock($lock, LOCK_EX);
+        }
+        try {
+            $loaded = self::load();
+            $closed = (array) $loaded['closed'];
+            $done = [];
+            $counts = array_fill_keys(self::STATUTS, 0);
+            foreach ($loaded['entries'] as $row) {
+                if (substr((string) ($row['date'] ?? ''), 0, 10) !== $date) {
+                    continue;
+                }
+                $pe = mb_strtolower(trim((string) ($row['peId'] ?? '')));
+                $statut = in_array($row['statut'] ?? null, self::STATUTS, true) ? $row['statut'] : 'present';
+                $done[$pe] = $statut;
+            }
+            $missing = array_values(array_filter($peIds, fn ($pe) => ! isset($done[mb_strtolower($pe)])));
+            if ($missing !== []) {
+                return ['ok' => false, 'missing' => $missing];
+            }
+            foreach ($done as $statut) {
+                $counts[$statut]++;
+            }
+            $max = 0;
+            foreach ($closed as $info) {
+                if (preg_match('/^POI(\d+)$/', (string) ($info['ref'] ?? ''), $m)) {
+                    $max = max($max, (int) $m[1]);
+                }
+            }
+            $jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+            $closed[$date] = [
+                'ref' => 'POI'.str_pad((string) ($max + 1), 4, '0', STR_PAD_LEFT),
+                'jour' => $jours[(int) date('w', strtotime($date))],
+                'at' => now()->toIso8601String(),
+                'parLogin' => $parLogin,
+                'parNom' => $parNom !== '' ? $parNom : $parLogin,
+                'effectif' => count($done),
+                'counts' => $counts,
+                'vuDirection' => false,
+            ];
+
+            return ['ok' => true, 'data' => self::writeEntries(self::indexById($loaded['entries']), $closed)];
         } finally {
             if ($lock) {
                 @flock($lock, LOCK_UN);

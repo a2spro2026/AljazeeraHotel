@@ -5676,36 +5676,196 @@
             height:42px;border-radius:10px;border:1px solid rgba(10,23,54,.14);
             padding:0 12px;font:600 14px 'Montserrat',sans-serif;color:var(--navy-mid);background:#fff;
         }
-        #pers-pointage .pointage-block h3{margin:0 0 14px;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--navy-mid)}
-        #pers-pointage .pointage-form{
-            display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 14px;align-items:end;
+        /* ===== Pointage : feuille de présence du jour ===== */
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-kpi{
+            display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;text-align:left;
+            border:1px solid rgba(10,23,54,.08);background:#fff;box-shadow:0 8px 22px rgba(10,23,54,.05);font:inherit;
         }
-        #pers-pointage .pointage-form .field{display:flex;flex-direction:column;gap:5px;min-width:0}
-        #pers-pointage .pointage-form .field label{
-            font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#667085;
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-kpi span{font:700 10px 'Montserrat',sans-serif;letter-spacing:.7px;text-transform:uppercase;color:#667085}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-kpi b{font:700 28px/1 'Cormorant Garamond',serif;color:var(--navy-mid)}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-k-ok{background:#ecfdf3;border-color:#b7ebc9}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-k-ok b{color:#166534}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-k-miss{cursor:pointer;background:#fef2f2;border-color:#fecaca}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-k-miss b{color:#b91c1c}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-k-miss.is-zero{background:#f0fdf4;border-color:#bbf7d0}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-k-miss.is-zero b{color:#166534}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-k-abs{background:#fff7ed;border-color:#fed7aa}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-k-abs b{color:#c2410c}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sheet{padding:14px 16px}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;margin-bottom:12px}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-field{display:flex;flex-direction:column;gap:5px;font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#667085}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-field input{min-height:40px;border:1px solid #e7ebf0;border-radius:10px;padding:6px 12px;background:#fff;font:600 13px 'Montserrat',sans-serif;color:var(--navy-mid)}
+        #pt_date{width:130px}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-grow{flex:1;min-width:180px}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-seg{display:inline-flex;border:1px solid #e7ebf0;border-radius:10px;overflow:hidden;height:40px}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-seg button{border:0;background:#fff;padding:0 14px;font:700 11px 'Montserrat',sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#667085;cursor:pointer}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-seg button.is-on{background:var(--navy-mid);color:#fff}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-bar-act{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-bar-act .btn{min-height:40px}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-closed{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#eef2ff;border:1px solid #c7d2fe;color:#1e3a8a;font-size:13px;font-weight:600}
+        #ptMsg{margin:0 0 10px;font-size:13px}
+        #ptMsg.ok{color:#1f7a45}
+        #ptMsg.err{color:#b91c1c}
+        #ptOverlay{padding:12px}
+        #ptOverlay .pt-kpis{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+        #ptOverlay .pt-kpi{align-items:center;text-align:center;padding:10px 8px;gap:4px}
+        #ptOverlay .pt-kpi b{font-size:26px}
+        #ptOverlay .pt-ks{border-top:4px solid currentColor}
+        #ptOverlay .pt-ks.c-present{color:#166534;background:#ecfdf3}
+        #ptOverlay .pt-ks.c-retard{color:#d97706;background:#fffbeb}
+        #ptOverlay .pt-ks.c-absent{color:#b91c1c;background:#fef2f2}
+        #ptOverlay .pt-ks.c-conge{color:#2563eb;background:#eff6ff}
+        #ptOverlay .pt-ks.c-repos{color:#64748b;background:#f8fafc}
+        #ptOverlay .pt-ks.c-maladie{color:#7c3aed;background:#f5f3ff}
+        #ptOverlay .pt-ks b{color:inherit}
+        #ptOverlay .pt-table th,#ptOverlay .pt-table td{text-align:center;vertical-align:middle}
+        #ptOverlay .pt-table .pt-person{justify-content:flex-start;text-align:left;width:250px;max-width:100%;margin:0 auto}
+        #ptOverlay .pt-table .pt-person small{font-variant-numeric:tabular-nums;letter-spacing:.4px}
+        #ptOverlay .pt-table .pt-time{justify-content:center}
+        #ptOverlay .pt-table .pt-time button{min-width:96px;min-height:36px;font-size:11px}
+        #ptOverlay .pt-hm{display:inline-block;min-width:70px;padding:7px 12px;border-radius:8px;background:#ecfdf3;border:1px solid #b7ebc9;color:#166534;font:700 14px 'Montserrat',sans-serif;letter-spacing:.5px}
+        #ptOverlay .pt-hm.is-dep{background:#fbf5e8;border-color:#e6d3a6;color:#8a6a2f}
+        #ptOverlay .pt-hm.is-late{background:#fff7ed;border-color:#fdba74;color:#c2410c}
+        #ptOverlay .pt-hm.is-plan{background:#f1f5f9;border-color:#e2e8f0;color:var(--navy-mid)}
+        #ptOverlay .pt-table .pt-rem{text-align:center}
+        @media (max-width:1100px){#ptOverlay .pt-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+        #ptOverlay .pt-modal{width:min(1600px,98vw);max-width:none;height:96vh;max-height:96vh;overflow:hidden;padding:22px 22px 18px;display:flex;flex-direction:column}
+        #ptOverlay .pt-m-head,#ptOverlay .pt-kpis,#ptOverlay .pt-bar,#ptOverlay .pt-closed,#ptOverlay #ptMsg{flex:0 0 auto}
+        #ptOverlay .pt-sheet{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;margin:0}
+        #ptOverlay .pt-sheet .table-wrap{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto!important;overscroll-behavior:contain;margin:0;border:1px solid #eef1f5;border-radius:10px}
+        #ptOverlay .pt-table thead th{position:sticky;top:0;z-index:2;background:#f6f8fb;box-shadow:inset 0 -1px 0 #e4e8ee}
+        #ptOverlay .pt-m-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:0 34px 14px 0}
+        #ptOverlay .pt-m-head h3{margin:0;font:700 26px 'Cormorant Garamond',serif;color:var(--navy-mid)}
+        #ptOverlay .pt-m-meta{display:flex;gap:8px;flex-wrap:wrap}
+        #ptOverlay .pt-m-meta div{padding:8px 14px;border-radius:10px;background:#f6f1e6;border:1px solid #e6dcc6;min-width:110px}
+        #ptOverlay .pt-m-meta span{display:block;font:700 9px 'Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6a2f}
+        #ptOverlay .pt-m-meta b{font-size:14px;color:var(--navy-mid)}
+        #pt_date[readonly]{background:#f5f7fa;color:#667085;cursor:not-allowed}
+        #pers-pointage .pers-pro-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+        :is(#pers-pointage,#phDrawer) select{min-height:40px;border:1px solid #e7ebf0;border-radius:10px;padding:6px 12px;background:#fff;font:600 13px 'Montserrat',sans-serif;color:var(--navy-mid)}
+        #pers-pointage .ph-table td,#pers-pointage .ph-table th{text-align:center}
+        #pers-pointage .ph-table td:first-child,#pers-pointage .ph-table th:first-child{text-align:left}
+        #pers-pointage .ph-ref{font-weight:700;color:var(--navy-mid)}
+        #pers-pointage .ph-open{display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;text-transform:uppercase}
+        #pers-pointage .ph-new{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#dc2626;color:#fff;font-size:9px;font-weight:700;text-transform:uppercase}
+        #pers-pointage .ph-n{font-weight:700}
+        #pers-pointage .ph-n.c-present{color:#166534}#pers-pointage .ph-n.c-absent{color:#b91c1c}#pers-pointage .ph-n.c-retard{color:#b45309}
+        #pers-pointage .ph-n.c-conge{color:#1d4ed8}#pers-pointage .ph-n.c-repos{color:#475569}#pers-pointage .ph-n.c-maladie{color:#6d28d9}
+        .ph-drawer-veil{position:fixed;inset:0;z-index:1190;background:rgba(6,15,36,.52);backdrop-filter:blur(4px)}
+        .ph-drawer{
+            position:fixed;top:0;right:0;z-index:1200;width:min(940px,96vw);height:100vh;background:#f7f8fb;
+            box-shadow:-28px 0 70px rgba(6,15,36,.32);display:flex;flex-direction:column;overflow:hidden;
+            transform:translateX(104%);transition:transform .28s cubic-bezier(.22,1,.36,1);
         }
-        #pers-pointage .pointage-form .field input,
-        #pers-pointage .pointage-form .field select{
-            width:100%;min-height:44px;border:1px solid #e7ebf0;border-radius:10px;
-            padding:8px 12px;background:#fff;font:600 13px/1.2 'Montserrat',sans-serif;color:var(--navy-mid);
+        .ph-drawer.is-on{transform:translateX(0)}
+        .ph-drawer .ph-d-head{
+            display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:18px 22px 16px;
+            background:linear-gradient(135deg,#0a1736 0%,#152c5b 100%);border-bottom:3px solid #c5a059;color:#fff;flex:0 0 auto;
         }
-        #pers-pointage .pointage-form .field select{
-            appearance:none;-webkit-appearance:none;cursor:pointer;
-            background-image:linear-gradient(45deg,transparent 50%,#667085 50%),linear-gradient(135deg,#667085 50%,transparent 50%);
-            background-position:calc(100% - 16px) 18px,calc(100% - 10px) 18px;
-            background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:32px;
+        .ph-drawer .ph-d-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+        .ph-drawer .ph-ref-pill{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:rgba(197,160,89,.2);border:1px solid rgba(197,160,89,.55);color:#f3d999;font:800 11px 'Montserrat',sans-serif;letter-spacing:.9px;text-transform:uppercase}
+        .ph-drawer .ph-status-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font:700 10px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase}
+        .ph-drawer .ph-status-pill.is-closed{background:rgba(34,197,94,.18);border:1px solid rgba(134,239,172,.45);color:#bbf7d0}
+        .ph-drawer .ph-status-pill.is-open{background:rgba(245,158,11,.2);border:1px solid rgba(253,211,77,.45);color:#fde68a}
+        .ph-drawer .ph-d-head h3{margin:0 0 4px;font:700 26px/1.15 'Cormorant Garamond',serif;color:#fff;text-transform:capitalize}
+        .ph-drawer .ph-d-head p{margin:0;font-size:12px;color:rgba(255,255,255,.76);font-weight:500}
+        .ph-drawer .ph-d-head .ph-x{position:static;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer}
+        .ph-drawer .ph-d-head .ph-x:hover{background:rgba(197,160,89,.35);border-color:#c5a059}
+        .ph-drawer .ph-d-body{flex:1 1 auto;min-height:0;overflow:hidden;padding:14px 20px;display:flex;flex-direction:column;gap:12px}
+        .ph-drawer .ph-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;flex:0 0 auto}
+        .ph-drawer .ph-kpi{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 6px;border-radius:11px;background:#fff;border:1px solid rgba(10,23,54,.08);border-top:3px solid currentColor;box-shadow:0 4px 12px rgba(10,23,54,.04)}
+        .ph-drawer .ph-kpi span{font:700 9px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#667085}
+        .ph-drawer .ph-kpi b{font:700 22px/1 'Cormorant Garamond',serif;color:inherit}
+        .ph-drawer .ph-kpi.c-present{color:#166534;background:#ecfdf3}
+        .ph-drawer .ph-kpi.c-retard{color:#d97706;background:#fffbeb}
+        .ph-drawer .ph-kpi.c-absent{color:#b91c1c;background:#fef2f2}
+        .ph-drawer .ph-kpi.c-conge{color:#2563eb;background:#eff6ff}
+        .ph-drawer .ph-kpi.c-repos{color:#64748b;background:#f8fafc}
+        .ph-drawer .ph-kpi.c-maladie{color:#7c3aed;background:#f5f3ff}
+        .ph-drawer .ph-chart-card{flex:0 0 auto;background:#fff;border:1px solid #e6eaf0;border-radius:14px;padding:12px 14px 10px;box-shadow:0 6px 18px rgba(10,23,54,.05)}
+        .ph-drawer .ph-chart-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-bottom:10px}
+        .ph-drawer .ph-chart{border:1px solid #eef1f6;border-radius:11px;padding:10px 12px 6px;background:linear-gradient(180deg,#fcfdff 0%,#f6f8fc 100%)}
+        .ph-drawer .ph-chart svg{display:block;width:100%;height:auto;max-height:175px}
+        .ph-drawer .ph-legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:600;color:#344054;margin-bottom:6px}
+        .ph-drawer .ph-legend-pills{display:flex;gap:8px;flex-wrap:wrap}
+        .ph-drawer .ph-lg-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:700 11px 'Montserrat',sans-serif}
+        .ph-drawer .ph-lg-pill.is-act{background:#ecfdf3;border:1px solid #b7ebc9;color:#166534}
+        .ph-drawer .ph-lg-pill.is-ina{background:#fffbeb;border:1px solid #fde68a;color:#b45309}
+        .ph-drawer .ph-lg-pill i{display:inline-block;width:9px;height:9px;border-radius:3px}
+        .ph-drawer .ph-table-wrap{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto!important;overscroll-behavior:contain;margin:0;border:1px solid #e6eaf0;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(10,23,54,.05)}
+        .ph-drawer .ph-d-table th,.ph-drawer .ph-d-table td{text-align:center;vertical-align:middle;padding:10px 10px}
+        .ph-drawer .ph-d-table thead th{position:sticky;top:0;z-index:2;background:#f3f5fa;color:var(--navy-mid);font:800 10px 'Montserrat',sans-serif;letter-spacing:.7px;text-transform:uppercase;box-shadow:inset 0 -1px 0 #e2e7f0}
+        .ph-drawer .ph-d-table .pt-person{justify-content:flex-start;text-align:left;width:230px;max-width:100%;margin:0 auto}
+        .ph-drawer .ph-d-table .pt-person small{font-variant-numeric:tabular-nums;letter-spacing:.3px}
+        .ph-drawer .ph-hm{display:inline-block;min-width:64px;padding:5px 10px;border-radius:8px;font:700 12px 'Montserrat',sans-serif;letter-spacing:.4px}
+        .ph-drawer .ph-hm.is-plan{background:#f1f5f9;border:1px solid #e2e8f0;color:var(--navy-mid)}
+        .ph-drawer .ph-hm.is-arr{background:#ecfdf3;border:1px solid #b7ebc9;color:#166534}
+        .ph-drawer .ph-hm.is-late{background:#fff7ed;border:1px solid #fdba74;color:#c2410c}
+        .ph-drawer .ph-hm.is-dep{background:#fbf5e8;border:1px solid #e6d3a6;color:#8a6a2f}
+        .ph-drawer .ph-pill{display:inline-block;min-width:86px;padding:5px 11px;border-radius:999px;font:800 10px 'Montserrat',sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#fff}
+        .ph-drawer .ph-pill.c-present{background:#166534}
+        .ph-drawer .ph-pill.c-retard{background:#d97706}
+        .ph-drawer .ph-pill.c-absent{background:#b91c1c}
+        .ph-drawer .ph-pill.c-conge{background:#2563eb}
+        .ph-drawer .ph-pill.c-repos{background:#64748b}
+        .ph-drawer .ph-pill.c-maladie{background:#7c3aed}
+        .ph-drawer .ph-rem{max-width:220px;margin:0 auto;font-size:12px;color:#475467;line-height:1.35;white-space:pre-wrap;word-break:break-word}
+        .ph-drawer .ph-d-foot{display:flex;justify-content:flex-end;gap:10px;padding:12px 22px;background:#fff;border-top:1px solid #e6eaf0;flex:0 0 auto}
+        @media (max-width:760px){
+            .ph-drawer .ph-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+            .ph-drawer .ph-d-body{overflow:auto}
+            .ph-drawer .ph-table-wrap{min-height:240px}
         }
-        #pers-pointage #pt_id,
-        #pers-pointage #pt_arr.is-locked{
-            background:#f5f7fa;color:#667085;cursor:not-allowed;
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-table{width:100%;border-collapse:collapse}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-table td{vertical-align:middle}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-table tr.is-miss td{background:#fff5f5}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-person{display:flex;align-items:center;gap:10px;min-width:180px}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-avatar{width:38px;height:38px;border-radius:50%;flex:0 0 38px;overflow:hidden;display:grid;place-items:center;background:#e8edf5;color:var(--navy-mid);font:700 13px 'Montserrat',sans-serif}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-avatar img{width:100%;height:100%;object-fit:cover}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-person b{display:block;font-size:13px;color:var(--navy-mid)}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-person small{display:block;font-size:11px;color:#667085}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-st{display:block}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-width:138px;min-height:34px;padding:0 10px 0 12px;border:1px solid #d5dce6;border-radius:10px;background:#fff;color:#667085;cursor:pointer;font:700 12px 'Montserrat',sans-serif;text-align:left}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel:hover{border-color:#b6c2d2}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.open{border-color:var(--navy-mid);box-shadow:0 0 0 3px rgba(10,23,54,.08)}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel svg{flex:0 0 14px;transition:transform .15s}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.open svg{transform:rotate(180deg)}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel:disabled{cursor:not-allowed;opacity:.6}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.set{color:#fff;border-color:transparent}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.c-present{background:#166534}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.c-retard{background:#d97706}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.c-absent{background:#b91c1c}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.c-conge{background:#2563eb}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.c-repos{background:#64748b}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.c-maladie{background:#7c3aed}
+        #ptOverlay .pt-menu{position:fixed;z-index:80;min-width:170px;padding:6px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 14px 34px rgba(10,23,54,.22)}
+        #ptOverlay .pt-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;cursor:pointer;font:600 13px 'Montserrat',sans-serif;color:#344054;text-align:left}
+        #ptOverlay .pt-menu button:hover{background:#f3f5f9}
+        #ptOverlay .pt-menu button.on{font-weight:800;background:#f3f5f9}
+        #ptOverlay .pt-menu .pt-box{flex:0 0 18px;width:18px;height:18px;border:2px solid #c3ccd9;border-radius:5px;display:grid;place-items:center;background:#fff}
+        #ptOverlay .pt-menu button.on .pt-box{border-color:transparent}
+        #ptOverlay .pt-menu button.on.c-present .pt-box{background:#166534}
+        #ptOverlay .pt-menu button.on.c-retard .pt-box{background:#d97706}
+        #ptOverlay .pt-menu button.on.c-absent .pt-box{background:#b91c1c}
+        #ptOverlay .pt-menu button.on.c-conge .pt-box{background:#2563eb}
+        #ptOverlay .pt-menu button.on.c-repos .pt-box{background:#64748b}
+        #ptOverlay .pt-menu button.on.c-maladie .pt-box{background:#7c3aed}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-time{display:flex;align-items:center;gap:6px}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-time input{width:96px;min-height:34px;border:1px solid #e7ebf0;border-radius:8px;padding:2px 8px;font:600 13px 'Montserrat',sans-serif;color:var(--navy-mid)}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-time button{min-height:34px;border:0;border-radius:8px;padding:0 10px;cursor:pointer;font:700 10px 'Montserrat',sans-serif;letter-spacing:.4px;text-transform:uppercase;background:var(--navy-mid);color:#fff;white-space:nowrap}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-time button.pt-dep-btn{background:#c5a059;color:#1a1304}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-time button:disabled{opacity:.5;cursor:not-allowed}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-na{color:#98a2b3;font-size:12px}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-rem{width:100%;min-width:120px;min-height:34px;border:1px solid #e7ebf0;border-radius:8px;padding:2px 8px;font:500 12px 'Montserrat',sans-serif}
+        #ptOverlay .pt-rem-cell{width:34%;min-width:300px}
+        #ptOverlay textarea.pt-rem{display:block;min-width:280px;min-height:46px;padding:6px 10px;line-height:1.4;resize:vertical}
+        .sb-item[data-target="pers-pointage"] .pt-badge{
+            margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#dc2626;color:#fff;
+            font:700 11px/20px 'Montserrat',sans-serif;text-align:center
         }
-        #pers-pointage .pointage-f-rem{grid-column:1/-1}
-        #pers-pointage .pointage-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-        #pers-pointage #ptMsg{margin:12px 0 0;font-size:13px}
-        #pers-pointage #ptMsg.ok{color:#1f7a45}
-        #pers-pointage #ptMsg.err{color:#b91c1c}
         @media(max-width:1100px){
-            #pers-pointage .pointage-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+            :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
         }
         @media(max-width:900px){
             #pers-suivi .suivi-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
@@ -5718,10 +5878,8 @@
             #pers-suivi .suivi-field{flex:1;min-width:0}
             #pers-suivi .suivi-field input,#pers-suivi .suivi-field select{min-width:0;width:100%}
             #pers-suivi,#pers-pointage{padding-bottom:8px}
-            #pers-pointage .pointage-form{grid-template-columns:1fr}
-            #pers-pointage .pointage-actions{display:grid;grid-template-columns:1.2fr .8fr}
-            #pers-pointage .pointage-actions .btn{min-height:46px;width:100%}
-            #pers-pointage .pointage-block{overflow:visible}
+            :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-bar-act{margin-left:0;width:100%}
+            :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-bar-act .btn{flex:1}
         }
 
         /* ===== Mobile: KPI masqués + cartes séjours / suivi détail ===== */
@@ -7957,6 +8115,16 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <path d="M21 3v6h-6"/>
                     </svg>
                 </button>
+                <div class="aj-bell-wrap" id="ajPtWrap" @if($menuAuth !== null && empty(array_filter((array)($menuAuth['pers-pointage'] ?? [])))) hidden @endif>
+                    <button type="button" class="aj-bell aj-pt-bell" id="ajPtBtn" aria-label="Feuille de pointage du jour" title="Feuille de pointage du jour">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="5" y="4" width="14" height="17" rx="2"/>
+                            <path d="M9 4V3h6v1"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        <span class="aj-bell-dot" id="ajPtDot" hidden>0</span>
+                    </button>
+                </div>
                 <div class="aj-bell-wrap" id="ajWebBellWrap" @if($menuAuth !== null && empty(array_filter((array)($menuAuth['bell-web'] ?? [])))) hidden @endif>
                     <button type="button" class="aj-bell aj-web-bell" id="ajWebBellBtn" aria-label="Réservations en ligne" aria-expanded="false" title="Réservations en ligne">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -9607,7 +9775,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             <thead><tr>
                                 <th>Date</th><th>ID</th><th>Nom complet</th><th>CIN N°</th><th>Ville</th><th>Adresse</th><th>N° mobile</th>
                                 <th>Formation</th><th>Section</th><th>Profil</th><th>Type contrat</th><th>Rémunération</th>
-                                <th>Date début</th><th>Date fin</th><th class="no-print">Actions</th>
+                                <th>Date début</th><th>Date fin</th><th>Heure entrée</th><th class="no-print">Actions</th>
                             </tr></thead>
                             <tbody id="pe_tbody"></tbody>
                         </table>
@@ -9661,6 +9829,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="field"><label>Rémunération</label><input type="text" id="pe_remu" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
                         <div class="field"><label>Date début</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="pe_debut"></div>
                         <div class="field"><label>Date fin</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="pe_fin"></div>
+                        <div class="field"><label>Heure d'entrée (service)</label><input type="time" id="pe_entree" value="08:30" autocomplete="off"></div>
                     </div>
                     <div class="pe-copy-row">
                         <div class="pe-copy" id="peCinCard">
@@ -9705,29 +9874,133 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         <div class="bc-kicker">Personnel</div>
                         <h2 class="serif">Pointage</h2>
                     </div>
+                    <button type="button" class="btn gold" id="phOpenSheet">Feuille du jour</button>
                 </div>
-                <p class="sub">Saisie des heures pour tout le personnel (fiche personnel) — affichées dans Suivi journalier</p>
-                <div class="block pointage-block">
-                    <h3>Saisie pointage</h3>
-                    <div class="pointage-form" id="pointageForm">
-                        <div class="field"><label>Date</label><input type="text" class="js-date" id="pt_date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></div>
-                        <div class="field"><label>ID</label>
-                            <input type="text" id="pt_id" placeholder="Pe0001" readonly autocomplete="off">
-                        </div>
-                        <div class="field"><label>Nom responsable</label>
-                            <select id="pt_nom"><option value="">— Sélectionner —</option></select>
-                        </div>
-                        <div class="field"><label>Heure arrivée</label><input type="time" id="pt_arr" required></div>
-                        <div class="field"><label>Heure départ</label><input type="time" id="pt_dep"></div>
-                        <div class="field pointage-f-rem"><label>Remarque</label><input type="text" id="pt_rem" placeholder="Optionnel" autocomplete="off"></div>
+                <p class="sub">Historique des feuilles de pointage. Les feuilles clôturées sont envoyées à la Direction.</p>
+                <div class="block pt-sheet">
+                    <div class="pt-bar">
+                        <label class="pt-field">Mois
+                            <input type="month" id="ph_month">
+                        </label>
+                        <label class="pt-field pt-grow">Nom personnel
+                            <select id="ph_nom"><option value="">Tous</option></select>
+                        </label>
+                        <label class="pt-field">Statut
+                            <select id="ph_statut">
+                                <option value="">Tous</option>
+                                <option value="present">Présent</option><option value="retard">Retard</option><option value="absent">Absent</option>
+                                <option value="conge">Congé</option><option value="repos">Repos</option><option value="maladie">Maladie</option>
+                            </select>
+                        </label>
                     </div>
-                    <div class="actions pointage-actions">
-                        <button type="button" class="btn gold" id="ptSave">Valider</button>
-                        <button type="button" class="btn ghost" id="ptClose">Fermer</button>
+                    <div class="table-wrap">
+                        <table class="pt-table ph-table">
+                            <thead><tr><th>Date</th><th>Réf Poin</th><th>Présents</th><th>Absents</th><th>Retard</th><th>Congé</th><th>Repos</th><th>Maladie</th><th>Action</th></tr></thead>
+                            <tbody id="phBody"></tbody>
+                        </table>
                     </div>
-                    <p class="hint" id="ptMsg" hidden></p>
                 </div>
             </section>
+
+            <div class="ph-drawer-veil" id="phVeil" hidden></div>
+            <aside class="ph-drawer" id="phDrawer" aria-hidden="true" role="dialog" aria-labelledby="phTitle">
+                <div class="ph-d-head">
+                    <div class="ph-d-title">
+                        <div class="ph-d-badges">
+                            <span class="ph-ref-pill" id="phRef">—</span>
+                            <span class="ph-status-pill" id="phState">—</span>
+                        </div>
+                        <h3 id="phTitle">Feuille de pointage</h3>
+                        <p id="phSub"></p>
+                    </div>
+                    <button type="button" class="rm-modal-close ph-x" id="phClose" aria-label="Fermer">&times;</button>
+                </div>
+                <div class="ph-d-body">
+                    <div class="ph-kpis" id="phKpis">
+                        <div class="ph-kpi c-present"><span>Présent</span><b id="phK_present">0</b></div>
+                        <div class="ph-kpi c-retard"><span>Retard</span><b id="phK_retard">0</b></div>
+                        <div class="ph-kpi c-absent"><span>Absent</span><b id="phK_absent">0</b></div>
+                        <div class="ph-kpi c-conge"><span>Congé</span><b id="phK_conge">0</b></div>
+                        <div class="ph-kpi c-repos"><span>Repos</span><b id="phK_repos">0</b></div>
+                        <div class="ph-kpi c-maladie"><span>Maladie</span><b id="phK_maladie">0</b></div>
+                    </div>
+                    <div class="ph-chart-card">
+                        <div class="ph-chart-bar">
+                            <label class="pt-field pt-grow">Personnel
+                                <select id="ph_dper"><option value="">Tout le personnel</option></select>
+                            </label>
+                            <div class="pt-seg" role="group" aria-label="Période">
+                                <button type="button" class="is-on" data-ph-scale="jour">Jour</button>
+                                <button type="button" data-ph-scale="mois">Mois</button>
+                                <button type="button" data-ph-scale="annee">Année</button>
+                            </div>
+                        </div>
+                        <div class="ph-chart" id="phChart"></div>
+                    </div>
+                    <div class="table-wrap ph-table-wrap">
+                        <table class="pt-table ph-d-table">
+                            <thead><tr><th>Personnel</th><th>Entrée</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Remarque</th></tr></thead>
+                            <tbody id="phDBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="ph-d-foot">
+                    <button type="button" class="btn ghost" id="phPrint">Imprimer</button>
+                    <button type="button" class="btn ghost" id="phPdf">PDF</button>
+                    <button type="button" class="btn gold" id="phCloseBtn">Fermer</button>
+                </div>
+            </aside>
+
+            <div class="rm-modal-overlay" id="ptOverlay">
+                <div class="rm-modal pt-modal" role="dialog" aria-modal="true" aria-labelledby="ptTitle">
+                <button type="button" class="rm-modal-close" id="ptX" aria-label="Fermer">&times;</button>
+                <div class="pt-m-head">
+                    <h3 id="ptTitle">Feuille de pointage</h3>
+                    <div class="pt-m-meta">
+                        <div><span>Date</span><b id="ptDateLbl">—</b></div>
+                        <div><span>Jour</span><b id="ptJour">—</b></div>
+                        <div><span>Réf</span><b id="ptRef">—</b></div>
+                    </div>
+                </div>
+                <div class="pt-kpis">
+                    <div class="pt-kpi pt-k-total"><span>Effectif du jour</span><b id="ptKTotal">0</b></div>
+                    <button type="button" class="pt-kpi pt-k-miss" id="ptKMissBtn" title="Afficher uniquement les non pointés"><span>Non pointés</span><b id="ptKMiss">0</b></button>
+                    <div class="pt-kpi pt-ks c-present"><span>Présent</span><b id="ptK_present">0</b></div>
+                    <div class="pt-kpi pt-ks c-retard"><span>Retard</span><b id="ptK_retard">0</b></div>
+                    <div class="pt-kpi pt-ks c-absent"><span>Absent</span><b id="ptK_absent">0</b></div>
+                    <div class="pt-kpi pt-ks c-conge"><span>Congé</span><b id="ptK_conge">0</b></div>
+                    <div class="pt-kpi pt-ks c-repos"><span>Repos</span><b id="ptK_repos">0</b></div>
+                    <div class="pt-kpi pt-ks c-maladie"><span>Maladie</span><b id="ptK_maladie">0</b></div>
+                </div>
+                <div class="block pt-sheet">
+                    <div class="pt-bar">
+                        <label class="pt-field">Date
+                            <input type="text" class="js-date" id="pt_date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off">
+                        </label>
+                        <label class="pt-field pt-grow">Recherche
+                            <input type="search" id="pt_q" placeholder="Nom, ID ou profil" autocomplete="off">
+                        </label>
+                        <div class="pt-seg" role="group" aria-label="Filtre">
+                            <button type="button" class="is-on" data-pt-filter="all">Tous</button>
+                            <button type="button" data-pt-filter="miss">Non pointés</button>
+                        </div>
+                        <div class="pt-bar-act">
+                            <button type="button" class="btn ghost" id="ptPrint">Imprimer</button>
+                            <button type="button" class="btn ghost" id="ptPdf">PDF</button>
+                            <button type="button" class="btn gold" id="ptCloture">Clôturer</button>
+                        </div>
+                    </div>
+                    <div class="pt-closed" id="ptClosed" hidden></div>
+                    <p class="hint" id="ptMsg" hidden></p>
+                    <div class="table-wrap">
+                        <table class="pt-table">
+                            <thead><tr><th>Nom personnel</th><th>Profil</th><th>Entrée</th><th>Statut</th><th>Arrivée</th><th>Départ</th><th>Remarque</th></tr></thead>
+                            <tbody id="ptBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                </div>
+            </div>
 
             <section class="panel" id="pers-taches">
                 <h2 class="serif">Gestion des Taches</h2>
@@ -11005,7 +11278,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
             window.SUIVI?.refreshFromServer?.();
         }
         if(targetId==='pers-pointage'){
-            window.POINTAGE?.fillLists?.();
+            window.PTHIST?.render?.();
             window.SUIVI?.refreshFromServer?.();
         }
         if(targetId==='pers-fiche')window.PERS?.render?.();
@@ -16173,7 +16446,7 @@ const PERS=(function(){
             ['Nom complet',person.nom],['CIN N°',person.cin],
             ['Ville',person.ville],['Adresse',person.adresse],['N° mobile / WhatsApp',person.mobile],['Formation',person.formation],['Section',person.section],
             ['Profil',person.profil],['Type contrat',person.contrat],['Rémunération',person.remu!==''&&person.remu!=null?money(person.remu):''],
-            ['Date début',person.debut],['Date fin',person.fin]
+            ['Date début',person.debut],['Date fin',person.fin],['Heure entrée',/^\d{2}:\d{2}$/.test(person.entree||'')?person.entree:'08:30']
         ];
         document.getElementById('peViewInfo').innerHTML=rows.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v||'—')}</span></div>`).join('');
         const photoBox=document.getElementById('peViewPhoto');
@@ -16198,6 +16471,7 @@ const PERS=(function(){
         document.getElementById('pe_remu').value=person?.remu!==''&&person?.remu!=null?Number(person.remu).toFixed(2):'';
         document.getElementById('pe_debut').value=ajDate(person?.debut||'');
         document.getElementById('pe_fin').value=ajDate(person?.fin||'');
+        if(document.getElementById('pe_entree'))document.getElementById('pe_entree').value=person?.entree||'08:30';
         photoCopy=person?.photo||null;
         cinCopy=person?.cinCopy||null;
         dipCopy=person?.dipCopy||null;
@@ -16214,13 +16488,13 @@ const PERS=(function(){
             <td>${cell(p.date)}</td><td>${cell(p.id)}</td><td>${cell(p.nom)}</td><td>${cell(p.cin)}</td>
             <td>${cell(p.ville)}</td><td>${cell(p.adresse)}</td><td>${cell(p.mobile)}</td><td>${cell(p.formation)}</td><td>${cell(p.section)}</td>
             <td>${cell(p.profil)}</td><td>${cell(p.contrat)}</td><td>${money(p.remu)}</td>
-            <td>${cell(p.debut)}</td><td>${cell(p.fin)}</td>
+            <td>${cell(p.debut)}</td><td>${cell(p.fin)}</td><td>${esc(/^\d{2}:\d{2}$/.test(p.entree||'')?p.entree:'08:30')}</td>
             <td class="no-print">
                 <button type="button" class="ibtn" title="Voir" data-pe-view="${esc(p.id)}">${(window.AJ_ICO||{}).voir||''}</button>
                 <button type="button" class="ibtn" title="Modifier" data-pe-edit="${esc(p.id)}">${(window.AJ_ICO||{}).edit||''}</button>
                 <button type="button" class="ibtn del" title="Supprimer" data-pe-del="${esc(p.id)}">${(window.AJ_ICO||{}).del||''}</button>
             </td>
-        </tr>`).join(''):'<tr class="empty-row"><td colspan="15">Aucun employé. Cliquez sur Ajouter.</td></tr>';
+        </tr>`).join(''):'<tr class="empty-row"><td colspan="16">Aucun employé. Cliquez sur Ajouter.</td></tr>';
     }
     function save(){
         const data={
@@ -16237,7 +16511,8 @@ const PERS=(function(){
             contrat:document.getElementById('pe_contrat')?.value||'',
             remu:val('pe_remu')===''?'':Number(String(val('pe_remu')).replace(',','.')).toFixed(2),
             debut:ajIso(val('pe_debut')),
-            fin:ajIso(val('pe_fin'))
+            fin:ajIso(val('pe_fin')),
+            entree:/^\d{2}:\d{2}$/.test(val('pe_entree'))?val('pe_entree'):''
         };
         if(val('pe_date')&&!ajIso(val('pe_date'))){alert('Date invalide. Saisissez jj/mm/aaaa.');return;}
         if(val('pe_debut')&&!data.debut){alert('Date début invalide. Saisissez jj/mm/aaaa.');return;}
@@ -16324,6 +16599,9 @@ const SUIVI=(function(){
     const PRINT_ICO=(window.AJ_ICO||{}).print||'';
     const PDF_ICO=(window.AJ_ICO||{}).pdf||'';
     let entries=Array.isArray(window.AJ_SERVER_PRESENCE?.entries)?window.AJ_SERVER_PRESENCE.entries:[];
+    let closedDays=window.AJ_SERVER_PRESENCE?.closed&&typeof window.AJ_SERVER_PRESENCE.closed==='object'?window.AJ_SERVER_PRESENCE.closed:{};
+    const ST_LBL={present:'Présent',retard:'Retard',absent:'Absent',conge:'Congé',repos:'Repos',maladie:'Maladie'};
+    const isWork=r=>!r?.statut||r.statut==='present'||r.statut==='retard';
 
     const pad=n=>String(n).padStart(2,'0');
     const todayMonth=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1);};
@@ -16337,10 +16615,11 @@ const SUIVI=(function(){
         if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return '—';
         return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);
     };
+    const suHmFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Casablanca',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
     const frTime=iso=>{
         const d=toDate(iso);
         if(!d)return '—';
-        return pad(d.getHours())+':'+pad(d.getMinutes());
+        return suHmFmt.format(d);
     };
     const fmtHours=mins=>{
         if(mins==null||!Number.isFinite(mins)||mins<0)return '—';
@@ -16353,7 +16632,7 @@ const SUIVI=(function(){
         return Math.round((d2-d1)/60000);
     };
     function rowMinutes(r){
-        if(!r?.arrivee)return 0;
+        if(!r?.arrivee||!isWork(r))return 0;
         if(r.depart)return minutesBetween(r.arrivee,r.depart);
         return minutesBetween(r.arrivee,new Date().toISOString());
     }
@@ -16386,6 +16665,15 @@ const SUIVI=(function(){
     function personCardsHtml(items){
         if(!items||!items.length)return`<div class="suivi-person-card"><div class="suivi-card-name" style="color:#667085;font-size:13px;text-transform:none">Aucun personnel.</div></div>`;
         return items.map(r=>{
+            if(!isWork(r))return`<article class="suivi-person-card">
+                <div class="suivi-card-top">
+                    <div>
+                        <div class="suivi-card-id">${esc(persIdOf(r)||'—')}</div>
+                        <div class="suivi-card-name">${esc(fullNameOf(r))}</div>
+                    </div>
+                    <div class="suivi-card-hrs"><span>Statut</span><b>${esc(ST_LBL[r.statut]||r.statut)}</b></div>
+                </div>
+            </article>`;
             const open=!r.depart;
             const mins=rowMinutes(r);
             const hrsLbl=fmtHours(mins);
@@ -16463,11 +16751,17 @@ const SUIVI=(function(){
 
     function detailRowsHtml(items){
         return items.map(r=>{
+            if(!isWork(r))return`<tr>
+                <td><strong>${esc(persIdOf(r)||'—')}</strong></td>
+                <td class="suivi-name">${esc(fullNameOf(r))}</td>
+                <td>${esc(ST_LBL[r.statut]||r.statut)}</td>
+                <td colspan="2">—</td>
+            </tr>`;
             const open=!r.depart;
             const mins=rowMinutes(r);
             return`<tr>
                 <td><strong>${esc(persIdOf(r)||'—')}</strong></td>
-                <td class="suivi-name">${esc(fullNameOf(r))}</td>
+                <td class="suivi-name">${esc(fullNameOf(r))}${r.statut==='retard'?' <small style="color:#b45309">(retard)</small>':''}</td>
                 <td><span class="suivi-time-arr">${esc(frTime(r.arrivee))}</span></td>
                 <td>${open?'<span class="suivi-time-open">En cours</span>':`<span class="suivi-time-dep">${esc(frTime(r.depart))}</span>`}</td>
                 <td class="suivi-hrs"><span class="suivi-time-hrs">${esc(open?fmtHours(mins)+' · en cours':fmtHours(mins))}</span></td>
@@ -16663,7 +16957,8 @@ const SUIVI=(function(){
     }
 
     function ingest(data){
-        if(Array.isArray(data?.entries)){entries=data.entries;render();}
+        if(data?.closed&&typeof data.closed==='object')closedDays=data.closed;
+        if(Array.isArray(data?.entries)){entries=data.entries;render();window.POINTAGE?.render?.();window.PTHIST?.render?.();}
     }
 
     function findDay(peId,dateIso){
@@ -16677,7 +16972,15 @@ const SUIVI=(function(){
         })||null;
     }
 
-    return{init,render,refreshFromServer,ingest,findDay,entries:()=>entries.slice()};
+    /* Mise à jour locale immédiate d'une ligne (affichage instantané avant la réponse serveur) */
+    function patchLocal(row){
+        if(!row?.peId||!row?.date)return;
+        const pe=String(row.peId).trim().toLowerCase(), d=String(row.date).slice(0,10);
+        const i=entries.findIndex(r=>r&&String(r.date||'').slice(0,10)===d&&String(r.peId||r.login||'').trim().toLowerCase()===pe);
+        if(i>=0)entries[i]={...entries[i],...row};else entries.push(row);
+    }
+
+    return{init,render,refreshFromServer,ingest,findDay,patchLocal,entries:()=>entries.slice(),closed:()=>closedDays};
 })();
 window.SUIVI=SUIVI;
 </script>
@@ -16685,192 +16988,723 @@ window.SUIVI=SUIVI;
 /* ===== Pointage personnel → présence / suivi ===== */
 const POINTAGE=(function(){
     const API=window.AJ_PRESENCE_API;
+    const ALERT_HOUR=10;
+    const STATUTS=[
+        {id:'present',l:'Présent'},
+        {id:'retard',l:'Retard'},
+        {id:'absent',l:'Absent'},
+        {id:'conge',l:'Congé'},
+        {id:'repos',l:'Repos'},
+        {id:'maladie',l:'Maladie'}
+    ];
+    const TRAVAIL=['present','retard'];
+    const ABSENCES=['absent','conge','maladie'];
+    const ENTREE_DEFAUT='08:30';
     const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
-    const todayFr=()=>{
-        const iso=window.AJ_CALC?.todayIso?.()||new Date().toISOString().slice(0,10);
-        return typeof ajDate==='function'?ajDate(iso):iso;
-    };
-    function staff(){
-        const list=typeof window.PERS?.list==='function'?window.PERS.list():[];
-        return Array.isArray(list)?list.filter(p=>p&&p.id&&p.nom):[];
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const $=id=>document.getElementById(id);
+    const pad=n=>String(n).padStart(2,'0');
+    const HOTEL_TZ='Africa/Casablanca';
+    const hmFmt=new Intl.DateTimeFormat('en-GB',{timeZone:HOTEL_TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+    const isoDayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:HOTEL_TZ,year:'numeric',month:'2-digit',day:'2-digit'});
+    const todayIso=()=>isoDayFmt.format(new Date());
+    const frDate=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:'—';};
+    const nowHHMM=()=>hmFmt.format(new Date());
+    const hhmm=iso=>{if(!iso)return '';const d=new Date(iso);return Number.isNaN(d.getTime())?'':hmFmt.format(d);};
+    const statutLabel=id=>(STATUTS.find(s=>s.id===id)||STATUTS[0]).l;
+    const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+    const jourOf=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?JOURS[new Date(+m[1],+m[2]-1,+m[3]).getDay()]:'—';};
+    let filter='all';
+    let busy=false;
+    function nextRef(){
+        const c=typeof window.SUIVI?.closed==='function'?window.SUIVI.closed():{};
+        let max=0;
+        Object.values(c||{}).forEach(i=>{const m=String(i?.ref||'').match(/^POI(\d+)$/);if(m)max=Math.max(max,+m[1]);});
+        return 'POI'+String(max+1).padStart(4,'0');
+    }
+
+    function isDirection(){
+        return window.AJ_IS_DEV===true||String(window.AJ_SESSION?.profil||'')==='Direction';
+    }
+    function canSaisir(){
+        if(window.AJ_MENU_AUTH==null||isDirection())return true;
+        const row=window.AJ_MENU_AUTH['pers-pointage'];
+        return !!(row&&(row.saisir||row.modifier));
+    }
+    function canPrint(){
+        if(window.AJ_MENU_AUTH==null||isDirection())return true;
+        const row=window.AJ_MENU_AUTH['pers-pointage'];
+        return !!(row&&(row.imprimer||row.saisir||row.modifier));
+    }
+    function dateIso(){
+        const raw=$('pt_date')?.value||'';
+        const iso=typeof ajIso==='function'?ajIso(raw):'';
+        return /^\d{4}-\d{2}-\d{2}$/.test(iso)?iso:todayIso();
     }
     function msg(text,cls){
-        const el=document.getElementById('ptMsg');
+        const el=$('ptMsg');
         if(!el)return;
         if(!text){el.hidden=true;el.textContent='';el.className='hint';return;}
         el.hidden=false;el.textContent=text;el.className='hint '+(cls||'');
     }
-    function fillLists(){
-        const people=staff().slice().sort((a,b)=>String(a.nom||'').localeCompare(String(b.nom||''),'fr',{sensitivity:'base'}));
-        const sel=document.getElementById('pt_nom');
-        if(!sel)return;
-        const cur=sel.value;
-        sel.innerHTML='<option value="">— Sélectionner —</option>'+people.map(p=>{
-            const id=String(p.id||'').replace(/"/g,'&quot;');
-            const nom=String(p.nom||'').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-            return`<option value="${id}">${nom}</option>`;
-        }).join('');
-        if(cur&&[...sel.options].some(o=>o.value===cur))sel.value=cur;
-        syncFromNom();
+    /* Personnel attendu ce jour : fiche personnel dont le contrat couvre la date */
+    function effectif(date){
+        const list=typeof window.PERS?.list==='function'?window.PERS.list():[];
+        return (Array.isArray(list)?list:[])
+            .filter(p=>p&&p.id&&p.nom)
+            .filter(p=>(!p.debut||p.debut<=date)&&(!p.fin||p.fin>=date))
+            .sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr',{sensitivity:'base'}));
     }
-    function timeHHMM(iso){
-        if(!iso)return '';
-        const d=new Date(iso);
-        if(Number.isNaN(d.getTime()))return '';
-        return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    function rowOf(peId,date){
+        return typeof window.SUIVI?.findDay==='function'?window.SUIVI.findDay(peId,date):null;
     }
-    function setArriveeLocked(locked,value){
-        const arr=document.getElementById('pt_arr');
-        if(!arr)return;
-        if(value!=null)arr.value=value;
-        arr.readOnly=!!locked;
-        arr.classList.toggle('is-locked',!!locked);
-        if(locked)arr.setAttribute('tabindex','-1');
-        else arr.removeAttribute('tabindex');
+    function statutOf(row){
+        if(!row)return '';
+        return row.statut||(row.arrivee?'present':'');
     }
-    function applyExistingDay(){
-        const peId=(document.getElementById('pt_id')?.value||'').trim();
-        const dateRaw=document.getElementById('pt_date')?.value||'';
-        const date=typeof ajIso==='function'?ajIso(dateRaw):'';
-        const depEl=document.getElementById('pt_dep');
-        const remEl=document.getElementById('pt_rem');
-        if(!peId||!date){
-            setArriveeLocked(false,'');
-            if(depEl)depEl.value='';
-            return;
-        }
-        const row=typeof window.SUIVI?.findDay==='function'?window.SUIVI.findDay(peId,date):null;
-        if(row?.arrivee){
-            setArriveeLocked(true,timeHHMM(row.arrivee));
-            if(depEl){
-                depEl.value=row.depart?timeHHMM(row.depart):'';
-                setTimeout(()=>depEl.focus(),40);
-            }
-            if(remEl&&row.remarque!=null&&row.remarque!=='')remEl.value=String(row.remarque);
-            msg(row.depart
-                ?'Arrivée déjà enregistrée — vous pouvez corriger le départ.'
-                :'Arrivée déjà enregistrée — saisissez l\'heure de départ.','ok');
-        }else{
-            setArriveeLocked(false,'');
-            if(depEl)depEl.value='';
-            msg('');
-        }
+    function closedInfo(date){
+        const c=typeof window.SUIVI?.closed==='function'?window.SUIVI.closed():{};
+        return c&&c[date]?c[date]:null;
     }
-    function syncFromNom(){
-        const sel=document.getElementById('pt_nom');
-        const idEl=document.getElementById('pt_id');
-        if(!sel||!idEl)return;
-        const peId=sel.value||'';
-        idEl.value=peId;
-        if(!peId){
-            setArriveeLocked(false,'');
-            msg('');
-            return;
-        }
-        const p=staff().find(x=>String(x.id)===peId);
-        if(p&&p.nom){
-            const opt=[...sel.options].find(o=>o.value===peId);
-            if(opt)opt.textContent=p.nom;
-        }
-        applyExistingDay();
+    function locked(date){
+        return !!closedInfo(date)&&!isDirection();
     }
-    function reset(keepDate){
-        const dateEl=document.getElementById('pt_date');
-        const keep=keepDate&&dateEl?dateEl.value:'';
-        const idEl=document.getElementById('pt_id');
-        const nomEl=document.getElementById('pt_nom');
-        if(idEl)idEl.value='';
-        if(nomEl)nomEl.value='';
-        setArriveeLocked(false,'');
-        ['pt_dep','pt_rem'].forEach(id=>{
-            const el=document.getElementById(id);if(el)el.value='';
+    function sheetRows(date){
+        return effectif(date).map(p=>{
+            const row=rowOf(p.id,date);
+            return{p,row,statut:statutOf(row)};
         });
-        if(dateEl)dateEl.value=keep||todayFr();
+    }
+    function stats(date){
+        const rows=sheetRows(date);
+        const ok=rows.filter(r=>r.statut).length;
+        const abs=rows.filter(r=>ABSENCES.includes(r.statut)).length;
+        return{rows,total:rows.length,ok,miss:rows.length-ok,abs};
+    }
+    function initials(nom){
+        return String(nom||'?').trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0)).join('').toUpperCase()||'?';
+    }
+    function rowHtml(r,date,ro){
+        const {p,row,statut}=r;
+        const id=esc(p.id);
+        const work=TRAVAIL.includes(statut);
+        const photo=p.photo?.data&&String(p.photo.type||'').startsWith('image/')?`<img src="${p.photo.data}" alt="">`:esc(initials(p.nom));
+        const cur=STATUTS.find(s=>s.id===statut);
+        const st=`<button type="button" class="pt-sel${cur?' set c-'+cur.id:''}" data-pt-open="${id}" aria-haspopup="listbox"${ro?' disabled':''}><span>${esc(cur?cur.l:'Statut')}</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+        const arr=hhmm(row?.arrivee), dep=hhmm(row?.depart);
+        const entree=/^\d{2}:\d{2}$/.test(p.entree||'')?p.entree:ENTREE_DEFAUT;
+        const late=entree&&arr&&arr>entree;
+        const arrCell=statut&&!work
+            ?'<span class="pt-na">—</span>'
+            :arr?`<span class="pt-hm${late?' is-late':''}"${late?` title="Après l'heure d'entrée (${esc(entree)})"`:''}>${esc(arr)}</span>`
+            :`<div class="pt-time"><button type="button" data-pt-arrnow="${id}"${ro?' disabled':''}>Arrivée</button></div>`;
+        const depCell=!work
+            ?'<span class="pt-na">—</span>'
+            :dep?`<span class="pt-hm is-dep">${esc(dep)}</span>`
+            :`<div class="pt-time"><button type="button" class="pt-dep-btn" data-pt-depnow="${id}"${ro||!arr?' disabled':''}>Départ</button></div>`;
+        return`<tr class="${statut?'':'is-miss'}">
+            <td><div class="pt-person"><span class="pt-avatar">${photo}</span><div><b>${esc(p.nom)}</b><small>${id}</small></div></div></td>
+            <td>${esc(p.profil||'—')}</td>
+            <td>${entree?`<span class="pt-hm is-plan">${esc(entree)}</span>`:'<span class="pt-na" title="À renseigner dans la fiche personnel">—</span>'}</td>
+            <td><div class="pt-st">${st}</div></td>
+            <td>${arrCell}</td>
+            <td>${depCell}</td>
+            <td class="pt-rem-cell"><textarea class="pt-rem" rows="2" maxlength="500" placeholder="Optionnel" data-pt-rem="${id}"${ro||!statut?' disabled':''}>${esc(row?.remarque||'')}</textarea></td>
+        </tr>`;
+    }
+    function render(){
+        if(!$('ptBody'))return;
+        const date=dateIso();
+        const s=stats(date);
+        const info=closedInfo(date);
+        const ro=!canSaisir()||locked(date);
+        const q=($('pt_q')?.value||'').trim().toLowerCase();
+        const rows=s.rows.filter(r=>{
+            if(filter==='miss'&&r.statut)return false;
+            if(!q)return true;
+            return [r.p.nom,r.p.id,r.p.profil].some(v=>String(v||'').toLowerCase().includes(q));
+        });
+        const typing=$('ptBody').contains(document.activeElement)&&(document.activeElement.tagName==='TEXTAREA'||(document.activeElement.tagName==='INPUT'&&document.activeElement.type!=='checkbox'));
+        if(!typing)$('ptBody').innerHTML=rows.length?rows.map(r=>rowHtml(r,date,ro)).join('')
+            :`<tr class="empty-row"><td colspan="7">${s.total?(filter==='miss'?'Tout le personnel est pointé.':'Aucun résultat.'):'Aucun personnel actif à cette date (Administration → Personnel).'}</td></tr>`;
+        const set=(id,v)=>{const el=$(id);if(el)el.textContent=String(v);};
+        set('ptKTotal',s.total);set('ptKMiss',s.miss);
+        STATUTS.forEach(st=>set('ptK_'+st.id,s.rows.filter(r=>r.statut===st.id).length));
+        set('ptDateLbl',frDate(date));
+        set('ptJour',jourOf(date));
+        set('ptRef',info?.ref||nextRef());
+        const dateEl=$('pt_date');
+        if(dateEl){dateEl.readOnly=!isDirection();dateEl.title=isDirection()?'Direction : choisir une autre date':'Date du jour (automatique)';}
+        $('ptKMissBtn')?.classList.toggle('is-zero',s.miss===0);
+        document.querySelectorAll('[data-pt-filter]').forEach(b=>b.classList.toggle('is-on',b.dataset.ptFilter===filter));
+        const box=$('ptClosed');
+        if(box){
+            box.hidden=!info;
+            if(info){
+                const at=new Date(info.at);
+                box.textContent='Journée clôturée le '+frDate(info.at)+' à '+pad(at.getHours())+':'+pad(at.getMinutes())+' par '+(info.parNom||info.parLogin||'—')
+                    +(isDirection()?' · Correction possible (Direction), chaque modification est tracée.':' · Lecture seule.');
+            }
+        }
+        const clo=$('ptCloture');
+        if(clo){clo.disabled=!!info||!canSaisir();clo.textContent=info?'Clôturée':'Clôturer';}
+        ['ptPrint','ptPdf'].forEach(id=>{const b=$(id);if(b)b.disabled=!canPrint();});
+        paintBadge();
+    }
+    /* Icône Pointage : non pointés du jour après l'heure limite.
+       Menu Pointage (Direction) : feuilles clôturées pas encore consultées. */
+    function paintBadge(){
+        const dot=$('ajPtDot'), btn=$('ajPtBtn');
+        if(dot){
+            const today=todayIso();
+            const n=canSaisir()&&+nowHHMM().slice(0,2)>=ALERT_HOUR&&!closedInfo(today)?stats(today).miss:0;
+            dot.hidden=!n;
+            dot.textContent=String(n);
+            btn?.classList.toggle('is-alert',!!n);
+            if(btn)btn.title=n?n+' personne'+(n>1?'s':'')+' non pointée'+(n>1?'s':'')+' aujourd\'hui':'Feuille de pointage du jour';
+        }
+        const item=document.querySelector('.sb-item[data-target="pers-pointage"]');
+        if(!item)return;
+        let b=item.querySelector('.pt-badge');
+        const c=typeof window.SUIVI?.closed==='function'?window.SUIVI.closed():{};
+        const unread=isDirection()?Object.values(c||{}).filter(i=>i&&!i.vuDirection).length:0;
+        if(!unread){b?.remove();item.removeAttribute('title');return;}
+        if(!b){b=document.createElement('span');b.className='pt-badge';item.appendChild(b);}
+        b.textContent=String(unread);
+        item.title=unread+' nouvelle'+(unread>1?'s':'')+' feuille'+(unread>1?'s':'')+' de pointage à consulter';
+    }
+    function open(){
+        const ov=$('ptOverlay');
+        if(!ov)return;
+        if($('pt_date'))$('pt_date').value=typeof ajDate==='function'?ajDate(todayIso()):todayIso();
+        filter='all';
         msg('');
+        render();
+        ov.classList.add('show');
+        window.SUIVI?.refreshFromServer?.();
     }
-    function closeForm(){
-        reset(false);
-        msg('');
+    function close(){closeMenu();$('ptOverlay')?.classList.remove('show');}
+    /* Décalage du fuseau de l'hôtel, ex. "+01:00" (Ramadan : "+00:00") */
+    function tzOffset(){
+        const d=new Date();
+        const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:HOTEL_TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));
+        const mins=Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(d.getTime()/60000)*60000)/60000);
+        const a=Math.abs(mins);
+        return (mins<0?'-':'+')+pad(Math.floor(a/60))+':'+pad(a%60);
     }
-    function canSaisir(){
-        if(window.AJ_MENU_AUTH==null)return true;
-        if(String(window.AJ_SESSION?.profil||'')==='Direction')return true;
-        if(window.AJ_IS_DEV===true)return true;
-        const row=window.AJ_MENU_AUTH['pers-pointage'];
-        return !!(row&&(row.saisir||row.modifier));
-    }
-    async function save(){
+    const localIso=(date,hm)=>hm?date+'T'+hm+':00'+tzOffset():null;
+    let queue=Promise.resolve();
+    async function send(peId,patch){
         if(!canSaisir()){msg('Droit saisir/modifier Pointage requis (autorisations utilisateur).','err');return;}
-        fillLists();
-        syncFromNom();
-        const peId=(document.getElementById('pt_id')?.value||'').trim();
-        const sel=document.getElementById('pt_nom');
-        const nom=(sel?.selectedOptions?.[0]?.textContent||'').trim();
-        const dateRaw=document.getElementById('pt_date')?.value||'';
-        const date=typeof ajIso==='function'?ajIso(dateRaw):'';
-        const arr=(document.getElementById('pt_arr')?.value||'').trim();
-        const dep=(document.getElementById('pt_dep')?.value||'').trim();
-        const remarque=(document.getElementById('pt_rem')?.value||'').trim();
-        if(!peId||!nom||nom.toLocaleUpperCase('fr-FR')==='— SÉLECTIONNER —'){msg('Sélectionnez un responsable (fiche personnel).','err');return;}
-        if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)){msg('Date invalide.','err');return;}
-        const arrLocked=!!document.getElementById('pt_arr')?.classList.contains('is-locked');
-        if(!arr){msg('Heure d\'arrivée obligatoire.','err');return;}
-        if(arrLocked&&!dep){msg('Saisissez l\'heure de départ.','err');return;}
-        const hit=staff().find(p=>String(p.id).toLowerCase()===peId.toLowerCase());
-        if(!hit){msg('ID inconnu : créez d\'abord la fiche personnel.','err');return;}
-        if(!API){msg('API présence indisponible.','err');return;}
-        msg('Enregistrement…','');
+        const date=dateIso();
+        if(locked(date)){msg('Journée clôturée : seule la Direction peut corriger.','err');return;}
+        const p=effectif(date).find(x=>String(x.id)===String(peId));
+        if(!p||!API)return;
+        const row=rowOf(p.id,date);
+        const body={
+            peId:p.id,nom:p.nom,date,
+            statut:statutOf(row)||'present',
+            arrivee:hhmm(row?.arrivee)||null,
+            depart:hhmm(row?.depart)||null,
+            remarque:row?.remarque||null,
+            saisiParLogin:String(window.AJ_SESSION?.login||'').trim()||null,
+            saisiParNom:String(window.AJ_SESSION?.nom||window.AJ_SESSION?.login||'').trim()||null,
+            ...patch
+        };
+        if(TRAVAIL.includes(body.statut)&&!body.arrivee)body.arrivee=nowHHMM();
+        if(!TRAVAIL.includes(body.statut)){body.arrivee=null;body.depart=null;}
+        if(body.depart&&body.arrivee&&body.depart<body.arrivee){msg('L\'heure de départ doit être après l\'arrivée.','err');render();return;}
+        window.SUIVI?.patchLocal?.({
+            id:String(p.id).toLowerCase()+'|'+date,date,peId:p.id,login:row?.login||p.id,nom:p.nom,
+            statut:body.statut,arrivee:localIso(date,body.arrivee),depart:localIso(date,body.depart),
+            remarque:body.remarque??'',source:'pointage'
+        });
+        render();
+        msg(p.nom+' : '+statutLabel(body.statut)+(body.arrivee?' · '+body.arrivee:'')+(body.depart?' → '+body.depart:''),'ok');
+        pending++;
+        queue=queue.then(()=>post(body,p)).finally(()=>{pending--;});
+        return queue;
+    }
+    let pending=0;
+    async function post(body,p){
+        busy=true;
         try{
             const res=await fetch(API+'/pointage',{
                 method:'POST',credentials:'same-origin',
-                headers:{
-                    'Accept':'application/json',
-                    'Content-Type':'application/json',
-                    'X-CSRF-TOKEN':csrf()
-                },
-                body:JSON.stringify({
-                    peId:hit.id,
-                    nom:hit.nom||nom,
-                    date,
-                    arrivee:arr,
-                    depart:dep||null,
-                    remarque:remarque||null,
-                    saisiParLogin:String(window.AJ_SESSION?.login||'').trim()||null,
-                    saisiParNom:String(window.AJ_SESSION?.nom||window.AJ_SESSION?.login||'').trim()||null
-                })
+                headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':csrf()},
+                body:JSON.stringify(body)
             });
             const data=await res.json().catch(()=>({}));
             if(!res.ok){
-                msg(data.message||data.error||('Erreur '+(res.status)),'err');
+                if(res.status===401||res.status===403)await window.AJ_SESSION?.lockExpired?.('expired');
+                msg(p.nom+' : '+(data.message||('Erreur '+res.status)),'err');
+                await window.SUIVI?.refreshFromServer?.();
+                return;
+            }
+            /* Autres saisies en attente : garder l'affichage local, la dernière réponse synchronise tout */
+            if(pending<=1)window.SUIVI?.ingest?.(data);
+        }catch(e){
+            msg(p.nom+' : erreur réseau, non enregistré. Réessayez.','err');
+            await window.SUIVI?.refreshFromServer?.();
+        }finally{
+            busy=false;
+            render();
+        }
+    }
+    async function cloture(){
+        if(!canSaisir()){msg('Droit saisir/modifier Pointage requis.','err');return;}
+        const date=dateIso();
+        const s=stats(date);
+        if(!s.total){msg('Aucun personnel actif à cette date.','err');return;}
+        if(s.miss){
+            filter='miss';render();
+            msg('Impossible de clôturer : '+s.miss+' personne'+(s.miss>1?'s':'')+' non pointée'+(s.miss>1?'s':'')+'. Donnez un statut à chacune.','err');
+            return;
+        }
+        if(!confirm('Clôturer la feuille de pointage du '+frDate(date)+' ?\nElle sera envoyée à la Direction et seule la Direction pourra la corriger.'))return;
+        try{
+            const res=await fetch(API+'/cloture',{
+                method:'POST',credentials:'same-origin',
+                headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':csrf()},
+                body:JSON.stringify({date,peIds:s.rows.map(r=>r.p.id)})
+            });
+            const data=await res.json().catch(()=>({}));
+            if(!res.ok){
+                if(res.status===401||res.status===403)await window.AJ_SESSION?.lockExpired?.('expired');
+                const missing=Array.isArray(data.missing)?data.missing.map(id=>effectif(date).find(p=>p.id===id)?.nom||id):[];
+                msg((data.message||('Erreur '+res.status))+(missing.length?' '+missing.join(', '):''),'err');
+                await window.SUIVI?.refreshFromServer?.();
+                render();
                 return;
             }
             window.SUIVI?.ingest?.(data);
-            reset(true);
-            msg(arrLocked&&dep
-                ?'Départ enregistré — visible dans Suivi journalier.'
-                :'Pointage enregistré — visible dans Suivi journalier.','ok');
+            filter='all';
+            msg('Feuille '+(data?.closed?.[date]?.ref||'')+' du '+frDate(date)+' clôturée et envoyée à la Direction.','ok');
+            render();
         }catch(e){
             msg('Erreur réseau. Réessayez.','err');
         }
     }
+    function sheetHtml(date){
+        const M=window.MONSUIVI||{};
+        const h=typeof M.hotelMeta==='function'?M.hotelMeta():{raison:'Al Jazeera Hotel'};
+        const s=stats(date);
+        const info=closedInfo(date);
+        const who=window.AJ_SESSION?.nom||window.AJ_SESSION?.login||'';
+        const now=new Date();
+        const logo=location.origin+'/images/logo.png';
+        const count=id=>s.rows.filter(r=>r.statut===id).length;
+        const cell=(k,v)=>`<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
+        const lines=s.rows.map((r,i)=>{
+            const work=TRAVAIL.includes(r.statut);
+            return`<tr><td>${i+1}</td><td>${esc(r.p.id)}</td><td>${esc(r.p.nom)}</td><td>${esc(r.p.profil||'—')}</td>
+                <td><b class="s-${esc(r.statut||'none')}">${esc(r.statut?statutLabel(r.statut):'Non pointé')}</b></td>
+                <td>${esc(work?hhmm(r.row?.arrivee)||'—':'—')}</td><td>${esc(work?hhmm(r.row?.depart)||'—':'—')}</td>
+                <td>${esc(r.row?.remarque||'')}</td></tr>`;
+        }).join('');
+        return`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Feuille de présence ${esc(frDate(date))}</title>
+            <style>${M.SHEET_CSS||''}
+                .sheet table.pt{width:100%;border-collapse:collapse;margin-top:4px}
+                .sheet table.pt th{background:#0b1b3a;color:#fff;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:7px 6px;text-align:left}
+                .sheet table.pt td{border-bottom:1px solid #e7ebf0;padding:6px;font-size:11px}
+                .sheet .s-present{color:#166534}.sheet .s-retard{color:#b45309}.sheet .s-absent{color:#b91c1c}
+                .sheet .s-conge{color:#1d4ed8}.sheet .s-repos{color:#475569}.sheet .s-maladie{color:#6d28d9}.sheet .s-none{color:#b91c1c}
+                .sheet .grid.g6{grid-template-columns:repeat(6,1fr)}
+            </style></head><body><div class="sheet">
+            <div class="hd">
+                <div class="brand"><img src="${esc(logo)}" alt="" onerror="this.style.display='none'"><div><h1>${esc(h.raison||'Al Jazeera Hotel')}</h1><p>${esc([h.adresse,h.ville].filter(Boolean).join(', '))}</p></div></div>
+                <div class="doc">
+                    <div class="t">Feuille de pointage</div>
+                    <div class="s">Personnel · Pointage</div>
+                    <div class="n">${esc(info?.ref||'Réf provisoire')}</div>
+                    <div class="d">${esc(jourOf(date).replace(/^./,c=>c.toUpperCase()))} ${esc(frDate(date))}</div>
+                    <span class="st ${info?'ok':'wait'}">${info?'Clôturée · envoyée à la Direction':'Non clôturée'}</span>
+                </div>
+            </div>
+            <h3>Synthèse</h3>
+            <div class="grid g6">${cell('Effectif',s.total)}${cell('Présents',count('present')+count('retard'))}${cell('Absents',count('absent'))}${cell('Dont retards',count('retard'))}${cell('Congés / Repos',count('conge')+count('repos'))}${cell('Maladie',count('maladie'))}</div>
+            <h3>Détail du personnel</h3>
+            <table class="pt"><thead><tr><th>#</th><th>ID</th><th>Nom personnel</th><th>Profil</th><th>Statut</th><th>Arrivée</th><th>Départ</th><th>Remarque</th></tr></thead>
+            <tbody>${lines||'<tr><td colspan="8">Aucun personnel.</td></tr>'}</tbody></table>
+            <div class="sign">
+                <div><span>Responsable du pointage</span><em>${esc(info?.parNom||who)}</em></div>
+                <div><span>Visa Direction</span><em></em></div>
+                <div><span>Clôture</span><em>${esc(info?frDate(info.at)+' '+hhmm(info.at):'—')}</em></div>
+            </div>
+            <div class="ft"><div>${esc(h.raison||'Al Jazeera Hotel')}</div><div>Édité le ${esc(now.toLocaleDateString('fr-FR'))} à ${esc(pad(now.getHours())+':'+pad(now.getMinutes()))}${who?' par '+esc(who):''}</div></div>
+            </div></body></html>`;
+    }
+    function print(date){
+        if(!canPrint())return;
+        const html=sheetHtml(date||dateIso());
+        if(typeof window.MONSUIVI?.openPrint==='function'){window.MONSUIVI.openPrint(html);return;}
+        const w=window.open('','','width=900,height=1000');
+        if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}
+        w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),300);
+    }
+    async function pdf(d){
+        if(!canPrint())return;
+        const date=d||dateIso();
+        const ref=closedInfo(date)?.ref;
+        if(typeof window.RESA?.exportReceiptPdf==='function'){await window.RESA.exportReceiptPdf(sheetHtml(date),'Pointage_'+(ref?ref+'_':'')+date);return;}
+        print(date);
+    }
+    /* Menu « Statut » : liste à cocher flottante (un seul statut par personne et par jour) */
+    let menuFor=null;
+    function closeMenu(){
+        $('ptMenu')?.remove();
+        document.querySelectorAll('.pt-sel.open').forEach(b=>b.classList.remove('open'));
+        menuFor=null;
+    }
+    function openMenu(btn){
+        const peId=btn.dataset.ptOpen;
+        if(menuFor===peId){closeMenu();return;}
+        closeMenu();
+        const cur=statutOf(rowOf(peId,dateIso()));
+        const m=document.createElement('div');
+        m.id='ptMenu';m.className='pt-menu';m.setAttribute('role','listbox');
+        m.innerHTML=STATUTS.map(s=>`<button type="button" role="option" class="c-${s.id}${cur===s.id?' on':''}" data-pt-pick="${s.id}" aria-selected="${cur===s.id}"><i class="pt-box">${cur===s.id?'<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i>${esc(s.l)}</button>`).join('');
+        m.addEventListener('click',e=>{
+            const b=e.target.closest('[data-pt-pick]');
+            if(!b)return;
+            const pick=b.dataset.ptPick;
+            closeMenu();
+            const date=dateIso();
+            const row=rowOf(peId,date);
+            const autoArr=TRAVAIL.includes(pick)&&!row?.depart&&date===todayIso();
+            if(pick===cur&&!autoArr)return;
+            const patch={statut:pick};
+            if(autoArr)patch.arrivee=nowHHMM();
+            send(peId,patch);
+        });
+        ($('ptOverlay')||document.body).appendChild(m);
+        const r=btn.getBoundingClientRect();
+        const h=m.offsetHeight, w=m.offsetWidth;
+        const top=(r.bottom+h+8>window.innerHeight)?Math.max(8,r.top-h-4):r.bottom+4;
+        m.style.top=top+'px';
+        m.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';
+        btn.classList.add('open');
+        menuFor=peId;
+    }
+    function onBody(e){
+        const op=e.target.closest('[data-pt-open]');
+        if(op){openMenu(op);return;}
+        const an=e.target.closest('[data-pt-arrnow]');
+        if(an){send(an.dataset.ptArrnow,{statut:statutOf(rowOf(an.dataset.ptArrnow,dateIso()))||'present',arrivee:nowHHMM()});return;}
+        const dn=e.target.closest('[data-pt-depnow]');
+        if(dn){
+            const row=rowOf(dn.dataset.ptDepnow,dateIso());
+            if(!row?.arrivee){msg('Enregistrez d\'abord l\'arrivée.','err');return;}
+            send(dn.dataset.ptDepnow,{depart:nowHHMM()});
+        }
+    }
+    /* Heures : enregistrées à la sortie du champ (le change d'un input time se déclenche pendant la frappe) */
+    function onTimeOut(e){
+        const a=e.target.closest('[data-pt-arr]');
+        if(a){
+            const row=rowOf(a.dataset.ptArr,dateIso());
+            if(a.value&&a.value!==hhmm(row?.arrivee))send(a.dataset.ptArr,{statut:statutOf(row)||'present',arrivee:a.value});
+            return;
+        }
+        const d=e.target.closest('[data-pt-dep]');
+        if(d){
+            const row=rowOf(d.dataset.ptDep,dateIso());
+            if((d.value||'')===hhmm(row?.depart))return;
+            if(!row?.arrivee){msg('Enregistrez d\'abord l\'arrivée.','err');render();return;}
+            send(d.dataset.ptDep,{depart:d.value||null});
+        }
+    }
+    function onChange(e){
+        const r=e.target.closest('[data-pt-rem]');
+        if(r)send(r.dataset.ptRem,{remarque:r.value.trim()||null});
+    }
+    function fillLists(){
+        if($('pt_date')&&!$('pt_date').value)$('pt_date').value=typeof ajDate==='function'?ajDate(todayIso()):todayIso();
+        render();
+    }
     function init(){
         fillLists();
-        reset(false);
-        document.getElementById('pt_nom')?.addEventListener('change',syncFromNom);
-        document.getElementById('pt_date')?.addEventListener('change',applyExistingDay);
-        document.getElementById('pt_date')?.addEventListener('blur',applyExistingDay);
-        document.getElementById('ptSave')?.addEventListener('click',e=>{e.preventDefault();save();});
-        document.getElementById('ptClose')?.addEventListener('click',e=>{e.preventDefault();closeForm();});
-        document.querySelector('.sb-item[data-target="pers-pointage"]')?.addEventListener('click',()=>{
-            fillLists();
-            if(!document.getElementById('pt_date')?.value)reset(false);
-            else applyExistingDay();
-            window.SUIVI?.refreshFromServer?.();
+        $('ptBody')?.addEventListener('click',onBody);
+        $('ptBody')?.addEventListener('change',onChange);
+        $('ptBody')?.addEventListener('focusout',onTimeOut);
+        $('pt_date')?.addEventListener('change',()=>{msg('');render();});
+        $('pt_date')?.addEventListener('blur',()=>render());
+        $('pt_q')?.addEventListener('input',render);
+        $('ptKMissBtn')?.addEventListener('click',()=>{filter='miss';render();});
+        document.querySelectorAll('[data-pt-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.ptFilter;render();}));
+        $('ptCloture')?.addEventListener('click',cloture);
+        $('ptPrint')?.addEventListener('click',()=>print());
+        $('ptPdf')?.addEventListener('click',()=>pdf());
+        $('ajPtBtn')?.addEventListener('click',open);
+        $('phOpenSheet')?.addEventListener('click',open);
+        $('ptX')?.addEventListener('click',close);
+        $('ptOverlay')?.addEventListener('click',e=>{
+            if(!e.target.closest('#ptMenu,[data-pt-open]'))closeMenu();
+            if(e.target===$('ptOverlay'))close();
         });
+        document.querySelector('#ptOverlay .table-wrap')?.addEventListener('scroll',closeMenu);
+        window.addEventListener('resize',closeMenu);
+        document.addEventListener('keydown',e=>{
+            if(e.key!=='Escape')return;
+            if($('ptMenu')){closeMenu();return;}
+            if($('ptOverlay')?.classList.contains('show'))close();
+        });
+        setInterval(paintBadge,60000);
     }
-    return{init,fillLists,reset};
+    return{init,fillLists,render,paintBadge,reset:fillLists,open,close,print,pdf,sheetHtml,
+        effectif,statutLabel,jourOf,frDate,hhmm,todayIso,nowHHMM,isDirection,canPrint,STATUTS,TRAVAIL};
 })();
 window.POINTAGE=POINTAGE;
+
+/* Personnel · Pointage : historique des feuilles + panneau Voir (heures actives / inactives) */
+const PTHIST=(function(){
+    const P=()=>window.POINTAGE;
+    const API=window.AJ_PRESENCE_API;
+    const DAY_MIN=8*60;
+    const MOIS=['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];
+    const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const $=id=>document.getElementById(id);
+    const ICO=()=>window.AJ_ICO||{};
+    let curDate=null, scale='jour';
+
+    const entries=()=>typeof window.SUIVI?.entries==='function'?window.SUIVI.entries():[];
+    const closed=()=>typeof window.SUIVI?.closed==='function'?(window.SUIVI.closed()||{}):{};
+    const statutOf=r=>r?.statut||(r?.arrivee?'present':'');
+    const peOf=r=>String(r?.peId||r?.login||'').trim();
+    const staffOf=pe=>{
+        const list=typeof window.PERS?.list==='function'?window.PERS.list():[];
+        return list.find(p=>String(p.id)===String(pe))||null;
+    };
+    const staffName=pe=>(staffOf(pe)||{}).nom||'';
+    const nameOf=r=>staffName(peOf(r))||r?.nom||peOf(r)||'—';
+    const profilOf=pe=>(staffOf(pe)||{}).profil||'';
+    const entreeOf=pe=>{const e=(staffOf(pe)||{}).entree||'';return /^\d{2}:\d{2}$/.test(e)?e:'08:30';};
+    const initials=nom=>String(nom||'?').trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0)).join('').toUpperCase()||'?';
+    /* Heures actives = arrivée → départ ; inactives = journée de 8 h non travaillée (absent / maladie = 8 h) */
+    function hoursOf(r){
+        const st=statutOf(r);
+        if(st==='absent'||st==='maladie')return{act:0,ina:DAY_MIN};
+        if(st!=='present'&&st!=='retard')return{act:0,ina:0};
+        const today=typeof P()?.todayIso==='function'?P().todayIso():(window.AJ_CALC?.todayIso?.()||new Date().toISOString().slice(0,10));
+        const a=new Date(r.arrivee), d=r.depart?new Date(r.depart):(String(r.date).slice(0,10)===today?new Date():null);
+        let act=0;
+        if(!Number.isNaN(a.getTime())&&d&&!Number.isNaN(d.getTime())&&d>a)act=Math.round((d-a)/60000);
+        return{act,ina:Math.max(0,DAY_MIN-act)};
+    }
+    function byDate(){
+        const map=new Map();
+        entries().forEach(r=>{
+            const d=String(r?.date||'').slice(0,10);
+            if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
+            if(!map.has(d))map.set(d,[]);
+            map.get(d).push(r);
+        });
+        Object.keys(closed()).forEach(d=>{if(!map.has(d))map.set(d,[]);});
+        return map;
+    }
+    function counts(rows){
+        const c={present:0,retard:0,absent:0,conge:0,repos:0,maladie:0};
+        rows.forEach(r=>{const s=statutOf(r);if(c[s]!=null)c[s]++;});
+        return c;
+    }
+    function fillPeople(){
+        const list=(typeof window.PERS?.list==='function'?window.PERS.list():[]).filter(p=>p&&p.id&&p.nom)
+            .sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr',{sensitivity:'base'}));
+        const opts=list.map(p=>`<option value="${esc(p.id)}">${esc(p.nom)}</option>`).join('');
+        [['ph_nom','Tous'],['ph_dper','Tout le personnel']].forEach(([id,all])=>{
+            const sel=$(id);if(!sel)return;
+            const cur=sel.value;
+            sel.innerHTML=`<option value="">${all}</option>`+opts;
+            if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+        });
+    }
+    function render(){
+        const body=$('phBody');
+        if(!body)return;
+        fillPeople();
+        const month=$('ph_month')?.value||'';
+        const nom=$('ph_nom')?.value||'';
+        const st=$('ph_statut')?.value||'';
+        const c=closed();
+        const rows=[...byDate().entries()]
+            .filter(([d])=>!month||d.slice(0,7)===month)
+            .filter(([,list])=>{
+                if(!nom&&!st)return true;
+                return list.some(r=>(!nom||peOf(r)===nom)&&(!st||statutOf(r)===st));
+            })
+            .sort((a,b)=>b[0].localeCompare(a[0]));
+        const pp=P();
+        body.innerHTML=rows.length?rows.map(([d,list])=>{
+            const k=counts(list), info=c[d];
+            const n=(v,cls)=>`<span class="ph-n c-${cls}">${v}</span>`;
+            const ref=info?`<span class="ph-ref">${esc(info.ref||'—')}</span>${pp?.isDirection?.()&&!info.vuDirection?'<span class="ph-new">Nouveau</span>':''}`:'<span class="ph-open">Non clôturée</span>';
+            return`<tr>
+                <td>${esc(pp?.frDate?.(d)||d)} <small style="color:#667085">${esc(pp?.jourOf?.(d)||'')}</small></td>
+                <td>${ref}</td>
+                <td>${n(k.present+k.retard,'present')}</td><td>${n(k.absent,'absent')}</td><td>${n(k.retard,'retard')}</td>
+                <td>${n(k.conge,'conge')}</td><td>${n(k.repos,'repos')}</td><td>${n(k.maladie,'maladie')}</td>
+                <td class="no-print"><div class="suivi-actions">
+                    <button type="button" class="bc-ico" data-ph-view="${d}" title="Voir">${ICO().voir||'Voir'}</button>
+                    <button type="button" class="bc-ico" data-ph-print="${d}" title="Imprimer"${pp?.canPrint?.()?'':' disabled'}>${ICO().print||'Imp.'}</button>
+                    <button type="button" class="bc-ico" data-ph-pdf="${d}" title="PDF"${pp?.canPrint?.()?'':' disabled'}>${ICO().pdf||'PDF'}</button>
+                </div></td>
+            </tr>`;
+        }).join(''):'<tr class="empty-row"><td colspan="9">Aucune feuille de pointage pour ce filtre.</td></tr>';
+        if(curDate&&$('phDrawer')?.classList.contains('is-on'))paintDrawer();
+    }
+    function chartSvg(groups){
+        const W=760,H=185,padL=38,padB=28,padT=10;
+        const max=Math.max(60,...groups.map(g=>Math.max(g.act,g.ina)));
+        const step=Math.max(1,Math.ceil(max/60/4));
+        const topH=Math.ceil(max/60/step)*step;
+        const plotW=W-padL-10, plotH=H-padB-padT;
+        const gw=plotW/Math.max(1,groups.length), bw=Math.max(4,Math.min(20,gw*.34));
+        const y=m=>padT+plotH-(m/60/topH)*plotH;
+        let grid='';
+        for(let h=0;h<=topH;h+=step){
+            grid+=`<line x1="${padL}" x2="${W-10}" y1="${y(h*60)}" y2="${y(h*60)}" stroke="#e4e9f2" stroke-dasharray="${h?'3 3':''}"/><text x="${padL-8}" y="${y(h*60)+4}" font-size="10" font-weight="600" text-anchor="end" fill="#667085">${h}h</text>`;
+        }
+        const every=Math.ceil(groups.length/16);
+        const bars=groups.map((g,i)=>{
+            const x=padL+gw*i+gw/2;
+            const fmt=m=>Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');
+            return`<rect x="${x-bw-1.5}" y="${y(g.act)}" width="${bw}" height="${Math.max(0,padT+plotH-y(g.act))}" rx="4" fill="#166534"><title>${esc(g.label)} · actives ${fmt(g.act)}</title></rect>
+                <rect x="${x+1.5}" y="${y(g.ina)}" width="${bw}" height="${Math.max(0,padT+plotH-y(g.ina))}" rx="4" fill="#f59e0b"><title>${esc(g.label)} · inactives ${fmt(g.ina)}</title></rect>
+                ${i%every===0?`<text x="${x}" y="${H-padB+15}" font-size="10" font-weight="600" text-anchor="middle" fill="#475467">${esc(g.short)}</text>`:''}`;
+        }).join('');
+        return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Heures actives et inactives">${grid}${bars}</svg>`;
+    }
+    function paintChart(){
+        const box=$('phChart');
+        if(!box||!curDate)return;
+        const per=$('ph_dper')?.value||'';
+        const all=entries().filter(r=>!per||peOf(r)===per);
+        const sum=list=>list.reduce((a,r)=>{const h=hoursOf(r);a.act+=h.act;a.ina+=h.ina;return a;},{act:0,ina:0});
+        let groups=[], title='';
+        if(scale==='jour'){
+            const day=all.filter(r=>String(r.date).slice(0,10)===curDate);
+            groups=day.map(r=>({...hoursOf(r),label:nameOf(r),short:nameOf(r).split(/\s+/)[0].slice(0,10)}));
+            title='Jour · '+(P()?.frDate?.(curDate)||curDate);
+        }else if(scale==='mois'){
+            const ym=curDate.slice(0,7);
+            const [y,m]=ym.split('-').map(Number);
+            const n=new Date(y,m,0).getDate();
+            for(let d=1;d<=n;d++){
+                const iso=ym+'-'+String(d).padStart(2,'0');
+                groups.push({...sum(all.filter(r=>String(r.date).slice(0,10)===iso)),label:P()?.frDate?.(iso)||iso,short:String(d)});
+            }
+            title='Mois · '+MOIS[m-1]+' '+y;
+        }else{
+            const y=curDate.slice(0,4);
+            groups=MOIS.map((lbl,i)=>{
+                const ym=y+'-'+String(i+1).padStart(2,'0');
+                return{...sum(all.filter(r=>String(r.date).slice(0,7)===ym)),label:lbl+' '+y,short:lbl};
+            });
+            title='Année · '+y;
+        }
+        const tot=groups.reduce((a,g)=>{a.act+=g.act;a.ina+=g.ina;return a;},{act:0,ina:0});
+        const fmt=m=>Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');
+        box.innerHTML=`<div class="ph-legend">
+                <span><b>${esc(title)}</b>${per?' · '+esc(staffName(per)):''}</span>
+                <span class="ph-legend-pills">
+                    <span class="ph-lg-pill is-act"><i style="background:#166534"></i>Heures actives : ${fmt(tot.act)}</span>
+                    <span class="ph-lg-pill is-ina"><i style="background:#f59e0b"></i>Heures inactives : ${fmt(tot.ina)}</span>
+                </span>
+            </div>${groups.length?chartSvg(groups):'<p style="color:#667085;font-size:13px;margin:8px 0">Aucune donnée.</p>'}`;
+    }
+    function paintDrawer(){
+        const pp=P(), info=closed()[curDate];
+        const day=entries().filter(r=>String(r.date).slice(0,10)===curDate)
+            .sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'fr',{sensitivity:'base'}));
+        const k=counts(day);
+        $('phRef').textContent=info?.ref||'BROUILLON';
+        const stEl=$('phState');
+        if(stEl){
+            stEl.textContent=info?'Clôturée':'En cours';
+            stEl.className='ph-status-pill '+(info?'is-closed':'is-open');
+        }
+        $('phTitle').textContent=(pp?.jourOf?.(curDate)||'')+' '+(pp?.frDate?.(curDate)||curDate);
+        $('phSub').textContent=info
+            ?'Clôturée par '+(info.parNom||info.parLogin||'—')+(info.at?' à '+(pp?.hhmm?.(info.at)||''):'')+' · '+day.length+' agent(s) pointé(s)'
+            :day.length+' agent(s) pointé(s) · Feuille non clôturée';
+        ['present','retard','absent','conge','repos','maladie'].forEach(s=>{
+            const el=$('phK_'+s);if(el)el.textContent=String(k[s]||0);
+        });
+        const per=$('ph_dper')?.value||'';
+        const rows=day.filter(r=>!per||peOf(r)===per);
+        const work=r=>['present','retard'].includes(statutOf(r));
+        $('phDBody').innerHTML=rows.length?rows.map(r=>{
+            const pe=peOf(r), p=staffOf(pe), nom=nameOf(r), st=statutOf(r);
+            const photo=p?.photo?.data&&String(p.photo.type||'').startsWith('image/')?`<img src="${p.photo.data}" alt="">`:esc(initials(nom));
+            const ent=entreeOf(pe);
+            const arr=work(r)?(pp?.hhmm?.(r.arrivee)||''):'';
+            const dep=work(r)?(pp?.hhmm?.(r.depart)||''):'';
+            const late=ent&&arr&&arr>ent;
+            return`<tr>
+                <td><div class="pt-person"><span class="pt-avatar">${photo}</span><div><b>${esc(nom)}</b><small>${esc(pe)}${profilOf(pe)?' · '+esc(profilOf(pe)):''}</small></div></div></td>
+                <td><span class="ph-hm is-plan">${esc(ent)}</span></td>
+                <td>${arr?`<span class="ph-hm ${late?'is-late':'is-arr'}">${esc(arr)}</span>`:'<span class="pt-na">—</span>'}</td>
+                <td>${dep?`<span class="ph-hm is-dep">${esc(dep)}</span>`:'<span class="pt-na">—</span>'}</td>
+                <td><span class="ph-pill c-${esc(st)}">${esc(pp?.statutLabel?.(st)||st)}</span></td>
+                <td>${r.remarque?`<div class="ph-rem">${esc(r.remarque)}</div>`:'<span class="pt-na">—</span>'}</td>
+            </tr>`;
+        }).join(''):'<tr class="empty-row"><td colspan="6">Aucun pointage.</td></tr>';
+        paintChart();
+    }
+    async function markSeen(date){
+        const info=closed()[date];
+        if(!info||info.vuDirection||!P()?.isDirection?.()||!API)return;
+        try{
+            const res=await fetch(API+'/vu',{method:'POST',credentials:'same-origin',
+                headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':csrf()},
+                body:JSON.stringify({date})});
+            if(res.ok)window.SUIVI?.ingest?.(await res.json());
+        }catch(e){}
+    }
+    function view(date){
+        curDate=date;
+        scale='jour';
+        document.querySelectorAll('[data-ph-scale]').forEach(b=>b.classList.toggle('is-on',b.dataset.phScale===scale));
+        const nom=$('ph_nom')?.value||'';
+        if($('ph_dper'))$('ph_dper').value=nom;
+        paintDrawer();
+        $('phVeil').hidden=false;
+        $('phDrawer').classList.add('is-on');
+        $('phDrawer').setAttribute('aria-hidden','false');
+        markSeen(date);
+    }
+    function closeDrawer(){
+        $('phDrawer')?.classList.remove('is-on');
+        $('phDrawer')?.setAttribute('aria-hidden','true');
+        if($('phVeil'))$('phVeil').hidden=true;
+        curDate=null;
+    }
+    function init(){
+        if($('ph_month')&&!$('ph_month').value){const d=new Date();$('ph_month').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+        ['ph_month','ph_nom','ph_statut'].forEach(id=>$(id)?.addEventListener('change',render));
+        $('phBody')?.addEventListener('click',e=>{
+            const v=e.target.closest('[data-ph-view]');if(v){view(v.dataset.phView);return;}
+            const p=e.target.closest('[data-ph-print]');if(p){P()?.print?.(p.dataset.phPrint);return;}
+            const f=e.target.closest('[data-ph-pdf]');if(f)P()?.pdf?.(f.dataset.phPdf);
+        });
+        $('ph_dper')?.addEventListener('change',paintDrawer);
+        document.querySelectorAll('[data-ph-scale]').forEach(b=>b.addEventListener('click',()=>{
+            scale=b.dataset.phScale;
+            document.querySelectorAll('[data-ph-scale]').forEach(x=>x.classList.toggle('is-on',x===b));
+            paintChart();
+        }));
+        $('phClose')?.addEventListener('click',closeDrawer);
+        $('phCloseBtn')?.addEventListener('click',closeDrawer);
+        $('phVeil')?.addEventListener('click',closeDrawer);
+        $('phPrint')?.addEventListener('click',()=>curDate&&P()?.print?.(curDate));
+        $('phPdf')?.addEventListener('click',()=>curDate&&P()?.pdf?.(curDate));
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('phDrawer')?.classList.contains('is-on'))closeDrawer();});
+        render();
+    }
+    return{init,render,view};
+})();
+window.PTHIST=PTHIST;
 </script>
 <script>
 /* ===== Module Configuration ===== */
@@ -18589,6 +19423,7 @@ const CFG=(function(){
         window.PERS?.init();
         window.SUIVI?.init?.();
         window.POINTAGE?.init?.();
+        window.PTHIST?.init?.();
         renderUsers();
         renderAuth();
         document.getElementById('auth_check_all')?.addEventListener('change',e=>setAllAuth(e.target.checked));
@@ -20191,7 +21026,7 @@ window.AJ_OPS_REFRESH=(function(){
             window.POINTAGE?.fillLists?.();
             const active=document.querySelector('.panel.active')?.id||'';
             if(active==='pers-suivi')window.SUIVI?.render?.();
-            if(active==='pers-pointage')window.POINTAGE?.fillLists?.();
+            if(active==='pers-pointage')window.PTHIST?.render?.();
             if(active==='pers-fiche')window.PERS?.render?.();
             if(active==='dashboard')window.DASH?.render?.();
             if(active==='fiche'||active==='bon'||active==='regl'||active==='balance'){
