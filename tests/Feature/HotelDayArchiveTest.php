@@ -193,6 +193,37 @@ class HotelDayArchiveTest extends TestCase
         $this->assertLessThan(strpos($html, 'id="faSheets"'), $kpis);
     }
 
+    public function test_dashboard_shows_info_ticker_instead_of_room_filters(): void
+    {
+        config(['admin_spaces.developer_login' => 'zerragui']);
+        $this->assertSame(':memory:', config('database.connections.sqlite.database'));
+        $this->artisan('migrate')->assertSuccessful();
+
+        $html = $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+            ->get('/admin')
+            ->assertOk()
+            ->getContent();
+        $this->assertStringContainsString('class="dr-ticker" id="drTicker"', $html);
+        $this->assertStringContainsString('function tickerItems(all,count)', $html);
+        $this->assertStringNotContainsString('aria-label="Filtres chambres"', $html);
+        $this->assertStringNotContainsString('id="drFiltToggle"', $html);
+        $this->assertStringNotContainsString(", bienvenue</h2>", $html);
+        $this->assertStringContainsString('dr-tk-live', $html);
+        $this->assertStringContainsString("id:'dash-oeil'", $html);
+        $this->assertStringContainsString('window.ajCanDashEye=function()', $html);
+        $this->assertStringContainsString('Encaissements par type', $html);
+        $this->assertStringContainsString('Balance séjours', $html);
+        $this->assertStringNotContainsString('Clients, revenus', $html);
+        $this->assertStringContainsString('id="kpiStatutSel"', $html);
+        $this->assertStringContainsString('>Statuts</span>', $html);
+        $this->assertStringContainsString('value="occupee">Occupées</option>', $html);
+        $sel = strpos($html, 'id="kpiStatutSel"');
+        $num = strpos($html, 'id="kpiStatut"');
+        $this->assertNotFalse($sel);
+        $this->assertNotFalse($num);
+        $this->assertLessThan($num, $sel);
+    }
+
     public function test_fiche_archive_filters_hotel_activity_by_day(): void
     {
         config(['admin_spaces.developer_login' => 'zerragui']);

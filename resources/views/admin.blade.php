@@ -534,7 +534,7 @@
         }
         .panel{width:100%;max-width:var(--content-max);margin-left:auto;margin-right:auto}
         .panel#ch-etat{max-width:100%}
-        /* 7 cartes KPI (dont Trésorerie) : laisser assez d'espace pour les pastilles « Nos chambres » */
+        /* 8 cartes KPI (dont Statuts et Trésorerie) : laisser assez d'espace sous la barre */
         .content.dash-view{padding-top:178px;--kpi-bar-h:164px;--lock-top:var(--kpi-bar-h)}
         .content.kpi-view,.content.ch-view{padding-top:150px;--kpi-bar-h:118px;--lock-top:var(--kpi-bar-h)}
         .content.ech-view{padding-top:12px;--kpi-bar-h:0px;--lock-top:0px}
@@ -591,7 +591,7 @@
             .dash-kpi,.ch-kpi,.section-kpi{left:0;padding:18px 20px}
         }
         .dash-kpi .cards{
-            display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));
+            display:grid;grid-template-columns:repeat(8, minmax(0, 1fr));
             gap:14px;margin-bottom:0;max-width:100%;
         }
         .section-kpi .cards{
@@ -3594,6 +3594,25 @@
         .dash-kpi .card.kpi-soldedu{--k:#b48cff;--k-a18:rgba(180,140,255,.18);--k-a30:rgba(180,140,255,.30);--k-a35:rgba(180,140,255,.35);--k-a40:rgba(180,140,255,.40);--k-a45:rgba(180,140,255,.45);--k-a55:rgba(180,140,255,.55);--k-a70:rgba(180,140,255,.70)}
         .dash-kpi .card.kpi-caisse{--k:#f0c66e;--k-a18:rgba(240,198,110,.18);--k-a30:rgba(240,198,110,.30);--k-a35:rgba(240,198,110,.35);--k-a40:rgba(240,198,110,.40);--k-a45:rgba(240,198,110,.45);--k-a55:rgba(240,198,110,.55);--k-a70:rgba(240,198,110,.70)}
         .dash-kpi .card.kpi-treso{--k:#5b9ef5;--k-a18:rgba(91,158,245,.18);--k-a30:rgba(91,158,245,.30);--k-a35:rgba(91,158,245,.35);--k-a40:rgba(91,158,245,.40);--k-a45:rgba(91,158,245,.45);--k-a55:rgba(91,158,245,.55);--k-a70:rgba(91,158,245,.70)}
+        .dash-kpi .card.kpi-statuts{--k:#f0c66e;--k-a18:rgba(240,198,110,.18);--k-a30:rgba(240,198,110,.30);--k-a35:rgba(240,198,110,.35);--k-a40:rgba(240,198,110,.40);--k-a45:rgba(240,198,110,.45);--k-a55:rgba(240,198,110,.55);--k-a70:rgba(240,198,110,.70)}
+        .dash-kpi .card.kpi-statuts{display:flex;flex-direction:column}
+        .dash-kpi .card.kpi-statuts .kpi-body{padding-right:8px;flex:1}
+        .dash-kpi .card.kpi-statuts .kpi-icon-wrap{display:none}
+        .dash-kpi .card.kpi-statuts select{
+            width:100%;margin:0 0 8px;height:28px;border-radius:8px;
+            border:1px solid rgba(255,255,255,.28);background:rgba(8,20,51,.35);
+            color:#fff;font:600 11px 'Montserrat',sans-serif;padding:0 8px;outline:none;cursor:pointer;
+        }
+        .dash-kpi .card .l,
+        .dash-kpi .card .n{text-align:center}
+        .dash-kpi .kpi-body{padding-left:8px;padding-right:8px}
+        .dash-kpi .card .n.money{justify-content:center}
+        .dash-kpi .card.kpi-statuts select:focus{border-color:rgba(240,198,110,.7);box-shadow:0 0 0 2px rgba(240,198,110,.2)}
+        .dash-kpi .card.kpi-statuts select option{color:#1a2332;background:#fff}
+        .dash-kpi .card.kpi-statuts .n.is-under{
+            text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;
+            text-decoration-color:var(--k);
+        }
         .section-kpi .card:nth-child(4n+1){--k:#f0c66e;--k-a18:rgba(240,198,110,.18);--k-a30:rgba(240,198,110,.30);--k-a35:rgba(240,198,110,.35);--k-a40:rgba(240,198,110,.40);--k-a45:rgba(240,198,110,.45);--k-a55:rgba(240,198,110,.55);--k-a70:rgba(240,198,110,.70)}
         .section-kpi .card:nth-child(4n+2){--k:#4fd08a;--k-a18:rgba(79,208,138,.18);--k-a30:rgba(79,208,138,.30);--k-a35:rgba(79,208,138,.35);--k-a40:rgba(79,208,138,.40);--k-a45:rgba(79,208,138,.45);--k-a55:rgba(79,208,138,.55);--k-a70:rgba(79,208,138,.70)}
         .section-kpi .card:nth-child(4n+3){--k:#6ea4ff;--k-a18:rgba(110,164,255,.18);--k-a30:rgba(110,164,255,.30);--k-a35:rgba(110,164,255,.35);--k-a40:rgba(110,164,255,.40);--k-a45:rgba(110,164,255,.45);--k-a55:rgba(110,164,255,.55);--k-a70:rgba(110,164,255,.70)}
@@ -3926,6 +3945,72 @@
         .dr-toggle-filt[aria-pressed="true"].has-active::after{box-shadow:0 0 0 2px #1a2a52}
         .dr-tools .dr-toggle{width:36px;height:36px;border-radius:11px}
         .dr-tools .dr-toggle svg{width:16px;height:16px}
+
+        /* ---- Tableau de bord : bande d'infos défilante ---- */
+        #dashboard .dr-head.dr-head-tk{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+        #dashboard .dr-head-tk > .dr-ticker{grid-column:1;min-width:0}
+        #dashboard .dr-head-tk > .dr-tools{grid-column:2}
+        .dr-ticker{
+            display:flex;align-items:stretch;height:54px;border-radius:16px;overflow:hidden;
+            background:linear-gradient(135deg,#0a1736 0%,#13265a 55%,#0d1f4a 100%);
+            border:1px solid rgba(240,207,133,.5);
+            box-shadow:0 10px 26px rgba(8,20,51,.22),inset 0 1px 0 rgba(255,255,255,.08);
+        }
+        .dr-tk-live{
+            display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;padding:0 18px 0 16px;
+            font:800 10.5px 'Montserrat',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#1a1a1a;
+            background:linear-gradient(135deg,#f6dc9a,#d4b06a);
+            clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);padding-right:26px;
+            position:relative;z-index:2;
+        }
+        .dr-tk-live i{width:8px;height:8px;border-radius:50%;background:#d9342b;box-shadow:0 0 0 0 rgba(217,52,43,.6);animation:drLive 1.6s ease-out infinite}
+        @keyframes drLive{0%{box-shadow:0 0 0 0 rgba(217,52,43,.6)}70%{box-shadow:0 0 0 8px rgba(217,52,43,0)}100%{box-shadow:0 0 0 0 rgba(217,52,43,0)}}
+        .dr-tk-view{
+            flex:1 1 auto;min-width:0;overflow:hidden;display:flex;align-items:center;
+            -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 28px),transparent 100%);
+                    mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 28px),transparent 100%);
+        }
+        .dr-tk-track{display:flex;width:max-content;align-items:center;animation:drTick 60s linear infinite}
+        .dr-ticker:hover .dr-tk-track{animation-play-state:paused}
+        .dr-tk-grp{display:flex;align-items:center;flex:0 0 auto}
+        @keyframes drTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+        .dr-tk-it{
+            --c:233,237,247;
+            display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+            padding:7px 15px 7px 9px;border-radius:30px;
+            font:600 13px 'Montserrat',sans-serif;letter-spacing:.2px;color:#e9edf7;
+            background:rgba(var(--c),.12);border:1px solid rgba(var(--c),.38);
+        }
+        .dr-tk-it svg{
+            width:26px;height:26px;padding:5px;box-sizing:border-box;border-radius:50%;flex:0 0 auto;
+            color:rgb(var(--c));background:rgba(var(--c),.2);
+            stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+        }
+        .dr-tk-it b{
+            color:#fff;font-weight:800;font-size:14px;padding:1px 9px;border-radius:20px;
+            background:rgba(var(--c),.32);
+        }
+        .dr-tk-sep{display:inline-block;width:6px;height:6px;transform:rotate(45deg);background:rgba(240,207,133,.8);margin:0 14px;flex:0 0 auto}
+        .dr-tk-it.tk-day{--c:243,211,138;text-transform:capitalize;font-weight:700}
+        .dr-tk-it.tk-dispo,.dr-tk-it.tk-ok{--c:95,210,138}
+        .dr-tk-it.tk-occ{--c:255,123,117}
+        .dr-tk-it.tk-resa,.dr-tk-it.tk-web{--c:127,176,255}
+        .dr-tk-it.tk-net{--c:185,194,214}
+        .dr-tk-it.tk-rate,.dr-tk-it.tk-plat,.dr-tk-it.tk-cmd{--c:243,211,138}
+        .dr-tk-it.tk-solde{--c:255,107,98;color:#ffe1de}
+        .dr-tk-it.tk-dep,.dr-tk-it.tk-arr{--c:143,211,255}
+        .dr-tk-it.tk-dep-now{--c:255,179,71;color:#fff0d1}
+        @media(prefers-reduced-motion:reduce){
+            .dr-tk-view{overflow-x:auto}
+            .dr-tk-track{animation:none}
+            .dr-tk-grp[aria-hidden="true"]{display:none}
+            .dr-tk-live i{animation:none}
+        }
+        @media(max-width:1100px){
+            .dr-ticker{height:48px}
+            .dr-tk-it{font-size:12px;padding:5px 12px 5px 7px}
+            .dr-tk-live{padding-left:12px;font-size:9.5px}
+        }
         @media(max-width:1100px){
             #dashboard .dr-head{
                 grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:8px 10px;
@@ -3981,6 +4066,20 @@
         #dashboard .da-table td.solde.due{color:#c0392b}
         #dashboard .da-table td.solde.ok{color:#2fa864}
         #dashboard .da-table .da-empty td{color:var(--muted);padding:26px 8px;font-style:italic}
+        #dashboard .da-card.da-wide{grid-column:1/-1}
+        .da-bal-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .da-bal-tools input{
+            height:32px;border:1px solid rgba(212,176,106,.45);border-radius:10px;padding:0 10px;
+            font:600 12px 'Montserrat',sans-serif;color:var(--text-dark);background:#fff;
+        }
+        .da-bal-nav{
+            width:32px;height:32px;border-radius:10px;border:1px solid rgba(212,176,106,.45);
+            background:#fff;color:var(--tw-navy);font-size:16px;cursor:pointer;
+        }
+        #dashboard .da-table tfoot td{font-weight:700;background:rgba(13,31,74,.05);border-bottom:0}
+        .da-fact{display:inline-block;min-width:42px;padding:2px 8px;border-radius:20px;font:700 11px 'Montserrat',sans-serif}
+        .da-fact.oui{background:rgba(47,168,100,.12);color:#1e7a48}
+        .da-fact.non{background:rgba(217,83,79,.12);color:#b4332e}
 
         /* ---- Réservations : statut ---- */
         .resa-st{
@@ -8337,6 +8436,23 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     </div>
                     <div class="kpi-spark" id="kpiSparkCaisse" aria-hidden="true"></div>
                 </div>
+                <div class="card kpi-statuts">
+                    <span class="kpi-accent"></span>
+                    <span class="kpi-shine"></span>
+                    <div class="kpi-body">
+                        <span class="l">Statuts</span>
+                        <select id="kpiStatutSel" aria-label="Choisir un statut de chambre">
+                            <option value="">Choisir…</option>
+                            <option value="disponible">Disponibles</option>
+                            <option value="occupee">Occupées</option>
+                            <option value="reservee">Réservées</option>
+                            <option value="nettoyage">Nettoyage</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+                        <div class="n" id="kpiStatut">0</div>
+                    </div>
+                    <div class="kpi-spark" id="kpiSparkStatut" aria-hidden="true"></div>
+                </div>
                 <div class="card kpi-treso">
                     <span class="kpi-accent"></span>
                     <span class="kpi-shine"></span>
@@ -11132,6 +11248,14 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(!Object.prototype.hasOwnProperty.call(auth,id))return window.ajMenuOn('dashboard');
         return window.ajMenuOn(id);
     };
+    window.ajCanDashEye=function(){
+        if(window.AJ_IS_DEV===true)return true;
+        if(String(window.AJ_SESSION?.profil||'')==='Direction')return true;
+        const auth=window.AJ_MENU_AUTH;
+        if(auth==null)return true;
+        const row=auth['dash-oeil'];
+        return !!(row&&(row.voir||row.saisir||row.modifier||row.supprimer||row.imprimer));
+    };
     if(!window.ajDashOn('dash-cartes'))document.getElementById('dashKpiBar')?.classList.add('hidden');
     (function(){
         const auth=window.AJ_MENU_AUTH;
@@ -11139,7 +11263,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
         const cfg={hotel:'cfg-hotel',carrousel:'cfg-carrousel',habillage:'cfg-habillage',users:'cfg-users'};
         document.querySelectorAll('.sb-item[data-target]').forEach(el=>{
             const id=el.dataset.target==='configuration'?(cfg[el.dataset.cfg]||''):el.dataset.target;
-            const dashOpen=id==='dashboard'&&(window.ajMenuOn('dashboard')||window.ajDashOn('dash-cartes')||window.ajDashOn('dash-tableaux')||window.ajDashOn('dash-rooms'));
+            const dashOpen=id==='dashboard'&&(window.ajMenuOn('dashboard')||window.ajDashOn('dash-cartes')||window.ajDashOn('dash-tableaux')||window.ajDashOn('dash-rooms')||window.ajCanDashEye());
             if(!dashOpen&&!window.ajMenuOn(id))el.remove();
         });
         document.querySelectorAll('.sb-group').forEach(g=>{if(!g.querySelector('.sb-item'))g.remove();});
@@ -11208,7 +11332,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(window.AJ_MENU_AUTH!=null){
             const cfg={hotel:'cfg-hotel',carrousel:'cfg-carrousel',habillage:'cfg-habillage',users:'cfg-users',auth:'cfg-users'};
             const id=targetId==='configuration'?(cfg[cfgTab]||''):targetId;
-            const dashOpen=id==='dashboard'&&(window.ajMenuOn('dashboard')||window.ajDashOn('dash-cartes')||window.ajDashOn('dash-tableaux')||window.ajDashOn('dash-rooms'));
+            const dashOpen=id==='dashboard'&&(window.ajMenuOn('dashboard')||window.ajDashOn('dash-cartes')||window.ajDashOn('dash-tableaux')||window.ajDashOn('dash-rooms')||window.ajCanDashEye());
             if(!dashOpen&&!window.ajMenuOn(id))return;
         }
         items.forEach(x=>x.classList.remove('active'));
@@ -12586,9 +12710,9 @@ const FRNS = (function(){
     function pushKpiSpark(snapshot){
         const key='aj_kpi_spark';
         const today=window.AJ_CALC?.todayIso?window.AJ_CALC.todayIso():new Date().toISOString().slice(0,10);
-        let hist={days:[],chambres:[],occupees:[],charges:[],paye:[],soldedu:[],caisse:[],treso:[]};
+        let hist={days:[],chambres:[],occupees:[],charges:[],paye:[],soldedu:[],caisse:[],statut:[],treso:[]};
         try{hist={...hist,...(JSON.parse(localStorage.getItem(key)||'{}')||{})};}catch(e){}
-        ['days','chambres','occupees','charges','paye','soldedu','caisse','treso'].forEach(k=>{
+        ['days','chambres','occupees','charges','paye','soldedu','caisse','statut','treso'].forEach(k=>{
             if(!Array.isArray(hist[k]))hist[k]=[];
         });
         const last=hist.days[hist.days.length-1];
@@ -12599,6 +12723,7 @@ const FRNS = (function(){
             hist.paye[hist.paye.length-1]=snapshot.paye;
             hist.soldedu[hist.soldedu.length-1]=snapshot.soldedu;
             hist.caisse[hist.caisse.length-1]=snapshot.caisse;
+            hist.statut[hist.statut.length-1]=snapshot.statut;
             hist.treso[hist.treso.length-1]=snapshot.treso;
         }else{
             hist.days.push(today);
@@ -12608,10 +12733,11 @@ const FRNS = (function(){
             hist.paye.push(snapshot.paye);
             hist.soldedu.push(snapshot.soldedu);
             hist.caisse.push(snapshot.caisse);
+            hist.statut.push(snapshot.statut);
             hist.treso.push(snapshot.treso);
             while(hist.days.length>14){
                 hist.days.shift();hist.chambres.shift();hist.occupees.shift();hist.charges.shift();
-                hist.paye.shift();hist.soldedu.shift();hist.caisse.shift();hist.treso.shift();
+                hist.paye.shift();hist.soldedu.shift();hist.caisse.shift();hist.statut.shift();hist.treso.shift();
             }
         }
         try{localStorage.setItem(key,JSON.stringify(hist));}catch(e){}
@@ -12626,6 +12752,20 @@ const FRNS = (function(){
         setTxt('kpiPaye',fmtKpi(k.occPaye||0));
         setTxt('kpiSoldeDu',fmtKpi(k.occSolde));
         setTxt('kpiCaisse',fmtKpi(k.caisseEsp));
+        const statutSel=document.getElementById('kpiStatutSel');
+        const statutN=document.getElementById('kpiStatut');
+        let statutAmt=0;
+        if(statutSel&&statutN){
+            const counts=roomStatusCounts();
+            const chosen=statutSel.value||'';
+            statutAmt=chosen?(counts[chosen]||0):0;
+            statutN.textContent=String(statutAmt);
+            statutN.classList.toggle('is-under',!!chosen);
+            if(!statutSel.dataset.bound){
+                statutSel.dataset.bound='1';
+                statutSel.addEventListener('change',()=>renderDashboard());
+            }
+        }
         let tresoAmt=0;
         const sel=document.getElementById('kpiTresoSel');
         if(sel){
@@ -12649,6 +12789,7 @@ const FRNS = (function(){
             paye:k.occPaye||0,
             soldedu:k.occSolde||0,
             caisse:k.caisseEsp||0,
+            statut:statutAmt||0,
             treso:tresoAmt||0
         });
         const paint=(id,series,color)=>{const el=document.getElementById(id);if(el)el.innerHTML=kpiSparkSvg(series,color);};
@@ -12658,7 +12799,26 @@ const FRNS = (function(){
         paint('kpiSparkPaye',hist.paye,'#2fa864');
         paint('kpiSparkSoldeDu',hist.soldedu,'#a87fe0');
         paint('kpiSparkCaisse',hist.caisse,'#c9a227');
+        paint('kpiSparkStatut',hist.statut,'#f0c66e');
         paint('kpiSparkTreso',hist.treso,'#5b9ef5');
+    }
+
+    function roomStatusCounts(){
+        const base=window.AJ_HOTEL?.getCatalog?.()||[];
+        let statuses={},resas={};
+        try{statuses=JSON.parse(localStorage.getItem('aj_ch_status')||'{}')||{};}catch(e){}
+        try{resas=JSON.parse(localStorage.getItem('aj_ch_resa')||'{}')||{};}catch(e){}
+        const count={disponible:0,occupee:0,reservee:0,nettoyage:0,maintenance:0};
+        base.forEach(r=>{
+            let st=r.status||'disponible';
+            const resa=resas[r.num]?.validated?resas[r.num]:null;
+            if(resa)st=resa.statusChambre||'reservee';
+            else if(statuses[r.num]==='occupee'||statuses[r.num]==='reservee')st='disponible';
+            else if(statuses[r.num])st=statuses[r.num];
+            if(count[st]==null)st='disponible';
+            count[st]++;
+        });
+        return count;
     }
 
     /* ---- IMPRIMER / EXPORTER ---- */
@@ -15177,7 +15337,12 @@ const RESTAU=(function(){
         document.getElementById('rrModal')?.addEventListener('click',e=>{if(e.target.id==='rrModal')closeModal('rrModal');});
     }
     function init(){bind();applyAuth();renderPlats();renderRecettes();}
-    return {init,renderPlats,renderRecettes,newPlat,editPlat,viewPlat,savePlat,delPlat,newRec,editRec,viewRec,saveRec,delRec};
+    function platTypes(){
+        const n={};
+        live(load(KP)).forEach(p=>{const c=catOf(p);n[c]=(n[c]||0)+1;});
+        return catLabels().map(label=>({label,n:n[label]||0}));
+    }
+    return {init,platTypes,renderPlats,renderRecettes,newPlat,editPlat,viewPlat,savePlat,delPlat,newRec,editRec,viewRec,saveRec,delRec};
 })();
 window.RESTAU=RESTAU;
 RESTAU.init();
@@ -17741,6 +17906,7 @@ const CFG=(function(){
         {id:'dash-cartes',label:'Cartes analytiques',section:'Tableau de bord',hint:'Indicateurs KPI'},
         {id:'dash-tableaux',label:'Tableaux',section:'Tableau de bord',hint:'Synthèses tabulaires'},
         {id:'dash-rooms',label:'Cadres chambres',section:'Tableau de bord',hint:'Aperçu visuel des chambres'},
+        {id:'dash-oeil',label:'Œil activité',section:'Tableau de bord',hint:'Cochez Voir pour afficher l’œil qui ouvre diagrammes et tableaux. Direction et développeur le voient toujours'},
         {id:'ch-reservations',label:'Réservations',section:'Pilotage',hint:'Liste et suivi des réservations'},
         {id:'ch-occupees',label:'C-Occupées',section:'Pilotage',hint:'Chambres actuellement occupées'},
         {id:'bell-web',label:'Réservations en ligne',section:'Cloches',hint:'Cochez Voir pour afficher la cloche verte'},
@@ -20530,7 +20696,7 @@ window.AJ_WEB_BELL=(function(){
     }catch(e){}
     refresh();
     schedulePoll();
-    return{refresh,toggle};
+    return{refresh,toggle,list:()=>items.slice()};
 })();
 window.AJ_RESTAU_BELL=(function(){
     const wrap=document.getElementById('ajRestauBellWrap');
@@ -20645,7 +20811,7 @@ window.AJ_RESTAU_BELL=(function(){
     window.addEventListener('focus',()=>refresh());
     refresh();
     schedulePoll();
-    return{refresh,toggle};
+    return{refresh,toggle,list:()=>items.slice()};
 })();
 window.RCMD=(function(){
     const API=window.AJ_RESTAU_ORDERS_API;
@@ -24478,8 +24644,6 @@ window.CHETAT=CHETAT;
 /* ===== Tableau de bord — chambres en photos ===== */
 const DASH=(function(){
     const STATUS={disponible:'Disponible',occupee:'Occupée',reservee:'Réservée',nettoyage:'Nettoyage',maintenance:'Maintenance'};
-    const FILTERS=[['','Toutes'],['disponible','Disponibles'],['occupee','Occupées'],['reservee','Réservées'],['nettoyage','Nettoyage'],['maintenance','Maintenance']];
-    const CAT_CARDS=[['suite','Suites','Grand Suite & Junior'],['single','Single','Chambres singles'],['double','Double','Chambres doubles']];
     const CAT_LBL={suite:'Suite',single:'Single',double:'Double'};
     const stSvg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
     const ST_ICO={
@@ -24505,10 +24669,11 @@ const DASH=(function(){
         const solde=resa.solde!=null?num(resa.solde):Math.max(0,montant-paye);
         return solde>0.009?solde:0;
     };
-    const K_HIDDEN='aj_dash_rooms_hidden',K_FILT='aj_dash_filters_hidden',K_HIST='aj_ch_hist',K_LOG='aj_resa_log';
+    const K_HIDDEN='aj_dash_rooms_hidden',K_HIST='aj_ch_hist',K_LOG='aj_resa_log';
     const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
     const PERIODS=[['jour','Jour'],['mois','Mois'],['annee','Année']];
-    let filter='',catFilter='',floorFilter='',roomsHidden=localStorage.getItem(K_HIDDEN)==='1',filtersHidden=localStorage.getItem(K_FILT)==='1',pRooms='jour',pFin='mois';
+    let roomsHidden=localStorage.getItem(K_HIDDEN)==='1',pRooms='jour',pFin='mois',tickTimer=null;
+    let balPer='semaine',balWeek='',balMonth='';
     const eyeOn='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
     const eyeOff='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg>';
     const esc=s=>{let t=s==null?'':String(s);const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)t=m[3]+'/'+m[2]+'/'+m[1];return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));};
@@ -24524,6 +24689,17 @@ const DASH=(function(){
     const num=v=>Number(v)||0;
     const fmtDH=v=>ajMoneyDH(v);
     const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    function mondayIso(d){
+        const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+        x.setDate(x.getDate()-((x.getDay()+6)%7));
+        return iso(x);
+    }
+    function addDays(isoDay,n){
+        const [y,m,dd]=String(isoDay).split('-').map(Number);
+        return iso(new Date(y,m-1,dd+n));
+    }
+    balWeek=mondayIso(new Date());
+    balMonth=iso(new Date()).slice(0,7);
     const frDate=s=>s&&/^\d{4}-\d{2}-\d{2}/.test(s)?`${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}`:(s||'—');
     const keyOf=(date,p)=>!date?'':p==='jour'?date.slice(0,10):p==='mois'?date.slice(0,7):date.slice(0,4);
 
@@ -24633,15 +24809,144 @@ const DASH=(function(){
         return{labels:bk.map(b=>b.label),series};
     }
 
-    function financeChart(resaList,bonList){
-        const bk=buckets(pFin);
-        const inB=(date,b)=>keyOf(date,pFin)===b.k;
-        const series=[
-            {label:'Revenus',color:'#2fa864',fmt:fmtDH,values:bk.map(b=>resaList.filter(r=>inB(r.date,b)).reduce((s,r)=>s+num(r.montant),0))},
-            {label:'Charges',color:'#d9534f',fmt:fmtDH,values:bk.map(b=>bonList.filter(x=>inB(x.date,b)).reduce((s,x)=>s+x.total,0))},
-            {label:'Clients (axe de droite)',color:'#3b7be0',type:'line',values:bk.map(b=>resaList.filter(r=>inB(r.date,b)).length)}
-        ];
+    const PAY_BARS=[
+        ['Esp','Esp','#2fa864'],['Vir','Vir','#3b7be0'],['Vers','Vers','#7c6cf0'],
+        ['Tpe','Tpe','#d4b06a'],['Chq','Chq','#e08a2f'],['Eff','Eff','#8a8f9c'],
+        ['Cmpt','En cmpt','#c45c26'],['Solde','Solde','#d9534f']
+    ];
+    function payKey(type){
+        const s=String(type||'').trim().toLowerCase();
+        if(!s)return '';
+        if(s==='en compte'||s==='encompte'||s==='en cmpt')return 'Cmpt';
+        if(s==='esp'||s==='espèces'||s==='especes'||s.startsWith('esp'))return 'Esp';
+        if(s==='vir'||s.startsWith('vir'))return 'Vir';
+        if(s==='vers'||s.startsWith('vers'))return 'Vers';
+        if(s==='tpe'||s==='transfert'||s==='transfer'||s.includes('carte')||s.includes('tpe'))return 'Tpe';
+        if(s==='chq'||s.startsWith('chè')||s.startsWith('che'))return 'Chq';
+        if(s==='eff'||s.startsWith('eff'))return 'Eff';
+        return '';
+    }
+    function stayPays(stay){
+        const out={Esp:0,Vir:0,Vers:0,Tpe:0,Chq:0,Eff:0,Cmpt:0,Solde:num(stay.solde)};
+        const lines=Array.isArray(stay.paiements)?stay.paiements:[];
+        if(lines.length){
+            lines.forEach(p=>{
+                const k=payKey(p.type);
+                if(!k||k==='Cmpt')return;
+                out[k]+=num(p.montant!=null?p.montant:p.mnt);
+            });
+            if(payKey(stay.type)==='Cmpt'||lines.some(p=>payKey(p.type)==='Cmpt'))out.Cmpt=num(stay.montant);
+        }else if(payKey(stay.type)==='Cmpt'){
+            out.Cmpt=num(stay.montant);
+        }else{
+            const k=payKey(stay.type);
+            if(k)out[k]=num(stay.paye);
+        }
+        return out;
+    }
+    function financeChart(resaList){
+        const p=pFin==='annee'?'annee':'mois';
+        const bk=buckets(p);
+        const inB=(date,b)=>keyOf(date,p)===b.k;
+        const series=PAY_BARS.map(([k,l,c])=>({
+            label:l,color:c,fmt:fmtDH,
+            values:bk.map(b=>resaList.filter(r=>inB(String(r.date||'').slice(0,10),b)).reduce((s,r)=>s+stayPays(r)[k],0))
+        }));
         return{labels:bk.map(b=>b.label),series};
+    }
+    function tabsFin(){
+        return`<div class="da-tabs" role="tablist">${[['mois','Mois'],['annee','Année']].map(([k,l])=>`<button type="button" class="da-tab${(pFin==='annee'?'annee':'mois')===k?' is-on':''}" data-chart="fin" data-p="${k}">${l}</button>`).join('')}</div>`;
+    }
+    function factureKeys(){
+        const keys=new Set();
+        loadArr('aj_fact_clt').forEach(f=>{
+            if(f&&f.stayUid)keys.add(String(f.stayUid));
+            if(f&&f.stayRef)keys.add(String(f.stayRef));
+            if(f&&Array.isArray(f.stayUids))f.stayUids.forEach(k=>{if(k)keys.add(String(k));});
+        });
+        return keys;
+    }
+    function stayInvoiced(s,keys){
+        return [s.uid,s.ref,s.id].some(k=>k&&keys.has(String(k)));
+    }
+    function balanceRows(){
+        const keys=factureKeys();
+        const from=balPer==='mois'?balMonth+'-01':balWeek;
+        const to=balPer==='mois'?balMonth+'-31':addDays(balWeek,6);
+        return reservations()
+            .filter(s=>s&&!s.cancelled&&(s.statut==='terminee'||window.AJ_CALC?.isClosedLog?.(s)))
+            .filter(s=>{
+                const d=String(s.date||'').slice(0,10);
+                return d&&d>=from&&d<=to;
+            })
+            .sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.num).localeCompare(String(b.num),undefined,{numeric:true}))
+            .map(s=>({
+                date:s.dateRes||s.date,
+                num:s.num,
+                nom:s.nom||'—',
+                arrivee:s.date,
+                depart:s.depart||'',
+                tarif:num(s.tarif),
+                nuits:num(s.nuits),
+                total:num(s.montant),
+                paye:num(s.paye),
+                solde:num(s.solde),
+                responsable:s.commercial||s.responsable||'—',
+                facture:stayInvoiced(s,keys)
+            }));
+    }
+    function balanceHtml(){
+        const rows=balanceRows();
+        const sum=k=>rows.reduce((s,r)=>s+num(r[k]),0);
+        const body=rows.length?rows.map(r=>`<tr>
+            <td>${frDate(String(r.date||'').slice(0,10))}</td>
+            <td>${esc(r.num)}</td>
+            <td>${esc(r.nom)}</td>
+            <td>${frDate(String(r.arrivee||'').slice(0,10))}</td>
+            <td>${r.depart?frDate(String(r.depart).slice(0,10)):'—'}</td>
+            <td class="amt">${fmtDH(r.tarif)}</td>
+            <td>${r.nuits||'—'}</td>
+            <td class="amt">${fmtDH(r.total)}</td>
+            <td class="amt">${fmtDH(r.paye)}</td>
+            ${soldeCell(r.solde)}
+            <td>${esc(r.responsable)}</td>
+            <td><span class="da-fact ${r.facture?'oui':'non'}">${r.facture?'Oui':'Non'}</span></td>
+        </tr>`).join(''):`<tr class="da-empty"><td colspan="12">Aucun séjour clôturé sur cette période.</td></tr>`;
+        const foot=rows.length?`<tfoot><tr>
+            <td colspan="7">Total · ${rows.length} séjour${rows.length>1?'s':''}</td>
+            <td class="amt">${fmtDH(sum('total'))}</td>
+            <td class="amt">${fmtDH(sum('paye'))}</td>
+            <td class="amt">${fmtDH(sum('solde'))}</td>
+            <td colspan="2"></td>
+        </tr></tfoot>`:'';
+        const picker=balPer==='mois'
+            ?`<input type="month" id="daBalMonth" value="${esc(balMonth)}" aria-label="Mois">`
+            :`<input type="date" id="daBalWeek" value="${esc(balWeek)}" aria-label="Semaine (lundi)">`;
+        return`
+            <section class="da-card da-wide" data-dash="balance">
+                <div class="da-head">
+                    <h3>Balance séjours</h3>
+                    <div class="da-bal-tools">
+                        <div class="da-tabs" role="tablist">
+                            <button type="button" class="da-tab${balPer==='semaine'?' is-on':''}" data-bal="semaine">Semaine</button>
+                            <button type="button" class="da-tab${balPer==='mois'?' is-on':''}" data-bal="mois">Mois</button>
+                        </div>
+                        <button type="button" class="da-bal-nav" id="daBalPrev" aria-label="Période précédente">‹</button>
+                        ${picker}
+                        <button type="button" class="da-bal-nav" id="daBalNext" aria-label="Période suivante">›</button>
+                    </div>
+                </div>
+                <div class="da-table-wrap"><table class="da-table">
+                    <thead><tr>
+                        <th>Date</th><th>N° cham</th><th>Nom client</th><th>Arrivée</th><th>Départ</th>
+                        <th>Tarif / nu</th><th>Nbrs jrs</th><th>Total</th><th>Payé</th><th>Solde</th>
+                        <th>Responsable</th><th>Facture</th>
+                    </tr></thead>
+                    <tbody>${body}</tbody>
+                    ${foot}
+                </table></div>
+                <p class="da-note">Séjours clôturés, filtrés sur la date d’arrivée. Facture = Oui si une facture client est liée au séjour.</p>
+            </section>`;
     }
 
     const byRecent=(a,b)=>(b.date||'').localeCompare(a.date||'')||num(b.at)-num(a.at)||String(b.id).localeCompare(String(a.id));
@@ -24649,7 +24954,7 @@ const DASH=(function(){
 
     function analyticsHtml(hist){
         const resaList=reservations(),bonList=bons();
-        const rc=roomsChart(hist),fc=financeChart(resaList,bonList);
+        const rc=roomsChart(hist),fc=financeChart(resaList);
         const lastBons=bonList.slice().sort(byRecent).slice(0,5);
         const lastResas=resaList.slice().sort(byRecent).slice(0,5);
         const emptyRow=t=>`<tr class="da-empty"><td colspan="5">${t}</td></tr>`;
@@ -24661,10 +24966,10 @@ const DASH=(function(){
                 <p class="da-note">Moyenne des statuts relevés chaque jour à l'ouverture du tableau de bord.</p>
             </section>
             <section class="da-card" data-dash="cartes">
-                <div class="da-head"><h3>Clients, revenus &amp; charges</h3>${tabs('fin',pFin)}</div>
+                <div class="da-head"><h3>Encaissements par type</h3>${tabsFin()}</div>
                 ${legend(fc.series)}
                 <div class="da-chart">${chartSvg(fc.labels,fc.series)}</div>
-                <p class="da-note">Revenus et clients : réservations validées · Charges : bons d'achat.</p>
+                <p class="da-note">Montants regroupés sur la date d’arrivée. En cmpt = séjours en compte · Solde = reste à payer.</p>
             </section>`:'';
         const tables=window.ajDashOn('dash-tableaux')?`
             <section class="da-card" data-dash="tableaux">
@@ -24681,7 +24986,8 @@ const DASH=(function(){
                     <tbody>${lastResas.length?lastResas.map(r=>`<tr><td>${frDate(r.date)}</td><td>${esc(r.id)}</td><td>${esc(r.nom||'—')}</td><td class="amt">${fmtDH(r.montant)}</td>${soldeCell(num(r.montant)-num(r.paye))}</tr>`).join(''):emptyRow('Aucune réservation.')}</tbody>
                 </table></div>
             </section>`:'';
-        return charts||tables?`<div class="dash-analytics">${charts}${tables}</div>`:'';
+        const balance=window.ajDashOn('dash-tableaux')?balanceHtml():'';
+        return charts||tables||balance?`<div class="dash-analytics">${charts}${tables}${balance}</div>`:'';
     }
 
     function rooms(){
@@ -24697,6 +25003,76 @@ const DASH=(function(){
         });
     }
 
+    const TK_ICO={
+        dispo:stSvg('<path d="M20 6L9 17l-5-5"/>'),
+        occ:stSvg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+        resa:stSvg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+        rate:stSvg('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),
+        solde:stSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>'),
+        dep:stSvg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>'),
+        arr:stSvg('<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/>'),
+        web:stSvg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+        plat:stSvg('<path d="M4 3v8a3 3 0 0 0 3 3v7M7 3v8M10 3v8a3 3 0 0 1-3 3M17 21V3c-2 1-3 4-3 8h3"/>'),
+        cmd:stSvg('<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>'),
+        day:stSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
+    };
+    function tickerItems(all,count){
+        const today=iso(new Date()),tom=iso(new Date(Date.now()+864e5));
+        const it=(cls,ico,txt)=>`<span class="dr-tk-it tk-${cls}">${TK_ICO[ico]}${txt}</span>`;
+        const out=[];
+        const d=new Date();
+        out.push(it('day','day',`${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}`));
+        out.push(it('dispo','dispo',`Chambres disponibles <b>${count.disponible||0}</b> / ${all.length}`));
+        out.push(it('occ','occ',`Chambres occupées <b>${count.occupee||0}</b>`));
+        if(count.reservee)out.push(it('resa','resa',`Réservées <b>${count.reservee}</b>`));
+        if(count.nettoyage)out.push(it('net','dispo',`En nettoyage <b>${count.nettoyage}</b>`));
+        if(count.maintenance)out.push(it('net','dispo',`En maintenance <b>${count.maintenance}</b>`));
+        if(all.length)out.push(it('rate','rate',`Taux d'occupation <b>${Math.round((count.occupee||0)*100/all.length)} %</b>`));
+        const dues=all.map(r=>roomSoldeDue(r.resa)).filter(v=>v>0);
+        const soldeTot=dues.reduce((s,v)=>s+v,0);
+        out.push(it(soldeTot>0?'solde':'ok','solde',soldeTot>0
+            ?`Solde total à encaisser <b>${fmtDH(soldeTot)}</b> · ${dues.length} chambre${dues.length>1?'s':''}`
+            :'Aucun solde à encaisser'));
+        const deps=all.filter(r=>r.status==='occupee'&&r.resa&&r.resa.depart&&!r.resa.openStay)
+            .map(r=>({num:r.num,nom:String(r.resa.nom||'').trim()||'Client',d:String(r.resa.depart).slice(0,10)}))
+            .sort((a,b)=>a.d.localeCompare(b.d)||String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
+        deps.slice(0,8).forEach(x=>{
+            const when=x.d===today?'aujourd\'hui':x.d===tom?'demain':frDate(x.d);
+            out.push(it(x.d<=today?'dep-now':'dep','dep',`Départ ${when} · Ch. ${esc(x.num)} · ${esc(x.nom)}`));
+        });
+        if(deps.length>8)out.push(it('dep','dep',`+ ${deps.length-8} autres départs`));
+        all.filter(r=>r.status==='reservee'&&r.resa&&String(r.resa.date||'').slice(0,10)===today).forEach(r=>{
+            out.push(it('arr','arr',`Arrivée aujourd'hui · Ch. ${esc(r.num)} · ${esc(String(r.resa.nom||'').trim()||'Client')}`));
+        });
+        const web=window.AJ_WEB_BELL?.list?.();
+        if(web){
+            const pend=web.filter(i=>!i.transferred);
+            out.push(it('web','web',pend.length?`Réservations en ligne <b>${pend.length}</b> en attente`:'Aucune réservation en ligne en attente'));
+            pend.slice(0,3).forEach(i=>out.push(it('web','web',`En ligne · Ch. ${esc(i.num)} · ${esc(i.nom||'Client')} · arrivée ${frDate(String(i.arrivee||'').slice(0,10))}`)));
+        }
+        const cmd=window.AJ_RESTAU_BELL?.list?.();
+        if(cmd){
+            const act=cmd.filter(o=>o.status!=='servie'&&o.status!=='annulee').length;
+            if(act)out.push(it('cmd','cmd',`Commandes restaurant en cours <b>${act}</b>`));
+        }
+        const plats=window.RESTAU?.platTypes?.()||[];
+        if(plats.length)out.push(it('plat','plat',`Carte : ${plats.map(p=>`${esc(p.label)}${p.n?` <b>${p.n}</b>`:''}`).join(' · ')}`));
+        return out;
+    }
+    function paintTicker(all,count){
+        const box=document.getElementById('drTicker');
+        const track=box?.querySelector('.dr-tk-track');
+        if(!track)return;
+        const html=tickerItems(all,count).join('<i class="dr-tk-sep" aria-hidden="true"></i>');
+        if(track.dataset.sig===html)return;
+        track.dataset.sig=html;
+        track.innerHTML=`<div class="dr-tk-grp">${html}<i class="dr-tk-sep" aria-hidden="true"></i></div><div class="dr-tk-grp" aria-hidden="true">${html}<i class="dr-tk-sep" aria-hidden="true"></i></div>`;
+        requestAnimationFrame(()=>{
+            const w=track.firstElementChild?.offsetWidth||0;
+            track.style.animationDuration=Math.max(20,Math.round(w/55))+'s';
+        });
+    }
+
     function render(){
         const box=document.getElementById('dashboard');
         if(!box)return;
@@ -24706,12 +25082,11 @@ const DASH=(function(){
         window.FRNS?.renderDashboard?.();
         const hist=recordSnapshot(count);
         const canRooms=window.ajDashOn('dash-rooms');
-        const canAnalytics=window.ajDashOn('dash-cartes')||window.ajDashOn('dash-tableaux');
+        const canEye=window.ajCanDashEye?.()===true;
+        const canAnalytics=canEye&&(window.ajDashOn('dash-cartes')||window.ajDashOn('dash-tableaux'));
+        if(!canEye)roomsHidden=false;
         const showRooms=canRooms&&(!canAnalytics||!roomsHidden);
-        const filtActive=!!(filter||catFilter||floorFilter);
-        const filtToggle=`<button type="button" class="dr-toggle dr-toggle-filt${filtActive?' has-active':''}" id="drFiltToggle" aria-pressed="${filtersHidden}" title="${filtersHidden?'Afficher les pastilles de recherche':'Masquer les pastilles de recherche'}" aria-label="${filtersHidden?'Afficher les pastilles de recherche':'Masquer les pastilles de recherche'}">${filtersHidden?eyeOn:eyeOff}</button>`;
         const roomsToggle=canRooms&&canAnalytics?`<button type="button" class="dr-toggle" id="drToggle" aria-pressed="${roomsHidden}" title="${roomsHidden?'Afficher les chambres':'Masquer les chambres'}" aria-label="${roomsHidden?'Afficher les chambres':'Masquer les chambres'}">${roomsHidden?eyeOn:eyeOff}</button>`:'';
-        const eyesTogether=`${filtToggle}${roomsToggle}`;
 
         if(!canRooms&&!canAnalytics){
             box.innerHTML='<p class="dr-empty">Aucune partie du tableau de bord n\'est autorisée.</p>';
@@ -24732,38 +25107,31 @@ const DASH=(function(){
             </div>`;
             box.querySelector('#drToggle')?.addEventListener('click',()=>{roomsHidden=false;localStorage.setItem(K_HIDDEN,'0');render();});
             box.querySelectorAll('.da-tab').forEach(t=>t.addEventListener('click',()=>{
-                if(t.dataset.chart==='rooms')pRooms=t.dataset.p;else pFin=t.dataset.p;
+                if(t.dataset.bal){balPer=t.dataset.bal;render();return;}
+                if(t.dataset.chart==='rooms')pRooms=t.dataset.p;else if(t.dataset.chart==='fin')pFin=t.dataset.p;
                 render();
             }));
+            const shiftBal=dir=>{
+                if(balPer==='mois'){
+                    const [y,m]=balMonth.split('-').map(Number);
+                    const d=new Date(y,m-1+dir,1);
+                    balMonth=iso(d).slice(0,7);
+                }else balWeek=addDays(balWeek,dir*7);
+                render();
+            };
+            box.querySelector('#daBalPrev')?.addEventListener('click',()=>shiftBal(-1));
+            box.querySelector('#daBalNext')?.addEventListener('click',()=>shiftBal(1));
+            box.querySelector('#daBalMonth')?.addEventListener('change',e=>{if(e.target.value){balMonth=e.target.value;render();}});
+            box.querySelector('#daBalWeek')?.addEventListener('change',e=>{
+                if(!e.target.value)return;
+                const [y,m,d]=e.target.value.split('-').map(Number);
+                balWeek=mondayIso(new Date(y,m-1,d));
+                render();
+            });
             return;
         }
 
-        const sorted=all.slice().sort(sortRooms);
-        const floors=[...new Set(sorted.map(r=>Number(r.floor)).filter(f=>f>0))].sort((a,b)=>a-b);
-        if(floorFilter&&!floors.some(f=>String(f)===String(floorFilter)))floorFilter='';
-        const floorCount={};
-        floors.forEach(f=>{floorCount[f]=sorted.filter(r=>Number(r.floor)===f).length;});
-        const catCount={suite:0,single:0,double:0};
-        sorted.forEach(r=>{catCount[catOf(r.type)]=(catCount[catOf(r.type)]||0)+1;});
-        const list=sorted.filter(r=>
-            (!filter||r.status===filter)&&
-            (!catFilter||catOf(r.type)===catFilter)&&
-            (!floorFilter||String(r.floor)===String(floorFilter))
-        );
-        const floorPills=`
-            <button type="button" class="dr-floor-opt${!floorFilter?' is-on':''}" data-floor="" aria-pressed="${!floorFilter}">Tous<b>${all.length}</b></button>
-            ${floors.map(f=>`<button type="button" class="dr-floor-opt${String(floorFilter)===String(f)?' is-on':''}" data-floor="${f}" aria-pressed="${String(floorFilter)===String(f)}">${esc(floorLbl(f))}<b>${floorCount[f]||0}</b></button>`).join('')}
-        `;
-        const catPills=`
-            <button type="button" class="dr-cat${!catFilter?' is-on':''}" data-cat="" aria-pressed="${!catFilter}">Toutes<b>${all.length}</b></button>
-            ${CAT_CARDS.map(([k,l])=>`
-            <button type="button" class="dr-cat${catFilter===k?' is-on':''}" data-cat="${k}" aria-pressed="${catFilter===k}">${esc(l)}<b>${catCount[k]||0}</b></button>
-            `).join('')}
-        `;
-        const statusPills=FILTERS.map(([k,l])=>{
-            const n=k?(count[k]||0):all.length;
-            return`<button type="button" class="dr-chip${filter===k?' is-on':''}${k?' st-'+k:''}" data-f="${k}">${l}<b>${n}</b></button>`;
-        }).join('');
+        const list=all.slice().sort(sortRooms);
         let cards='';
         const ficheIco='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>';
         list.forEach(r=>{
@@ -24793,39 +25161,23 @@ const DASH=(function(){
 
         box.innerHTML=`
             <div class="dash-rooms">
-                <div class="dr-head">
-                    <h2 class="dr-title">${esc((window.AJ_STAFF_WELCOME&&window.AJ_STAFF_WELCOME.hello)||'Bonjour')}, bienvenue</h2>
-                    <div class="dr-filter-bar${filtersHidden?' is-collapsed':''}">
-                        <div class="dr-filters${filtersHidden?' is-hidden':''}" role="toolbar" aria-label="Filtres chambres"${filtersHidden?' hidden':''}>
-                            ${floorPills}
-                            <span class="dr-sep" aria-hidden="true"></span>
-                            ${catPills}
-                            <span class="dr-sep" aria-hidden="true"></span>
-                            ${statusPills}
-                            <button type="button" class="dr-reset" id="drReset" title="Réinitialiser les filtres" aria-label="Réinitialiser les filtres"${(!filter&&!catFilter&&!floorFilter)?' disabled':''}>
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="dr-tools">${eyesTogether}</div>
+                <div class="dr-head dr-head-tk">
+                    <div class="dr-ticker" id="drTicker" role="marquee" aria-label="Infos de l'hôtel"><span class="dr-tk-live" aria-hidden="true"><i></i>En direct</span><div class="dr-tk-view"><div class="dr-tk-track"></div></div></div>
+                    <div class="dr-tools">${roomsToggle}</div>
                 </div>
-                <div class="dr-grid">${cards||'<p class="dr-empty">Aucune chambre pour ce filtre.</p>'}</div>
+                <div class="dr-grid">${cards||'<p class="dr-empty">Aucune chambre.</p>'}</div>
             </div>`;
 
+        paintTicker(all,count);
+        clearInterval(tickTimer);
+        tickTimer=setInterval(()=>{
+            if(!document.getElementById('drTicker')){clearInterval(tickTimer);return;}
+            const a=rooms(),c={};
+            a.forEach(r=>{c[r.status]=(c[r.status]||0)+1;});
+            paintTicker(a,c);
+        },15000);
+
         box.querySelector('#drToggle')?.addEventListener('click',()=>{roomsHidden=true;localStorage.setItem(K_HIDDEN,'1');render();});
-        box.querySelector('#drFiltToggle')?.addEventListener('click',()=>{
-            filtersHidden=!filtersHidden;localStorage.setItem(K_FILT,filtersHidden?'1':'0');render();
-        });
-        box.querySelector('#drReset')?.addEventListener('click',()=>{
-            filter='';catFilter='';floorFilter='';
-            render();
-        });
-        box.querySelectorAll('.dr-chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;render();}));
-        box.querySelectorAll('.dr-floor-opt').forEach(b=>b.addEventListener('click',()=>{floorFilter=b.dataset.floor||'';render();}));
-        box.querySelectorAll('.dr-cat').forEach(b=>b.addEventListener('click',()=>{
-            catFilter=b.dataset.cat||'';
-            render();
-        }));
         box.querySelectorAll('.dr-fiche').forEach(btn=>{
             btn.addEventListener('click',e=>{
                 e.preventDefault();e.stopPropagation();
