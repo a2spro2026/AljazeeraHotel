@@ -4342,6 +4342,7 @@
         .sb-nav .sec-fact{--sec:#b48cff;--sec-a08:rgba(180,140,255,.08);--sec-a12:rgba(180,140,255,.12);--sec-a14:rgba(180,140,255,.14);--sec-a16:rgba(180,140,255,.16);--sec-a18:rgba(180,140,255,.18);--sec-a20:rgba(180,140,255,.20);--sec-a22:rgba(180,140,255,.22);--sec-a25:rgba(180,140,255,.25);--sec-a26:rgba(180,140,255,.26);--sec-a28:rgba(180,140,255,.28);--sec-a30:rgba(180,140,255,.30);--sec-a32:rgba(180,140,255,.32);--sec-a34:rgba(180,140,255,.34);--sec-a35:rgba(180,140,255,.35);--sec-a40:rgba(180,140,255,.40);--sec-a42:rgba(180,140,255,.42);--sec-a45:rgba(180,140,255,.45);--sec-a50:rgba(180,140,255,.50);--sec-a55:rgba(180,140,255,.55);--sec-a60:rgba(180,140,255,.60);--sec-a65:rgba(180,140,255,.65);--sec-a70:rgba(180,140,255,.70);--sec-a80:rgba(180,140,255,.80);--sec-soft:#d0b8ff}
         .sb-nav .sec-pers{--sec:#4fd6d0;--sec-a08:rgba(79,214,208,.08);--sec-a12:rgba(79,214,208,.12);--sec-a14:rgba(79,214,208,.14);--sec-a16:rgba(79,214,208,.16);--sec-a18:rgba(79,214,208,.18);--sec-a20:rgba(79,214,208,.20);--sec-a22:rgba(79,214,208,.22);--sec-a25:rgba(79,214,208,.25);--sec-a26:rgba(79,214,208,.26);--sec-a28:rgba(79,214,208,.28);--sec-a30:rgba(79,214,208,.30);--sec-a32:rgba(79,214,208,.32);--sec-a34:rgba(79,214,208,.34);--sec-a35:rgba(79,214,208,.35);--sec-a40:rgba(79,214,208,.40);--sec-a42:rgba(79,214,208,.42);--sec-a45:rgba(79,214,208,.45);--sec-a50:rgba(79,214,208,.50);--sec-a55:rgba(79,214,208,.55);--sec-a60:rgba(79,214,208,.60);--sec-a65:rgba(79,214,208,.65);--sec-a70:rgba(79,214,208,.70);--sec-a80:rgba(79,214,208,.80);--sec-soft:#8fe5e1}
         .sb-nav .sec-fin{--sec:#ff9f6e;--sec-a08:rgba(255,159,110,.08);--sec-a12:rgba(255,159,110,.12);--sec-a14:rgba(255,159,110,.14);--sec-a16:rgba(255,159,110,.16);--sec-a18:rgba(255,159,110,.18);--sec-a20:rgba(255,159,110,.20);--sec-a22:rgba(255,159,110,.22);--sec-a25:rgba(255,159,110,.25);--sec-a26:rgba(255,159,110,.26);--sec-a28:rgba(255,159,110,.28);--sec-a30:rgba(255,159,110,.30);--sec-a32:rgba(255,159,110,.32);--sec-a34:rgba(255,159,110,.34);--sec-a35:rgba(255,159,110,.35);--sec-a40:rgba(255,159,110,.40);--sec-a42:rgba(255,159,110,.42);--sec-a45:rgba(255,159,110,.45);--sec-a50:rgba(255,159,110,.50);--sec-a55:rgba(255,159,110,.55);--sec-a60:rgba(255,159,110,.60);--sec-a65:rgba(255,159,110,.65);--sec-a70:rgba(255,159,110,.70);--sec-a80:rgba(255,159,110,.80);--sec-soft:#ffc0a0}
+        .sb-nav .sec-mkt{--sec:#e08ad4;--sec-a08:rgba(224,138,212,.08);--sec-a12:rgba(224,138,212,.12);--sec-a14:rgba(224,138,212,.14);--sec-a16:rgba(224,138,212,.16);--sec-a18:rgba(224,138,212,.18);--sec-a20:rgba(224,138,212,.20);--sec-a22:rgba(224,138,212,.22);--sec-a25:rgba(224,138,212,.25);--sec-a26:rgba(224,138,212,.26);--sec-a28:rgba(224,138,212,.28);--sec-a30:rgba(224,138,212,.30);--sec-a32:rgba(224,138,212,.32);--sec-a34:rgba(224,138,212,.34);--sec-a35:rgba(224,138,212,.35);--sec-a40:rgba(224,138,212,.40);--sec-a42:rgba(224,138,212,.42);--sec-a45:rgba(224,138,212,.45);--sec-a50:rgba(224,138,212,.50);--sec-a55:rgba(224,138,212,.55);--sec-a60:rgba(224,138,212,.60);--sec-a65:rgba(224,138,212,.65);--sec-a70:rgba(224,138,212,.70);--sec-a80:rgba(224,138,212,.80);--sec-soft:#f0b8e8}
         .sb-nav .sec-sys{--sec:#c9d3e6;--sec-a08:rgba(201,211,230,.08);--sec-a12:rgba(201,211,230,.12);--sec-a14:rgba(201,211,230,.14);--sec-a16:rgba(201,211,230,.16);--sec-a18:rgba(201,211,230,.18);--sec-a20:rgba(201,211,230,.20);--sec-a22:rgba(201,211,230,.22);--sec-a25:rgba(201,211,230,.25);--sec-a26:rgba(201,211,230,.26);--sec-a28:rgba(201,211,230,.28);--sec-a30:rgba(201,211,230,.30);--sec-a32:rgba(201,211,230,.32);--sec-a34:rgba(201,211,230,.34);--sec-a35:rgba(201,211,230,.35);--sec-a40:rgba(201,211,230,.40);--sec-a42:rgba(201,211,230,.42);--sec-a45:rgba(201,211,230,.45);--sec-a50:rgba(201,211,230,.50);--sec-a55:rgba(201,211,230,.55);--sec-a60:rgba(201,211,230,.60);--sec-a65:rgba(201,211,230,.65);--sec-a70:rgba(201,211,230,.70);--sec-a80:rgba(201,211,230,.80);--sec-soft:#e2e8f2}
 
         .sb-nav .sb-section-label{
@@ -8166,6 +8167,21 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </div>
 
+            <div class="sb-section-label sec-mkt">Marketing</div>
+            <div class="sb-group sec-mkt">
+                <div class="sb-parent" id="mktParent">
+                    <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9.5a4 4 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></svg></span>
+                    <span class="lbl">Marketing</span>
+                    <span class="sb-badge">3</span>
+                    <span class="caret">&#9662;</span>
+                </div>
+                <div class="sb-sub" id="mktSub">
+                    <div class="sb-item" data-target="mkt-biblio"><span class="sb-dot"></span><span class="lbl">Biblio</span></div>
+                    <div class="sb-item" data-target="mkt-diffusion"><span class="sb-dot"></span><span class="lbl">Diffusion</span></div>
+                    <div class="sb-item" data-target="mkt-balpub"><span class="sb-dot"></span><span class="lbl">Bal/Pub</span></div>
+                </div>
+            </div>
+
             <div class="sb-section-label sec-sys">Système</div>
             <div class="sb-group sec-sys">
                 <div class="sb-parent" id="cfgParent">
@@ -10397,6 +10413,106 @@ window.AJ_IS_DEV=@json($isDeveloper);
                 </div>
             </section>
 
+            <section class="panel" id="mkt-biblio">
+                <h2 class="serif">Biblio</h2>
+                <p class="sub">Photos et vidéos à publier, ou déjà publiées</p>
+                <div class="block">
+                    <div class="row-head"><h3>Ajouter un fichier</h3></div>
+                    <div class="form-grid">
+                        <div class="field"><label>Titre</label><input type="text" id="mktLibTitle" maxlength="160" placeholder="Offre, vidéo, photo…"></div>
+                        <div class="field"><label>Fichier</label><input type="file" id="mktLibFile" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm"></div>
+                    </div>
+                    <div class="actions"><button type="button" class="btn gold" id="mktLibAdd">Ajouter à la biblio</button></div>
+                    <p class="sub" id="mktLibNote" style="margin-top:12px"></p>
+                </div>
+                <div class="block">
+                    <div class="row-head"><h3>Dossier</h3></div>
+                    <div class="mkt-grid" id="mktLibGrid"></div>
+                </div>
+            </section>
+
+            <section class="panel" id="mkt-diffusion">
+                <h2 class="serif">Diffusion</h2>
+                <p class="sub">Préparer et publier sur Facebook, Instagram et TikTok. Le clic publicitaire ouvre WhatsApp.</p>
+                <div class="block mkt-conn" id="mktConnBlock">
+                    <div class="mkt-conn-summary" id="mktConnSummary" hidden>
+                        <div>
+                            <strong>Comptes enregistrés</strong>
+                            <p class="sub" id="mktConnStateCompact"></p>
+                        </div>
+                        <button type="button" class="btn ghost" id="mktConnEdit">Modifier</button>
+                    </div>
+                    <div id="mktConnForm">
+                        <div class="row-head"><h3>Connexion des comptes</h3></div>
+                        <p class="sub">Les jetons restent sur le serveur. Ils ne sont jamais renvoyés à l’écran.</p>
+                        <div class="form-grid">
+                            <div class="field"><label>Page Facebook</label><input type="text" id="mktFbPage" autocomplete="off"></div>
+                            <div class="field"><label>Jeton Facebook</label><input type="password" id="mktFbToken" autocomplete="new-password" placeholder="Laisser vide pour conserver"></div>
+                            <div class="field"><label>Compte Instagram</label><input type="text" id="mktIgId" autocomplete="off"></div>
+                            <div class="field"><label>Jeton Instagram</label><input type="password" id="mktIgToken" autocomplete="new-password" placeholder="Laisser vide pour conserver"></div>
+                            <div class="field"><label>Jeton TikTok</label><input type="password" id="mktTtToken" autocomplete="new-password" placeholder="Laisser vide pour conserver"></div>
+                            <div class="field"><label>Compte Facebook Ads</label><input type="text" id="mktAdsAccount" autocomplete="off"></div>
+                            <div class="field"><label>Jeton Facebook Ads</label><input type="password" id="mktAdsToken" autocomplete="new-password" placeholder="Laisser vide pour conserver"></div>
+                            <div class="field"><label>WhatsApp</label><input type="tel" id="mktWaDefault" placeholder="2126…"></div>
+                        </div>
+                        <div class="actions"><button type="button" class="btn gold" id="mktConnSave">Enregistrer les connexions</button></div>
+                        <p class="sub" id="mktConnState"></p>
+                    </div>
+                </div>
+                <div class="block mkt-studio">
+                    <div class="mkt-studio-head">
+                        <div>
+                            <div class="mkt-kicker">Studio</div>
+                            <h3>Préparer la publication</h3>
+                        </div>
+                        <p>Le clic publicitaire ouvre WhatsApp.</p>
+                    </div>
+                    <div class="mkt-studio-grid">
+                        <div class="mkt-studio-fields">
+                            <div class="field"><label>Fichier</label><select id="mktMedia"></select></div>
+                            <div class="field"><label>Titre</label><input type="text" id="mktTitle" maxlength="160" placeholder="Titre de la publication"></div>
+                            <div class="field"><label>Texte</label><textarea id="mktText" rows="6" maxlength="2000" placeholder="Texte visible sur le réseau"></textarea></div>
+                            <div class="mkt-studio-row">
+                                <div class="field"><label>WhatsApp du clic</label><input type="tel" id="mktWhatsapp" placeholder="2126…"></div>
+                                <div class="field"><label>Budget Ads (DH)</label><input type="number" id="mktBudget" min="0" step="0.01" placeholder="0"></div>
+                            </div>
+                            <div class="mkt-channels">
+                                <label><input type="checkbox" id="mktChFb" value="facebook" checked><span>Facebook</span></label>
+                                <label><input type="checkbox" id="mktChIg" value="instagram"><span>Instagram</span></label>
+                                <label><input type="checkbox" id="mktChTt" value="tiktok"><span>TikTok</span></label>
+                                <label><input type="checkbox" id="mktAds"><span>Facebook Ads</span></label>
+                            </div>
+                            <div class="mkt-studio-actions">
+                                <button type="button" class="btn ghost" id="mktSave">Enregistrer</button>
+                                <button type="button" class="btn gold" id="mktPublish">Publier</button>
+                                <button type="button" class="btn gold" id="mktLaunchAds">Publier avec Facebook Ads</button>
+                            </div>
+                            <p class="sub" id="mktDiffNote"></p>
+                        </div>
+                        <div class="mkt-preview" id="mktPreview"><span>Cadre vidéo</span></div>
+                    </div>
+                </div>
+                <div class="block">
+                    <div class="row-head"><h3>Publications</h3></div>
+                    <table>
+                        <thead><tr><th>Date</th><th>Titre</th><th>Réseaux</th><th>Statut</th><th>Note</th></tr></thead>
+                        <tbody id="mktCampBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel" id="mkt-balpub">
+                <h2 class="serif">Bal/Pub</h2>
+                <p class="sub">Dépenses de chaque lancement publicitaire</p>
+                <div class="block">
+                    <div class="row-head"><h3>Total payé</h3><strong id="mktSpent">0 DH</strong></div>
+                    <table>
+                        <thead><tr><th>Date</th><th>Lancement</th><th>Réseaux</th><th>Budget</th><th>Payé</th><th>Statut</th><th></th></tr></thead>
+                        <tbody id="mktBalBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
             {{-- CONFIGURATION --}}
             <section class="panel" id="configuration">
 
@@ -10428,6 +10544,37 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </div>
                         <div class="actions">
                             <button type="button" class="btn gold" onclick="CFG.saveHotel()">Enregistrer</button>
+                        </div>
+                    </div>
+                    <div class="block" id="cfgMailBlock" style="margin-top:16px">
+                        <h3>Envoi des e-mails</h3>
+                        <p class="hint" style="margin:6px 0 12px">Compte qui envoie le code de connexion et le nouveau mot de passe au personnel.</p>
+                        <p class="cfg-inline-msg" id="cfg_mail_msg" role="status" aria-live="polite"></p>
+                        <div class="form-grid">
+                            <div class="field"><label>Activer l’envoi</label>
+                                <select id="cfg_mail_enabled">
+                                    <option value="0">Non</option>
+                                    <option value="1">Oui</option>
+                                </select>
+                            </div>
+                            <div class="field"><label>Serveur d’envoi</label><input type="text" id="cfg_mail_host" placeholder="smtp.exemple.com" autocomplete="off"></div>
+                            <div class="field"><label>Port</label><input type="number" id="cfg_mail_port" placeholder="587" min="1" max="65535"></div>
+                            <div class="field"><label>Sécurité</label>
+                                <select id="cfg_mail_encryption">
+                                    <option value="tls">TLS</option>
+                                    <option value="ssl">SSL</option>
+                                    <option value="none">Aucune</option>
+                                </select>
+                            </div>
+                            <div class="field"><label>Identifiant</label><input type="text" id="cfg_mail_username" placeholder="compte d’envoi" autocomplete="off"></div>
+                            <div class="field"><label>Mot de passe d’envoi</label><input type="password" id="cfg_mail_password" placeholder="Laisser vide pour conserver" autocomplete="new-password"></div>
+                            <div class="field"><label>Adresse d’expédition</label><input type="email" id="cfg_mail_from" placeholder="hotel@exemple.com" autocomplete="off"></div>
+                            <div class="field"><label>Nom d’expédition</label><input type="text" id="cfg_mail_from_name" placeholder="Al Jazeera Hotel" autocomplete="off"></div>
+                            <div class="field field-siteweb"><label>E-mail d’essai</label><input type="email" id="cfg_mail_test" placeholder="direction@hotel.com" autocomplete="off"></div>
+                        </div>
+                        <div class="actions">
+                            <button type="button" class="btn gold" id="cfgMailSaveBtn">Enregistrer l’envoi</button>
+                            <button type="button" class="btn" id="cfgMailTestBtn">Envoyer un essai</button>
                         </div>
                     </div>
                 </div>
@@ -10754,6 +10901,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                             </div>
                         </div>
                         <p class="cfg-inline-msg" id="cu_msg" role="status" aria-live="polite" style="margin:12px 18px 0"></p>
+                        <div id="cu_pwd_requests" hidden style="margin:12px 18px 0"></div>
                         <div class="table-wrap cu-table-wrap">
                             <table class="cu-table">
                                 <thead><tr>
@@ -10805,6 +10953,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                         </div>
                         <div class="rm-form-grid rm-edit-simple cols-4" style="margin-top:12px">
                             <div class="field"><label>Contact</label><input type="tel" id="cu_tel" placeholder="06 XX XX XX XX" inputmode="tel" autocomplete="off"></div>
+                            <div class="field"><label>E-mail de connexion</label><input type="email" id="cu_email" placeholder="nom@hotel.com" autocomplete="off"></div>
                             <div class="field"><label>Adresse</label><input type="text" id="cu_adresse" placeholder="Adresse" autocomplete="off"></div>
                             <div class="field"><label>Type formation</label><input type="text" id="cu_formation" placeholder="Formation / diplôme" autocomplete="off"></div>
                             <div class="field"><label>Type contrat</label>
@@ -10839,7 +10988,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                 </select>
                             </div>
                             <div class="field"><label>Login</label><input type="text" id="cu_login" value="" placeholder="Identifiant de connexion" autocomplete="off" data-lpignore="true" data-1p-ignore></div>
-                            <div class="field"><label>Mot de passe</label><input type="password" id="cu_password" value="" placeholder="Saisie manuelle" autocomplete="new-password" data-lpignore="true" data-1p-ignore spellcheck="false"></div>
+                            <div class="field"><label>Mot de passe</label><input type="password" id="cu_password" value="" placeholder="Saisie manuelle" autocomplete="new-password" data-lpignore="true" data-1p-ignore spellcheck="false"><small class="hint">En cas d’oubli, la Direction envoie un nouveau mot de passe à l’e-mail du personnel. L’ancien accès est fermé.</small></div>
                             <div class="field"><label>Dest/Rémuné</label>
                                 <select id="cu_remu_dest">
                                     <option value="">— Sélectionner —</option>
@@ -11406,6 +11555,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
         if(targetId==='mon-tresorerie'&&window.MONSUIVI)window.MONSUIVI.render();
         if(targetId==='mon-partenaire'&&window.MONPART)window.MONPART.render();
         if(targetId==='mon-avances'&&window.MONAVANCE)window.MONAVANCE.render();
+        if((targetId==='mkt-biblio'||targetId==='mkt-diffusion'||targetId==='mkt-balpub')&&window.MKT)window.MKT.render(targetId);
         if(targetId==='restau-cmd'&&window.RCMD)window.RCMD.render();
         if(targetId==='ch-etat'&&typeof CHETAT!=='undefined')CHETAT.render();
         if(targetId==='ch-etages'&&typeof CHETAT!=='undefined')CHETAT.renderEtages();
@@ -17945,6 +18095,9 @@ const CFG=(function(){
         {id:'mon-partenaire',label:'Suivi E/ Partenaire',section:'Trésorerie',hint:'Relevés par origine : clients, montant, paiements, solde · Imprimer = relevé et PDF'},
         {id:'mon-avances',label:'Suivi Avan/Perso',section:'Trésorerie',hint:'Avances sur salaire du personnel · Imprimer = fiche à signer et PDF'},
         {id:'mon-caisse',label:'Etat Caisse',section:'Trésorerie',hint:'Mouvements de caisse journaliers (page à venir)'},
+        {id:'mkt-biblio',label:'Biblio',section:'Marketing',hint:'Photos et vidéos à publier ou déjà publiées'},
+        {id:'mkt-diffusion',label:'Diffusion',section:'Marketing',hint:'Studio Facebook, Instagram, TikTok et Facebook Ads'},
+        {id:'mkt-balpub',label:'Bal/Pub',section:'Marketing',hint:'Dépenses payées pour chaque lancement'},
         {id:'cfg-hotel',label:'Fiche hôtel',section:'Système',hint:'Identité et contacts hôtel'},
         {id:'cfg-carrousel',label:'Carrousel',section:'Système',hint:'Photos du site'},
         {id:'cfg-habillage',label:'Habillage',section:'Système',hint:'Apparence du site'},
@@ -18924,6 +19077,85 @@ const CFG=(function(){
         alert('Fiche hôtel enregistrée.');
     }
 
+    function mailMsg(text,kind){
+        const el=document.getElementById('cfg_mail_msg');
+        if(!el)return;
+        el.className='cfg-inline-msg'+(text?' is-on is-'+(kind||'info'):'');
+        el.textContent=text||'';
+    }
+
+    async function mailApi(method,path,body){
+        const res=await fetch('/admin/api/mail-config'+(path||''),{
+            method,
+            credentials:'same-origin',
+            headers:{
+                'Accept':'application/json',
+                'Content-Type':'application/json',
+                'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]')?.content||''
+            },
+            body:body?JSON.stringify(body):undefined
+        });
+        const data=await res.json().catch(()=>({}));
+        if(!res.ok){
+            const msg=data.errors?Object.values(data.errors).flat().join(' '):(data.message||'Configuration d’envoi indisponible.');
+            throw new Error(msg);
+        }
+        return data;
+    }
+
+    async function loadMailForm(){
+        const block=document.getElementById('cfgMailBlock');
+        if(!block)return;
+        try{
+            const data=await mailApi('GET');
+            const m=data.mail||{};
+            const set=(id,val)=>{const el=document.getElementById(id);if(el)el.value=val??'';};
+            set('cfg_mail_enabled',m.enabled?'1':'0');
+            set('cfg_mail_host',m.host||'');
+            set('cfg_mail_port',m.port||587);
+            set('cfg_mail_encryption',m.encryption||'tls');
+            set('cfg_mail_username',m.username||'');
+            set('cfg_mail_password','');
+            set('cfg_mail_from',m.from_address||'');
+            set('cfg_mail_from_name',m.from_name||'Al Jazeera Hotel');
+            const pwd=document.getElementById('cfg_mail_password');
+            if(pwd)pwd.placeholder=m.password_set?'Laisser vide pour conserver':'Mot de passe d’envoi';
+            block.hidden=false;
+        }catch(e){
+            block.hidden=true;
+        }
+    }
+
+    async function saveMailForm(){
+        try{
+            const data=await mailApi('POST','',{
+                enabled:document.getElementById('cfg_mail_enabled')?.value==='1',
+                host:document.getElementById('cfg_mail_host')?.value||'',
+                port:Number(document.getElementById('cfg_mail_port')?.value||587),
+                encryption:document.getElementById('cfg_mail_encryption')?.value||'tls',
+                username:document.getElementById('cfg_mail_username')?.value||'',
+                password:document.getElementById('cfg_mail_password')?.value||'',
+                from_address:document.getElementById('cfg_mail_from')?.value||'',
+                from_name:document.getElementById('cfg_mail_from_name')?.value||''
+            });
+            const pwd=document.getElementById('cfg_mail_password');
+            if(pwd)pwd.value='';
+            mailMsg(data.message||'Configuration d’envoi enregistrée.','ok');
+            await loadMailForm();
+        }catch(e){
+            mailMsg(e.message,'err');
+        }
+    }
+
+    async function testMailForm(){
+        try{
+            const data=await mailApi('POST','/essai',{email:document.getElementById('cfg_mail_test')?.value||''});
+            mailMsg(data.message||'E-mail d’essai envoyé.','ok');
+        }catch(e){
+            mailMsg(e.message,'err');
+        }
+    }
+
     let authUserId=null;
     const todayISO=()=>new Date().toISOString().slice(0,10);
     function personnelList(){return window.PERS?window.PERS.list():[];}
@@ -19098,6 +19330,7 @@ const CFG=(function(){
             salaire:document.getElementById('cu_salaire')?.value===''||document.getElementById('cu_salaire')?.value==null
                 ?null:document.getElementById('cu_salaire').value,
             remu_dest:document.getElementById('cu_remu_dest')?.value||null,
+            email:(document.getElementById('cu_email')?.value||'').trim()||null,
             login:(document.getElementById('cu_login')?.value||'').trim(),
             password:document.getElementById('cu_password')?.value||'',
             autorisations:readAuthForm()
@@ -19146,6 +19379,7 @@ const CFG=(function(){
         set('cu_nom',u?.nom||'');
         set('cu_cin',u?.cin||'');
         set('cu_tel',u?.tel||'');
+        set('cu_email',u?.email||'');
         set('cu_adresse',u?.adresse||'');
         set('cu_formation',u?.formation||'');
         set('cu_profil',u?.profil||'');
@@ -19216,8 +19450,49 @@ const CFG=(function(){
         try{
             await usersApi('GET');
             drawUsers();
+            await renderPasswordRequests();
         }catch(e){
             if(tb)tb.innerHTML=`<tr class="empty-row"><td colspan="6">${esc(e.message)}</td></tr>`;
+        }
+    }
+
+    async function renderPasswordRequests(){
+        const box=document.getElementById('cu_pwd_requests');
+        if(!box)return;
+        try{
+            const data=await usersApi('GET','/password-requests');
+            const rows=Array.isArray(data.requests)?data.requests:[];
+            if(!rows.length){box.hidden=true;box.innerHTML='';return;}
+            box.hidden=false;
+            box.innerHTML=`<p class="hint" style="margin:0 0 8px">Demandes de mot de passe oublié. Saisissez un nouveau mot de passe : il sera envoyé à l’e-mail de la personne.</p>`
+                +rows.map(r=>`<div class="cu-pwd-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px">
+                    <b>${esc(r.nom||'')} · ${esc(r.login||'')}</b>
+                    <span>${esc(r.email||'')}</span>
+                    <input type="password" data-pwd-id="${esc(String(r.id))}" placeholder="Nouveau mot de passe" autocomplete="new-password" style="min-width:180px">
+                    <button type="button" class="btn gold" data-pwd-send="${esc(String(r.id))}">Envoyer</button>
+                </div>`).join('');
+            box.querySelectorAll('[data-pwd-send]').forEach(btn=>{
+                btn.addEventListener('click',()=>sendPasswordRequest(btn.getAttribute('data-pwd-send')));
+            });
+        }catch(e){
+            box.hidden=true;
+            box.innerHTML='';
+        }
+    }
+
+    async function sendPasswordRequest(id){
+        const input=document.querySelector(`[data-pwd-id="${id}"]`);
+        const password=(input?.value||'').trim();
+        if(password.length<10||!/[A-Za-zÀ-ÿ]/.test(password)||!/\d/.test(password)){
+            userMsg('Le mot de passe doit contenir au moins 10 caractères, avec une lettre et un chiffre.','err');
+            return;
+        }
+        try{
+            const data=await usersApi('POST','/password-requests/'+id+'/envoyer',{password});
+            userMsg(data.message||'Mot de passe envoyé.','ok');
+            await renderPasswordRequests();
+        }catch(e){
+            userMsg(e.message,'err');
         }
     }
 
@@ -19592,6 +19867,7 @@ const CFG=(function(){
 
     function render(){
         loadHotelForm();
+        loadMailForm();
         renderUsers();
         renderCarousel();
         bindHabillage();
@@ -19599,6 +19875,9 @@ const CFG=(function(){
 
     function init(){
         loadHotelForm();
+        loadMailForm();
+        document.getElementById('cfgMailSaveBtn')?.addEventListener('click',e=>{e.preventDefault();saveMailForm();});
+        document.getElementById('cfgMailTestBtn')?.addEventListener('click',e=>{e.preventDefault();testMailForm();});
         document.getElementById('cu_nom')?.addEventListener('change',onUserName);
         document.getElementById('cuSaveBtn')?.addEventListener('click',e=>{e.preventDefault();saveUser();});
         document.getElementById('cuNewBtn')?.addEventListener('click',e=>{e.preventDefault();userMsg('');newUser();});
@@ -19635,7 +19914,7 @@ const CFG=(function(){
 
     return{
         init,render,switchTab,
-        getHotel,saveHotel,
+        getHotel,saveHotel,loadMailForm,saveMailForm,
         saveUser,newUser,editUser,delUser,openAuth,        refreshUserSources:()=>{
             if(!editUserId)return;
             const cached=usersCache.find(u=>u.id===editUserId)||null;
@@ -28974,5 +29253,261 @@ window.addEventListener('storage',e=>{
 })();
 </script>
 
+<style>
+.mkt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.mkt-card{border:1px solid var(--border-gold);border-radius:12px;overflow:hidden;background:var(--white)}
+.mkt-card img,.mkt-card video{width:100%;height:140px;object-fit:cover;display:block;background:#111}
+.mkt-card .mkt-meta{padding:10px 12px 12px}
+.mkt-card strong{display:block;font-size:13px;margin-bottom:4px}
+.mkt-card small{color:var(--muted)}
+.mkt-channels{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+.mkt-channels label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border:1px solid var(--border-gold);border-radius:999px;background:#fff;color:#3d3428;font-size:12px;font-weight:600;letter-spacing:.3px;cursor:pointer}
+.mkt-channels input{position:absolute;opacity:0;pointer-events:none}
+.mkt-channels label:has(input:checked){background:#1c2433;border-color:#c5a059;color:#f6efdd}
+#mkt-biblio .form-grid,#mkt-diffusion .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#mkt-diffusion textarea{width:100%;min-height:132px;resize:vertical;border:1px solid var(--border-gold);border-radius:10px;padding:12px 14px;font:inherit;background:#fff}
+.mkt-conn-summary{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mkt-conn-summary strong{display:block;margin-bottom:4px}
+.mkt-conn-summary .sub{margin:0;text-align:left}
+.mkt-studio{padding:22px}
+.mkt-studio-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:18px}
+.mkt-studio-head h3{margin:0;font-family:'Cormorant Garamond',serif;font-size:28px;text-align:left}
+.mkt-studio-head p{margin:0;color:var(--muted);font-size:13px;text-align:right}
+.mkt-kicker{letter-spacing:2px;font-size:11px;color:var(--gold);font-weight:700}
+.mkt-studio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.mkt-studio-fields{display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid rgba(197,160,89,.28);border-radius:16px;background:#fffdf8}
+.mkt-studio .field{margin:0}
+.mkt-studio .field label,.mkt-studio .field input,.mkt-studio .field select,.mkt-studio textarea{text-align:left!important}
+.mkt-preview{height:560px;border-radius:18px;overflow:hidden;background:#120f0b;color:#f6efdd;display:flex;align-items:center;justify-content:center;border:1px solid rgba(197,160,89,.4);box-shadow:inset 0 0 0 8px rgba(18,15,11,.35)}
+.mkt-preview span{letter-spacing:1px;font-size:13px}
+.mkt-preview img,.mkt-preview video{width:100%;height:560px;object-fit:contain;display:block;background:#120f0b}
+.mkt-studio-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mkt-studio-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin-top:4px}
+#mktDiffNote{margin-top:4px;text-align:left}
+@media (max-width:800px){
+#mkt-biblio .form-grid,#mkt-diffusion .form-grid,.mkt-studio-grid,.mkt-studio-row{grid-template-columns:1fr}
+.mkt-studio-head,.mkt-conn-summary{flex-direction:column;align-items:flex-start}
+.mkt-preview,.mkt-preview img,.mkt-preview video{height:280px}
+}
+</style>
+<script>
+window.MKT=(function(){
+    const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money=v=>((Number(v)||0).toFixed(2).replace('.',','))+' DH';
+    let data={library:[],campaigns:[],expenses:[],connection:{},spent:0};
+    let lastCampaign='';
+    let connOpen=false;
+    let studioIdle=false;
+    const canWrite=menu=>window.AJ_IS_DEV===true||window.AJ_MENU_AUTH==null||window.ajFrnsPerm(menu,'saisir')||window.ajFrnsPerm(menu,'modifier');
+    const isDirection=()=>window.AJ_IS_DEV===true||window.AJ_MENU_AUTH==null||String(window.AJ_SESSION?.profil||'')==='Direction';
+    function note(id,text,ok){
+        const el=document.getElementById(id);
+        if(!el)return;
+        el.textContent=text||'';
+        el.style.color=ok?'#2f7d4a':'#9b2c3c';
+    }
+    async function api(path,opts){
+        const res=await fetch(path,Object.assign({headers:{Accept:'application/json','X-CSRF-TOKEN':csrf()}},opts||{}));
+        const json=await res.json().catch(()=>({}));
+        if(!res.ok)throw new Error(json.message||'Action impossible.');
+        return json;
+    }
+    function paint(){
+        const grid=document.getElementById('mktLibGrid');
+        if(grid){
+            if(!data.library.length)grid.innerHTML='<p class="sub">Aucun fichier.</p>';
+            else grid.innerHTML=data.library.map(item=>{
+                const src='/admin/api/marketing/biblio/'+encodeURIComponent(item.id)+'/fichier';
+                const media=item.kind==='video'?'<video src="'+src+'" muted></video>':'<img src="'+src+'" alt="">';
+                const del=item.status==='publie'||!canWrite('mkt-biblio')?'':'<button type="button" class="btn ghost" data-del="'+esc(item.id)+'">Retirer</button>';
+                return '<article class="mkt-card">'+media+'<div class="mkt-meta"><strong>'+esc(item.title)+'</strong><small>'+esc(item.status==='publie'?'Publié':'À publier')+' · '+esc(item.created_at)+'</small><div>'+del+'</div></div></article>';
+            }).join('');
+        }
+        const media=document.getElementById('mktMedia');
+        if(media){
+            const current=studioIdle?'':media.value;
+            media.innerHTML='<option value="">Choisir un fichier</option>'+data.library.map(item=>'<option value="'+esc(item.id)+'">'+esc(item.title)+' · '+(item.status==='publie'?'publié':'à publier')+'</option>').join('');
+            if(current)media.value=current;
+            else if(!studioIdle&&data.library[0])media.value=data.library[0].id;
+            paintPreview();
+        }
+        const body=document.getElementById('mktCampBody');
+        if(body){
+            body.innerHTML=data.campaigns.length?data.campaigns.map(c=>'<tr><td>'+esc(c.created_at)+'</td><td>'+esc(c.title)+'</td><td>'+esc((c.channels||[]).join(', '))+(c.ads?' + Ads':'')+'</td><td>'+esc(c.status)+'</td><td>'+esc(c.note||'')+'</td></tr>').join(''):'<tr class="empty-row"><td colspan="5">Aucune publication.</td></tr>';
+        }
+        const bal=document.getElementById('mktBalBody');
+        if(bal){
+            bal.innerHTML=data.expenses.length?data.expenses.map(row=>{
+                const pay=row.status==='paye'||!canWrite('mkt-balpub')?'':'<button type="button" class="btn gold" data-pay="'+esc(row.id)+'" data-budget="'+esc(row.budget)+'">Enregistrer le paiement</button>';
+                return '<tr><td>'+esc(row.created_at)+'</td><td>'+esc(row.title)+'</td><td>'+esc((row.channels||[]).join(', '))+'</td><td>'+money(row.budget)+'</td><td>'+money(row.paid)+'</td><td>'+esc(row.status==='paye'?'Payé':'Prévu')+'</td><td>'+pay+'</td></tr>';
+            }).join(''):'<tr class="empty-row"><td colspan="7">Aucune dépense.</td></tr>';
+        }
+        const spent=document.getElementById('mktSpent');
+        if(spent)spent.textContent=money(data.spent);
+        const conn=data.connection||{};
+        const set=(id,val)=>{const el=document.getElementById(id);if(el&&!el.value)el.value=val||'';};
+        set('mktFbPage',conn.facebook_page_id);
+        set('mktIgId',conn.instagram_id);
+        set('mktAdsAccount',conn.ads_account_id);
+        set('mktWaDefault',conn.whatsapp);
+        const wa=document.getElementById('mktWhatsapp');
+        if(wa&&!wa.value)wa.value=conn.whatsapp||String(document.getElementById('cfg_contact')?.value||'').replace(/\D+/g,'');
+        const stateText='Facebook '+(conn.facebook_ready?'connecté':'non connecté')+' · Instagram '+(conn.instagram_ready?'connecté':'non connecté')+' · TikTok '+(conn.tiktok_ready?'connecté':'non connecté')+' · Ads '+(conn.ads_ready?'connecté':'non connecté');
+        const state=document.getElementById('mktConnState');
+        if(state)state.textContent=stateText;
+        const compact=document.getElementById('mktConnStateCompact');
+        if(compact)compact.textContent=stateText;
+        syncConn();
+        const libAdd=document.getElementById('mktLibAdd');
+        if(libAdd)libAdd.hidden=!canWrite('mkt-biblio');
+    }
+    function paintPreview(){
+        const box=document.getElementById('mktPreview');
+        const id=document.getElementById('mktMedia')?.value||'';
+        const item=(data.library||[]).find(row=>row.id===id);
+        if(!box)return;
+        if(!item){box.innerHTML='<span>Cadre vidéo</span>';return;}
+        const src='/admin/api/marketing/biblio/'+encodeURIComponent(item.id)+'/fichier';
+        box.innerHTML=item.kind==='video'?'<video src="'+src+'" muted controls></video>':'<img src="'+src+'" alt="">';
+    }
+    function syncConn(){
+        const block=document.getElementById('mktConnBlock');
+        const form=document.getElementById('mktConnForm');
+        const summary=document.getElementById('mktConnSummary');
+        if(!block)return;
+        block.hidden=!isDirection();
+        const ready=!!data.connection?.facebook_ready;
+        const showForm=!ready||connOpen;
+        if(form)form.hidden=!showForm;
+        if(summary)summary.hidden=showForm;
+    }
+    async function load(){
+        data=await api('/admin/api/marketing');
+        paint();
+    }
+    function channels(){
+        return ['mktChFb','mktChIg','mktChTt'].map(id=>document.getElementById(id)).filter(el=>el&&el.checked).map(el=>el.value);
+    }
+    async function saveCampaign(){
+        const json=await api('/admin/api/marketing/diffusion',{
+            method:'POST',
+            headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':csrf()},
+            body:JSON.stringify({
+                media_id:document.getElementById('mktMedia')?.value||'',
+                title:document.getElementById('mktTitle')?.value||'',
+                text:document.getElementById('mktText')?.value||'',
+                channels:channels(),
+                whatsapp:document.getElementById('mktWhatsapp')?.value||'',
+                ads:!!document.getElementById('mktAds')?.checked,
+                budget:document.getElementById('mktBudget')?.value||0
+            })
+        });
+        data=json;lastCampaign=json.campaign?.id||'';paint();
+        return lastCampaign;
+    }
+    function resetStudio(){
+        studioIdle=true;
+        ['mktTitle','mktText','mktBudget'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+        const media=document.getElementById('mktMedia');
+        if(media)media.value='';
+        const ads=document.getElementById('mktAds');
+        if(ads)ads.checked=false;
+        const fb=document.getElementById('mktChFb');
+        if(fb)fb.checked=true;
+        ['mktChIg','mktChTt'].forEach(id=>{const el=document.getElementById(id);if(el)el.checked=false;});
+        const wa=document.getElementById('mktWhatsapp');
+        if(wa)wa.value=data.connection?.whatsapp||wa.value||'';
+        paint();
+    }
+    function bind(){
+        document.getElementById('mktLibAdd')?.addEventListener('click',async()=>{
+            const file=document.getElementById('mktLibFile')?.files?.[0];
+            if(!file){note('mktLibNote','Choisissez une photo ou une vidéo.',false);return;}
+            const fd=new FormData();
+            fd.append('file',file);
+            fd.append('title',document.getElementById('mktLibTitle')?.value||'');
+            try{
+                data=await api('/admin/api/marketing/biblio',{method:'POST',body:fd});
+                paint();note('mktLibNote','Fichier ajouté à la biblio.',true);
+            }catch(e){note('mktLibNote',e.message,false);}
+        });
+        document.getElementById('mktLibGrid')?.addEventListener('click',async e=>{
+            const id=e.target?.dataset?.del;
+            if(!id)return;
+            try{data=await api('/admin/api/marketing/biblio/'+id,{method:'DELETE'});paint();}
+            catch(err){note('mktLibNote',err.message,false);}
+        });
+        document.getElementById('mktConnSave')?.addEventListener('click',async()=>{
+            try{
+                data=await api('/admin/api/marketing/connexion',{
+                    method:'POST',
+                    headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':csrf()},
+                    body:JSON.stringify({
+                        facebook_page_id:document.getElementById('mktFbPage')?.value||'',
+                        facebook_token:document.getElementById('mktFbToken')?.value||'',
+                        instagram_id:document.getElementById('mktIgId')?.value||'',
+                        instagram_token:document.getElementById('mktIgToken')?.value||'',
+                        tiktok_token:document.getElementById('mktTtToken')?.value||'',
+                        ads_account_id:document.getElementById('mktAdsAccount')?.value||'',
+                        ads_token:document.getElementById('mktAdsToken')?.value||'',
+                        whatsapp:document.getElementById('mktWaDefault')?.value||''
+                    })
+                });
+                ['mktFbToken','mktIgToken','mktTtToken','mktAdsToken'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+                connOpen=false;
+                paint();
+            }catch(e){note('mktConnState',e.message,false);}
+        });
+        document.getElementById('mktConnEdit')?.addEventListener('click',()=>{
+            connOpen=true;
+            syncConn();
+        });
+        document.getElementById('mktMedia')?.addEventListener('change',()=>{
+            studioIdle=false;
+            paintPreview();
+        });
+        document.getElementById('mktSave')?.addEventListener('click',async()=>{
+            try{
+                await saveCampaign();
+                resetStudio();
+                note('mktDiffNote','Publication enregistrée. La vidéo est dans la biblio.',true);
+            }catch(e){note('mktDiffNote',e.message,false);}
+        });
+        document.getElementById('mktPublish')?.addEventListener('click',async()=>{
+            try{
+                const id=await saveCampaign();
+                data=await api('/admin/api/marketing/diffusion/'+id+'/publier',{method:'POST'});
+                paint();note('mktDiffNote','Publication envoyée.',true);
+            }catch(e){note('mktDiffNote',e.message,false);try{await load();}catch(_){}}
+        });
+        document.getElementById('mktLaunchAds')?.addEventListener('click',async()=>{
+            try{
+                document.getElementById('mktAds').checked=true;
+                const id=await saveCampaign();
+                const json=await api('/admin/api/marketing/diffusion/'+id+'/ads',{method:'POST'});
+                data=json;paint();note('mktDiffNote',json.message||'Lancement noté.',true);
+            }catch(e){note('mktDiffNote',e.message,false);try{await load();}catch(_){}}
+        });
+        document.getElementById('mktBalBody')?.addEventListener('click',async e=>{
+            const id=e.target?.dataset?.pay;
+            if(!id)return;
+            const amount=prompt('Montant payé (DH)',e.target.dataset.budget||'');
+            if(amount==null||amount==='')return;
+            try{
+                data=await api('/admin/api/marketing/balance/'+id+'/payer',{
+                    method:'POST',
+                    headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':csrf()},
+                    body:JSON.stringify({amount})
+                });
+                paint();
+            }catch(err){alert(err.message);}
+        });
+    }
+    bind();
+    if(document.querySelector('.panel.active[id^="mkt-"]'))load().catch(e=>note('mktLibNote',e.message,false));
+    return {render(){load().catch(e=>note('mktLibNote',e.message,false));}};
+})();
+</script>
 </body>
 </html>

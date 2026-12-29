@@ -41,14 +41,14 @@ class StaffWelcome
     public static function loginHint(?string $statutKey): string
     {
         return match ((string) $statutKey) {
-            'direction' => 'Bienvenue, Direction. Nous sommes heureux de vous accueillir.',
-            'administration' => 'Bienvenue, Administration. Nous sommes heureux de vous accueillir.',
-            'reception' => 'Bienvenue, Réception. Nous sommes heureux de vous accueillir.',
-            'commercial' => 'Bienvenue, Service Commercial. Nous sommes heureux de vous accueillir.',
-            'housekeeping' => 'Bienvenue, House Keeping. Nous sommes heureux de vous accueillir.',
-            'technique' => 'Bienvenue, Service Technique. Nous sommes heureux de vous accueillir.',
-            'restau' => 'Bienvenue, Restau. Nous sommes heureux de vous accueillir.',
-            default => 'Bienvenue sur Al Jazeera Hotel. Nous sommes heureux de vous accueillir.',
+            'direction' => 'Bienvenue, Direction',
+            'administration' => 'Bienvenue, Administration',
+            'reception' => 'Bienvenue, Réception',
+            'commercial' => 'Bienvenue, S. Commercial',
+            'housekeeping' => 'Bienvenue, House Keeping',
+            'technique' => 'Bienvenue, S. Technique',
+            'restau' => 'Bienvenue, Restaurant',
+            default => 'Bienvenue sur Al Jazeera Hotel',
         };
     }
 

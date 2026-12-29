@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Support\Habillage;
+use App\Support\HotelMailConfig;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -25,6 +26,8 @@ class AppServiceProvider extends ServiceProvider
         View::composer('*', function ($view) {
             $view->with('habillage', Habillage::current());
         });
+
+        HotelMailConfig::apply();
 
         if ($this->app->environment('production')) {
             URL::forceScheme('https');

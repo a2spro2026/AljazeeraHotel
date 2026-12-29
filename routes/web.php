@@ -8,9 +8,13 @@ use App\Http\Controllers\HotelDayArchiveController;
 use App\Http\Controllers\HotelPresenceController;
 use App\Http\Controllers\HotelReservationController;
 use App\Http\Controllers\HotelStateController;
+use App\Http\Controllers\HotelMailConfigController;
+use App\Http\Controllers\HotelMarketingController;
+use App\Http\Controllers\HotelPasswordRequestController;
 use App\Http\Controllers\HotelUserController;
 use App\Http\Controllers\HotelWebReservationController;
 use App\Models\HotelUser;
+use App\Support\StaffLoginOtp;
 use App\Support\StaffWelcome;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -194,34 +198,16 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
                 ->with('login_error', "Votre profil ne donne pas accès à l'espace {$config['label']}.");
         }
 
-        $request->session()->regenerate();
-        // Les comptes Hôtel (HotelUser) ouvrent toujours l'espace admin technique.
-        $request->session()->put('space_admin', true);
-        $request->session()->put('space_admin_login', $user->login);
-        $request->session()->put('space_admin_profil', $user->profil);
-        $request->session()->put('space_admin_nom', $user->nom);
-        if ($gate !== 'admin') {
-            $request->session()->put("space_$gate", true);
-        }
-        // Direction / Administration sans matrice = accès total. Sinon on applique les cases cochées.
-        $authMatrix = $user->autorisations;
-        $hasAuthMatrix = is_array($authMatrix) && $authMatrix !== [];
-        $managerProfil = in_array($user->profil, ['Direction', 'Administration'], true);
-        $request->session()->put(
-            'space_admin_auth',
-            ($managerProfil && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
-        );
-        $request->session()->flash(
-            'staff_welcome',
-            StaffWelcome::accessMessage((string) $user->nom, (string) $user->profil)
-        );
-
         $appRedirect = trim((string) $request->input('app_redirect', ''));
-        if (in_array($appRedirect, ['/app/direction', '/admin-app', '/admin'], true)) {
-            return redirect('/admin');
+        if (StaffLoginOtp::required($user)) {
+            return StaffLoginOtp::begin($request, $user, [
+                'space' => $space,
+                'gate' => $gate,
+                'app_redirect' => $appRedirect,
+            ]);
         }
 
-        return redirect()->route($config['route'] ?? 'admin');
+        return StaffLoginOtp::finishUser($request, $user, $space, $gate, $appRedirect);
     }
 
     return redirect()->route('home')
@@ -229,8 +215,28 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         ->with('login_error', 'Identifiant ou mot de passe incorrect.');
 })->middleware('throttle:10,1')->name('space.login');
 
+Route::post('/espace/login/code', function (Request $request) {
+    $data = $request->validate([
+        'code' => ['required', 'string', 'regex:/^\d{6}$/'],
+    ], [
+        'code.required' => 'Saisissez le code à 6 chiffres.',
+        'code.regex' => 'Le code doit contenir 6 chiffres.',
+    ]);
+
+    return StaffLoginOtp::verify($request, $data['code']);
+})->middleware('throttle:10,1')->name('space.login.code');
+
+Route::post('/espace/login/code/renvoyer', function (Request $request) {
+    return StaffLoginOtp::resend($request);
+})->middleware('throttle:5,1')->name('space.login.code.resend');
+
+Route::post('/espace/mot-de-passe-oublie', [HotelPasswordRequestController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('space.login.forgot');
+
 // Déconnexion d'un espace
 Route::post('/espace/{space}/logout', function (Request $request, string $space) {
+    StaffLoginOtp::clear($request);
     $request->session()->forget([
         "space_$space",
         "space_{$space}_login",
@@ -275,9 +281,25 @@ Route::middleware('admin.api')->group(function () {
     Route::post('/admin/api/habillage/restau-video/{id}/schedule', [RestauIntroController::class, 'schedule'])->where('id', '[A-Za-z0-9_-]+');
     Route::delete('/admin/api/habillage/restau-video/{id}', [RestauIntroController::class, 'remove'])->where('id', '[A-Za-z0-9_-]+');
 
+    Route::get('/admin/api/marketing', [HotelMarketingController::class, 'index']);
+    Route::post('/admin/api/marketing/biblio', [HotelMarketingController::class, 'storeLibrary']);
+    Route::get('/admin/api/marketing/biblio/{id}/fichier', [HotelMarketingController::class, 'file'])->where('id', '[A-Za-z0-9]+');
+    Route::delete('/admin/api/marketing/biblio/{id}', [HotelMarketingController::class, 'destroyLibrary'])->where('id', '[A-Za-z0-9]+');
+    Route::post('/admin/api/marketing/diffusion', [HotelMarketingController::class, 'storeCampaign']);
+    Route::post('/admin/api/marketing/diffusion/{id}/publier', [HotelMarketingController::class, 'publish'])->where('id', '[A-Za-z0-9]+');
+    Route::post('/admin/api/marketing/diffusion/{id}/ads', [HotelMarketingController::class, 'ads'])->where('id', '[A-Za-z0-9]+');
+    Route::post('/admin/api/marketing/balance/{id}/payer', [HotelMarketingController::class, 'pay'])->where('id', '[A-Za-z0-9]+');
+    Route::post('/admin/api/marketing/connexion', [HotelMarketingController::class, 'saveConnection']);
+
+    Route::get('/admin/api/mail-config', [HotelMailConfigController::class, 'show']);
+    Route::post('/admin/api/mail-config', [HotelMailConfigController::class, 'update']);
+    Route::post('/admin/api/mail-config/essai', [HotelMailConfigController::class, 'test']);
+
     Route::prefix('admin/api/users')->controller(HotelUserController::class)->group(function () {
         Route::get('/', 'index');
         Route::post('/', 'store');
+        Route::get('/password-requests', [HotelPasswordRequestController::class, 'index']);
+        Route::post('/password-requests/{id}/envoyer', [HotelPasswordRequestController::class, 'send'])->whereNumber('id');
         Route::get('/{code}', 'show');
         Route::post('/{code}/auth', 'saveAuth');
         Route::delete('/{code}', 'destroy');
@@ -389,6 +411,18 @@ foreach ($protected as $name => $view) {
             return redirect()->route('home')
                 ->with('login_space', $name)
                 ->with('login_error', "Veuillez vous connecter à l'espace $label.");
+        }
+
+        if (! \App\Support\AdminAccess::staffSessionValid(request())) {
+            session()->forget([
+                'space_admin', 'space_admin_login', 'space_admin_profil', 'space_admin_nom', 'space_admin_auth',
+                'space_facturation', 'space_facturation_login', 'space_commercial', 'space_commercial_login',
+                'space_auth_epoch',
+            ]);
+
+            return redirect()->route('home')
+                ->with('login_space', $name)
+                ->with('login_error', 'Votre mot de passe a été modifié. Demandez le nouveau mot de passe à la Direction.');
         }
 
         if ($name === 'admin') {

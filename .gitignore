@@ -17,6 +17,9 @@
 /public/hot
 /public/storage
 /storage/*.key
+/storage/app/hotel_mail.json
+/storage/app/hotel_marketing.json
+/storage/app/marketing/
 /storage/pail
 /vendor
 Homestead.json

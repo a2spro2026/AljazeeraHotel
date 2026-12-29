@@ -51,6 +51,7 @@ class HotelUserController extends Controller
             'nom' => ['required', 'string', 'max:255'],
             'cin' => ['nullable', 'string', 'max:30'],
             'tel' => ['nullable', 'string', 'max:30'],
+            'email' => ['nullable', 'email', 'max:160'],
             'adresse' => ['nullable', 'string', 'max:255'],
             'profil' => ['required', Rule::in($allowedProfils)],
             'contrat' => ['nullable', Rule::in(HotelUser::CONTRATS)],
@@ -91,6 +92,7 @@ class HotelUserController extends Controller
             'login.regex' => 'Le login ne peut contenir que des lettres, chiffres, point, tiret, _ ou @.',
             'fiche_date.date' => 'Date invalide.',
             'login.unique' => 'Ce login est déjà utilisé.',
+            'email.email' => 'L’e-mail n’est pas valide.',
             'password.required' => 'Le mot de passe est obligatoire.',
             'password.min' => 'Le mot de passe doit contenir au moins 10 caractères.',
             'password.regex' => 'Le mot de passe doit contenir au moins une lettre et un chiffre.',
@@ -101,7 +103,7 @@ class HotelUserController extends Controller
         $data['kind'] = $kind;
         $data['fiche_date'] = $data['fiche_date'] ?? now()->toDateString();
         $data = array_merge(
-            array_fill_keys(['cin', 'tel', 'adresse', 'contrat', 'debut', 'fin', 'formation', 'remu_type', 'salaire', 'remu_dest', 'autorisations'], null),
+            array_fill_keys(['cin', 'tel', 'email', 'adresse', 'contrat', 'debut', 'fin', 'formation', 'remu_type', 'salaire', 'remu_dest', 'autorisations'], null),
             $data
         );
 
@@ -131,8 +133,13 @@ class HotelUserController extends Controller
         }
 
         if ($existing) {
+            $passwordChanged = array_key_exists('password', $data);
             $existing->update($data);
             $user = $existing->fresh();
+            if ($passwordChanged && \Illuminate\Support\Facades\Schema::hasColumn('hotel_users', 'auth_epoch')) {
+                $user->auth_epoch = max(1, (int) $user->auth_epoch) + 1;
+                $user->save();
+            }
         } else {
             $user = HotelUser::create($data + ['code' => $this->nextCode($kind)]);
         }
@@ -243,6 +250,9 @@ class HotelUserController extends Controller
         }
         $request->session()->put('space_admin_profil', $user->profil);
         $request->session()->put('space_admin_nom', $user->nom);
+        if (\Illuminate\Support\Facades\Schema::hasColumn('hotel_users', 'auth_epoch')) {
+            $request->session()->put('space_auth_epoch', max(1, (int) $user->fresh()->auth_epoch));
+        }
         $authMatrix = $user->autorisations;
         $hasAuthMatrix = is_array($authMatrix) && $authMatrix !== [];
         $request->session()->put(

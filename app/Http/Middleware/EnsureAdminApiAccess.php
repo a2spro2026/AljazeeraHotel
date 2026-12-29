@@ -15,6 +15,7 @@ class EnsureAdminApiAccess
 
         $login = trim((string) $request->session()->get('space_admin_login', ''));
         abort_unless($login !== '', 403, 'Connexion admin requise.');
+        abort_unless(AdminAccess::staffSessionValid($request), 403, 'Votre mot de passe a été modifié. Reconnectez-vous.');
 
         AdminAccess::refreshSession($request);
 
@@ -95,6 +96,24 @@ class EnsureAdminApiAccess
             return $next($request);
         }
 
+        if (str_starts_with($path, '/admin/api/marketing')) {
+            if ($path === '/admin/api/marketing/connexion') {
+                abort_unless(
+                    AdminAccess::canSendStaffPassword($request) || AdminAccess::isFullAccess($request),
+                    403,
+                    'Connexion des réseaux réservée à la Direction.'
+                );
+            }
+            $menus = ['mkt-biblio', 'mkt-diffusion', 'mkt-balpub'];
+            if ($read) {
+                abort_unless(AdminAccess::canReadMenus($request, $menus), 403, 'Autorisation insuffisante pour le marketing.');
+            } else {
+                abort_unless(AdminAccess::canWriteMenus($request, $menus), 403, 'Autorisation insuffisante pour modifier le marketing.');
+            }
+
+            return $next($request);
+        }
+
         if (str_starts_with($path, '/admin/api/habillage')) {
             abort_unless(
                 AdminAccess::canWriteMenus($request, ['cfg-habillage', 'cfg-hotel']),
@@ -164,6 +183,10 @@ class EnsureAdminApiAccess
 
         if (str_starts_with($path, '/admin/api/admin-messages')) {
             return AdminAccess::canReadMenus($request, ['bell-msg']);
+        }
+
+        if (str_starts_with($path, '/admin/api/marketing')) {
+            return AdminAccess::canReadMenus($request, ['mkt-biblio', 'mkt-diffusion', 'mkt-balpub']);
         }
 
         if (preg_match('#^/admin/api/restau-orders/(history|clients|stats)#', $path)) {

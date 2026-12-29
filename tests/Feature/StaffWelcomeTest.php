@@ -34,6 +34,7 @@ class StaffWelcomeTest extends TestCase
             'profil' => 'Réception',
             'login' => 'amina.recep',
             'password' => 'secret123',
+            'email' => 'amina@hotel.test',
             'autorisations' => [
                 'dashboard' => ['saisir' => false, 'modifier' => false, 'supprimer' => false, 'imprimer' => false, 'voir' => true],
             ],
@@ -42,7 +43,8 @@ class StaffWelcomeTest extends TestCase
         $this->post('/espace/admin/login', [
             'login' => 'amina.recep',
             'password' => 'secret123',
-        ])
+        ])->assertRedirect(route('home'));
+        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
             ->assertRedirect(route('admin'))
             ->assertSessionHas('staff_welcome', StaffWelcome::accessMessage('Amina Test', 'Réception'));
 

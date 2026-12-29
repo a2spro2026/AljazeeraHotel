@@ -41,6 +41,38 @@ class AdminAccess
         'bell-alertes',
     ];
 
+    public static function staffSessionValid(Request $request): bool
+    {
+        if (! Schema::hasTable('hotel_users') || ! Schema::hasColumn('hotel_users', 'auth_epoch')) {
+            return true;
+        }
+
+        $login = trim((string) $request->session()->get('space_admin_login', ''));
+        if ($login === '') {
+            $login = trim((string) $request->session()->get('space_facturation_login', ''));
+        }
+        if ($login === '') {
+            $login = trim((string) $request->session()->get('space_commercial_login', ''));
+        }
+        if ($login === '' || self::isConfiguredSpaceLogin($login)) {
+            return true;
+        }
+
+        $user = HotelUser::query()
+            ->whereRaw('LOWER(login) = ?', [mb_strtolower($login)])
+            ->first();
+        if (! $user) {
+            return true;
+        }
+
+        $epoch = max(1, (int) $user->auth_epoch);
+        if ($epoch <= 1) {
+            return true;
+        }
+
+        return (int) $request->session()->get('space_auth_epoch', 0) === $epoch;
+    }
+
     public static function refreshSession(Request $request): void
     {
         $login = trim((string) $request->session()->get('space_admin_login', ''));
@@ -229,6 +261,23 @@ class AdminAccess
         }
 
         return self::canWriteMenus($request, ['cfg-users']);
+    }
+
+    public static function canSendStaffPassword(Request $request): bool
+    {
+        $login = trim((string) $request->session()->get('space_admin_login', ''));
+        $profil = (string) $request->session()->get('space_admin_profil', '');
+        $devLogin = trim((string) config('admin_spaces.developer_login', ''));
+
+        if ($devLogin !== '' && strcasecmp($login, $devLogin) === 0) {
+            return true;
+        }
+
+        if ($profil === 'Direction') {
+            return true;
+        }
+
+        return $profil === '' && self::isConfiguredSpaceLogin($login) && strcasecmp($login, (string) config('admin_spaces.admin.login', 'Direction')) === 0;
     }
 
     public static function spacePasswordMatches(?string $configured, string $given): bool

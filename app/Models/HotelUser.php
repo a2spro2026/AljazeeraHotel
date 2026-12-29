@@ -40,7 +40,7 @@ class HotelUser extends Model
 
     protected $fillable = [
         'code', 'kind', 'fiche_date', 'nom', 'cin', 'tel', 'adresse', 'profil', 'contrat',
-        'debut', 'fin', 'formation', 'remu_type', 'salaire', 'remu_dest', 'login', 'password', 'autorisations', 'photo', 'cin_copy',
+        'debut', 'fin', 'formation', 'remu_type', 'salaire', 'remu_dest', 'login', 'password', 'email', 'autorisations', 'photo', 'cin_copy',
     ];
 
     protected $hidden = ['password'];
@@ -75,6 +75,7 @@ class HotelUser extends Model
             'nom' => $this->nom,
             'cin' => $this->cin,
             'tel' => $this->tel,
+            'email' => $this->email,
             'adresse' => $this->adresse,
             'profil' => $this->profil,
             'contrat' => $this->contrat,

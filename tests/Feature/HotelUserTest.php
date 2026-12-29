@@ -89,7 +89,12 @@ class HotelUserTest extends TestCase
             'login' => 'restau1',
         ]))->assertOk()->assertJsonPath('users.0.profil', 'Restau');
 
+        HotelUser::where('login', 'restau1')->update(['email' => 'restau1@hotel.test']);
+        $this->flushSession();
         $this->post('/espace/admin/login', ['login' => 'restau1', 'password' => 'Secret1234'])
+            ->assertRedirect(route('home'))
+            ->assertSessionMissing('space_admin');
+        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
             ->assertRedirect(route('admin'))
             ->assertSessionHas('space_admin_profil', 'Restau');
     }
@@ -140,9 +145,12 @@ class HotelUserTest extends TestCase
 
     public function test_user_logs_into_space_allowed_by_profile_only(): void
     {
-        HotelUser::create($this->payload() + ['code' => 'Ut0001']);
+        HotelUser::create($this->payload() + ['code' => 'Ut0001', 'email' => 'recep1@hotel.test']);
 
         $this->post('/espace/admin/login', ['login' => 'recep1', 'password' => 'Secret1234'])
+            ->assertRedirect(route('home'))
+            ->assertSessionMissing('space_admin');
+        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
             ->assertRedirect(route('admin'))
             ->assertSessionHas('space_admin', true)
             ->assertSessionHas('space_admin_profil', 'Réception');
@@ -156,6 +164,38 @@ class HotelUserTest extends TestCase
             ->assertSessionHas('login_error');
     }
 
+    public function test_direction_password_change_closes_the_previous_session(): void
+    {
+        HotelUser::create($this->payload() + ['code' => 'Ut0001', 'email' => 'recep1@hotel.test']);
+
+        $this->post('/espace/admin/login', ['login' => 'recep1', 'password' => 'Secret1234']);
+        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
+            ->assertRedirect(route('admin'));
+        $this->assertTrue((bool) session('space_admin'));
+
+        $oldSession = [
+            'space_admin' => true,
+            'space_admin_login' => 'recep1',
+            'space_admin_profil' => 'Réception',
+            'space_auth_epoch' => (int) session('space_auth_epoch', 1),
+        ];
+
+        $this->flushSession();
+        $this->asDirection()->postJson('/admin/api/users', $this->payload([
+            'edit' => 'Ut0001',
+            'password' => 'Nouveau1234',
+        ]))->assertOk();
+
+        $this->withSession($oldSession)->get('/admin')
+            ->assertRedirect(route('home'))
+            ->assertSessionHas('login_error');
+
+        $this->flushSession();
+        $this->post('/espace/admin/login', ['login' => 'recep1', 'password' => 'Secret1234'])
+            ->assertRedirect(route('home'))
+            ->assertSessionHas('login_error');
+    }
+
     public function test_commercial_user_enters_the_sections_that_were_authorized(): void
     {
         HotelUser::create([
@@ -164,12 +204,15 @@ class HotelUserTest extends TestCase
             'profil' => 'S. Commercial',
             'login' => 'Commercial',
             'password' => 'Secret1234',
+            'email' => 'commercial@hotel.test',
             'autorisations' => [
                 'ch-etat' => ['saisir' => false, 'modifier' => false, 'supprimer' => false, 'imprimer' => false, 'voir' => true],
             ],
         ]);
 
         $this->post('/espace/commercial/login', ['login' => 'Commercial', 'password' => 'Secret1234'])
+            ->assertRedirect(route('home'));
+        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
             ->assertRedirect(route('admin'))
             ->assertSessionHas('space_admin', true)
             ->assertSessionHas('space_admin_profil', 'S. Commercial')
@@ -184,6 +227,7 @@ class HotelUserTest extends TestCase
             'profil' => 'Accueil',
             'login' => 'amine.accueil',
             'password' => 'Secret1234',
+            'email' => 'amine@hotel.test',
         ])->assertOk()->assertJsonPath('users.0.id', 'Co0001');
 
         HotelUser::where('login', 'amine.accueil')->update([
@@ -193,6 +237,8 @@ class HotelUserTest extends TestCase
         ]);
 
         $this->post('/espace/commercial/login', ['login' => 'amine.accueil', 'password' => 'Secret1234'])
+            ->assertRedirect(route('home'));
+        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
             ->assertRedirect(route('admin'))
             ->assertSessionHas('space_admin', true)
             ->assertSessionHas('space_admin_profil', 'Accueil')

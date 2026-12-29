@@ -69,131 +69,210 @@
         }
         .mega-veil{
             position:fixed;inset:0;z-index:85;
-            background:rgba(6,15,36,.55);
-            backdrop-filter:blur(6px);
+            background:radial-gradient(ellipse at center,rgba(8,18,42,.5),rgba(3,8,20,.82));
+            backdrop-filter:blur(12px);
             opacity:0;visibility:hidden;pointer-events:none;
             transition:opacity .3s ease,visibility .3s;
         }
         .mega-veil.open{opacity:1;visibility:visible;pointer-events:auto}
         .mega{
             position:fixed;top:50%;left:50%;z-index:90;
-            width:min(560px,94vw);max-height:min(92vh,820px);overflow:auto;
+            width:min(540px,94vw);max-height:min(94vh,860px);overflow:auto;
             transform:translate(-50%,-46%) scale(.96);
             background:
-                linear-gradient(180deg,rgba(212,176,106,.12),transparent 28%),
-                linear-gradient(165deg,#0c1c3d 0%,#081326 52%,#0a1736 100%);
-            border:1px solid rgba(197,160,89,.38);
-            border-radius:24px;padding:26px 24px 20px;
-            box-shadow:0 28px 70px rgba(0,0,0,.46),0 0 0 1px rgba(255,255,255,.04) inset;
+                radial-gradient(90% 55% at 100% 0%,rgba(232,201,120,.16),transparent 42%),
+                radial-gradient(70% 40% at 0% 0%,rgba(232,201,120,.1),transparent 46%),
+                linear-gradient(180deg,#102044 0%,#0a1736 46%,#07101f 100%);
+            border:1px solid rgba(232,201,120,.48);
+            border-radius:26px;padding:14px 20px 0;
+            box-shadow:0 34px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
             opacity:0;visibility:hidden;pointer-events:none;
             transition:opacity .35s ease,transform .35s cubic-bezier(.34,1.2,.64,1),visibility .35s;
         }
+        .mega::before{
+            content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+            background:
+                linear-gradient(135deg,rgba(232,201,120,.18),transparent 28%),
+                repeating-linear-gradient(60deg,transparent 0 16px,rgba(232,201,120,.045) 16px 17px);
+            mask-image:linear-gradient(180deg,#000 0%,transparent 34%);
+        }
         .mega.open{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
-        .login-panel{display:flex;flex-direction:column;align-items:stretch;gap:16px;text-align:left}
-        .login-head{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid rgba(197,160,89,.22)}
+        .login-panel{position:relative;z-index:1;display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:left}
+        .login-head{
+            display:flex;flex-direction:column;align-items:center;gap:4px;
+            padding:2px 8px 4px;text-align:center;
+        }
         .login-logo{
-            width:64px;height:64px;border-radius:16px;object-fit:cover;flex-shrink:0;
-            border:1px solid rgba(197,160,89,.45);
-            box-shadow:0 8px 20px rgba(0,0,0,.28);
-            background:#fff;
+            width:68px;height:68px;object-fit:contain;flex-shrink:0;
+            filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));
         }
-        .login-mark{display:flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1;min-width:0}
-        .login-mark .stars{color:var(--gold);letter-spacing:3px;font-size:10px}
+        .login-mark{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1;min-width:0}
+        .login-mark .stars{color:#e8c978;letter-spacing:6px;font-size:12px;margin-top:2px}
         .login-title{
-            font-family:'Cinzel',serif;font-weight:700;font-size:clamp(20px,4.4vw,26px);
-            letter-spacing:.16em;text-transform:uppercase;color:#fff;
+            font-family:'Cinzel',serif;font-weight:700;font-size:clamp(20px,4vw,26px);
+            letter-spacing:.16em;text-transform:uppercase;color:#fff;margin:2px 0 0;
         }
-        .login-title span{display:block;margin-top:5px;font-size:.42em;letter-spacing:.38em;color:var(--gold-light)}
+        .login-title span{display:block;margin-top:5px;font-size:.38em;letter-spacing:.46em;color:#f3e4a8}
+        .login-otp-lead{margin:0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.84);text-align:center}
+        .login-otp-lead b{color:#f3e4a8;font-weight:700}
+        .mega-notice{
+            width:100%;background:rgba(232,201,120,.12);color:#f3e4a8;
+            border:1px solid rgba(232,201,120,.32);padding:10px 12px;border-radius:12px;
+            font-size:12px;text-align:center;line-height:1.4;
+        }
+        .login-resend{margin:0;text-align:center}
+        .login-resend button{
+            background:none;border:0;color:#f3e4a8;cursor:pointer;
+            font:600 12px Montserrat,sans-serif;letter-spacing:.4px;text-decoration:underline;
+            text-underline-offset:3px;
+        }
+        #login_code{letter-spacing:10px;font-size:24px;font-weight:700;text-align:center}
         .login-welcome{
-            font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;
-            color:rgba(243,228,168,.9);letter-spacing:.2px;margin:4px 0 0;text-align:left;
+            font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;font-style:normal;
+            color:#fff;letter-spacing:.2px;margin:6px 0 0;text-align:center;
         }
-        .login-form{width:100%;display:flex;flex-direction:column;gap:12px}
+        .login-lead{
+            margin:2px 0 0;font-size:12px;letter-spacing:.2px;color:rgba(255,255,255,.68);text-align:center;
+        }
+        .login-form{width:100%;display:flex;flex-direction:column;gap:8px}
         .login-form label.lbl,.login-form .lbl{
-            display:block;text-align:left;font-size:10px;font-weight:700;letter-spacing:1.4px;
-            text-transform:uppercase;color:rgba(212,176,106,.92);margin:0 0 6px 2px;
+            position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);
         }
         .login-form .field{
             display:flex;align-items:center;gap:10px;
-            border:1px solid rgba(197,160,89,.32);
-            border-radius:12px;padding:12px 13px;
-            background:rgba(255,255,255,.05);
+            border:1px solid rgba(232,201,120,.28);
+            border-radius:14px;padding:10px 12px;
+            background:rgba(7,16,36,.55);
             transition:border-color .2s,box-shadow .2s,background .2s;
         }
         .login-form .field:focus-within{
-            border-color:rgba(212,176,106,.78);
-            background:rgba(255,255,255,.09);
-            box-shadow:0 0 0 3px rgba(197,160,89,.16);
+            border-color:rgba(232,201,120,.9);
+            background:rgba(10,23,54,.78);
+            box-shadow:0 0 0 4px rgba(232,201,120,.14);
         }
-        .login-form .field .fi{color:var(--gold);opacity:.9;font-size:14px;line-height:1}
+        .login-form .field .fi{color:#e8c978;opacity:.95;font-size:15px;line-height:1}
         .login-form .field input{
             border:none;outline:none;width:100%;min-width:0;
             font:inherit;font-size:14px;color:#fff;background:transparent;
         }
-        .login-form .field input::placeholder{color:rgba(255,255,255,.35)}
+        .login-form .field input::placeholder{color:rgba(255,255,255,.42)}
+        .login-eye{
+            border:0;background:transparent;color:#e8c978;cursor:pointer;
+            width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;padding:0;
+        }
+        .login-eye svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
         .login-statuts{
-            display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+            display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
         }
         .login-statut{
             position:relative;display:flex;align-items:center;gap:10px;
-            width:100%;padding:10px 12px;border-radius:12px;cursor:pointer;
-            border:1px solid rgba(197,160,89,.22);
-            background:rgba(255,255,255,.04);
+            width:100%;padding:8px 10px;border-radius:14px;cursor:pointer;
+            border:1px solid rgba(232,201,120,.2);
+            background:rgba(8,18,40,.62);
             color:#fff;text-align:left;font:inherit;
-            transition:border-color .18s,box-shadow .18s,background .18s;
+            transition:opacity .2s,filter .2s,border-color .18s,box-shadow .18s,background .18s,transform .18s;
         }
         .login-statut:hover{
-            border-color:rgba(212,176,106,.55);
-            background:rgba(197,160,89,.1);
+            border-color:rgba(232,201,120,.55);
+            background:rgba(232,201,120,.1);
+        }
+        .login-statuts.has-pick .login-statut:not(.is-on){
+            opacity:.46;filter:grayscale(.7);
+            border-color:rgba(180,190,210,.16);
+            background:rgba(255,255,255,.025);
+        }
+        .login-statuts.has-pick .login-statut:not(.is-on):hover,
+        .login-statuts.has-pick .login-statut:not(.is-on):focus-visible{
+            opacity:.78;filter:grayscale(.25);
         }
         .login-statut.is-on{
-            border-color:rgba(212,176,106,.9);
-            background:linear-gradient(135deg,rgba(197,160,89,.28),rgba(15,42,92,.55));
-            box-shadow:0 8px 18px rgba(0,0,0,.22);
+            opacity:1;filter:none;
+            border-color:rgba(240,212,138,.95);
+            background:linear-gradient(135deg,#c9a45a 0%,#e7c57a 42%,#b8893d 100%);
+            box-shadow:0 12px 26px rgba(184,137,61,.28),inset 0 1px 0 rgba(255,255,255,.28);
+            color:#1a1304;
         }
         .login-statut .ico{
-            width:32px;height:32px;border-radius:9px;flex-shrink:0;
+            width:30px;height:30px;border-radius:10px;flex-shrink:0;
             display:flex;align-items:center;justify-content:center;
-            background:rgba(197,160,89,.12);color:var(--gold-light);
-            border:1px solid rgba(197,160,89,.22);
+            background:rgba(232,201,120,.1);color:#f3e4a8;
+            border:1px solid rgba(232,201,120,.22);
         }
-        .login-statut .ico svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-        .login-statut.is-on .ico{background:rgba(212,176,106,.22);color:#f3e4a8;border-color:rgba(212,176,106,.45)}
+        .login-statut .ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        .login-statut.is-on .ico{background:rgba(26,19,4,.12);color:#1a1304;border-color:rgba(26,19,4,.12)}
         .login-statut .meta{display:flex;flex-direction:column;gap:2px;min-width:0}
         .login-statut .meta b{
-            font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
-            color:#fff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+            font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:none;
+            color:inherit;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
         }
         .login-statut .meta small{
-            font-size:10px;color:rgba(255,255,255,.62);letter-spacing:.2px;text-transform:none;
+            font-size:10px;color:rgba(255,255,255,.66);letter-spacing:.2px;text-transform:none;
             white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
         }
+        .login-statut.is-on .meta small{color:rgba(26,19,4,.72)}
         .login-statut[data-key="restau"]{grid-column:1 / -1}
+        .login-row{
+            display:flex;align-items:center;justify-content:space-between;gap:12px;
+            margin-top:2px;
+        }
+        .login-remember{
+            display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+            color:rgba(255,255,255,.86);font-size:12px;font-weight:600;
+        }
+        .login-remember input{
+            width:16px;height:16px;accent-color:#d4b06a;cursor:pointer;
+        }
+        .login-forgot{
+            border:0;background:none;padding:0;cursor:pointer;
+            color:#f0d48a;font:600 12px Montserrat,sans-serif;letter-spacing:.2px;
+        }
+        .login-forgot:hover{text-decoration:underline;text-underline-offset:3px}
+        .login-forgot-box{
+            margin:0;padding:11px 12px;border-radius:14px;
+            border:1px solid rgba(232,201,120,.28);
+            background:rgba(232,201,120,.08);
+            color:rgba(255,255,255,.86);font-size:12px;line-height:1.5;text-align:left;
+        }
+        .login-forgot-box p{margin:0 0 8px}
+        .login-forgot-box .field{margin:0 0 8px}
+        .login-forgot-send{
+            width:100%;border:1px solid rgba(232,201,120,.45);border-radius:999px;
+            background:rgba(232,201,120,.16);color:#f6e7b8;cursor:pointer;
+            font:700 12px Montserrat,sans-serif;padding:9px 12px;
+        }
+        .login-forgot-ok{margin:8px 0 0;color:#f3e4a8}
+        .login-forgot-box[hidden]{display:none}
         .mega-error{
             width:100%;background:rgba(180,40,40,.18);color:#ffb4b4;
-            border:1px solid rgba(240,120,120,.35);padding:9px 11px;border-radius:9px;
-            font-size:12px;text-align:center;line-height:1.35;
+            border:1px solid rgba(240,120,120,.35);padding:10px 12px;border-radius:12px;
+            font-size:12px;text-align:center;line-height:1.4;
         }
         .mega-btn{
             width:100%;margin-top:2px;
-            background:linear-gradient(135deg,#e0b43a,#c5a059 45%,#d4b06a);
-            color:#1a1304;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;font-size:12px;
-            padding:13px;border:none;border-radius:12px;cursor:pointer;
-            box-shadow:0 8px 22px rgba(197,160,89,.28);
-            transition:transform .2s,box-shadow .2s;
+            display:inline-flex;align-items:center;justify-content:center;gap:8px;
+            background:linear-gradient(135deg,#f6dc96,#d4b06a 48%,#c59a4a);
+            color:#1a1304;font-weight:700;letter-spacing:1.2px;text-transform:none;font-size:15px;
+            padding:12px;border:none;border-radius:999px;cursor:pointer;
+            box-shadow:0 12px 28px rgba(197,160,89,.34);
+            transition:transform .2s,box-shadow .2s,filter .2s;
         }
-        .mega-btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(197,160,89,.4)}
+        .mega-btn:hover{transform:translateY(-1px);filter:brightness(1.04);box-shadow:0 16px 32px rgba(197,160,89,.44)}
+        .login-sky{margin:2px -20px 0;line-height:0}
+        .login-sky svg{width:100%;height:52px;display:block}
         .login-credit{
-            margin-top:2px;font-size:10px;letter-spacing:.6px;text-transform:uppercase;
+            margin:0 -20px;padding:0 16px 10px;font-size:10px;letter-spacing:.8px;text-transform:uppercase;
             color:rgba(185,191,208,.72);line-height:1.5;text-align:center;
+            background:#07101f;
         }
-        .login-credit b{color:rgba(212,176,106,.85);font-weight:600}
-        @media(max-width:520px){
-            .mega{padding:20px 16px 16px;width:min(100%,94vw)}
-            .login-head{align-items:flex-start}
-            .login-logo{width:56px;height:56px}
+        .login-credit b{color:rgba(232,201,120,.9);font-weight:600}
+        @media(max-width:560px){
+            .mega{padding:12px 12px 0;width:min(100%,94vw);border-radius:22px}
+            .login-logo{width:60px;height:60px}
+            .login-welcome{font-size:20px}
             .login-statuts{grid-template-columns:1fr}
             .login-statut[data-key="restau"]{grid-column:auto}
+            .login-sky,.login-credit{margin-left:-14px;margin-right:-14px}
+            .login-row{flex-wrap:wrap}
         }
 
         /* ---------- FOOTER ---------- */
@@ -339,31 +418,63 @@
 @include('partials.staff-welcome')
 
     <button type="button" class="admin-fab" id="adminToggle" title="Connexion" aria-label="Connexion" aria-expanded="false" aria-controls="adminMega">&#128100;</button>
-    <div class="mega-veil" id="adminVeil" hidden></div>
     @php
         $loginSpaces = [
-            'direction' => ['label' => 'Direction', 'hint' => 'Pilotage hôtel', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/></svg>'],
-            'administration' => ['label' => 'Administration', 'hint' => 'Bureau & gestion', 'space' => 'administration', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>'],
-            'reception' => ['label' => 'Réception', 'hint' => 'Accueil clients', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M6 19V9l6-4 6 4v10"/><path d="M10 19v-4h4v4"/></svg>'],
-            'commercial' => ['label' => 'S. Commercial', 'hint' => 'Ventes & résas', 'space' => 'commercial', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="M8 12h8"/></svg>'],
-            'housekeeping' => ['label' => 'House Keeping', 'hint' => 'Étages & ménage', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20V9l5-4 5 4v11"/><path d="M10 13h4"/></svg>'],
-            'technique' => ['label' => 'S. Technique', 'hint' => 'Maintenance', 'space' => 'commercial', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 01-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 015.4-5.4z"/></svg>'],
-            'restau' => ['label' => 'Restau', 'hint' => 'Carte & recettes', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a4 4 0 008 0V3"/><path d="M8 11v10"/><path d="M16 3v18"/><path d="M16 8h4"/></svg>'],
+            'direction' => ['label' => 'Direction', 'hint' => 'Pilotage hôtelier', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M9 10h.01M15 10h.01"/></svg>'],
+            'administration' => ['label' => 'Administration', 'hint' => 'Bureau & Gestion', 'space' => 'administration', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg>'],
+            'reception' => ['label' => 'Réception', 'hint' => 'Accueil clients', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/><path d="M10 21h4"/></svg>'],
+            'commercial' => ['label' => 'S. Commercial', 'hint' => 'Ventes & Réservations', 'space' => 'commercial', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-6"/></svg>'],
+            'housekeeping' => ['label' => 'House Keeping', 'hint' => 'Étages & Ménage', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6"/><path d="M3 18h18"/><path d="M5 10V7a2 2 0 012-2h4v5"/></svg>'],
+            'technique' => ['label' => 'S. Technique', 'hint' => 'Maintenance', 'space' => 'commercial', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 01-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 015.4-5.4z"/><path d="M16 5l3 3"/></svg>'],
+            'restau' => ['label' => 'Restaurant', 'hint' => 'Carte & Recettes', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a4 4 0 008 0V3"/><path d="M8 11v10"/><path d="M16 3v18"/><path d="M16 8h4"/></svg>'],
         ];
         $loginErrorSpace = session('login_space');
         $loginSelected = collect($loginSpaces)->search(fn ($s) => $s['space'] === $loginErrorSpace) ?: 'direction';
         $loginAction = route('space.login', $loginSpaces[$loginSelected]['space'] ?? 'admin');
+        $loginOtp = session('login_otp_pending');
+        $loginOpen = session('login_error') || session('login_otp') || session('login_forgot') || session('login_notice') || is_array($loginOtp);
     @endphp
-    <div class="mega" id="adminMega" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mega-veil{{ $loginOpen ? ' open' : '' }}" id="adminVeil" @if(! $loginOpen) hidden @endif></div>
+    <div class="mega{{ $loginOpen ? ' open' : '' }}" id="adminMega" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
         <div class="login-panel">
             <div class="login-head">
-                <img class="login-logo" src="{{ asset('apple-touch-icon.png') }}" alt="Al Jazeera Hotel" width="64" height="64">
+                <img class="login-logo" src="{{ asset('images/logo-login.png') }}" alt="Al Jazeera Hotel" width="92" height="92">
                 <div class="login-mark">
-                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <h2 class="login-title" id="loginTitle">Al Jazeera<span>Hotel</span></h2>
+                    <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     <p class="login-welcome" id="loginWelcome">{{ \App\Support\StaffWelcome::loginHint($loginSelected) }}</p>
+                    <p class="login-lead">Accédez à votre espace de gestion hôtelier</p>
                 </div>
             </div>
+            @if(is_array($loginOtp))
+            <form class="login-form" id="spaceLoginCodeForm" method="POST" action="{{ route('space.login.code') }}" autocomplete="off">
+                @csrf
+                @if(session('login_error'))
+                    <p class="mega-error">{{ session('login_error') }}</p>
+                @elseif($errors->any())
+                    <p class="mega-error">{{ $errors->first() }}</p>
+                @endif
+                @if(session('login_notice'))
+                    <p class="mega-notice">{{ session('login_notice') }}</p>
+                @endif
+                <p class="login-otp-lead">Un code à 6 chiffres a été envoyé à <b>{{ $loginOtp['email_mask'] ?? 'votre e-mail' }}</b>. Il est valable 10 minutes.</p>
+                @if(app()->environment('local') && session('login_otp_preview'))
+                    <p class="mega-notice">Mode local : le code est <b>{{ session('login_otp_preview') }}</b></p>
+                @endif
+                <div>
+                    <label class="lbl" for="login_code">Code reçu par e-mail</label>
+                    <label class="field">
+                        <span class="fi" aria-hidden="true">&#128274;</span>
+                        <input id="login_code" name="code" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
+                    </label>
+                </div>
+                <button type="submit" class="mega-btn">Valider le code</button>
+            </form>
+            <form method="POST" action="{{ route('space.login.code.resend') }}" class="login-resend">
+                @csrf
+                <button type="submit">Renvoyer le code</button>
+            </form>
+            @else
             <form class="login-form js-nomem-login" id="spaceLoginForm" method="POST" action="{{ $loginAction }}" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other">
                 @csrf
                 <input type="hidden" name="login" value="">
@@ -374,7 +485,7 @@
                 @endif
                 <div>
                     <span class="lbl">Statut</span>
-                    <div class="login-statuts" role="radiogroup" aria-label="Choisir un statut">
+                    <div class="login-statuts has-pick" role="radiogroup" aria-label="Choisir un statut">
                         @foreach($loginSpaces as $key => $space)
                             <button type="button"
                                 class="login-statut{{ $loginSelected === $key ? ' is-on' : '' }}"
@@ -392,7 +503,7 @@
                     </div>
                 </div>
                 <div>
-                    <label class="lbl" for="login_user">Login</label>
+                    <label class="lbl" for="login_user">Identifiant</label>
                     <label class="field">
                         <span class="fi" aria-hidden="true">&#128100;</span>
                         <input id="login_user" type="text" class="js-nomem-user" value="" placeholder="Identifiant" autocomplete="off" autocapitalize="off" spellcheck="false" readonly data-lpignore="true" data-1p-ignore required>
@@ -403,10 +514,51 @@
                     <label class="field">
                         <span class="fi" aria-hidden="true">&#128274;</span>
                         <input id="login_pass" type="password" class="js-nomem-pass" value="" placeholder="Mot de passe" autocomplete="new-password" readonly data-lpignore="true" data-1p-ignore required>
+                        <button type="button" class="login-eye" id="loginEye" aria-label="Afficher le mot de passe" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
                     </label>
                 </div>
-                <button type="submit" class="mega-btn">Se connecter</button>
+                <div class="login-row">
+                    <label class="login-remember">
+                        <input id="login_remember" type="checkbox">
+                        Se souvenir de moi
+                    </label>
+                    <button type="button" class="login-forgot" id="loginForgot" aria-expanded="{{ session('login_forgot') ? 'true' : 'false' }}" aria-controls="loginForgotBox">Mot de passe oublié ?</button>
+                </div>
+                <button type="submit" class="mega-btn"><span aria-hidden="true">&#10132;</span> Se connecter</button>
             </form>
+            <div class="login-forgot-box login-form" id="loginForgotBox" @if(! session('login_forgot')) hidden @endif>
+                <form method="POST" action="{{ route('space.login.forgot') }}" id="loginForgotForm">
+                    @csrf
+                    <p>Indiquez votre e-mail. La Direction vous enverra un nouveau mot de passe. Saisissez-le ensuite dans Mot de passe.</p>
+                    <label class="field">
+                        <span class="fi" aria-hidden="true">&#9993;</span>
+                        <input id="login_forgot_email" name="email" type="email" placeholder="Votre e-mail" autocomplete="off" required>
+                    </label>
+                    @error('email')
+                        <p class="mega-error">{{ $message }}</p>
+                    @enderror
+                    <button type="submit" class="login-forgot-send">Demander à la Direction</button>
+                </form>
+                @if(session('login_forgot') && session('login_notice'))
+                    <p class="login-forgot-ok">{{ session('login_notice') }}</p>
+                @endif
+            </div>
+            @endif
+            <div class="login-sky" aria-hidden="true">
+                <svg viewBox="0 0 560 78" preserveAspectRatio="none">
+                    <path d="M0 62 C40 48 70 58 110 50 C150 42 170 56 210 48 C250 40 280 54 320 46 C370 36 410 52 460 44 C500 38 530 50 560 42 L560 78 L0 78 Z" fill="#07101f"/>
+                    <g fill="none" stroke="#e8c978" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+                        <path d="M78 58 V46 h10 v12 M92 58 V40 h8 v18 M104 58 V44 h12 v14"/>
+                        <path d="M250 58 V28 h8 v-8 h6 v8 h8 v30"/>
+                        <path d="M286 58 V36 h14 v22 M304 58 V30 h10 v28 M318 58 V40 h16 v18"/>
+                        <path d="M430 58c6-10 6-18 0-26 M438 58c8-12 8-22 0-32"/>
+                        <path d="M454 58c6-10 6-18 0-26 M462 58c8-12 8-22 0-32"/>
+                        <path d="M40 64 C120 52 200 68 280 56 C360 44 440 66 540 54"/>
+                    </g>
+                </svg>
+            </div>
             <p class="login-credit">créé par <b>A2SPRO2026</b> — tous droits réservés</p>
         </div>
     </div>
@@ -437,9 +589,16 @@
         @endphp
         const welcomeHints=@json($loginWelcomeHints);
         const welcomeEl=document.getElementById('loginWelcome');
+        const statutBox=document.querySelector('.login-statuts');
+        const remember=document.getElementById('login_remember');
+        const rememberKey='aj_login_remember';
+        const readRemember=()=>{
+            try{return JSON.parse(localStorage.getItem(rememberKey)||'null');}catch(e){return null;}
+        };
         const selectStatut=key=>{
             if(!routes[key])return;
             if(statut)statut.value=key;
+            statutBox?.classList.add('has-pick');
             chips.forEach(btn=>{
                 const on=btn.dataset.key===key;
                 btn.classList.toggle('is-on',on);
@@ -452,25 +611,70 @@
         syncAction();
         const wipe=all=>{
             if(!form)return;
-            form.querySelectorAll('input:not([name="_token"]):not([type="hidden"])').forEach(i=>{
+            form.querySelectorAll('input:not([name="_token"]):not([type="hidden"]):not([type="checkbox"])').forEach(i=>{
                 if(!all&&i.dataset.touched)return;
                 i.value='';
+                if(i.classList.contains('js-nomem-pass'))i.type='password';
                 i.setAttribute('readonly','');
                 delete i.dataset.touched;
             });
         };
+        const restoreRemember=()=>{
+            const saved=readRemember();
+            const u=form?.querySelector('.js-nomem-user');
+            if(!saved||!remember){
+                if(remember)remember.checked=false;
+                return;
+            }
+            remember.checked=true;
+            if(saved.statut)selectStatut(saved.statut);
+            if(u&&saved.login){
+                u.value=saved.login;
+                u.dataset.touched='1';
+            }
+        };
+        const saveRemember=()=>{
+            const u=form?.querySelector('.js-nomem-user');
+            if(!remember?.checked){
+                localStorage.removeItem(rememberKey);
+                return;
+            }
+            localStorage.setItem(rememberKey,JSON.stringify({
+                statut:statut?.value||'direction',
+                login:(u?.value||'').trim()
+            }));
+        };
         let submitting=false;
         if(form){
             const u=form.querySelector('.js-nomem-user'),p=form.querySelector('.js-nomem-pass');
+            const eye=document.getElementById('loginEye');
+            const forgot=document.getElementById('loginForgot');
+            const forgotBox=document.getElementById('loginForgotBox');
             [u,p].forEach(i=>{
                 if(!i)return;
                 const unlock=()=>{i.removeAttribute('readonly');i.dataset.touched='1';};
                 ['pointerdown','touchstart','focus'].forEach(ev=>i.addEventListener(ev,unlock,{passive:true}));
             });
+            eye?.addEventListener('click',()=>{
+                if(!p)return;
+                const show=p.type==='password';
+                p.type=show?'text':'password';
+                eye.setAttribute('aria-pressed',show?'true':'false');
+                eye.setAttribute('aria-label',show?'Masquer le mot de passe':'Afficher le mot de passe');
+            });
+            forgot?.addEventListener('click',()=>{
+                const open=forgotBox?.hidden;
+                if(forgotBox)forgotBox.hidden=!open;
+                forgot.setAttribute('aria-expanded',open?'true':'false');
+            });
+            remember?.addEventListener('change',saveRemember);
+            u?.addEventListener('input',()=>{if(remember?.checked)saveRemember();});
+            chips.forEach(btn=>btn.addEventListener('click',()=>{if(remember?.checked)saveRemember();}));
             form.addEventListener('submit',e=>{
                 syncAction();
                 if(submitting)return;
                 if(!u.value.trim()||!p.value){e.preventDefault();const t=u.value.trim()?p:u;t.removeAttribute('readonly');t.focus();return;}
+                saveRemember();
                 form.querySelector('input[name="login"]').value=u.value.trim();
                 form.querySelector('input[name="password"]').value=p.value;
                 submitting=true;
@@ -478,8 +682,9 @@
             });
         }
         wipe(true);
-        window.addEventListener('pageshow',()=>{if(!submitting)wipe(true);});
-        window.addEventListener('load',()=>[0,300,1000,2500].forEach(ms=>setTimeout(()=>{if(!submitting)wipe(false);},ms)));
+        restoreRemember();
+        window.addEventListener('pageshow',()=>{if(!submitting){wipe(true);restoreRemember();}});
+        window.addEventListener('load',()=>[0,300,1000,2500].forEach(ms=>setTimeout(()=>{if(!submitting){wipe(false);restoreRemember();}},ms)));
     })();
     </script>
 
