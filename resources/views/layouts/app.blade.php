@@ -45,7 +45,7 @@
             line-height:1.6;
             text-transform:uppercase;
         }
-        input[type="password"]{text-transform:none}
+        input[type="password"],#login_pass{text-transform:none}
         body.page-home{background:var(--white)}
         a{text-decoration:none;color:inherit}
         .serif{font-family:'Cormorant Garamond',serif}

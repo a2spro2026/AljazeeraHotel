@@ -43,14 +43,13 @@ class StaffWelcomeTest extends TestCase
         $this->post('/espace/admin/login', [
             'login' => 'amina.recep',
             'password' => 'secret123',
-        ])->assertRedirect(route('home'));
-        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
-            ->assertRedirect(route('admin'))
+        ])->assertRedirect(route('admin'))
             ->assertSessionHas('staff_welcome', StaffWelcome::accessMessage('Amina Test', 'Réception'));
 
         $this->get('/admin')
             ->assertOk()
             ->assertSee('Bonjour Amina Test', false)
-            ->assertSee('Réception', false);
+            ->assertSee('Réception', false)
+            ->assertSee('id="cuPasswordEye"', false);
     }
 }

@@ -92,9 +92,6 @@ class HotelUserTest extends TestCase
         HotelUser::where('login', 'restau1')->update(['email' => 'restau1@hotel.test']);
         $this->flushSession();
         $this->post('/espace/admin/login', ['login' => 'restau1', 'password' => 'Secret1234'])
-            ->assertRedirect(route('home'))
-            ->assertSessionMissing('space_admin');
-        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
             ->assertRedirect(route('admin'))
             ->assertSessionHas('space_admin_profil', 'Restau');
     }
@@ -148,9 +145,6 @@ class HotelUserTest extends TestCase
         HotelUser::create($this->payload() + ['code' => 'Ut0001', 'email' => 'recep1@hotel.test']);
 
         $this->post('/espace/admin/login', ['login' => 'recep1', 'password' => 'Secret1234'])
-            ->assertRedirect(route('home'))
-            ->assertSessionMissing('space_admin');
-        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
             ->assertRedirect(route('admin'))
             ->assertSessionHas('space_admin', true)
             ->assertSessionHas('space_admin_profil', 'Réception');
@@ -168,8 +162,7 @@ class HotelUserTest extends TestCase
     {
         HotelUser::create($this->payload() + ['code' => 'Ut0001', 'email' => 'recep1@hotel.test']);
 
-        $this->post('/espace/admin/login', ['login' => 'recep1', 'password' => 'Secret1234']);
-        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
+        $this->post('/espace/admin/login', ['login' => 'recep1', 'password' => 'Secret1234'])
             ->assertRedirect(route('admin'));
         $this->assertTrue((bool) session('space_admin'));
 
@@ -211,8 +204,6 @@ class HotelUserTest extends TestCase
         ]);
 
         $this->post('/espace/commercial/login', ['login' => 'Commercial', 'password' => 'Secret1234'])
-            ->assertRedirect(route('home'));
-        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
             ->assertRedirect(route('admin'))
             ->assertSessionHas('space_admin', true)
             ->assertSessionHas('space_admin_profil', 'S. Commercial')
@@ -237,8 +228,6 @@ class HotelUserTest extends TestCase
         ]);
 
         $this->post('/espace/commercial/login', ['login' => 'amine.accueil', 'password' => 'Secret1234'])
-            ->assertRedirect(route('home'));
-        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
             ->assertRedirect(route('admin'))
             ->assertSessionHas('space_admin', true)
             ->assertSessionHas('space_admin_profil', 'Accueil')

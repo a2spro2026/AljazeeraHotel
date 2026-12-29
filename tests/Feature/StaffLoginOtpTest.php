@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Mail\LoginCodeMail;
 use App\Models\HotelUser;
 use App\Support\HotelAdminMessages;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -26,7 +25,7 @@ class StaffLoginOtpTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_staff_without_email_cannot_open_a_session(): void
+    public function test_staff_can_open_a_session_with_login_and_password(): void
     {
         HotelUser::create([
             'code' => 'Ut0201',
@@ -37,13 +36,12 @@ class StaffLoginOtpTest extends TestCase
         ]);
 
         $this->post('/espace/admin/login', ['login' => 'sans.mail', 'password' => 'Secret1234'])
-            ->assertRedirect(route('home'))
-            ->assertSessionHas('login_error')
-            ->assertSessionMissing('space_admin')
+            ->assertRedirect(route('admin'))
+            ->assertSessionHas('space_admin', true)
             ->assertSessionMissing('login_otp_pending');
     }
 
-    public function test_staff_must_enter_the_emailed_code(): void
+    public function test_staff_logs_in_directly_without_an_email_code(): void
     {
         Mail::fake();
 
@@ -57,22 +55,11 @@ class StaffLoginOtpTest extends TestCase
         ]);
 
         $this->post('/espace/admin/login', ['login' => 'amina.otp', 'password' => 'Secret1234'])
-            ->assertRedirect(route('home'))
-            ->assertSessionHas('login_otp_pending')
-            ->assertSessionMissing('space_admin');
-
-        Mail::assertSent(LoginCodeMail::class, fn (LoginCodeMail $mail) => $mail->hasTo('amina.otp@hotel.test'));
-
-        $this->get('/')->assertOk()->assertSee('Code reçu par e-mail', false);
-
-        $this->post('/espace/login/code', ['code' => '000000'])
-            ->assertRedirect(route('home'))
-            ->assertSessionMissing('space_admin');
-
-        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
             ->assertRedirect(route('admin'))
             ->assertSessionHas('space_admin', true)
             ->assertSessionMissing('login_otp_pending');
+
+        Mail::assertNothingSent();
     }
 
     public function test_direction_profile_skips_the_email_code(): void
@@ -145,9 +132,9 @@ class StaffLoginOtpTest extends TestCase
             ->assertSessionHas('login_error');
 
         $this->post('/espace/admin/login', ['login' => 'nora.recep', 'password' => 'Nouveau1234'])
-            ->assertRedirect(route('home'))
-            ->assertSessionMissing('space_admin')
-            ->assertSessionHas('login_otp_pending');
+            ->assertRedirect(route('admin'))
+            ->assertSessionHas('space_admin', true)
+            ->assertSessionMissing('login_otp_pending');
     }
 
     public function test_direction_can_save_a_staff_email(): void

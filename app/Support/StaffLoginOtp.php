@@ -17,16 +17,7 @@ class StaffLoginOtp
 
     public static function required(HotelUser $user): bool
     {
-        if ($user->profil === 'Direction') {
-            return false;
-        }
-
-        $dev = trim((string) config('admin_spaces.developer_login', ''));
-        if ($dev !== '' && strcasecmp((string) $user->login, $dev) === 0) {
-            return false;
-        }
-
-        return true;
+        return false;
     }
 
     public static function maskEmail(string $email): string

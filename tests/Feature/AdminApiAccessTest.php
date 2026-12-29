@@ -274,8 +274,6 @@ class AdminApiAccessTest extends TestCase
         ]);
 
         $this->post('/espace/admin/login', ['login' => 'bureau.admin', 'password' => 'Secret1234'])
-            ->assertRedirect(route('home'));
-        $this->post('/espace/login/code', ['code' => session('login_otp_preview')])
             ->assertRedirect(route('admin'));
         $this->assertTrue(session()->exists('space_admin_auth'));
         $this->assertNull(session('space_admin_auth'));

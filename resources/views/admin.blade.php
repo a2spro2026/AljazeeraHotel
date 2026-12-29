@@ -4545,6 +4545,14 @@
         #cuModal .cu-sec .field select{
             padding:7px 9px;font-size:12px;border-radius:7px;min-height:0;
         }
+        #cuModal .cu-pass-wrap{position:relative;display:flex;align-items:center}
+        #cuModal .cu-pass-wrap input{width:100%;padding-right:34px;text-transform:none}
+        #cuModal .cu-pass-eye{
+            position:absolute;right:4px;top:50%;transform:translateY(-50%);
+            width:26px;height:26px;border:0;background:transparent;color:#8a6a2c;cursor:pointer;
+            display:inline-flex;align-items:center;justify-content:center;padding:0;
+        }
+        #cuModal .cu-pass-eye svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
         .cu-sec .rm-form-grid .field.span2{grid-column:span 2}
         @media(max-width:700px){.cu-sec .rm-form-grid .field.span2{grid-column:auto}}
         .cu-auth-sec{padding:0;overflow:hidden;border:1px solid rgba(197,160,89,.28);border-radius:12px;background:#fff;margin-top:10px}
@@ -8006,7 +8014,7 @@ window.AJ_SESSION=@json($adminSession);
 window.AJ_USERS_NOMS=@json($hotelUserNames);
 window.AJ_IS_DEV=@json($isDeveloper);
 </script>
-<div class="admin-wrap sb-collapsed">
+<div class="admin-wrap">
     <aside class="sidebar" id="sidebar">
         <div class="sb-brand">
             <div class="aj-mark">
@@ -10988,7 +10996,7 @@ window.AJ_IS_DEV=@json($isDeveloper);
                                 </select>
                             </div>
                             <div class="field"><label>Login</label><input type="text" id="cu_login" value="" placeholder="Identifiant de connexion" autocomplete="off" data-lpignore="true" data-1p-ignore></div>
-                            <div class="field"><label>Mot de passe</label><input type="password" id="cu_password" value="" placeholder="Saisie manuelle" autocomplete="new-password" data-lpignore="true" data-1p-ignore spellcheck="false"><small class="hint">En cas d’oubli, la Direction envoie un nouveau mot de passe à l’e-mail du personnel. L’ancien accès est fermé.</small></div>
+                            <div class="field"><label>Mot de passe</label><div class="cu-pass-wrap"><input type="password" id="cu_password" value="" placeholder="Saisie manuelle" autocomplete="new-password" data-lpignore="true" data-1p-ignore spellcheck="false"><button type="button" class="cu-pass-eye" id="cuPasswordEye" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><small class="hint">Cliquez sur l’œil pour vérifier le mot de passe avant de valider. Le personnel se connecte ensuite avec cet identifiant et ce mot de passe.</small></div>
                             <div class="field"><label>Dest/Rémuné</label>
                                 <select id="cu_remu_dest">
                                     <option value="">— Sélectionner —</option>
@@ -11593,7 +11601,6 @@ window.AJ_IS_DEV=@json($isDeveloper);
     items.forEach(it=>it.addEventListener('click',()=>{
         const lbl=(it.querySelector('.lbl')||it).textContent.trim();
         activatePanel(it.dataset.target,lbl,it.dataset.cfg||null);
-        if(window.innerWidth>900&&typeof setSidebarCollapsed==='function')setSidebarCollapsed(true);
     }));
     window.AJ_ACTIVATE_PANEL=activatePanel;
     try{
@@ -11639,12 +11646,18 @@ window.AJ_IS_DEV=@json($isDeveloper);
         setSidebarCollapsed(!adminWrap.classList.contains('sb-collapsed'));
     });
     if(adminWrap){
-        if(window.innerWidth>900)setSidebarCollapsed(true);
+        let collapsed=false;
+        try{collapsed=localStorage.getItem('aj_sb_collapsed')==='1';}catch(e){}
+        if(window.innerWidth>900)setSidebarCollapsed(collapsed);
         else adminWrap.classList.remove('sb-collapsed');
     }
     window.addEventListener('resize',()=>{
         if(window.innerWidth<=900)adminWrap?.classList.remove('sb-collapsed');
-        else if(!adminWrap?.classList.contains('sb-collapsed')&&!sidebar.classList.contains('open'))setSidebarCollapsed(true);
+        else{
+            let collapsed=false;
+            try{collapsed=localStorage.getItem('aj_sb_collapsed')==='1';}catch(e){}
+            setSidebarCollapsed(collapsed);
+        }
     });
     document.querySelectorAll('.sb-parent').forEach(parent=>{
         parent.addEventListener('click',()=>{
@@ -19391,7 +19404,9 @@ const CFG=(function(){
         set('cu_remu_dest',u?.remu_dest||'');
         set('cu_login',u?.login||'');
         const pwd=document.getElementById('cu_password');
-        if(pwd){pwd.value='';pwd.placeholder=u?'Laisser vide pour conserver':'Saisie manuelle';}
+        if(pwd){pwd.value='';pwd.type='password';pwd.placeholder=u?'Laisser vide pour conserver':'Saisie manuelle';}
+        const eye=document.getElementById('cuPasswordEye');
+        if(eye){eye.setAttribute('aria-pressed','false');eye.setAttribute('aria-label','Afficher le mot de passe');}
         cuPhotoData=u?.photo?{data:u.photo,name:'Photo'}:null;
         setCuPhotoPreview(cuPhotoData);
         cuCinData=u?.cin_copy?.data?u.cin_copy:null;
@@ -19880,6 +19895,15 @@ const CFG=(function(){
         document.getElementById('cfgMailTestBtn')?.addEventListener('click',e=>{e.preventDefault();testMailForm();});
         document.getElementById('cu_nom')?.addEventListener('change',onUserName);
         document.getElementById('cuSaveBtn')?.addEventListener('click',e=>{e.preventDefault();saveUser();});
+        document.getElementById('cuPasswordEye')?.addEventListener('click',()=>{
+            const pwd=document.getElementById('cu_password');
+            const eye=document.getElementById('cuPasswordEye');
+            if(!pwd||!eye)return;
+            const show=pwd.type==='password';
+            pwd.type=show?'text':'password';
+            eye.setAttribute('aria-pressed',show?'true':'false');
+            eye.setAttribute('aria-label',show?'Masquer le mot de passe':'Afficher le mot de passe');
+        });
         document.getElementById('cuNewBtn')?.addEventListener('click',e=>{e.preventDefault();userMsg('');newUser();});
         document.getElementById('cuCancelBtn')?.addEventListener('click',e=>{e.preventDefault();closeUserModal();});
         document.getElementById('cuClose')?.addEventListener('click',e=>{e.preventDefault();closeUserModal();});
