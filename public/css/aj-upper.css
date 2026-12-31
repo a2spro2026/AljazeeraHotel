@@ -9,6 +9,7 @@ html body ::placeholder,
 html body ::-webkit-input-placeholder{
     text-transform:uppercase!important;
 }
+html body input[data-keep-password],
 html body input[type="password"],
 html body input[type="password"]::placeholder,
 html body input[type="password"]::-webkit-input-placeholder{

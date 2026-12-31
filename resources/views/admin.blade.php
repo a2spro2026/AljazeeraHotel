@@ -364,6 +364,27 @@
         }
         .topbar-brand-text h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
         .topbar .who{display:flex;align-items:center;gap:12px}
+        .topbar .aj-exercice{position:relative;display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;margin:0 0 0 auto;height:44px;padding:0 16px 0 6px;border-radius:14px;border:1px solid rgba(240,207,133,.6);background:linear-gradient(135deg,rgba(240,207,133,.22),rgba(212,176,106,.08));color:#f3d38a;white-space:nowrap}
+        .topbar .aj-exercice svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+        .topbar .aj-exercice-ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#f6dc96,#c59a4a);color:#1a1304}
+        .topbar .aj-exercice-ico svg{width:17px;height:17px}
+        .topbar .aj-exercice-txt{display:flex;flex-direction:column;gap:2px;line-height:1.1}
+        .topbar .aj-exercice-lbl{margin:0;font:700 9px/1.1 'Montserrat',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#f3d38a}
+        .topbar .aj-exercice b{color:#fff;font:700 15px/1.2 'Montserrat',sans-serif;letter-spacing:.5px}
+        @media(max-width:600px){.topbar .aj-exercice{height:40px;gap:8px}.topbar .aj-exercice-ico{width:28px;height:28px}}
+        @media(min-width:901px) and (max-width:1320px){
+            .topbar:has(.aj-exercice){gap:10px;padding-left:14px;padding-right:14px}
+            .topbar:has(.aj-exercice) .topbar-left{gap:8px}
+            .topbar:has(.aj-exercice) .who{gap:6px;padding-left:8px}
+            .topbar:has(.aj-exercice) .aj-session-clock{min-width:0}
+            .topbar .aj-exercice{gap:6px;padding:0 10px}
+            .topbar .aj-exercice-ico{display:none}
+            .topbar:has(.aj-exercice) .topbar-brand{overflow:hidden}
+        }
+        @media(min-width:901px) and (max-width:1180px){
+            .topbar:has(.aj-exercice) .who{flex-wrap:wrap;justify-content:flex-end;min-width:0;border-radius:18px}
+            .topbar:has(.aj-exercice) .who .aj-session-clock span{display:none}
+        }
         .topbar .who img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
         .topbar .who b{font-size:14px;color:var(--text-dark);display:block}
         .topbar .who > div > span{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
@@ -2168,6 +2189,8 @@
             margin-top:2px;font:600 10px 'Montserrat',sans-serif;color:#6b7280;
         }
         .auth-row-count em{font-style:normal;color:#8a6a2c;font-weight:700}
+        .auth-na{color:#c4c8cf}
+        .cfg-auth-table input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
         .cfg-auth-table th .perm-hdr{display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1.15;cursor:pointer}
         .cfg-auth-table th .perm-ic{font-size:15px;line-height:1;opacity:.95}
         .cfg-auth-table th .perm-name{font:700 10px 'Montserrat',sans-serif;letter-spacing:.7px;text-transform:uppercase;color:#f3e4a8}
@@ -4793,7 +4816,8 @@
         #adm-archive .empty-row td{height:180px;vertical-align:middle;text-align:center}
         .bp-filters{grid-template-columns:repeat(5,minmax(0,1fr)) auto}
         #adm-archive .bc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
-        #adm-archive .arch-filters{grid-template-columns:repeat(8,minmax(100px,1fr)) auto}
+        #adm-archive .arch-filters{grid-template-columns:repeat(5,minmax(0,1fr))}
+        #adm-archive .arch-filters input,#adm-archive .arch-filters select{width:100%;min-width:0}
         #adm-archive .arch-filter-btns{display:flex;align-items:center;gap:8px;align-self:end}
         #adm-archive .arch-print-btn{
             height:42px;padding:0 16px;border-radius:10px;border:none;cursor:pointer;
@@ -4930,7 +4954,7 @@
         @media(max-width:1200px){
             #adm-balance-clients .bc-cards,
             #adm-archive .bc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-            #adm-archive .arch-filters{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+            #adm-archive .arch-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
         }
         @media(max-width:768px){
             #adm-archive .arch-filters{grid-template-columns:1fr}
@@ -7673,6 +7697,72 @@ window.AJ_RESTORE_RESAS=(function(){
 })();
 window.AJ_RESTORE_RESAS();
 
+/* ===== Exercice choisi à la connexion : filtre d'affichage, les données restent entières ===== */
+window.AJ_EXERCICE=(function(){
+    const year=@json(\App\Support\HotelExercice::active(request()));
+    const current=@json(\App\Support\HotelExercice::current());
+    const y=year?String(year):'';
+    const live=!!year&&year===current;
+    const yearOf=v=>{
+        const s=String(v==null?'':v).trim();
+        let m=s.match(/^(\d{4})-\d{2}/);
+        if(m)return m[1];
+        m=s.match(/^\d{1,2}[\/.-]\d{1,2}[\/.-](\d{4})/);
+        return m?m[1]:'';
+    };
+    /* Une ligne sans date lisible reste visible. */
+    const has=v=>{if(!y)return true;const k=yearOf(v);return !k||k===y;};
+    const before=v=>{if(!y)return false;const k=yearOf(v);return !!k&&k<y;};
+    const after=v=>{if(!y)return false;const k=yearOf(v);return !!k&&k>y;};
+    /* Dossier encore ouvert d'une année précédente : repris dans l'exercice suivant. */
+    const carry=(v,open)=>has(v)||(!!open&&before(v));
+    const r2=v=>Math.round((Number(v)||0)*100)/100;
+    const stampYear=t=>{const n=Number(t);return n>0?String(new Date(n).getFullYear()):'';};
+    const payYear=p=>yearOf(p&&(p.encaisse||p.date))||stampYear(p&&p.at);
+    /* Part réglée à partir du 1er janvier de l'exercice. */
+    const paidSince=(lines,paye)=>{
+        const sum=(Array.isArray(lines)?lines:[]).reduce((s,p)=>{
+            if(!p||/^en\s*compte$/i.test(String(p.type||'').trim()))return s;
+            const k=payYear(p);
+            return k&&k>=y?s+(Number(p.montant!=null?p.montant:p.mnt)||0):s;
+        },0);
+        return Math.max(0,Math.min(r2(paye),r2(sum)));
+    };
+    /* Report à nouveau : seul le solde restant dû au 1er janvier passe dans l'exercice. */
+    const report=(total,paye,since)=>{
+        const t=r2(total),p=Math.min(t,r2(paye)),n=Math.min(p,r2(since));
+        const opening=r2(t-(p-n));
+        return opening>0.009?{total:opening,paye:n,solde:Math.max(0,r2(opening-n))}:null;
+    };
+    /* Séjour vu dans l'exercice, ou null s'il reste dans un autre exercice. Copie d'affichage uniquement. */
+    const stayView=s=>{
+        if(!y||!s)return s;
+        const d=s.date||s.dateRes;
+        if(has(d))return s;
+        if(s.active&&live)return s;
+        if(!before(d)||s.cancelled)return null;
+        if(s.active)return s;
+        /* Chambre occupée au passage d'année : le séjour suit dans le nouvel exercice. */
+        const end=yearOf(s.depart);
+        if(end&&end>=y)return s;
+        const lines=Array.isArray(s.paiements)?s.paiements:[];
+        const since=lines.length?paidSince(lines,s.paye):(yearOf(s.encaisse)>=y?r2(s.paye):0);
+        const v=report(s.montant,s.paye,since);
+        if(!v)return null;
+        return{...s,exReport:true,montant:v.total,total:v.total,ttc:v.total,paye:v.paye,mnt:v.paye,solde:v.solde,
+            paiements:lines.filter(p=>p&&payYear(p)>=y)};
+    };
+    const stay=s=>stayView(s)!==null;
+    const refDate=()=>{const n=new Date();if(!year||n.getFullYear()===year)return n;return year<n.getFullYear()?new Date(year,11,31):new Date(year,0,1);};
+    const clamp=(v,edge)=>{
+        if(!y)return v;
+        const min=y+'-01-01',max=y+'-12-31';
+        if(!v)return edge==='to'?max:min;
+        return v<min?min:(v>max?max:v);
+    };
+    return{year,y,current,live,yearOf,has,before,after,carry,paidSince,report,stay,stayView,refDate,clamp};
+})();
+
 /* ===== Moteur de calcul unique (source de vérité pour tous les modules) ===== */
 window.AJ_CALC=(function(){
     const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}};
@@ -7894,7 +7984,8 @@ window.AJ_CALC=(function(){
             rows.push(normalizeStay({...x,openStay:false},{active:false,statut,payMeta}));
         });
 
-        return rows.sort((a,b)=>String(b.date||b.dateRes).localeCompare(String(a.date||a.dateRes))||num(b.at)-num(a.at));
+        const out=opts&&opts.exercice?rows.map(window.AJ_EXERCICE.stayView).filter(Boolean):rows;
+        return out.sort((a,b)=>String(b.date||b.dateRes).localeCompare(String(a.date||a.dateRes))||num(b.at)-num(a.at));
     }
 
     /* Esp → Caisse · Carte/Mobile/Chq/Eff/Versement/TPE → Compte · En compte → hors carte Trésorerie (déjà Solde) */
@@ -7914,10 +8005,11 @@ window.AJ_CALC=(function(){
     function kpis(){
         const catalog=window.AJ_HOTEL?.getCatalog?.()||[];
         const catalogNums=new Set(catalog.map(r=>String(r.num)));
-        const stays=allStays({includeCancelled:false});
+        const everyStay=allStays({includeCancelled:false});
+        const stays=everyStay.map(window.AJ_EXERCICE.stayView).filter(Boolean);
         const occAndClosed=stays.filter(r=>r.statut==='occupee'||r.statut==='terminee');
         /* Occupées = uniquement des chambres du catalogue (évite 27 > 26 si résa orpheline) */
-        const occupiedNow=occAndClosed.filter(r=>r.active&&r.statut==='occupee'&&catalogNums.has(String(r.num)));
+        const occupiedNow=everyStay.filter(r=>r.active&&r.statut==='occupee'&&catalogNums.has(String(r.num)));
         // Montants : toutes les fiches (actuelles + anciennes)
         const occTotal=round2(occAndClosed.reduce((s,r)=>s+num(r.montant),0));
         /* Montant payé = tous les encaissements (Esp + Carte/Mobile/Chq/Eff/Vers/Vir/TPE), hors En compte */
@@ -8013,6 +8105,7 @@ window.AJ_MENU_AUTH=@json($menuAuth);
 window.AJ_SESSION=@json($adminSession);
 window.AJ_USERS_NOMS=@json($hotelUserNames);
 window.AJ_IS_DEV=@json($isDeveloper);
+window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), 'current' => \App\Support\HotelExercice::current(), 'manage' => \App\Support\HotelExercice::canChoose(request())]);
 </script>
 <div class="admin-wrap">
     <aside class="sidebar" id="sidebar">
@@ -8254,6 +8347,14 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <div class="topbar-brand-text">
                         <h1 id="pageTitle" class="is-slogan">Découvrez Laâyoune, vivez l’expérience <em>AL JAZZERA</em>.</h1>
                     </div>
+                </div>
+                @php $ajExercice = \App\Support\HotelExercice::active(request()); @endphp
+                <div class="aj-exercice" title="{{ \App\Support\HotelExercice::hasChoice(request()) ? 'Exercice choisi à la connexion' : 'Exercice en cours' }}">
+                    <span class="aj-exercice-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+                    <span class="aj-exercice-txt">
+                        <span class="aj-exercice-lbl">Exercice</span>
+                        <b id="ajExerciceVal">{{ $ajExercice }}</b>
+                    </span>
                 </div>
             </div>
             <div class="who">
@@ -9505,7 +9606,16 @@ window.AJ_IS_DEV=@json($isDeveloper);
                     <label>N° Chbr<input type="search" id="archChbr" placeholder="Ex. 201" autocomplete="off"></label>
                     <label>Nom Client<input type="search" id="archNom" placeholder="Client…" autocomplete="off"></label>
                     <label>ID CLT<input type="search" id="archCin" placeholder="CIN / Passeport" autocomplete="off"></label>
-                    <label>Origine / Tréso<input type="search" id="archMeta" placeholder="Comptoir, Caisse…" autocomplete="off"></label>
+                    <label>Origine
+                        <select id="archOrigine"><option value="">Toutes</option></select>
+                    </label>
+                    <label>Tréso
+                        <select id="archTreso">
+                            <option value="">Toutes</option>
+                            <option value="Caisse">Caisse</option>
+                            <option value="Compte">Compte</option>
+                        </select>
+                    </label>
                     <label>Statut
                         <select id="archStatut">
                             <option value="">Tous</option>
@@ -12268,19 +12378,32 @@ const FRNS = (function(){
     function paidOnBon(bonId){
         return get(K.r).filter(r=>r.bonId===bonId && (r.statut||'paye')==='paye').reduce((s,r)=>s+num(r.montant),0);
     }
-    function bonFigures(bons){
+    /* Date réelle du règlement : jour où un règlement en instance est passé à Payé. */
+    const reglPaidOn=r=>r.payeLe||r.date;
+    const reglSettled=r=>!r.statut||r.statut==='paye';
+    function stampRegl(prev,next){
+        const out={...next};
+        delete out.payeLe;
+        if(!reglSettled(out))return out;
+        if(prev&&!reglSettled(prev))out.payeLe=window.AJ_CALC.todayIso();
+        else if(prev&&prev.payeLe&&prev.date===out.date)out.payeLe=prev.payeLe;
+        return out;
+    }
+    function bonFigures(bons,keep){
         const by={};
         bons.forEach(b=>{(by[b.frnsId]||(by[b.frnsId]=[])).push(b);});
         const fig={};
+        const paidRegls=get(K.r).filter(r=>reglSettled(r)&&(!keep||keep(r)));
+        const sumR=l=>l.reduce((s,r)=>s+num(r.montant),0);
         Object.keys(by).forEach(id=>{
             const f=frnsById(id);
             const linked=get(K.r).some(r=>r.frnsId===id&&r.bonId);
-            let pool=Math.max(0,totalPaye(id)-(f?num(f.solde):0));
+            let pool=Math.max(0,sumR(paidRegls.filter(r=>r.frnsId===id))-(f?num(f.solde):0));
             by[id].slice().sort((a,c)=>String(a.date||'').localeCompare(String(c.date||''))||String(a.num||'').localeCompare(String(c.num||''))).forEach(b=>{
                 const total=num(b.total);
                 let paye=0;
                 if(linked){
-                    paye=Math.min(total,paidOnBon(b.id));
+                    paye=Math.min(total,sumR(paidRegls.filter(r=>r.bonId===b.id)));
                 }else{
                     const manual=b.paye!=null&&b.paye!=='';
                     paye=manual?Math.min(total,num(b.paye)):Math.min(total,pool);
@@ -12305,7 +12428,18 @@ const FRNS = (function(){
         const nomQ=(document.getElementById('baNom')?.value||'').trim().toLowerCase();
         const all=getBons();
         const fig=bonFigures(all);
-        const list=all.filter(b=>{
+        const ex=window.AJ_EXERCICE;
+        const figOpen=ex.year?bonFigures(all,r=>!ex.yearOf(reglPaidOn(r))||ex.before(reglPaidOn(r))):{};
+        const scoped=all.map(b=>{
+            if(!ex.before(b.date))return b;
+            const f=fig[b.id]||{paye:0,solde:num(b.total)};
+            const v=ex.report(b.total,f.paye,Math.max(0,f.paye-num(figOpen[b.id]?.paye)));
+            if(!v)return null;
+            fig[b.id]={paye:v.paye,solde:v.solde};
+            return{...b,total:v.total};
+        }).filter(Boolean);
+        const list=scoped.filter(b=>{
+            if(ex.after(b.date))return false;
             if(month&&bonYm(b)!==month)return false;
             const name=(b.frnsNom||frnsName(b.frnsId)||'').toLowerCase();
             if(nomQ&&!name.includes(nomQ))return false;
@@ -12527,7 +12661,7 @@ const FRNS = (function(){
         const i=list.findIndex(r=>r.id===id);
         if(i<0)return;
         if(field==='montant')list[i]={...list[i],montant:Math.max(0,num(value))};
-        else if(field==='statut')list[i]={...list[i],statut:value||'paye'};
+        else if(field==='statut')list[i]=stampRegl(list[i],{...list[i],statut:value||'paye'});
         else return;
         set(K.r,list);
         renderRegls();
@@ -12631,7 +12765,7 @@ const FRNS = (function(){
         const list=get(K.r);
         rows.forEach(data=>{
             const i=list.findIndex(r=>r.id===data.id);
-            if(i>-1)list[i]=data; else list.push(data);
+            if(i>-1)list[i]=stampRegl(list[i],data); else list.push(data);
         });
         set(K.r,list);
         closeReglModal();
@@ -12674,6 +12808,7 @@ const FRNS = (function(){
         const ico=window.AJ_ICO||{};
         const kpiMoney=v=>typeof ajMoney==='function'?ajMoney(v):Number(v||0).toFixed(2);
         const list=get(K.r).filter(r=>{
+            if(!window.AJ_EXERCICE.carry(r.date,['impaye','reporte','eninst'].includes(reglStatut(r.statut))||(reglSettled(r)&&!!r.payeLe&&!window.AJ_EXERCICE.before(r.payeLe))))return false;
             if(month&&reglYm(r)!==month)return false;
             if(nomQ&&!String(frnsName(r.frnsId)||'').toLowerCase().includes(nomQ))return false;
             if(typeQ&&reglToShort(r.type)!==typeQ)return false;
@@ -12711,13 +12846,24 @@ const FRNS = (function(){
     }
 
     /* ---- BALANCE ---- */
+    /* Situation fournisseur dans l'exercice : report du solde antérieur + mouvements de l'année. */
+    function exBalance(id){
+        const ex=window.AJ_EXERCICE;
+        const bons=getBons().filter(b=>b.frnsId===id);
+        if(!ex.year)return{bons,report:0,montantBon:bons.reduce((s,b)=>s+num(b.total),0),paye:totalPaye(id),hidden:false};
+        const regls=get(K.r).filter(r=>r.frnsId===id&&(!r.statut||r.statut==='paye'));
+        const sum=(l,k)=>l.reduce((s,x)=>s+num(x[k]),0);
+        const oldBons=bons.filter(b=>ex.before(b.date)),oldRegls=regls.filter(r=>ex.before(reglPaidOn(r)));
+        const curBons=bons.filter(b=>ex.has(b.date)),curRegls=regls.filter(r=>ex.has(reglPaidOn(r)));
+        const report=Math.round((sum(oldBons,'total')-sum(oldRegls,'montant'))*100)/100;
+        const hidden=(oldBons.length||oldRegls.length)&&!curBons.length&&!curRegls.length&&Math.abs(report)<=0.009;
+        return{bons:curBons,report,montantBon:report+sum(curBons,'total'),paye:sum(curRegls,'montant'),hidden:!!hidden};
+    }
     function getBalanceRows(){
         const dateQ=ajIso(document.getElementById('bl_search_date')?.value||'');
         const nomQ=(document.getElementById('bl_search_nom')?.value||'').trim().toLowerCase();
-        return get(K.f).map(f=>{
-            const bons=getBons().filter(b=>b.frnsId===f.id);
-            const montantBon=bons.reduce((s,b)=>s+num(b.total),0);
-            const paye=totalPaye(f.id);
+        return get(K.f).filter(f=>!exBalance(f.id).hidden).map(f=>{
+            const {bons,montantBon,paye}=exBalance(f.id);
             const solde=montantBon-paye;
             const dates=bons.map(b=>b.date).filter(Boolean).sort();
             const date=dates.length?dates[dates.length-1]:f.date||'—';
@@ -12733,15 +12879,18 @@ const FRNS = (function(){
     function getBalanceDetail(frnsId){
         const f=frnsById(frnsId);
         if(!f)return null;
-        const bons=getBons().filter(b=>b.frnsId===frnsId).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-        let paidPool=totalPaye(frnsId);
+        const ex=window.AJ_EXERCICE;
+        const bal=exBalance(frnsId);
+        const bons=bal.bons.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+        if(Math.abs(bal.report)>0.009)bons.unshift({date:ex.y+'-01-01',num:'Report solde',total:bal.report});
+        let paidPool=bal.paye;
         const bonDetails=bons.map(bon=>{
             const montant=num(bon.total);
             const paye=Math.min(paidPool,montant);
             paidPool=Math.max(0,paidPool-montant);
             return{date:bon.date||'—',num:bon.num||'—',typeRegl:bon.typeRegl||'—',echeance:bon.echeance||'—',montant,paye,solde:montant-paye};
         });
-        const regls=get(K.r).filter(r=>r.frnsId===frnsId).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+        const regls=get(K.r).filter(r=>r.frnsId===frnsId&&ex.has(reglPaidOn(r))).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
         return{f,bonDetails,regls};
     }
 
@@ -12812,12 +12961,13 @@ const FRNS = (function(){
         const tb=document.getElementById('bl_tbody');
         if(!tb)return;
         const list=getBalanceRows();
-        const bons=getBons();
+        const bons=getBons().filter(b=>window.AJ_EXERCICE.has(b.date));
+        const bals=get(K.f).map(f=>exBalance(f.id));
         const money=v=>typeof ajMoney==='function'?ajMoney(v):Number(v||0).toFixed(2);
         const set=(id,v)=>{const el=document.getElementById(id);if(el)el.innerHTML=v;};
         set('blCount',String(bons.length));
-        set('blTotal',money(bons.reduce((s,b)=>s+num(b.total),0)));
-        set('blPaye',money(get(K.f).reduce((s,f)=>s+totalPaye(f.id),0)));
+        set('blTotal',money(bons.reduce((s,b)=>s+num(b.total),0)+bals.reduce((s,b)=>s+b.report,0)));
+        set('blPaye',money(bals.reduce((s,b)=>s+b.paye,0)));
         set('blSolde',money(list.reduce((s,r)=>s+num(r.solde),0)));
         const ico=window.AJ_ICO||{};
         tb.innerHTML=list.length?list.map(r=>`<tr class="bl-main-row" data-frns-id="${esc(r.frnsId)}">
@@ -13245,12 +13395,24 @@ const FACTCLT = (function(){
         return mapped;
     }
 
+    /* Séjours d'un exercice précédent repris dans l'exercice affiché. */
+    function exCarriedKeys(){
+        const keys=new Set();
+        (window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:false,exercice:true}):[]).forEach(s=>{
+            if(!window.AJ_EXERCICE.before(s.date||s.dateRes))return;
+            [s.uid,s.ref,s.id].forEach(k=>{if(k)keys.add(String(k));});
+        });
+        return keys;
+    }
     function listImportableStays(){
         const used=usedStayKeys();
         const byKey=new Map();
+        const ex=window.AJ_EXERCICE;
+        const carried=ex.year?exCarriedKeys():null;
         const push=s=>{
             if(!s||s.cancelled)return;
             if(s.active)return;
+            if(!ex.has(s.date||s.dateRes)&&![s.uid,s.ref,s.id].some(k=>k&&carried.has(String(k))))return;
             const st=String(s.statut||'');
             if(st&&st!=='terminee'&&st!=='annulee'&&st!==''){
                 /* garder seulement les séjours terminés / historiques */
@@ -14165,7 +14327,9 @@ const FACTCLT = (function(){
         const nomQ=(document.getElementById('fcNomQ')?.value||'').trim().toLowerCase();
         const mntQ=(document.getElementById('fcMntQ')?.value||'').trim().toLowerCase();
         const chQ=(document.getElementById('fcChQ')?.value||'').trim().toLowerCase();
+        const carried=window.AJ_EXERCICE.year?exCarriedKeys():null;
         return get().filter(f=>{
+            if(!window.AJ_EXERCICE.carry(f.date,carried&&factureStayKeys(f).some(k=>carried.has(k))))return false;
             if(month&&ym(f)!==month)return false;
             if(numQ&&!String(f.num||'').toLowerCase().includes(numQ))return false;
             if(nomQ&&!String(f.nom||'').toLowerCase().includes(nomQ))return false;
@@ -14968,7 +15132,9 @@ const ETAT=(function(){
         const month=document.getElementById('ecMonth')?.value||'';
         const nomQ=(document.getElementById('ecNom')?.value||'').trim().toLowerCase();
         const ico=window.AJ_ICO||{};
-        const all=get();
+        const ex=window.AJ_EXERCICE;
+        const convertedSince=new Set(ex.year?bons().filter(b=>b&&b.etatId&&ex.yearOf(b.date)>=ex.y).map(b=>b.etatId):[]);
+        const all=get().filter(r=>ex.carry(r.date,['attente','valide'].includes(r.statut||'attente')||(r.statut==='converti'&&convertedSince.has(r.id))));
         const wait=all.filter(r=>r.statut==='attente').length;
         const hint=document.getElementById('ecWait');
         if(hint){
@@ -15330,6 +15496,7 @@ const RESTAU=(function(){
         const mntQ=(document.getElementById('rrMntQ')?.value||'').trim().replace(',','.');
         return live(load(KR)).filter(r=>{
             const iso=recIso(r.date||'');
+            if(!window.AJ_EXERCICE.has(iso||r.date))return false;
             if(from&&iso<from)return false;
             if(to&&iso>to)return false;
             if(month&&iso.slice(0,7)!==month)return false;
@@ -15558,6 +15725,7 @@ const MONSUIVI=(function(){
         const mnt=String($('msMntQ')?.value||'').trim().replace(',','.');
         const type=$('msTypeQ')?.value||'';
         return live(load()).filter(r=>{
+            if(!window.AJ_EXERCICE.carry(r.date,!r.encaiss||!window.AJ_EXERCICE.before(r.encaiss)))return false;
             if(month&&String(r.date||'').slice(0,7)!==month)return false;
             if(benef&&!String(r.benef||'').toLowerCase().includes(benef))return false;
             if(mnt&&!Number(r.montant||0).toFixed(2).includes(mnt))return false;
@@ -15568,7 +15736,7 @@ const MONSUIVI=(function(){
     /* Entrées importées des fiches hôtel (Esp → Caisse, autres modes → Compte) moins les sorties saisies ici */
     function soldes(month){
         const calc=window.AJ_CALC;
-        const inMonth=d=>!month||String(d||'').slice(0,7)===month;
+        const inMonth=d=>window.AJ_EXERCICE.has(d)&&(!month||String(d||'').slice(0,7)===month);
         let stays=[];
         try{stays=calc?.allStays?calc.allStays({includeCancelled:false}):[];}catch(e){stays=[];}
         const entree=bucket=>calc?.tresoLabel
@@ -15992,7 +16160,14 @@ const MONPART=(function(){
     function filtered(){
         const month=$('mpMonth')?.value||'';
         const part=$('mpPartQ')?.value||'';
-        return live(load()).filter(r=>{
+        return live(load()).map(r=>{
+            const ex=window.AJ_EXERCICE,d=r.mois||r.date;
+            if(ex.has(d))return r;
+            if(!ex.before(d))return null;
+            const v=ex.report(r.total,r.paye,ex.paidSince(r.paiements,r.paye));
+            return v?{...r,...v}:null;
+        }).filter(r=>{
+            if(!r)return false;
             if(month&&r.mois!==month)return false;
             if(part&&r.origine!==part)return false;
             return true;
@@ -16166,7 +16341,25 @@ const MONPART=(function(){
         const dup=live(list).find(x=>x.id!==curId&&x.origine===origine&&x.mois===mois);
         if(dup){alert('Un suivi existe déjà pour '+origineLabel(origine)+' en '+moisLabel(mois)+' ('+dup.ref+'). Modifiez-le plutôt.');return;}
         const c=calc(origine,mois);
-        const paiements=readLines().filter(p=>Number(p.montant)>0);
+        /* Date de saisie de chaque règlement, pour le report entre exercices. */
+        const prevRow=curId?list.find(x=>x.id===curId):null;
+        const prevPays=(prevRow?.paiements||[]).map(p=>({...p}));
+        const stamp=window.AJ_CALC.todayIso();
+        const newDate=(prevRow||window.AJ_EXERCICE.before(date))?stamp:date;
+        const entered=readLines().filter(p=>Number(p.montant)>0);
+        const matched=entered.map(p=>{
+            const i=prevPays.findIndex(o=>Number(o.montant)===Number(p.montant)&&o.type===p.type);
+            return i>=0?prevPays.splice(i,1)[0]:null;
+        });
+        const paiements=[];
+        entered.forEach((p,idx)=>{
+            const old=matched[idx]||prevPays.shift();
+            if(!old){paiements.push({...p,date:newDate});return;}
+            const oldDate=old.date||date,extra=r2(Number(p.montant)-Number(old.montant));
+            if(extra>0.009&&oldDate.slice(0,4)<stamp.slice(0,4)){
+                paiements.push({...p,montant:r2(old.montant),date:oldDate},{...p,montant:extra,date:stamp});
+            }else paiements.push({...p,date:oldDate});
+        });
         if(readLines().some(p=>p.montant!==''&&!(Number(p.montant)>=0))){alert('Montant payé invalide.');return;}
         const paye=r2(paiements.reduce((s,p)=>s+Number(p.montant),0));
         if(paye>c.total+0.009){alert('Le montant payé ('+money(paye)+') dépasse le montant total ('+money(c.total)+').');return;}
@@ -16370,6 +16563,7 @@ const MONAVANCE=(function(){
         const nom=String($('maNomQ')?.value||'').trim().toLowerCase();
         const mnt=String($('maMntQ')?.value||'').trim().replace(',','.');
         return live(load()).filter(r=>{
+            if(!window.AJ_EXERCICE.carry(r.mois||r.date,infos(r).salaire-(Number(r.total)||0)<-0.009))return false;
             if(month&&r.mois!==month)return false;
             if(nom&&!String(infos(r).nom).toLowerCase().includes(nom))return false;
             if(mnt&&!Number(r.total||0).toFixed(2).includes(mnt)&&!(r.avances||[]).some(a=>Number(a.montant||0).toFixed(2).includes(mnt)))return false;
@@ -16954,7 +17148,7 @@ const SUIVI=(function(){
     const isWork=r=>!r?.statut||r.statut==='present'||r.statut==='retard';
 
     const pad=n=>String(n).padStart(2,'0');
-    const todayMonth=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1);};
+    const todayMonth=()=>{const d=window.AJ_EXERCICE.refDate();return d.getFullYear()+'-'+pad(d.getMonth()+1);};
     const toDate=iso=>{
         if(!iso)return null;
         const d=new Date(iso);
@@ -17051,6 +17245,7 @@ const SUIVI=(function(){
         const resp=(document.getElementById('suiviResp')?.value||'').trim().toLowerCase();
         return (entries||[]).filter(r=>{
             if(!r||!r.date)return false;
+            if(!window.AJ_EXERCICE.has(r.date))return false;
             if(month&&String(r.date).slice(0,7)!==month)return false;
             if(resp){
                 const s=saisiOf(r).toLowerCase();
@@ -18031,7 +18226,7 @@ const PTHIST=(function(){
         curDate=null;
     }
     function init(){
-        if($('ph_month')&&!$('ph_month').value){const d=new Date();$('ph_month').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+        if($('ph_month')&&!$('ph_month').value){const d=window.AJ_EXERCICE.refDate();$('ph_month').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
         ['ph_month','ph_nom','ph_statut'].forEach(id=>$(id)?.addEventListener('change',render));
         $('phBody')?.addEventListener('click',e=>{
             const v=e.target.closest('[data-ph-view]');if(v){view(v.dataset.phView);return;}
@@ -18064,7 +18259,14 @@ const CFG=(function(){
     let carTab='suite';
     const PERMS=['saisir','modifier','supprimer','imprimer','voir'];
     const PERM_HINT={saisir:'Créer / ajouter',modifier:'Éditer les fiches',supprimer:'Retirer des données',imprimer:'Imprimer / PDF',voir:'Accès en lecture'};
+    const EX_AUTH=window.AJ_EXERCICE_AUTH||{years:[],current:0,manage:false};
+    const EX_SECTION='Exercices';
     const MENUS=[
+        ...EX_AUTH.years.map(y=>({
+            id:'exercice-'+y,label:'Exercice '+y,section:EX_SECTION,only:'voir',locked:!EX_AUTH.manage,
+            hint:(y===EX_AUTH.current?'Année en cours, toujours ouverte. Cochez Voir pour garder l’accès les années suivantes':'Cochez Voir pour proposer cet exercice à la connexion')
+                +(EX_AUTH.manage?' · Direction et développeur voient tous les exercices':' · Modifiable par la Direction')
+        })),
         {id:'dashboard',label:'Tableau de bord',section:'Pilotage',hint:'Vue synthétique de l’activité'},
         {id:'dash-cartes',label:'Cartes analytiques',section:'Tableau de bord',hint:'Indicateurs KPI'},
         {id:'dash-tableaux',label:'Tableaux',section:'Tableau de bord',hint:'Synthèses tabulaires'},
@@ -19644,6 +19846,13 @@ const CFG=(function(){
     function authBoxes(){
         return [...document.querySelectorAll('#cfg_auth_tbody input[type=checkbox][data-menu]')];
     }
+    /* Les exercices se cochent à part : « Tout cocher » et les cases de colonne ne les touchent pas */
+    function authScreenBoxes(){
+        return authBoxes().filter(b=>!b.dataset.menu.startsWith('exercice-'));
+    }
+    function authSecCount(sec,n){
+        return `${n} ${sec===EX_SECTION?'exercice':'écran'}${n>1?'s':''}`;
+    }
     function syncAuthStats(){
         const boxes=authBoxes();
         const total=boxes.length;
@@ -19665,7 +19874,7 @@ const CFG=(function(){
             const id=tr.dataset.menu;
             const meta=byMenu[id]||{on:0,total:PERMS.length};
             const count=tr.querySelector('.auth-row-count');
-            if(count)count.innerHTML=`<em>${meta.on}</em> / ${meta.total} droits`;
+            if(count)count.innerHTML=tr.dataset.sec===EX_SECTION?(id==='exercice-'+EX_AUTH.current?'Ouvert cette année'+(meta.on?' et les suivantes':''):(meta.on?'Autorisé':'Non autorisé')):`<em>${meta.on}</em> / ${meta.total} droits`;
         });
         document.querySelectorAll('#cfg_auth_tbody tr.auth-sec').forEach(sec=>{
             const name=sec.dataset.sec;
@@ -19678,14 +19887,14 @@ const CFG=(function(){
                 });
             });
             const meta=sec.querySelector('.auth-sec-meta');
-            if(meta)meta.innerHTML=`<span>${rows.length} écran${rows.length>1?'s':''}</span><span>${secOn}/${secTotal}</span>`;
+            if(meta)meta.innerHTML=`<span>${authSecCount(name,rows.length)}</span><span>${secOn}/${secTotal}</span>`;
             const fill=sec.querySelector('.auth-sec-fill i');
             if(fill)fill.style.width=(secTotal?Math.round(secOn*100/secTotal):0)+'%';
         });
         syncAuthTableChrome();
     }
     function syncAuthMasters(){
-        const boxes=authBoxes();
+        const boxes=authScreenBoxes();
         const all=document.getElementById('auth_check_all');
         if(all){
             const n=boxes.length, on=boxes.filter(b=>b.checked).length;
@@ -19707,15 +19916,15 @@ const CFG=(function(){
         syncAuthStats();
     }
     function setAllAuth(on){
-        authBoxes().forEach(b=>{b.checked=!!on;});
+        authScreenBoxes().forEach(b=>{b.checked=!!on;});
         syncAuthMasters();
     }
     function setAuthColumn(perm,on){
-        authBoxes().filter(b=>b.dataset.perm===perm).forEach(b=>{b.checked=!!on;});
+        authScreenBoxes().filter(b=>b.dataset.perm===perm).forEach(b=>{b.checked=!!on;});
         syncAuthMasters();
     }
     function setAuthSection(sec,on){
-        document.querySelectorAll(`#cfg_auth_tbody tr.auth-row[data-sec="${CSS.escape(sec)}"] input[type=checkbox][data-menu]`).forEach(b=>{b.checked=!!on;});
+        document.querySelectorAll(`#cfg_auth_tbody tr.auth-row[data-sec="${CSS.escape(sec)}"] input[type=checkbox][data-menu]:not(:disabled)`).forEach(b=>{b.checked=!!on;});
         syncAuthMasters();
     }
     function renderAuth(stored){
@@ -19725,11 +19934,11 @@ const CFG=(function(){
             const items=MENUS.filter(m=>m.section===section);
             const closed=closedSecs.has(section);
             const count=items.length;
-            const sectionRow=`<tr class="auth-sec${closed?' is-closed':''}" data-sec="${esc(section)}"><td colspan="6"><div class="auth-sec-inner"><button type="button" class="auth-fold" data-sec="${esc(section)}" aria-expanded="${closed?'false':'true'}" title="${closed?'Ouvrir la section':'Masquer la section'}">${eyeOn}${eyeOff}</button><span class="auth-sec-title">${esc(section)}</span><span class="auth-sec-fill" aria-hidden="true"><i></i></span><label class="auth-sec-all-lbl" title="Cocher ou décocher tout ${esc(section)}"><input type="checkbox" class="auth-sec-all" data-sec="${esc(section)}" aria-label="Cocher ou décocher tout ${esc(section)}"><span>Tout</span></label><span class="auth-sec-meta"><span>${count} écran${count>1?'s':''}</span><span>0/${count*PERMS.length}</span></span></div></td></tr>`;
+            const sectionRow=`<tr class="auth-sec${closed?' is-closed':''}" data-sec="${esc(section)}"><td colspan="6"><div class="auth-sec-inner"><button type="button" class="auth-fold" data-sec="${esc(section)}" aria-expanded="${closed?'false':'true'}" title="${closed?'Ouvrir la section':'Masquer la section'}">${eyeOn}${eyeOff}</button><span class="auth-sec-title">${esc(section)}</span><span class="auth-sec-fill" aria-hidden="true"><i></i></span><label class="auth-sec-all-lbl" title="Cocher ou décocher tout ${esc(section)}"><input type="checkbox" class="auth-sec-all" data-sec="${esc(section)}" ${items.every(m=>m.locked)?'disabled':''} aria-label="Cocher ou décocher tout ${esc(section)}"><span>Tout</span></label><span class="auth-sec-meta"><span>${authSecCount(section,count)}</span><span>0/${count*PERMS.length}</span></span></div></td></tr>`;
             const itemRows=items.map(m=>{
                 const p=source[m.id]||{};
                 const onCount=PERMS.reduce((n,k)=>n+(p[k]?1:0),0);
-                const cells=PERMS.map(k=>`<td><label class="auth-check" title="${esc(PERM_HINT[k]||k)}"><input type="checkbox" data-menu="${m.id}" data-perm="${k}" ${p[k]?'checked':''} aria-label="${esc(m.label)} — ${esc(k)}"></label></td>`).join('');
+                const cells=PERMS.map(k=>m.only&&m.only!==k?'<td><span class="auth-na" aria-hidden="true">—</span></td>':`<td><label class="auth-check" title="${esc(m.only?'Autoriser cet exercice':(PERM_HINT[k]||k))}"><input type="checkbox" data-menu="${m.id}" data-perm="${k}" ${p[k]?'checked':''} ${m.locked?'disabled':''} aria-label="${esc(m.label)} — ${esc(k)}"></label></td>`).join('');
                 const hidden=closed?' is-hidden':'';
                 return `<tr class="auth-row${hidden}" data-sec="${esc(section)}" data-menu="${esc(m.id)}"><td><div class="auth-item"><strong>${esc(m.label)}</strong><span class="auth-code">${esc(m.id)}</span>${m.hint?`<small>${esc(m.hint)}</small>`:''}<span class="auth-row-count"><em>${onCount}</em> / ${PERMS.length} droits</span></div></td>${cells}</tr>`;
             }).join('');
@@ -21131,7 +21340,7 @@ window.RCMD=(function(){
     const MODES={sur_place:'Sur place',chambre:'Chambre',emporter:'À emporter'};
     const MONTHS=['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
     const perm=p=>window.AJ_IS_DEV===true||window.AJ_MENU_AUTH==null||(typeof window.ajFrnsPerm==='function'&&window.ajFrnsPerm('restau-cmd',p));
-    let tab='orders',orders=[],clients=[],seg='all',year=new Date().getFullYear(),stats=null,timer=null;
+    let tab='orders',orders=[],clients=[],seg='all',year=window.AJ_EXERCICE.year||new Date().getFullYear(),stats=null,timer=null;
 
     async function get(path,params){
         const u=new URL(API+path,location.origin);
@@ -21155,7 +21364,7 @@ window.RCMD=(function(){
     async function loadOrders(){
         const tb=$('rcTbody');
         try{
-            const data=await get('/history',{from:$('rcFrom').value,to:$('rcTo').value,status:$('rcStatus').value,mode:$('rcMode').value,q:$('rcQ').value.trim()});
+            const data=await get('/history',{from:window.AJ_EXERCICE.clamp($('rcFrom').value,'from'),to:window.AJ_EXERCICE.clamp($('rcTo').value,'to'),status:$('rcStatus').value,mode:$('rcMode').value,q:$('rcQ').value.trim()});
             orders=data.items||[];
             const k=data.kpis||{};
             $('rcKpis').innerHTML=kpi('Commandes',num(k.count))+kpi('CA servi',dh(k.ca))+kpi('En cours',dh(k.encours))
@@ -21285,8 +21494,8 @@ window.RCMD=(function(){
             $('rcModes').innerHTML=chartModes(stats.modes);
             $('rcTop').innerHTML=chartTop(stats.top);
             $('rcHeat').innerHTML=chartHeat(stats.heat);
-            $('rcYPrev').disabled=year<=stats.years.min;
-            $('rcYNext').disabled=year>=new Date().getFullYear();
+            $('rcYPrev').disabled=!!window.AJ_EXERCICE.year||year<=stats.years.min;
+            $('rcYNext').disabled=!!window.AJ_EXERCICE.year||year>=new Date().getFullYear();
         }catch(e){
             $('rcChart').innerHTML=`<p class="rc-empty">${e.message==='403'?'Accès non autorisé.':'Chargement impossible.'}</p>`;
         }
@@ -21321,8 +21530,8 @@ window.RCMD=(function(){
         }catch(err){}
         loadClients();
     });
-    $('rcYPrev').addEventListener('click',()=>{year--;loadStats();});
-    $('rcYNext').addEventListener('click',()=>{year++;loadStats();});
+    $('rcYPrev').addEventListener('click',()=>{if(window.AJ_EXERCICE.year)return;year--;loadStats();});
+    $('rcYNext').addEventListener('click',()=>{if(window.AJ_EXERCICE.year)return;year++;loadStats();});
     const canExport=perm('imprimer');
     ['rcExport','rcPrint','rcCExport'].forEach(id=>{$(id).hidden=!canExport;});
     $('rcExport').addEventListener('click',()=>csv('commandes-app.csv',
@@ -25001,8 +25210,8 @@ const DASH=(function(){
         const [y,m,dd]=String(isoDay).split('-').map(Number);
         return iso(new Date(y,m-1,dd+n));
     }
-    balWeek=mondayIso(new Date());
-    balMonth=iso(new Date()).slice(0,7);
+    balWeek=mondayIso(window.AJ_EXERCICE.refDate());
+    balMonth=iso(window.AJ_EXERCICE.refDate()).slice(0,7);
     const frDate=s=>s&&/^\d{4}-\d{2}-\d{2}/.test(s)?`${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}`:(s||'—');
     const keyOf=(date,p)=>!date?'':p==='jour'?date.slice(0,10):p==='mois'?date.slice(0,7):date.slice(0,4);
 
@@ -25016,7 +25225,7 @@ const DASH=(function(){
     }
 
     function reservations(){
-        return window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:false}):loadArr(K_LOG).filter(x=>x&&!x.cancelled);
+        return window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:false,exercice:true}):loadArr(K_LOG).filter(x=>x&&!x.cancelled);
     }
 
     function bons(){
@@ -25036,11 +25245,27 @@ const DASH=(function(){
                 const used=Math.min(b.total,pay);pay-=used;b.solde=b.total-used;
             });
         });
-        return list;
+        const ex=window.AJ_EXERCICE;
+        if(!ex.year)return list;
+        const src=window.FRNS?.getBons?.()||[];
+        const fig=window.FRNS?.bonFigures?.(src)||{};
+        const figOpen=window.FRNS?.bonFigures?.(src,r=>{const d=r.payeLe||r.date;return !ex.yearOf(d)||ex.before(d);})||{};
+        return list.map(b=>{
+            if(ex.has(b.date))return b;
+            if(!ex.before(b.date))return null;
+            const opening=figOpen[b.id]?figOpen[b.id].solde:num(b.solde);
+            return opening>0.009?{...b,total:opening,solde:fig[b.id]?fig[b.id].solde:b.solde}:null;
+        }).filter(Boolean);
     }
 
     function buckets(p){
-        const now=new Date(),out=[];
+        const now=window.AJ_EXERCICE.refDate(),out=[];
+        const ex=window.AJ_EXERCICE.y;
+        if(ex&&p!=='jour'){
+            if(p==='mois')MOIS.forEach((label,i)=>out.push({k:ex+'-'+String(i+1).padStart(2,'0'),label}));
+            else out.push({k:ex,label:ex});
+            return out;
+        }
         if(p==='jour'){
             for(let i=13;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);const k=iso(d);out.push({k,label:k.slice(8,10)+'/'+k.slice(5,7)});}
         }else if(p==='mois'){
@@ -26635,7 +26860,7 @@ const RESA=(function(){
             const montant=Math.round((Number(r.montant)||0)*100)/100;
             const paye=Math.round((Number(r.paye)||0)*100)/100;
             const attendu=Math.round(nuits*tarif*100)/100;
-            const sold=paye>0.009&&Math.abs(attendu-montant)<=0.009&&Math.abs(montant-paye)<=0.009;
+            const sold=paye>0.009&&(r.exReport||Math.abs(attendu-montant)<=0.009)&&Math.abs(montant-paye)<=0.009;
             if(payStatut==='solde'&&!sold)return false;
             if(payStatut==='nonsolde'&&sold)return false;
             if(month&&occMonthKey(r)!==month)return false;
@@ -26692,7 +26917,8 @@ const RESA=(function(){
     }
 
     function render(){
-        const all=list();
+        /* Les soldes reportés de séjours clôturés se suivent dans les balances. */
+        const all=list().map(window.AJ_EXERCICE.stayView).filter(r=>r&&!r.exReport);
         const reserved=all.filter(r=>r.statut==='reservee');
         const refNum=r=>{const m=String(r.ref||r.id||'').match(/(\d+)/);return m?parseInt(m[1],10):0;};
         const occupied=all
@@ -26846,7 +27072,7 @@ const BCL=(function(){
     function meta(){return load(K_META)||{};}
     function rows(){
         const extra=meta();
-        const stays=window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:false}):[];
+        const stays=window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:false,exercice:true}):[];
         return stays.filter(r=>{
             const m=extra[r.uid]||extra[r.id]||{};
             return !m.deleted;
@@ -26862,7 +27088,8 @@ const BCL=(function(){
             total:r.montant,
             paye:r.paye,
             type:r.type||'',
-            solde:r.solde
+            solde:r.solde,
+            exReport:!!r.exReport
         }));
     }
     function filtered(){
@@ -26876,7 +27103,7 @@ const BCL=(function(){
             const montant=Math.round((Number(r.total)||0)*100)/100;
             const paye=Math.round((Number(r.paye)||0)*100)/100;
             const attendu=Math.round(nuits*tarif*100)/100;
-            const sold=paye>0.009&&Math.abs(attendu-montant)<=0.009&&Math.abs(montant-paye)<=0.009;
+            const sold=paye>0.009&&(r.exReport||Math.abs(attendu-montant)<=0.009)&&Math.abs(montant-paye)<=0.009;
             if(payStatut==='solde'&&!sold)return false;
             if(payStatut==='nonsolde'&&sold)return false;
             if(month&&String(r.date).slice(0,7)!==month)return false;
@@ -27045,7 +27272,7 @@ const BPY=(function(){
     };
     function rows(){
         const hide=load(K_HIDE)||{};
-        const stays=window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:false}):[];
+        const stays=window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:false,exercice:true}):[];
         return stays.filter(r=>!((hide[r.uid]&&hide[r.uid].deleted)||(hide[r.id]&&hide[r.id].deleted))).map(r=>({
             key:r.uid||r.id,
             id:r.uid||r.id,
@@ -27289,12 +27516,14 @@ const ARCH=(function(){
     ];
     function allRows(){
         // Inclut les séjours actifs (occupés) pour permettre la résiliation depuis Balance séjours
-        const stays=(window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:true}):[])
+        const stays=(window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:true,exercice:true}):[])
             .filter(src=>!src.active||src.statut==='occupee');
+        const full=stays.some(s=>s.exReport)?new Map(window.AJ_CALC.allStays({includeCancelled:true}).map(s=>[s.uid,s])):null;
         return stays.map(src=>{
+            const orig=src.exReport&&full?full.get(src.uid):null;
             const origine=window.ajOrigineLabel?window.ajOrigineLabel(src.canal||'comptoir'):(src.canal||'Comptoir');
             const origineFull=src.canal==='commercial'&&src.commercialNom?`${origine} (${src.commercialNom})`:origine;
-            return{
+            const row={
                 key:src.uid||src.ref||src.id,
                 uid:src.uid||'',
                 dateRes:src.dateRes||src.date||'',
@@ -27324,12 +27553,16 @@ const ARCH=(function(){
                 tire:src.tire||'—',
                 encaisse:src.encaisse||'',
                 origine:origineFull||'—',
+                origineKey:String(origine||'').trim().toLowerCase(),
                 repas:repasText(src),
                 commercial:src.commercial||'—',
                 statut:src.statut||(src.active?'occupee':'terminee'),
                 active:!!src.active,
                 at:num(src.at)||0
             };
+            /* Les actions (voir, modifier, payer) travaillent sur la fiche complète. */
+            if(orig){row.exReport=true;row.full={...row,montant:orig.montant,paye:orig.paye,solde:orig.solde};}
+            return row;
         });
     }
     function filtered(){
@@ -27337,7 +27570,8 @@ const ARCH=(function(){
         const chbr=(document.getElementById('archChbr')?.value||'').trim().toLowerCase();
         const nom=(document.getElementById('archNom')?.value||'').trim().toLowerCase();
         const cin=(document.getElementById('archCin')?.value||'').trim().toLowerCase();
-        const meta=(document.getElementById('archMeta')?.value||'').trim().toLowerCase();
+        const origine=document.getElementById('archOrigine')?.value||'';
+        const treso=document.getElementById('archTreso')?.value||'';
         const st=document.getElementById('archStatut')?.value||'';
         const fact=document.getElementById('archFacture')?.value||'';
         const payStatut=document.getElementById('archPayStatut')?.value||'';
@@ -27347,14 +27581,15 @@ const ARCH=(function(){
             const montant=Math.round((Number(r.montant)||0)*100)/100;
             const paye=Math.round((Number(r.paye)||0)*100)/100;
             const attendu=Math.round(nuits*tarif*100)/100;
-            const sold=paye>0.009&&Math.abs(attendu-montant)<=0.009&&Math.abs(montant-paye)<=0.009;
+            const sold=paye>0.009&&(r.exReport||Math.abs(attendu-montant)<=0.009)&&Math.abs(montant-paye)<=0.009;
             if(payStatut==='solde'&&!sold)return false;
             if(payStatut==='nonsolde'&&sold)return false;
             if(month&&String(r.date).slice(0,7)!==month&&String(r.dateRes).slice(0,7)!==month)return false;
             if(chbr&&!r.num.toLowerCase().includes(chbr))return false;
             if(nom&&!r.nom.toLowerCase().includes(nom))return false;
             if(cin&&!r.cin.toLowerCase().includes(cin))return false;
-            if(meta&&!(r.origine.toLowerCase().includes(meta)||r.treso.toLowerCase().includes(meta)||r.tpaie.toLowerCase().includes(meta)))return false;
+            if(origine&&r.origineKey!==origine)return false;
+            if(treso&&r.treso!==treso)return false;
             if(st&&r.statut!==st)return false;
             if(fact==='oui'&&!factureOfStay(r))return false;
             if(fact==='non'&&factureOfStay(r))return false;
@@ -27397,11 +27632,13 @@ const ARCH=(function(){
         if(!list.length){alert('Aucun séjour à imprimer.');return;}
         const filtres=[];
         const fv=id=>(document.getElementById(id)?.value||'').trim();
+        if(window.AJ_EXERCICE.year)filtres.push('Exercice : '+window.AJ_EXERCICE.year);
         if(fv('archMonth'))filtres.push('Mois : '+fv('archMonth'));
         if(fv('archChbr'))filtres.push('N° Chbr : '+fv('archChbr'));
         if(fv('archNom'))filtres.push('Client : '+fv('archNom'));
         if(fv('archCin'))filtres.push('ID CLT : '+fv('archCin'));
-        if(fv('archMeta'))filtres.push('Origine/Tréso : '+fv('archMeta'));
+        if(fv('archOrigine'))filtres.push('Origine : '+(document.getElementById('archOrigine').selectedOptions[0]?.textContent||fv('archOrigine')));
+        if(fv('archTreso'))filtres.push('Tréso : '+fv('archTreso'));
         if(fv('archStatut'))filtres.push('Statut : '+(statutLabel[fv('archStatut')]||fv('archStatut')));
         if(fv('archFacture')==='oui')filtres.push('Facturé : Oui');
         if(fv('archFacture')==='non')filtres.push('Facturé : Non');
@@ -27454,7 +27691,8 @@ const ARCH=(function(){
                 td.l{text-align:left}
                 td.r{text-align:right;font-variant-numeric:tabular-nums}
                 td.due{color:#b91c1c;font-weight:700}
-                tfoot td{background:#f3ebd8;font-weight:700;color:#0a1736;border-top:2px solid #c5a059}
+                tbody.tot td{background:#f3ebd8;font-weight:700;color:#0a1736;border-top:2px solid #c5a059}
+                tbody.tot tr{break-inside:avoid;page-break-inside:avoid}
             </style></head><body>
             <div class="hd">
                 <div><h1>Al Jazeera Hotel — Balance séjours</h1><div class="sub">Filtre : ${esc(filtTxt)}</div></div>
@@ -27473,12 +27711,12 @@ const ARCH=(function(){
                     <th>Payé</th><th>Solde</th><th>T/paie</th><th>Tréso</th><th>Origine</th><th>Responsable</th><th>Statut</th>
                 </tr></thead>
                 <tbody>${rowsHtml}</tbody>
-                <tfoot><tr>
+                <tbody class="tot"><tr>
                     <td colspan="7" class="l">TOTAL (${list.length} séjour${list.length>1?'s':''})</td>
                     <td>${totNuits}</td><td>—</td>
                     <td class="r">${money(totMnt)}</td><td class="r">${money(totPaye)}</td><td class="r ${totSolde>0.009?'due':''}">${money(totSolde)}</td>
                     <td colspan="5"></td>
-                </tr></tfoot>
+                </tr></tbody>
             </table>
         </body></html>`);
         w.document.close();
@@ -27940,7 +28178,27 @@ const ARCH=(function(){
             const bnq=inst?(document.getElementById('ae_bnq')?.value||'').trim():'';
             const tire=inst?(document.getElementById('ae_tire')?.value||'').trim():'';
             const encaisse=inst?(document.getElementById('ae_enc')?.value||'').trim():'';
-            const paiements=paiementsForMode(stayPaySource(r),type,paye,{nreg,bnq,tire,encaisse});
+            const paySrc=stayPaySource(r);
+            let paiements=paiementsForMode(paySrc,type,paye,{nreg,bnq,tire,encaisse});
+            /* Solde d'une année passée réglé depuis Modifier : dater l'ajout pour le garder dans l'exercice. */
+            const ex=window.AJ_EXERCICE,stayYear=ex.yearOf(r.date);
+            const added=round2(paye-num(r.paye));
+            if(!r.active&&stayYear&&Number(stayYear)<new Date().getFullYear()&&type!=='En compte'){
+                const prevLines=(Array.isArray(paySrc?.paiements)?paySrc.paiements:[]).filter(p=>p&&num(p.montant)>0.009&&p.type!=='En compte');
+                const prevSum=round2(prevLines.reduce((s,p)=>s+num(p.montant),0));
+                const newEnc=encaisse&&encaisse!==String(r.encaisse||'')?encaisse:'';
+                if(added>0.009){
+                    const kept=prevLines.length&&Math.abs(prevSum-num(r.paye))<0.01?prevLines.map(p=>({...p})):(num(r.paye)>0.009?[{at:r.at||Date.parse(r.date),montant:round2(num(r.paye)),type:(r.type&&r.type!=='En compte')?r.type:type,nreg:'',bnq:'',tire:'',encaisse:r.date}]:[]);
+                    paiements=[...kept,{at:Date.now(),montant:added,type,nreg,bnq,tire,encaisse:newEnc||window.AJ_CALC.todayIso()}];
+                }else if(Math.abs(added)<=0.009&&prevLines.length&&Math.abs(prevSum-paye)<0.01){
+                    /* Simple modification : conserver la date de chaque règlement. */
+                    paiements=prevLines.map((p,i)=>{
+                        const q=paiements[i];
+                        if(!q||num(q.montant)!==num(p.montant))return{...p};
+                        return{...q,at:p.at||q.at,encaisse:(newEnc&&i===prevLines.length-1)?newEnc:(p.encaisse||'')};
+                    });
+                }
+            }
             const patch={
                 nom,
                 nationalite:(document.getElementById('ae_nat')?.value||'').trim(),
@@ -27998,7 +28256,24 @@ const ARCH=(function(){
         m.setAttribute('aria-hidden','false');
     }
     let lastList=[];
+    function fillOrigines(){
+        const sel=document.getElementById('archOrigine');
+        if(!sel)return;
+        const labels=new Map();
+        const add=l=>{l=String(l||'').trim();if(l&&l!=='—'&&!labels.has(l.toLowerCase()))labels.set(l.toLowerCase(),l);};
+        (window.ajOrigines?window.ajOrigines():[{label:'Commercial'},{label:'Comptoir'},{label:'Booking'}]).forEach(o=>add(o.label));
+        (window.AJ_CALC?window.AJ_CALC.allStays({includeCancelled:true,exercice:true}):[]).forEach(s=>{
+            add(window.ajOrigineLabel?window.ajOrigineLabel(s.canal||'comptoir'):(s.canal||'Comptoir'));
+        });
+        const html='<option value="">Toutes</option>'+[...labels].map(([k,l])=>`<option value="${esc(k)}">${esc(l)}</option>`).join('');
+        if(sel.dataset.html===html)return;
+        const cur=sel.value;
+        sel.innerHTML=html;
+        sel.dataset.html=html;
+        sel.value=labels.has(cur)?cur:'';
+    }
     function render(){
+        fillOrigines();
         const list=filtered();
         lastList=list;
         const body=document.getElementById('archBody');
@@ -28086,19 +28361,21 @@ const ARCH=(function(){
         }).join(''):'<tr class="empty-row"><td colspan="28">Aucun séjour trouvé.</td></tr>';
     }
     function init(){
-        ['archMonth','archChbr','archNom','archCin','archMeta'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
+        ['archMonth','archChbr','archNom','archCin'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
+        ['archOrigine','archTreso'].forEach(id=>document.getElementById(id)?.addEventListener('change',render));
         document.getElementById('archStatut')?.addEventListener('change',render);
         document.getElementById('archFacture')?.addEventListener('change',render);
         document.getElementById('archPayStatut')?.addEventListener('change',render);
         document.getElementById('archReset')?.addEventListener('click',()=>{
-            ['archMonth','archChbr','archNom','archCin','archMeta','archStatut','archFacture','archPayStatut'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            ['archMonth','archChbr','archNom','archCin','archOrigine','archTreso','archStatut','archFacture','archPayStatut'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
         document.getElementById('archPrint')?.addEventListener('click',printTable);
         const onArchClick=e=>{
             const btn=e.target.closest('[data-arch]');
             if(!btn)return;
-            const r=lastList[Number(btn.dataset.idx)];
+            const shown=lastList[Number(btn.dataset.idx)];
+            const r=shown&&shown.full?shown.full:shown;
             if(!r)return;
             if(btn.dataset.arch==='voir')openView(r);
             if(btn.dataset.arch==='edit')openEditModal(r);
@@ -28142,7 +28419,7 @@ const ARCH=(function(){
     function focusClient(opts){
         const num=String(opts?.num||'').trim();
         const nom=String(opts?.nom||'').trim();
-        ['archMonth','archCin','archMeta','archStatut','archFacture'].forEach(id=>{
+        ['archMonth','archCin','archOrigine','archTreso','archStatut','archFacture'].forEach(id=>{
             const el=document.getElementById(id);
             if(el)el.value='';
         });
@@ -28206,7 +28483,7 @@ window.FICHEARCH=(function(){
         ],sum:['montant']}
     ];
     const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-    const nowYm=(()=>{const d=new Date();return {y:String(d.getFullYear()),m:String(d.getMonth()+1).padStart(2,'0')};})();
+    const nowYm=(()=>{const d=window.AJ_EXERCICE.refDate();return {y:String(d.getFullYear()),m:String(d.getMonth()+1).padStart(2,'0')};})();
     const per={};
     sheets.forEach(s=>{per[s.id]={y:nowYm.y,m:nowYm.m};});
     const num=v=>{const n=Number(String(v==null?'':v).replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:0;};
@@ -28221,12 +28498,15 @@ window.FICHEARCH=(function(){
         const p=per[sheet.id]||{y:'',m:''};
         return listOf(sheet).filter(r=>{
             const d=String(r?.[sheet.dateKey]||'').slice(0,10);
+            if(sheet.id==='occupees'&&window.AJ_EXERCICE.before(d))return true;
+            if(!window.AJ_EXERCICE.has(d))return false;
             if(p.y&&d.slice(0,4)!==p.y)return false;
             if(p.m&&d.slice(5,7)!==p.m)return false;
             return true;
         }).sort((a,b)=>String(b?.[sheet.dateKey]||'').localeCompare(String(a?.[sheet.dateKey]||'')));
     }
     function yearsOf(sheet){
+        if(window.AJ_EXERCICE.year)return [window.AJ_EXERCICE.y];
         const ys=new Set([nowYm.y]);
         listOf(sheet).forEach(r=>{const y=String(r?.[sheet.dateKey]||'').slice(0,4);if(/^\d{4}$/.test(y))ys.add(y);});
         return Array.from(ys).sort().reverse();
@@ -28249,7 +28529,7 @@ window.FICHEARCH=(function(){
             +'<select data-fa-m="'+esc(sheet.id)+'" aria-label="Mois"><option value="">Tous les mois</option>'
             +MONTHS.map((l,i)=>{const v=String(i+1).padStart(2,'0');return '<option value="'+v+'"'+(p.m===v?' selected':'')+'>'+l+'</option>';}).join('')
             +'</select>'
-            +'<select data-fa-y="'+esc(sheet.id)+'" aria-label="Année"><option value="">Toutes les années</option>'
+            +'<select data-fa-y="'+esc(sheet.id)+'" aria-label="Année">'+(window.AJ_EXERCICE.year?'':'<option value="">Toutes les années</option>')
             +yearsOf(sheet).map(y=>'<option value="'+y+'"'+(p.y===y?' selected':'')+'>'+y+'</option>').join('')
             +'</select>'
             +'<span class="fa-count" data-fa-c="'+esc(sheet.id)+'"></span>'
@@ -28818,7 +29098,7 @@ const GESTCH=(function(){
     function renderPicker(){
         const w=document.getElementById('gcPeriodPicker');
         if(!w)return;
-        const now=new Date();
+        const now=window.AJ_EXERCICE.refDate();
         const curMonth=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
         if(!/^\d{4}-\d{2}$/.test(periodMonth))periodMonth=curMonth;
         if(!/^\d{4}$/.test(periodYear))periodYear=String(now.getFullYear());

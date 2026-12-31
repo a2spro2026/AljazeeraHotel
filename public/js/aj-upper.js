@@ -3,7 +3,7 @@
     var PRINT_CSS='html,body,body *,body *::placeholder{text-transform:uppercase!important}';
 
     function canUpper(el){
-        if(!el||el.disabled)return false;
+        if(!el||el.disabled||el.hasAttribute('data-keep-password'))return false;
         var tag=el.tagName;
         if(tag==='TEXTAREA')return !el.hasAttribute('data-keep-password');
         if(tag!=='INPUT')return false;

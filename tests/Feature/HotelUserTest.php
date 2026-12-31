@@ -150,11 +150,11 @@ class HotelUserTest extends TestCase
             ->assertSessionHas('space_admin_profil', 'Réception');
 
         $this->post('/espace/facturation/login', ['login' => 'recep1', 'password' => 'Secret1234'])
-            ->assertRedirect(route('home'))
+            ->assertRedirect(route('app.direction'))
             ->assertSessionMissing('space_facturation');
 
         $this->post('/espace/admin/login', ['login' => 'recep1', 'password' => 'mauvais'])
-            ->assertRedirect(route('home'))
+            ->assertRedirect(route('app.direction'))
             ->assertSessionHas('login_error');
     }
 
@@ -180,12 +180,12 @@ class HotelUserTest extends TestCase
         ]))->assertOk();
 
         $this->withSession($oldSession)->get('/admin')
-            ->assertRedirect(route('home'))
+            ->assertRedirect(route('app.direction'))
             ->assertSessionHas('login_error');
 
         $this->flushSession();
         $this->post('/espace/admin/login', ['login' => 'recep1', 'password' => 'Secret1234'])
-            ->assertRedirect(route('home'))
+            ->assertRedirect(route('app.direction'))
             ->assertSessionHas('login_error');
     }
 

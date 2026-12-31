@@ -134,8 +134,8 @@ class AdminAccess
             return false;
         }
 
-        foreach ($auth as $row) {
-            if (! is_array($row)) {
+        foreach ($auth as $menu => $row) {
+            if (! is_array($row) || HotelExercice::isAuthKey($menu)) {
                 continue;
             }
             foreach (['saisir', 'modifier', 'supprimer', 'imprimer', 'voir'] as $perm) {

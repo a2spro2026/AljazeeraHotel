@@ -156,7 +156,7 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
 
     $legacyLogins = ['khadija@gds.com'];
     if (in_array(strtolower($credentials['login']), array_map('strtolower', $legacyLogins), true)) {
-        return redirect()->route('home')
+        return redirect()->route('app.direction')
             ->with('login_space', $space)
             ->with('login_error', 'Identifiant obsolète.');
     }
@@ -169,12 +169,17 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
     );
 
     $gate = $config['gate'] ?? $space;
+    $request->session()->flash('login_statut_ui', is_string($request->input('statut_ui')) ? $request->input('statut_ui') : '');
+    $request->session()->flash('login_exercice', is_string($request->input('exercice')) ? $request->input('exercice') : '');
 
     if ($loginOk && $passwordOk) {
         $request->session()->regenerate();
         $request->session()->put("space_$gate", true);
         $request->session()->put("space_{$gate}_login", $config['login']);
         $request->session()->forget(["space_{$gate}_profil", "space_{$gate}_nom", "space_{$gate}_auth"]);
+        if ($gate === 'admin') {
+            \App\Support\HotelExercice::remember($request, $request->input('exercice'));
+        }
         $request->session()->flash(
             'staff_welcome',
             StaffWelcome::accessMessage((string) $config['login'], (string) ($config['label'] ?? $gate))
@@ -193,7 +198,7 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
     $user = HotelUser::whereRaw('LOWER(login) = ?', [mb_strtolower($login)])->first();
     if ($user && Hash::check($password, $user->password)) {
         if (! $user->canOpen($space)) {
-            return redirect()->route('home')
+            return redirect()->route('app.direction')
                 ->with('login_space', $space)
                 ->with('login_error', "Votre profil ne donne pas accès à l'espace {$config['label']}.");
         }
@@ -210,7 +215,7 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         return StaffLoginOtp::finishUser($request, $user, $space, $gate, $appRedirect);
     }
 
-    return redirect()->route('home')
+    return redirect()->route('app.direction')
         ->with('login_space', $space)
         ->with('login_error', 'Identifiant ou mot de passe incorrect.');
 })->middleware('throttle:10,1')->name('space.login');
@@ -229,6 +234,16 @@ Route::post('/espace/login/code', function (Request $request) {
 Route::post('/espace/login/code/renvoyer', function (Request $request) {
     return StaffLoginOtp::resend($request);
 })->middleware('throttle:5,1')->name('space.login.code.resend');
+
+// Choix unique de l'exercice, juste après la connexion d'un utilisateur autorisé
+Route::post('/espace/login/exercice', function (Request $request) {
+    if (! $request->session()->get('space_admin')) {
+        return redirect()->route('app.direction');
+    }
+    \App\Support\AdminAccess::refreshSession($request);
+
+    return redirect(\App\Support\HotelExercice::confirm($request, $request->input('exercice')));
+})->middleware('throttle:20,1')->name('space.login.exercice');
 
 Route::post('/espace/mot-de-passe-oublie', [HotelPasswordRequestController::class, 'store'])
     ->middleware('throttle:5,1')
@@ -267,7 +282,7 @@ Route::post('/espace/{space}/logout', function (Request $request, string $space)
             ->header('Pragma', 'no-cache');
     }
 
-    return redirect()->route('home');
+    return redirect()->route('app.direction');
 })->name('space.logout');
 
 // Utilisateurs de l'hôtel (gestion réservée à la Direction)
@@ -381,7 +396,12 @@ Route::post('/api/comments', [HotelAppreciationController::class, 'comment'])
 /* App Direction (PWA locale) — login puis dashboard admin.
  * Servie sous /admin-app pour que son périmètre (/admin) ne couvre jamais l'app Restaurant. */
 Route::get('/admin-app', function () {
-    if (session('space_admin')) {
+    if (session()->has(\App\Support\HotelExercice::PENDING_KEY)) {
+        \App\Support\AdminAccess::refreshSession(request());
+    }
+    $pendingLogin = session('login_error') || session('login_forgot') || is_array(session('login_otp_pending'))
+        || \App\Support\HotelExercice::isPending(request());
+    if (session('space_admin') && ! $pendingLogin) {
         return redirect('/admin');
     }
 
@@ -408,7 +428,7 @@ foreach ($protected as $name => $view) {
         if (! session("space_$name")) {
             $label = config("admin_spaces.$name.label", $name);
 
-            return redirect()->route('home')
+            return redirect()->route('app.direction')
                 ->with('login_space', $name)
                 ->with('login_error', "Veuillez vous connecter à l'espace $label.");
         }
@@ -420,7 +440,7 @@ foreach ($protected as $name => $view) {
                 'space_auth_epoch',
             ]);
 
-            return redirect()->route('home')
+            return redirect()->route('app.direction')
                 ->with('login_space', $name)
                 ->with('login_error', 'Votre mot de passe a été modifié. Demandez le nouveau mot de passe à la Direction.');
         }
@@ -428,6 +448,8 @@ foreach ($protected as $name => $view) {
         if ($name === 'admin') {
             $accessRequest = request();
             \App\Support\AdminAccess::refreshSession($accessRequest);
+            // Ouvrir l'administration sans choisir garde l'année en cours pour cette session.
+            $accessRequest->session()->forget(\App\Support\HotelExercice::PENDING_KEY);
             abort_unless(
                 \App\Support\AdminAccess::canUseAdmin($accessRequest),
                 403,

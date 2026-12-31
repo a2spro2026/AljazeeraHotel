@@ -80,7 +80,7 @@ class StaffLoginOtpTest extends TestCase
 
     public function test_login_panel_offers_remember_and_direction_password_help(): void
     {
-        $this->get('/')
+        $this->get('/admin-app')
             ->assertOk()
             ->assertSee('Se souvenir de moi', false)
             ->assertSee('Mot de passe oublié', false)
@@ -103,7 +103,7 @@ class StaffLoginOtpTest extends TestCase
         ]);
 
         $this->post('/espace/mot-de-passe-oublie', ['email' => 'nora@hotel.test'])
-            ->assertRedirect(route('home'))
+            ->assertRedirect(route('app.direction'))
             ->assertSessionHas('login_forgot', true);
 
         $this->assertDatabaseHas('hotel_password_requests', [
@@ -128,7 +128,7 @@ class StaffLoginOtpTest extends TestCase
 
         $this->flushSession();
         $this->post('/espace/admin/login', ['login' => 'nora.recep', 'password' => 'Secret1234'])
-            ->assertRedirect(route('home'))
+            ->assertRedirect(route('app.direction'))
             ->assertSessionHas('login_error');
 
         $this->post('/espace/admin/login', ['login' => 'nora.recep', 'password' => 'Nouveau1234'])

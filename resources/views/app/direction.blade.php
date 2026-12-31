@@ -5,600 +5,389 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#0a1736">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="AJ Direction">
-    <title>Direction — Al Jazeera Hotel</title>
+    <title>Connexion — Al Jazeera Hotel</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="{{ asset('js/aj-pwa.js') }}" data-sw="{{ asset('sw.js') }}" defer></script>
-    <script src="{{ asset('js/aj-money.js') }}"></script>
-    <style>
-        :root{
-            --navy:#0a1736;--navy-deep:#060f24;--navy-mid:#0f2a5c;
-            --gold:#c5a059;--gold-light:#d4b06a;--cream:#f5f1e6;
-            --surface:#f3efe6;--text:#1a2332;--muted:#6b7280;--white:#fff;
-        }
-        *{box-sizing:border-box;margin:0;padding:0}
-        html,body{min-height:100%;background:var(--surface);color:var(--text);font-family:'Montserrat',sans-serif;text-transform:uppercase}
-        button,input,select,textarea{font:inherit}
-        input[type="password"]{text-transform:none}
-        a{color:inherit;text-decoration:none}
-
-        /* —— Ouverture PWA (tap = login) —— */
-        .open{
-            position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;
-            color:#fff;overflow:hidden;cursor:pointer;
-            transition:opacity .55s ease,visibility .55s;
-        }
-        .open.is-done{opacity:0;visibility:hidden;pointer-events:none}
-        .open.is-gone{display:none!important}
-        /* Login ouvert : image reste, UI d’accueil masquée */
-        .open.is-login .open-content,
-        .open.is-login .open-foot{
-            opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s;
-        }
-        .open.is-login .open-veil{
-            background:
-                linear-gradient(180deg,rgba(6,15,36,.3) 0%,rgba(6,15,36,.25) 45%,rgba(6,15,36,.4) 100%),
-                radial-gradient(ellipse 80% 45% at 50% 0%,rgba(197,160,89,.1),transparent 58%);
-        }
-        .open-media{position:absolute;inset:0;background:#060f24}
-        .open-media video,.open-media img{
-            width:100%;height:100%;object-fit:cover;display:block;
-            transform:scale(1.06);animation:openKen 14s ease-out forwards;
-        }
-        .open-media video[hidden],.open-media img[hidden]{display:none!important}
-        @keyframes openKen{
-            from{transform:scale(1.06) translate3d(0,0,0)}
-            to{transform:scale(1.16) translate3d(-1.5%,-1%,0)}
-        }
-        .open-veil{
-            position:absolute;inset:0;
-            background:
-                linear-gradient(180deg,rgba(6,15,36,.28) 0%,rgba(6,15,36,.35) 45%,rgba(6,15,36,.9) 100%),
-                radial-gradient(ellipse 80% 40% at 50% 100%,rgba(197,160,89,.14),transparent 55%);
-        }
-        .open-content{
-            position:relative;z-index:2;width:min(440px,92vw);margin:0 auto 8px;
-            text-align:center;
-            padding:8px 20px 6px;
-            transform:translateY(-64px);
-            animation:openRise .9s ease .15s both;
-        }
-        @keyframes openRise{
-            from{opacity:0;transform:translateY(-48px)}
-            to{opacity:1;transform:translateY(-64px)}
-        }
-        .open-logo{
-            width:72px;height:72px;object-fit:contain;border-radius:18px;
-            background:rgba(255,255,255,.96);padding:8px;margin:0 auto 12px;
-            box-shadow:0 16px 40px rgba(0,0,0,.35);
-        }
-        .open-brand{
-            font-family:'Cinzel',serif;font-size:clamp(20px,5vw,30px);
-            letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;
-        }
-        .open-welcome{
-            font-family:'Cormorant Garamond',serif;font-size:clamp(17px,4vw,22px);
-            font-style:italic;line-height:1.35;color:rgba(255,255,255,.9);
-            margin:0 auto;max-width:22em;
-        }
-        .open-spacer{flex:1;position:relative;z-index:1;min-height:24px}
-        .open-foot{
-            position:relative;z-index:2;text-align:center;
-            padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));
-        }
-        .open-install{
-            display:block;width:min(440px,92vw);margin:0 auto 14px;padding:12px;border-radius:12px;cursor:pointer;
-            border:1px solid rgba(197,160,89,.4);background:rgba(255,255,255,.06);color:#fff;
-            font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;
-        }
-        .open-install[hidden]{display:none!important}
-        .open-credit{
-            font-size:10px;letter-spacing:.06em;text-transform:uppercase;
-            color:rgba(255,255,255,.55);line-height:1.45;
-        }
-
-        /* —— Shell —— */
-        .app{min-height:100vh;display:none;flex-direction:column}
-        .app.is-on{display:flex}
-        .top{
-            position:sticky;top:0;z-index:40;
-            display:flex;align-items:center;gap:14px;
-            padding:12px 16px;background:linear-gradient(180deg,#0b1a3a,#0a1736);
-            border-bottom:1px solid rgba(197,160,89,.35);color:#fff;
-        }
-        .top img{width:42px;height:42px;border-radius:12px;background:#fff;object-fit:contain;padding:4px}
-        .top .brand{flex:1;min-width:0}
-        .top .brand b{display:block;font-family:'Cinzel',serif;font-size:15px;letter-spacing:.08em}
-        .top .brand span{font-size:11px;color:rgba(255,255,255,.7);letter-spacing:.04em}
-        .top-actions{display:flex;gap:8px}
-        .icon-btn{
-            width:42px;height:42px;border-radius:12px;border:1px solid rgba(197,160,89,.35);
-            background:rgba(255,255,255,.06);color:var(--gold-light);cursor:pointer;
-            display:grid;place-items:center;font-size:18px;
-        }
-        .icon-btn:hover{background:rgba(197,160,89,.16)}
-        .icon-btn[hidden]{display:none!important}
-
-        .kpis{
-            display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
-            padding:14px 16px 6px;background:linear-gradient(180deg,rgba(10,23,54,.04),transparent);
-        }
-        @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        .kpi{
-            background:var(--white);border:1px solid rgba(197,160,89,.18);border-radius:14px;
-            padding:14px 14px 12px;box-shadow:0 8px 24px rgba(10,23,54,.05);
-        }
-        .kpi .l{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-        .kpi .n{font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1;color:var(--navy-mid)}
-        .kpi .n small{font-size:14px;color:var(--muted)}
-
-        .menu-veil{
-            position:fixed;inset:0;z-index:50;background:rgba(6,15,36,.45);backdrop-filter:blur(4px);
-            opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s;
-        }
-        .menu-veil.is-on{opacity:1;visibility:visible;pointer-events:auto}
-        .menu-panel{
-            position:fixed;top:0;right:0;z-index:60;width:min(340px,88vw);height:100%;
-            background:linear-gradient(180deg,#0b1a3a,#0a1736 40%,#071228);
-            border-left:1px solid rgba(197,160,89,.35);color:#fff;
-            transform:translateX(104%);transition:transform .28s ease;
-            padding:18px 16px 28px;display:flex;flex-direction:column;gap:8px;
-            box-shadow:-20px 0 60px rgba(0,0,0,.35);
-        }
-        .menu-panel.is-on{transform:translateX(0)}
-        .menu-panel h2{
-            font-family:'Cinzel',serif;font-size:16px;letter-spacing:.12em;margin:8px 4px 14px;
-            color:var(--gold-light);
-        }
-        .menu-panel a,.menu-panel button.menu-link{
-            display:flex;align-items:center;gap:12px;width:100%;text-align:left;
-            padding:13px 14px;border-radius:12px;border:1px solid rgba(197,160,89,.18);
-            background:rgba(255,255,255,.04);color:#fff;font-size:13px;font-weight:600;
-            letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
-        }
-        .menu-panel a:hover,.menu-panel button.menu-link:hover{
-            background:rgba(197,160,89,.16);border-color:rgba(197,160,89,.4);
-        }
-        .menu-panel .mi{
-            width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
-            background:rgba(197,160,89,.12);color:var(--gold-light);font-size:14px;
-        }
-        .menu-close{
-            align-self:flex-end;width:38px;height:38px;border-radius:10px;cursor:pointer;
-            border:1px solid rgba(197,160,89,.35);background:transparent;color:var(--gold-light);font-size:18px;
-        }
-
-        .main{padding:10px 16px 40px;flex:1}
-        .sec-title{
-            font-family:'Cormorant Garamond',serif;font-size:28px;margin:10px 0 14px;color:var(--navy);
-        }
-        .rooms{
-            display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;
-        }
-        .room{
-            background:var(--white);border:1px solid rgba(197,160,89,.16);border-radius:16px;overflow:hidden;
-            box-shadow:0 10px 28px rgba(10,23,54,.06);display:flex;flex-direction:column;
-        }
-        .room-photo{aspect-ratio:4/3;background:#e5e7eb;position:relative;overflow:hidden}
-        .room-photo img{width:100%;height:100%;object-fit:cover;display:block}
-        .room-badge{
-            position:absolute;top:10px;left:10px;background:rgba(10,23,54,.82);color:var(--gold-light);
-            font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-            padding:6px 9px;border-radius:999px;
-        }
-        .room-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-        .room-body h3{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--navy)}
-        .room-body p{font-size:13px;color:var(--muted);line-height:1.45;flex:1}
-        .room-price{font-weight:700;color:var(--navy-mid);font-size:14px}
-        .room-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-        .room-actions button{
-            border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;letter-spacing:.04em;
-            text-transform:uppercase;cursor:pointer;border:1px solid rgba(197,160,89,.3);
-        }
-        .btn-voir{background:#fff;color:var(--navy)}
-        .btn-resa{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#1a1304;border-color:transparent}
-
-        /* Panneau connexion transparent au-dessus de l’image */
-        .gate{
-            display:none;min-height:100vh;place-items:center;padding:24px;color:#fff;
-            background:transparent;
-        }
-        .gate.is-on{
-            display:grid;position:fixed;inset:0;z-index:1100;
-            background:rgba(6,15,36,.1);cursor:pointer;
-        }
-        .gate-card{
-            width:min(420px,100%);cursor:default;
-            background:rgba(255,255,255,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-            border-radius:22px;padding:28px 24px;
-            border:1px solid rgba(197,160,89,.35);box-shadow:0 24px 60px rgba(0,0,0,.28);position:relative;
-        }
-        .gate-card img{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 12px}
-        .gate-card h1{text-align:center;font-family:'Cinzel',serif;font-size:22px;letter-spacing:.08em;margin-bottom:6px;color:var(--navy)}
-        .gate-card .hint{text-align:center;color:var(--muted);font-size:13px;margin-bottom:18px}
-        .gate-card label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
-        .gate-card input{
-            width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(197,160,89,.28);
-            margin-bottom:12px;background:rgba(255,255,255,.7);color:var(--text);
-        }
-        .gate-card button[type=submit]{
-            width:100%;margin-top:6px;padding:13px;border:0;border-radius:12px;cursor:pointer;
-            background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#1a1304;font-weight:700;
-            letter-spacing:.06em;text-transform:uppercase;
-        }
-        .gate-error{background:#fde8e8;color:#9f1239;padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:12px}
-        .gate-install{
-            display:block;width:100%;margin-top:10px;padding:11px;border-radius:12px;cursor:pointer;
-            border:1px solid rgba(197,160,89,.35);background:transparent;color:var(--navy);
-            font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;
-        }
-        .gate-install[hidden]{display:none!important}
-
-        /* Modal */
-        .modal{
-            position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:18px;
-            background:rgba(6,15,36,.62);backdrop-filter:blur(6px);
-        }
-        .modal.is-on{display:grid}
-        .modal-card{
-            width:min(560px,100%);max-height:min(86vh,720px);overflow:auto;background:#fff;
-            border-radius:18px;border:1px solid rgba(197,160,89,.25);
-        }
-        .modal-card img{width:100%;height:220px;object-fit:cover;display:block;background:#e5e7eb}
-        .modal-body{padding:18px}
-        .modal-body h2{font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:6px}
-        .modal-body p{color:var(--muted);line-height:1.55;margin-bottom:14px}
-        .modal-close{
-            float:right;width:36px;height:36px;border-radius:10px;border:1px solid rgba(197,160,89,.3);
-            background:#fff;cursor:pointer;margin:12px;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/aj-login.css') }}?v={{ filemtime(public_path('css/aj-login.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/aj-upper.css') }}?v={{ filemtime(public_path('css/aj-upper.css')) }}">
+    <script src="{{ asset('js/aj-pwa.js') }}" data-sw="{{ asset('sw.js') }}" defer></script>
 </head>
-<body>
+<body class="login-page" style="--lg-photo:url('{{ asset('images/hotel-hero.png') }}')">
 @include('partials.staff-welcome')
-@php
-    $authed = (bool) session('space_admin');
-    $fromLogout = request()->query('logout') === '1';
-    $loginError = session('login_error') && session('login_space') === 'admin';
-    $forceLogin = $fromLogout || $loginError;
-    $openVideoPath = public_path('videos/direction-open.mp4');
-    $hasOpenVideo = is_file($openVideoPath);
-    $label = session('space_admin_nom') ?: session('space_admin_login') ?: 'Direction';
-    $profil = session('space_admin_profil') ?: 'Direction';
-@endphp
-
-@unless($authed)
-<div class="open{{ $forceLogin ? ' is-login' : '' }}" id="ajOpen" aria-live="polite">
-    <div class="open-media" aria-hidden="true">
-        @if($hasOpenVideo)
-            <video id="ajOpenVideo" autoplay muted playsinline preload="auto" poster="{{ asset('images/hotel-hero.png') }}">
-                <source src="{{ asset('videos/direction-open.mp4') }}" type="video/mp4">
-            </video>
-            <img id="ajOpenStill" src="{{ asset('images/hotel-hero.png') }}" alt="" hidden>
-        @else
-            <img id="ajOpenStill" src="{{ asset('images/hotel-hero.png') }}" alt="">
-        @endif
-    </div>
-    <div class="open-veil"></div>
-    <div class="open-spacer" aria-hidden="true"></div>
-    <div class="open-content">
-        <img class="open-logo" src="{{ asset('images/logo.png') }}" alt="Al Jazeera Hotel">
-        <div class="open-brand">Al Jazeera Hotel</div>
-        <p class="open-welcome">Bienvenue. Nous sommes heureux de vous accueillir — prenez un instant, puis ouvrez votre accès.</p>
-    </div>
-    <div class="open-foot">
-        <button type="button" class="open-install" id="ajPwaInstall" hidden>Installer l'application</button>
-        <div class="open-credit">Créé par A2S — 2026. Tous droits réservés.</div>
-    </div>
+<div class="login-bg" aria-hidden="true">
+    @if(is_file(public_path('videos/direction-open.mp4')))
+        <video autoplay muted loop playsinline poster="{{ asset('images/hotel-hero.png') }}"><source src="{{ asset('videos/direction-open.mp4') }}" type="video/mp4"></video>
+    @endif
 </div>
-
-<div class="gate{{ $forceLogin ? ' is-on' : '' }}" id="ajGate" @unless($forceLogin) aria-hidden="true" @endunless>
-    <form class="gate-card" id="ajGateCard" method="POST" action="{{ route('space.login', 'admin') }}" autocomplete="off" data-lpignore="true" data-1p-ignore>
-        @csrf
-        <input type="hidden" name="app_redirect" value="/admin">
-        <img src="{{ asset('images/logo.png') }}" alt="Logo">
-        <h1>Direction</h1>
-        <p style="margin:0 0 12px;color:#5b6472;font-size:13px;line-height:1.45">{{ \App\Support\StaffWelcome::loginHint('direction') }}</p>
-        @if($loginError)
-            <div class="gate-error">{{ session('login_error') }}</div>
-        @endif
-        <label for="aj_dir_login">Identifiant</label>
-        <input id="aj_dir_login" name="login" type="text" required value="" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore @if($forceLogin) autofocus @endif>
-        <label for="aj_dir_password">Mot de passe</label>
-        <input id="aj_dir_password" name="password" type="password" required value="" autocomplete="new-password" data-lpignore="true" data-1p-ignore>
-        <button type="submit">Entrer</button>
-    </form>
-</div>
-@endunless
-
-@if($authed)
-<div class="app is-on" id="ajApp">
-    <header class="top">
-        <button type="button" class="icon-btn" id="ajMenuBtn" title="Menu" aria-label="Ouvrir les sections" aria-expanded="false">☰</button>
-        <img src="{{ asset('images/logo.png') }}" alt="Logo hôtel">
-        <div class="brand">
-            <b>Al Jazeera Hotel</b>
-            <span>{{ $label }} · {{ $profil }}</span>
-        </div>
-        <div class="top-actions">
-            <button type="button" class="icon-btn" id="ajPwaInstall" title="Installer l'application" hidden>⬇</button>
-            <form method="POST" action="{{ route('space.logout', 'admin') }}" style="margin:0">
-                @csrf
-                <input type="hidden" name="app_redirect" value="/app/direction">
-                <button type="submit" class="icon-btn" title="Se déconnecter" aria-label="Se déconnecter">⏻</button>
-            </form>
-        </div>
-    </header>
-
-    <div class="menu-veil" id="ajMenuVeil" hidden></div>
-    <aside class="menu-panel" id="ajMenuPanel" aria-hidden="true">
-        <button type="button" class="menu-close" id="ajMenuClose" aria-label="Fermer le menu">&times;</button>
-        <h2>Sections</h2>
-        <button type="button" class="menu-link" data-stay="rooms"><span class="mi">⌂</span> Chambres</button>
-        <a href="{{ url('/admin?go=ch-reservations') }}"><span class="mi">R</span> C-Réser</a>
-        <a href="{{ url('/admin?go=ch-occupees') }}"><span class="mi">O</span> Chambres occupées</a>
-        <a href="{{ url('/admin?go=adm-balance-paiement') }}"><span class="mi">€</span> Paiements</a>
-        <a href="{{ url('/admin?go=pers-fiche') }}"><span class="mi">P</span> Personnel</a>
-        <a href="{{ url('/admin?go=fiche') }}"><span class="mi">A</span> Achats</a>
-        <a href="{{ url('/admin?go=stock-mouvement') }}"><span class="mi">S</span> Stock</a>
-        <a href="{{ url('/admin?go=fact-clt') }}"><span class="mi">F</span> Factures</a>
-        <a href="{{ url('/admin?go=dashboard') }}"><span class="mi">◆</span> Pilotage / KPI</a>
-    </aside>
-
-    <section class="kpis" id="ajKpis" aria-label="Indicateurs">
-        <div class="kpi"><span class="l">Total chambres</span><div class="n" id="kRooms">—</div></div>
-        <div class="kpi"><span class="l">Occupées</span><div class="n" id="kOcc">—</div></div>
-        <div class="kpi"><span class="l">Montant total</span><div class="n" id="kTotal">—</div></div>
-        <div class="kpi"><span class="l">Payé / Solde</span><div class="n" id="kPay"><small>—</small></div></div>
-    </section>
-
-    <main class="main">
-        <h2 class="sec-title">Chambres</h2>
-        <div class="rooms" id="ajRooms"></div>
-    </main>
-</div>
-
-<div class="modal" id="ajModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true">
-        <button type="button" class="modal-close" id="ajModalClose" aria-label="Fermer">&times;</button>
-        <div id="ajModalBody"></div>
-    </div>
-</div>
-
-<script>window.AJ_HOTEL_DEFAULTS=@json(config('hotel_rooms'));window.AJ_SERVER_CATALOG=@json(\App\Support\HotelState::publicCatalog());</script>
-<script src="{{ asset('js/hotel-content.js') }}?v={{ filemtime(public_path('js/hotel-content.js')) }}"></script>
-<script>
-(function(){
-    const csrf=document.querySelector('meta[name="csrf-token"]')?.content||'';
-    const roomsEl=document.getElementById('ajRooms');
-    const modal=document.getElementById('ajModal');
-    const modalBody=document.getElementById('ajModalBody');
-    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const money=n=> (window.ajMoneyDH?ajMoneyDH(n||0):((Number(n)||0).toFixed(2)+' DH'));
-
-    function catalog(){
-        return (window.AJ_HOTEL&&window.AJ_HOTEL.getCatalog)?window.AJ_HOTEL.getCatalog():[];
-    }
-
-    function renderRooms(){
-        const list=catalog().slice().sort((a,b)=>String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
-        roomsEl.innerHTML=list.map(r=>{
-            const img=r.img||'/images/rooms/default.svg';
-            return `<article class="room" data-num="${esc(r.num)}">
-                <div class="room-photo">
-                    <span class="room-badge">N° ${esc(r.num)}</span>
-                    <img src="${esc(img)}" alt="${esc(r.title||('Chambre '+r.num))}" loading="lazy">
-                </div>
-                <div class="room-body">
-                    <h3>${esc(r.title||('Chambre '+r.num))}</h3>
-                    <p>${esc(r.desc||r.longDesc||'Chambre Al Jazeera Hotel')}</p>
-                    <div class="room-price">${money(r.price)} <small>/ nuit</small></div>
-                    <div class="room-actions">
-                        <button type="button" class="btn-voir" data-voir="${esc(r.num)}">Voir</button>
-                        <button type="button" class="btn-resa" data-resa="${esc(r.num)}">Réserver</button>
+<main class="login-stage">
+    @php
+        $loginSpaces = [
+            'direction' => ['label' => 'Direction', 'hint' => 'Pilotage hôtelier', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5L3 8z"/><path d="M6 21h12"/></svg>'],
+            'administration' => ['label' => 'Administration', 'hint' => 'Bureau & Gestion', 'space' => 'administration', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg>'],
+            'reception' => ['label' => 'Réception', 'hint' => 'Accueil clients', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/><path d="M10 21h4"/></svg>'],
+            'commercial' => ['label' => 'S. Commercial', 'hint' => 'Ventes & Réservations', 'space' => 'commercial', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-6"/></svg>'],
+            'housekeeping' => ['label' => 'House Keeping', 'hint' => 'Étages & Ménage', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6"/><path d="M3 18h18"/><path d="M5 10V7a2 2 0 012-2h4v5"/></svg>'],
+            'technique' => ['label' => 'S. Technique', 'hint' => 'Maintenance', 'space' => 'commercial', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 01-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 015.4-5.4z"/><path d="M16 5l3 3"/></svg>'],
+            'restau' => ['label' => 'Restaurant', 'hint' => 'Carte & Recettes', 'space' => 'admin', 'icon' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a4 4 0 008 0V3"/><path d="M8 11v10"/><path d="M16 3v18"/><path d="M16 8h4"/></svg>'],
+        ];
+        $loginErrorSpace = session('login_space');
+        $loginSelected = collect($loginSpaces)->search(fn ($s) => $s['space'] === $loginErrorSpace) ?: 'direction';
+        $loginStatutUi = (string) session('login_statut_ui', '');
+        if ($loginErrorSpace && isset($loginSpaces[$loginStatutUi])) {
+            $loginSelected = $loginStatutUi;
+        }
+        $loginExercice = \App\Support\HotelExercice::normalize(session('login_exercice'));
+        $loginAction = route('space.login', $loginSpaces[$loginSelected]['space'] ?? 'admin');
+        $loginOtp = session('login_otp_pending');
+        $loginPickYear = \App\Support\HotelExercice::isPending(request());
+        if ($loginPickYear) {
+            $loginExercice = \App\Support\HotelExercice::current();
+        }
+    @endphp
+    <section class="mega" id="adminMega" aria-labelledby="loginTitle">
+        @php
+            $lgIco = [
+                'user' => '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>',
+                'lock' => '<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>',
+                'cal' => '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+                'mail' => '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>',
+                'go' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+            ];
+            $lgYears = $loginPickYear ? \App\Support\HotelExercice::allowed(request()) : \App\Support\HotelExercice::years();
+            $lgPills = count($lgYears) <= ($loginPickYear ? 4 : 3);
+        @endphp
+        <div class="login-panel">
+            <div class="login-head">
+                <div class="login-brand">
+                    <img class="login-logo" src="{{ asset('images/logo-login.png') }}" alt="Al Jazeera Hotel" width="64" height="80">
+                    <div>
+                        <h2 class="login-title" id="loginTitle">Al Jazeera<span>Hotel</span></h2>
+                        <div class="login-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                     </div>
                 </div>
-            </article>`;
-        }).join('')||'<p style="color:#6b7280">Aucune chambre dans le catalogue.</p>';
-    }
-
-    function openVoir(num){
-        const r=catalog().find(x=>String(x.num)===String(num));
-        if(!r)return;
-        const img=r.img||'/images/rooms/default.svg';
-        modalBody.innerHTML=`
-            <img src="${esc(img)}" alt="">
-            <div class="modal-body">
-                <h2>${esc(r.title||('Chambre '+r.num))}</h2>
-                <div class="room-price" style="margin-bottom:10px">${money(r.price)} / nuit · N° ${esc(r.num)}</div>
-                <p>${esc(r.longDesc||r.desc||'')}</p>
-                <div class="room-actions">
-                    <button type="button" class="btn-voir" id="ajCloseVoir">Fermer</button>
-                    <button type="button" class="btn-resa" data-resa="${esc(r.num)}">Réserver</button>
+                <div class="login-intro">
+                    <p class="login-welcome" id="loginWelcome">{{ $loginPickYear ? 'Bienvenue' : \App\Support\StaffWelcome::loginHint($loginSelected) }}</p>
+                    <p class="login-lead">Accédez à votre espace de gestion hôtelier</p>
                 </div>
-            </div>`;
-        modal.classList.add('is-on');
-        modal.setAttribute('aria-hidden','false');
-        document.getElementById('ajCloseVoir')?.addEventListener('click',closeModal);
-    }
-    function closeModal(){
-        modal.classList.remove('is-on');
-        modal.setAttribute('aria-hidden','true');
-        modalBody.innerHTML='';
-    }
-    function goResa(num){
-        location.href='/admin?go=ch-reservations&room='+encodeURIComponent(num);
-    }
-
-    roomsEl.addEventListener('click',e=>{
-        const v=e.target.closest('[data-voir]');
-        const r=e.target.closest('[data-resa]');
-        if(v){openVoir(v.getAttribute('data-voir'));return;}
-        if(r){goResa(r.getAttribute('data-resa'));}
-    });
-    modal.addEventListener('click',e=>{ if(e.target===modal)closeModal(); });
-    document.getElementById('ajModalClose')?.addEventListener('click',closeModal);
-    modal.addEventListener('click',e=>{
-        const r=e.target.closest('[data-resa]');
-        if(r)goResa(r.getAttribute('data-resa'));
-    });
-
-    async function loadKpis(){
-        try{
-            const res=await fetch('/admin/api/reservations',{headers:{'Accept':'application/json','X-CSRF-TOKEN':csrf},credentials:'same-origin'});
-            if(!res.ok)throw new Error('resa');
-            const data=await res.json();
-            const map=data.resas&&typeof data.resas==='object'?data.resas:{};
-            const rooms=catalog();
-            const occ=Object.values(map).filter(x=>x&&x.active&&String(x.statut||'')==='occupee');
-            let total=0,paye=0;
-            occ.forEach(x=>{
-                total+=Number(x.ttc||x.mnt||0)||0;
-                paye+=Number(x.paye||0)||0;
-            });
-            document.getElementById('kRooms').textContent=String(rooms.length);
-            document.getElementById('kOcc').textContent=String(occ.length);
-            document.getElementById('kTotal').textContent=money(total);
-            document.getElementById('kPay').innerHTML=money(paye)+' <small>/ '+money(Math.max(0,total-paye))+' dû</small>';
-        }catch(e){
-            document.getElementById('kRooms').textContent=String(catalog().length);
-        }
-    }
-
-    renderRooms();
-    loadKpis();
-})();
-</script>
-@endif
-
-<script>
-(function(){
-    const open=document.getElementById('ajOpen');
-    const gate=document.getElementById('ajGate');
-    const card=document.getElementById('ajGateCard');
-    const login=document.getElementById('aj_dir_login');
-    const pass=document.getElementById('aj_dir_password');
-    const vid=document.getElementById('ajOpenVideo');
-    const still=document.getElementById('ajOpenStill');
-    const fromLogout=new URLSearchParams(location.search).get('logout')==='1';
-
-    function wipeCreds(){
-        if(login){login.value='';login.setAttribute('value','');}
-        if(pass){pass.value='';pass.setAttribute('value','');}
-    }
-
-    let loginHideTimer=null;
-    function clearLoginHideTimer(){
-        if(loginHideTimer){window.clearTimeout(loginHideTimer);loginHideTimer=null;}
-    }
-    function armLoginHideTimer(){
-        clearLoginHideTimer();
-        loginHideTimer=window.setTimeout(function(){
-            if(gate&&gate.classList.contains('is-on'))hideLogin();
-        },3000);
-    }
-
-    function showLogin(){
-        if(open){
-            open.classList.add('is-login');
-            open.classList.remove('is-done','is-gone');
-        }
-        if(gate){
-            gate.classList.add('is-on');
-            gate.setAttribute('aria-hidden','false');
-            gate.style.display='grid';
-        }
-        wipeCreds();
-        window.setTimeout(wipeCreds,50);
-        window.setTimeout(wipeCreds,300);
-        window.setTimeout(wipeCreds,900);
-        window.setTimeout(function(){try{login&&login.focus();}catch(e){}},200);
-        armLoginHideTimer();
-    }
-
-    function hideLogin(){
-        clearLoginHideTimer();
-        if(open)open.classList.remove('is-login');
-        if(gate){
-            gate.classList.remove('is-on');
-            gate.setAttribute('aria-hidden','true');
-            gate.style.display='';
-        }
-        wipeCreds();
-    }
-
-    if(vid){
-        const fallback=function(){
-            vid.hidden=true;
-            if(still)still.hidden=false;
+                <p class="login-credit">créé par <b>A2SPRO2026</b> — tous droits réservés</p>
+            </div>
+            <div class="login-main">
+            @if($loginPickYear)
+            <h3 class="login-heading">Choix de l'exercice</h3>
+            <form class="login-form" id="spaceExerciceForm" method="POST" action="{{ route('space.login.exercice') }}">
+                @csrf
+                <p class="login-otp-lead">Bonjour <b>{{ session('space_admin_nom') }}</b>, choisissez l'exercice à ouvrir.</p>
+                <div id="loginExerciceBox">
+                    <label class="lbl" for="login_exercice">Exercice</label>
+                    <label class="field{{ $lgPills ? ' login-years-native' : '' }}">
+                        <span class="fi" aria-hidden="true">{!! $lgIco['cal'] !!}</span>
+                        <select id="login_exercice" name="exercice">
+                            @foreach($lgYears as $exerciceYear)
+                                <option value="{{ $exerciceYear }}" @selected($exerciceYear === $loginExercice)>{{ $exerciceYear }}</option>
+                            @endforeach
+                        </select>
+                    </label>
+                    @if($lgPills)
+                    <div class="login-years" role="radiogroup" aria-label="Exercice">
+                        @foreach(array_reverse($lgYears) as $exerciceYear)
+                            <button type="button" role="radio" data-year="{{ $exerciceYear }}" class="{{ $exerciceYear === $loginExercice ? 'is-on' : '' }}" aria-checked="{{ $exerciceYear === $loginExercice ? 'true' : 'false' }}">{{ $exerciceYear }}</button>
+                        @endforeach
+                    </div>
+                    @endif
+                </div>
+                <button type="submit" class="mega-btn">Ouvrir l'exercice {!! $lgIco['go'] !!}</button>
+            </form>
+            <form method="POST" action="{{ route('space.logout', 'admin') }}" class="login-resend">
+                @csrf
+                <button type="submit">Annuler</button>
+            </form>
+            @elseif(is_array($loginOtp))
+            <h3 class="login-heading">Vérification</h3>
+            <form class="login-form" id="spaceLoginCodeForm" method="POST" action="{{ route('space.login.code') }}" autocomplete="off">
+                @csrf
+                @if(session('login_error'))
+                    <p class="mega-error">{{ session('login_error') }}</p>
+                @elseif($errors->any())
+                    <p class="mega-error">{{ $errors->first() }}</p>
+                @endif
+                @if(session('login_notice'))
+                    <p class="mega-notice">{{ session('login_notice') }}</p>
+                @endif
+                <p class="login-otp-lead">Un code à 6 chiffres a été envoyé à <b>{{ $loginOtp['email_mask'] ?? 'votre e-mail' }}</b>. Il est valable 10 minutes.</p>
+                @if(app()->environment('local') && session('login_otp_preview'))
+                    <p class="mega-notice">Mode local : le code est <b>{{ session('login_otp_preview') }}</b></p>
+                @endif
+                <div>
+                    <label class="lbl" for="login_code">Code reçu par e-mail</label>
+                    <label class="field">
+                        <span class="fi" aria-hidden="true">{!! $lgIco['lock'] !!}</span>
+                        <input id="login_code" name="code" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
+                    </label>
+                </div>
+                <button type="submit" class="mega-btn">Valider le code {!! $lgIco['go'] !!}</button>
+            </form>
+            <form method="POST" action="{{ route('space.login.code.resend') }}" class="login-resend">
+                @csrf
+                <button type="submit">Renvoyer le code</button>
+            </form>
+            @else
+            <form class="login-form js-nomem-login" id="spaceLoginForm" method="POST" action="{{ $loginAction }}" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other">
+                @csrf
+                <input type="hidden" name="login" value="">
+                <input type="hidden" name="password" value="">
+                <input type="hidden" id="login_statut" name="statut_ui" value="{{ $loginSelected }}">
+                <div class="login-top">
+                <h3 class="login-heading">Connexion</h3>
+                <div id="loginExerciceBox" @if($loginSelected !== 'direction') hidden @endif>
+                    <label class="lbl" for="login_exercice"><span aria-hidden="true">{!! $lgIco['cal'] !!}</span>Exercice</label>
+                    <label class="field{{ $lgPills ? ' login-years-native' : '' }}">
+                        <select id="login_exercice" name="exercice" @disabled($loginSelected !== 'direction')>
+                            @foreach($lgYears as $exerciceYear)
+                                <option value="{{ $exerciceYear }}" @selected($exerciceYear === $loginExercice)>{{ $exerciceYear }}</option>
+                            @endforeach
+                        </select>
+                    </label>
+                    @if($lgPills)
+                    <div class="login-years" role="radiogroup" aria-label="Exercice">
+                        @foreach(array_reverse($lgYears) as $exerciceYear)
+                            <button type="button" role="radio" data-year="{{ $exerciceYear }}" class="{{ $exerciceYear === $loginExercice ? 'is-on' : '' }}" aria-checked="{{ $exerciceYear === $loginExercice ? 'true' : 'false' }}">{{ $exerciceYear }}</button>
+                        @endforeach
+                    </div>
+                    @endif
+                </div>
+                </div>
+                @if(session('login_error'))
+                    <p class="mega-error" role="alert">{{ session('login_error') }}</p>
+                @endif
+                <div>
+                    <span class="lbl">Statut</span>
+                    <div class="login-statuts has-pick" role="radiogroup" aria-label="Choisir un statut">
+                        @foreach($loginSpaces as $key => $space)
+                            <button type="button"
+                                class="login-statut{{ $loginSelected === $key ? ' is-on' : '' }}"
+                                data-key="{{ $key }}"
+                                data-space="{{ $space['space'] }}"
+                                role="radio"
+                                aria-checked="{{ $loginSelected === $key ? 'true' : 'false' }}">
+                                <span class="ico" aria-hidden="true">{!! $space['icon'] !!}</span>
+                                <span class="meta">
+                                    <b>{{ $space['label'] }}</b>
+                                    <small>{{ $space['hint'] }}</small>
+                                </span>
+                            </button>
+                        @endforeach
+                    </div>
+                </div>
+                <div class="login-fields">
+                <div>
+                    <label class="lbl" for="login_user">Identifiant</label>
+                    <label class="field">
+                        <span class="fi" aria-hidden="true">{!! $lgIco['user'] !!}</span>
+                        <input id="login_user" type="text" class="js-nomem-user" value="" placeholder="Votre identifiant" autocomplete="off" autocapitalize="off" spellcheck="false" readonly data-lpignore="true" data-1p-ignore required>
+                    </label>
+                </div>
+                <div>
+                    <label class="lbl" for="login_pass">Mot de passe</label>
+                    <label class="field">
+                        <span class="fi" aria-hidden="true">{!! $lgIco['lock'] !!}</span>
+                        <input id="login_pass" type="password" data-keep-password class="js-nomem-pass" value="" placeholder="••••••••" autocomplete="new-password" readonly data-lpignore="true" data-1p-ignore required>
+                        <button type="button" class="login-eye" id="loginEye" aria-label="Afficher le mot de passe" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </label>
+                </div>
+                </div>
+                <div class="login-row">
+                    <label class="login-remember">
+                        <input id="login_remember" type="checkbox">
+                        Se souvenir de moi
+                    </label>
+                    <button type="button" class="login-forgot" id="loginForgot" aria-expanded="{{ session('login_forgot') || $errors->has('email') ? 'true' : 'false' }}" aria-controls="loginForgotBox">Mot de passe oublié ?</button>
+                </div>
+                <button type="submit" class="mega-btn">Se connecter {!! $lgIco['go'] !!}</button>
+            </form>
+            <div class="login-forgot-box login-form" id="loginForgotBox" @if(! session('login_forgot') && ! $errors->has('email')) hidden @endif>
+                <form method="POST" action="{{ route('space.login.forgot') }}" id="loginForgotForm">
+                    @csrf
+                    <p>Indiquez votre e-mail. La Direction vous enverra un nouveau mot de passe. Saisissez-le ensuite dans Mot de passe.</p>
+                    <label class="field">
+                        <span class="fi" aria-hidden="true">{!! $lgIco['mail'] !!}</span>
+                        <input id="login_forgot_email" name="email" type="email" placeholder="Votre e-mail" aria-label="Votre e-mail" autocomplete="off" required>
+                    </label>
+                    @error('email')
+                        <p class="mega-error">{{ $message }}</p>
+                    @enderror
+                    <button type="submit" class="login-forgot-send">Demander à la Direction</button>
+                </form>
+                @if(session('login_forgot') && session('login_notice'))
+                    <p class="login-forgot-ok">{{ session('login_notice') }}</p>
+                @endif
+            </div>
+            @endif
+            <p class="login-credit-m">créé par <b>A2SPRO2026</b> — tous droits réservés</p>
+            </div>
+        </div>
+    </section>
+    <nav class="login-links" aria-label="Autres accès">
+        <a href="{{ url('/') }}" id="loginBackSite">← Retour au site</a>
+        <button type="button" id="ajPwaInstall" hidden>Installer l'application</button>
+    </nav>
+</main>
+    <script>
+    (function(){
+        const form=document.getElementById('spaceLoginForm');
+        const statut=document.getElementById('login_statut');
+        const chips=[...document.querySelectorAll('.login-statut')];
+        const routes={
+            @foreach($loginSpaces as $key => $space)
+            {{ $key }}:@json(route('space.login', $space['space'])),
+            @endforeach
         };
-        vid.addEventListener('error',fallback);
-        vid.querySelector('source')?.addEventListener('error',fallback);
-        const p=vid.play();
-        if(p&&typeof p.then==='function')p.catch(fallback);
-        vid.addEventListener('ended',function(){try{vid.currentTime=0;vid.play();}catch(e){}});
-    }
-
-    wipeCreds();
-    if(gate&&gate.classList.contains('is-on')){
-        window.setTimeout(wipeCreds,50);
-        window.setTimeout(wipeCreds,300);
-        window.setTimeout(wipeCreds,900);
-        armLoginHideTimer();
-    }
-
-    /* Tap n’importe où → login ; retap hors carte → masque ; 3 s d’inactivité → masque */
-    open?.addEventListener('click',function(e){
-        if(e.target.closest('#ajPwaInstall'))return;
-        showLogin();
-    });
-    gate?.addEventListener('click',function(e){
-        if(e.target.closest('.gate-card'))return;
-        hideLogin();
-    });
-    card?.addEventListener('click',function(e){e.stopPropagation();});
-    card?.addEventListener('input',armLoginHideTimer);
-    card?.addEventListener('keydown',armLoginHideTimer);
-    card?.addEventListener('pointerdown',armLoginHideTimer);
-
-    if(fromLogout){
-        if(history.replaceState)history.replaceState({},'',location.pathname);
-    }
-
-    window.addEventListener('pageshow',function(e){
-        if(e.persisted&&gate&&gate.classList.contains('is-on'))wipeCreds();
-    });
-
-    const menuBtn=document.getElementById('ajMenuBtn');
-    const menuPanel=document.getElementById('ajMenuPanel');
-    const menuVeil=document.getElementById('ajMenuVeil');
-    function setMenu(openMenu){
-        if(!menuPanel)return;
-        menuPanel.classList.toggle('is-on',openMenu);
-        menuPanel.setAttribute('aria-hidden',openMenu?'false':'true');
-        if(menuVeil){
-            menuVeil.hidden=!openMenu;
-            menuVeil.classList.toggle('is-on',openMenu);
+        const syncAction=()=>{
+            if(!form||!statut)return;
+            form.action=routes[statut.value]||routes.direction;
+        };
+        @php
+            $loginWelcomeHints = [
+                'direction' => \App\Support\StaffWelcome::loginHint('direction'),
+                'administration' => \App\Support\StaffWelcome::loginHint('administration'),
+                'reception' => \App\Support\StaffWelcome::loginHint('reception'),
+                'commercial' => \App\Support\StaffWelcome::loginHint('commercial'),
+                'housekeeping' => \App\Support\StaffWelcome::loginHint('housekeeping'),
+                'technique' => \App\Support\StaffWelcome::loginHint('technique'),
+                'restau' => \App\Support\StaffWelcome::loginHint('restau'),
+            ];
+        @endphp
+        const welcomeHints=@json($loginWelcomeHints);
+        const welcomeEl=document.getElementById('loginWelcome');
+        const statutBox=document.querySelector('.login-statuts');
+        const remember=document.getElementById('login_remember');
+        const rememberKey='aj_login_remember';
+        const readRemember=()=>{
+            try{return JSON.parse(localStorage.getItem(rememberKey)||'null');}catch(e){return null;}
+        };
+        const selectStatut=key=>{
+            if(!routes[key])return;
+            if(statut)statut.value=key;
+            statutBox?.classList.add('has-pick');
+            chips.forEach(btn=>{
+                const on=btn.dataset.key===key;
+                btn.classList.toggle('is-on',on);
+                btn.setAttribute('aria-checked',on?'true':'false');
+            });
+            if(welcomeEl&&welcomeHints[key])welcomeEl.textContent=welcomeHints[key];
+            const exBox=document.getElementById('loginExerciceBox');
+            const exSel=document.getElementById('login_exercice');
+            if(exBox)exBox.hidden=key!=='direction';
+            if(exSel)exSel.disabled=key!=='direction';
+            syncAction();
+        };
+        chips.forEach(btn=>btn.addEventListener('click',()=>selectStatut(btn.dataset.key)));
+        syncAction();
+        const yearSel=document.getElementById('login_exercice');
+        const yearBtns=[...document.querySelectorAll('.login-years [data-year]')];
+        const syncYears=()=>yearBtns.forEach(b=>{
+            const on=b.dataset.year===yearSel?.value;
+            b.classList.toggle('is-on',on);
+            b.setAttribute('aria-checked',on?'true':'false');
+        });
+        yearBtns.forEach(b=>b.addEventListener('click',()=>{if(yearSel)yearSel.value=b.dataset.year;syncYears();}));
+        window.addEventListener('pageshow',syncYears);
+        const wipe=all=>{
+            if(!form)return;
+            form.querySelectorAll('input:not([name="_token"]):not([type="hidden"]):not([type="checkbox"])').forEach(i=>{
+                if(!all&&i.dataset.touched)return;
+                i.value='';
+                if(i.classList.contains('js-nomem-pass'))i.type='password';
+                i.setAttribute('readonly','');
+                delete i.dataset.touched;
+            });
+        };
+        let statutKept=@json($loginErrorSpace && isset($loginSpaces[$loginStatutUi]));
+        chips.forEach(btn=>btn.addEventListener('click',()=>{statutKept=true;}));
+        const restoreRemember=()=>{
+            const saved=readRemember();
+            const u=form?.querySelector('.js-nomem-user');
+            if(!saved||!remember){
+                if(remember)remember.checked=false;
+                return;
+            }
+            remember.checked=true;
+            if(saved.statut&&!statutKept)selectStatut(saved.statut);
+            if(u&&saved.login){
+                u.value=saved.login;
+                u.dataset.touched='1';
+            }
+        };
+        const saveRemember=()=>{
+            const u=form?.querySelector('.js-nomem-user');
+            if(!remember?.checked){
+                localStorage.removeItem(rememberKey);
+                return;
+            }
+            localStorage.setItem(rememberKey,JSON.stringify({
+                statut:statut?.value||'direction',
+                login:(u?.value||'').trim()
+            }));
+        };
+        let submitting=false;
+        if(form){
+            const u=form.querySelector('.js-nomem-user'),p=form.querySelector('.js-nomem-pass');
+            const eye=document.getElementById('loginEye');
+            const forgot=document.getElementById('loginForgot');
+            const forgotBox=document.getElementById('loginForgotBox');
+            [u,p].forEach(i=>{
+                if(!i)return;
+                const unlock=()=>{i.removeAttribute('readonly');i.dataset.touched='1';};
+                ['pointerdown','touchstart','focus'].forEach(ev=>i.addEventListener(ev,unlock,{passive:true}));
+            });
+            eye?.addEventListener('click',()=>{
+                if(!p)return;
+                const show=p.type==='password';
+                p.type=show?'text':'password';
+                eye.setAttribute('aria-pressed',show?'true':'false');
+                eye.setAttribute('aria-label',show?'Masquer le mot de passe':'Afficher le mot de passe');
+            });
+            forgot?.addEventListener('click',()=>{
+                const open=forgotBox?.hidden;
+                if(forgotBox)forgotBox.hidden=!open;
+                if(open)forgotBox?.scrollIntoView({block:'nearest',behavior:'smooth'});
+                forgot.setAttribute('aria-expanded',open?'true':'false');
+            });
+            remember?.addEventListener('change',saveRemember);
+            u?.addEventListener('input',()=>{if(remember?.checked)saveRemember();});
+            chips.forEach(btn=>btn.addEventListener('click',()=>{if(remember?.checked)saveRemember();}));
+            form.addEventListener('submit',e=>{
+                syncAction();
+                if(submitting)return;
+                if(!u.value.trim()||!p.value){e.preventDefault();const t=u.value.trim()?p:u;t.removeAttribute('readonly');t.focus();return;}
+                saveRemember();
+                form.querySelector('input[name="login"]').value=u.value.trim();
+                form.querySelector('input[name="password"]').value=p.value;
+                submitting=true;
+                // Ne pas vider les champs visibles avant l'envoi (évite soumission vide / CSRF bizarre).
+            });
         }
-        if(menuBtn)menuBtn.setAttribute('aria-expanded',openMenu?'true':'false');
-    }
-    menuBtn?.addEventListener('click',()=>setMenu(!(menuPanel&&menuPanel.classList.contains('is-on'))));
-    document.getElementById('ajMenuClose')?.addEventListener('click',()=>setMenu(false));
-    menuVeil?.addEventListener('click',()=>setMenu(false));
-    document.querySelector('[data-stay="rooms"]')?.addEventListener('click',()=>{
-        setMenu(false);
-        document.getElementById('ajRooms')?.scrollIntoView({behavior:'smooth',block:'start'});
-    });
-})();
-</script>
-<script src="{{ asset('js/aj-upper.js') }}?v={{ filemtime(public_path('js/aj-upper.js')) }}"></script>
+        wipe(true);
+        restoreRemember();
+        window.addEventListener('pageshow',e=>{if(e.persisted)submitting=false;if(!submitting){wipe(true);restoreRemember();}});
+        window.addEventListener('load',()=>[0,300,1000,2500].forEach(ms=>setTimeout(()=>{if(!submitting){wipe(false);restoreRemember();}},ms)));
+    })();
+    </script>
+    <script>
+    (function(){
+        if(new URLSearchParams(location.search).has('logout'))history.replaceState({},'',location.pathname);
+        if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('loginBackSite').hidden=true;
+    })();
+    </script>
+    <script src="{{ asset('js/aj-upper.js') }}?v={{ filemtime(public_path('js/aj-upper.js')) }}"></script>
 </body>
 </html>

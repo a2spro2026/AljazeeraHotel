@@ -27,7 +27,7 @@ class HotelPasswordRequestController extends Controller
         $notice = 'Si cet e-mail est enregistré, la Direction a été prévenue. Le nouveau mot de passe vous sera envoyé par la Direction. Saisissez-le ensuite dans Mot de passe pour vous connecter.';
 
         if (! Schema::hasTable('hotel_password_requests') || ! Schema::hasTable('hotel_users')) {
-            return redirect()->route('home')
+            return redirect()->route('app.direction')
                 ->with('login_forgot', true)
                 ->with('login_notice', $notice);
         }
@@ -49,7 +49,7 @@ class HotelPasswordRequestController extends Controller
             );
         }
 
-        return redirect()->route('home')
+        return redirect()->route('app.direction')
             ->with('login_forgot', true)
             ->with('login_notice', $notice);
     }

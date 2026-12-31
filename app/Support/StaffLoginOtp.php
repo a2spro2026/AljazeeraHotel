@@ -36,14 +36,14 @@ class StaffLoginOtp
     {
         $email = trim((string) $user->email);
         if ($email === '' || ! filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            return redirect()->route('home')
+            return redirect()->route('app.direction')
                 ->with('login_space', $context['space'])
                 ->with('login_error', 'Aucun e-mail n’est enregistré sur ce compte. Demandez à la Direction de l’ajouter avant de vous connecter.');
         }
 
         self::issue($request, $user, $email, $context);
 
-        return redirect()->route('home')
+        return redirect()->route('app.direction')
             ->with('login_space', $context['space'])
             ->with('login_otp', true);
     }
@@ -76,7 +76,7 @@ class StaffLoginOtp
     {
         $pending = $request->session()->get('login_otp_pending');
         if (! is_array($pending)) {
-            return redirect()->route('home')
+            return redirect()->route('app.direction')
                 ->with('login_error', 'La demande de code a expiré. Reconnectez-vous.');
         }
 
@@ -85,7 +85,7 @@ class StaffLoginOtp
         if ((int) ($pending['expires'] ?? 0) < time()) {
             self::clear($request);
 
-            return redirect()->route('home')
+            return redirect()->route('app.direction')
                 ->with('login_space', $space)
                 ->with('login_error', 'Le code a expiré. Reconnectez-vous pour en recevoir un nouveau.');
         }
@@ -98,12 +98,12 @@ class StaffLoginOtp
             if ($attempts >= self::MAX_ATTEMPTS) {
                 self::clear($request);
 
-                return redirect()->route('home')
+                return redirect()->route('app.direction')
                     ->with('login_space', $space)
                     ->with('login_error', 'Trop d’essais. Reconnectez-vous pour recevoir un nouveau code.');
             }
 
-            return redirect()->route('home')
+            return redirect()->route('app.direction')
                 ->with('login_space', $space)
                 ->with('login_otp', true)
                 ->with('login_error', 'Code incorrect. Il reste '.(self::MAX_ATTEMPTS - $attempts).' essai(s).');
@@ -113,7 +113,7 @@ class StaffLoginOtp
         if (! $user) {
             self::clear($request);
 
-            return redirect()->route('home')
+            return redirect()->route('app.direction')
                 ->with('login_error', 'Compte introuvable. Reconnectez-vous.');
         }
 
@@ -129,7 +129,7 @@ class StaffLoginOtp
     {
         $pending = $request->session()->get('login_otp_pending');
         if (! is_array($pending)) {
-            return redirect()->route('home')
+            return redirect()->route('app.direction')
                 ->with('login_error', 'La demande de code a expiré. Reconnectez-vous.');
         }
 
@@ -138,7 +138,7 @@ class StaffLoginOtp
         if (! $user || $email === '') {
             self::clear($request);
 
-            return redirect()->route('home')
+            return redirect()->route('app.direction')
                 ->with('login_error', 'Impossible de renvoyer le code. Reconnectez-vous.');
         }
 
@@ -148,7 +148,7 @@ class StaffLoginOtp
             'app_redirect' => (string) ($pending['app_redirect'] ?? ''),
         ]);
 
-        return redirect()->route('home')
+        return redirect()->route('app.direction')
             ->with('login_space', $pending['space'] ?? 'admin')
             ->with('login_otp', true)
             ->with('login_notice', 'Un nouveau code vient d’être envoyé.');
@@ -173,18 +173,22 @@ class StaffLoginOtp
             'space_admin_auth',
             ($managerProfil && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
         );
-        $request->session()->flash(
-            'staff_welcome',
-            StaffWelcome::accessMessage((string) $user->nom, (string) $user->profil)
-        );
+        $welcome = (string) StaffWelcome::accessMessage((string) $user->nom, (string) $user->profil);
+        $route = config('admin_spaces.'.$space.'.route') ?? 'admin';
+        $route = is_string($route) ? $route : 'admin';
+        $direct = in_array($appRedirect, ['/app/direction', '/admin-app', '/admin'], true);
 
-        if (in_array($appRedirect, ['/app/direction', '/admin-app', '/admin'], true)) {
-            return redirect('/admin');
+        if ($direct || $route === 'admin') {
+            if (HotelExercice::askIfNeeded($request, $request->input('exercice'), '/admin', $welcome)) {
+                return redirect()->route('app.direction');
+            }
+        } else {
+            HotelExercice::remember($request, $request->input('exercice'));
         }
 
-        $route = config('admin_spaces.'.$space.'.route') ?? 'admin';
+        $request->session()->flash('staff_welcome', $welcome);
 
-        return redirect()->route(is_string($route) ? $route : 'admin');
+        return $direct ? redirect('/admin') : redirect()->route($route);
     }
 
     public static function clear(Request $request): void

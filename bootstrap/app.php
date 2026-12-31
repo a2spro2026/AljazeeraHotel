@@ -25,13 +25,13 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($request->is('espace/*/login')) {
                 $space = $request->route('space') ?? 'admin';
 
-                return redirect()->route('home')
+                return redirect()->route('app.direction')
                     ->with('login_space', $space)
                     ->with('login_error', 'Session expirée. Réactualisez la page (F5) puis reconnectez-vous.');
             }
 
             if ($request->is('espace/*/logout')) {
-                return redirect()->route('home')
+                return redirect()->route('app.direction')
                     ->with('login_error', 'Session expirée. Veuillez vous reconnecter.');
             }
 

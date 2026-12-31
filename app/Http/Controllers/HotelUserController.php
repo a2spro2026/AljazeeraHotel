@@ -129,7 +129,11 @@ class HotelUserController extends Controller
         if (! array_key_exists('autorisations', $data) || $data['autorisations'] === null) {
             unset($data['autorisations']);
         } else {
-            $data['autorisations'] = $this->normalizeAutorisations($data['autorisations']);
+            $data['autorisations'] = \App\Support\HotelExercice::guardGrants(
+                $request,
+                $this->normalizeAutorisations($data['autorisations']),
+                $existing?->autorisations
+            );
         }
 
         if ($existing) {
@@ -163,7 +167,11 @@ class HotelUserController extends Controller
             'autorisations.*.imprimer' => ['sometimes', 'boolean'],
             'autorisations.*.voir' => ['sometimes', 'boolean'],
         ]);
-        $auth = $this->normalizeAutorisations($data['autorisations']);
+        $auth = \App\Support\HotelExercice::guardGrants(
+            $request,
+            $this->normalizeAutorisations($data['autorisations']),
+            $user->autorisations
+        );
         $user->update(['autorisations' => $auth]);
         $this->syncSessionAuthIfCurrent($request, $user->fresh());
 

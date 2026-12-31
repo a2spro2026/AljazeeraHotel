@@ -252,7 +252,7 @@
     const resultat = round2(caTotal - couts);
     const best = series.reduce((a, b) => (b.ca > a.ca ? b : a), series[0] || { d: from, ca: 0 });
 
-    const recent = [...stays]
+    const recent = (window.AJ_EXERCICE && window.AJ_EXERCICE.year ? stays.filter(window.AJ_EXERCICE.stay) : [...stays])
       .sort((a, b) => String(b.dateRes || b.date || '').localeCompare(String(a.dateRes || a.date || '')))
       .slice(0, 6)
       .map((r) => {
@@ -267,7 +267,7 @@
     return {
       n, series, occAvg, rate, caHeb: caH, caRest, caCafe, caAutre, caTotal, paye, solde,
       nuitees, reseas: live.length, conf, ann: ann.length, perCat, achats, charges, salaires, couts, resultat, best,
-      from, to, parc, staff: { total: pers.length, actifs: actifs.length, conge: Math.max(0, pers.length - actifs.length), abs: 0 }
+      from, to, parc, recent, staff: { total: pers.length, actifs: actifs.length, conge: Math.max(0, pers.length - actifs.length), abs: 0 }
     };
   }
 
@@ -277,9 +277,15 @@
     const d1 = document.getElementById('agD1');
     const d2 = document.getElementById('agD2');
     if (!d1 || !d2) return { from: todayIso(), to: todayIso() };
-    const t = todayIso();
+    const ex = window.AJ_EXERCICE;
+    const ref = ex && ex.year ? ex.refDate() : null;
+    const t = ref ? `${ref.getFullYear()}-${String(ref.getMonth() + 1).padStart(2, '0')}-${String(ref.getDate()).padStart(2, '0')}` : todayIso();
     if (!d1.value) d1.value = t.slice(0, 8) + '01';
     if (!d2.value) d2.value = t;
+    if (ref) {
+      d1.value = ex.clamp(d1.value, 'from');
+      d2.value = ex.clamp(d2.value, 'to');
+    }
     if (d1.value > d2.value) d2.value = d1.value;
     return { from: d1.value, to: d2.value };
   }
