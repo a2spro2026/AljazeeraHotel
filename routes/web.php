@@ -182,7 +182,10 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         }
         $request->session()->flash(
             'staff_welcome',
-            StaffWelcome::accessMessage((string) $config['login'], (string) ($config['label'] ?? $gate))
+            StaffWelcome::accessMessage(
+                \App\Support\DeveloperMask::isDeveloper($config['login']) ? '' : (string) $config['login'],
+                (string) ($config['label'] ?? $gate)
+            )
         );
 
         $appRedirect = trim((string) $request->input('app_redirect', ''));
@@ -336,7 +339,7 @@ Route::middleware('admin.api')->group(function () {
             'ok' => true,
             'csrf' => csrf_token(),
             'lifetime_minutes' => (int) config('session.lifetime', 120),
-            'login' => (string) $request->session()->get('space_admin_login', ''),
+            'login' => \App\Support\DeveloperMask::name($request->session()->get('space_admin_login', '')),
         ])->header('Cache-Control', 'no-store, no-cache, must-revalidate');
     });
 

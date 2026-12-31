@@ -79,7 +79,7 @@ class HotelState
             ];
         }
 
-        $data = json_decode(File::get($path), true) ?: [];
+        $data = json_decode(DeveloperMask::scrubJson(File::get($path)), true) ?: [];
         $rawKeys = is_array($data['keys'] ?? null) ? $data['keys'] : [];
         $rawTs = is_array($data['timestamps'] ?? null) ? $data['timestamps'] : [];
 
@@ -424,8 +424,9 @@ class HotelState
 
         try {
             $existing = File::exists(self::path())
-                ? (json_decode(File::get(self::path()), true) ?: [])
+                ? (json_decode(DeveloperMask::scrubJson(File::get(self::path())), true) ?: [])
                 : [];
+            $patch = DeveloperMask::scrub($patch);
 
             $keys = is_array($existing['keys'] ?? null) ? $existing['keys'] : [];
             $timestamps = is_array($existing['timestamps'] ?? null) ? $existing['timestamps'] : [];

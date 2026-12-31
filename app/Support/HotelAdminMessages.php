@@ -40,7 +40,7 @@ class HotelAdminMessages
             $items[] = [
                 'id' => (string) ($row['id'] ?? ''),
                 'text' => (string) ($row['text'] ?? ''),
-                'from' => (string) ($row['from'] ?? ''),
+                'from' => DeveloperMask::name($row['from'] ?? ''),
                 'at' => (string) ($row['at'] ?? ''),
                 'applied' => $login !== '' && in_array($login, $appliedKeys, true),
             ];
@@ -60,7 +60,7 @@ class HotelAdminMessages
             $item = [
                 'id' => (string) Str::uuid(),
                 'text' => $text,
-                'from' => $from,
+                'from' => DeveloperMask::name($from),
                 'at' => now()->toIso8601String(),
                 'applied_by' => [],
             ];

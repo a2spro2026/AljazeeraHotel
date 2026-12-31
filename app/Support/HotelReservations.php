@@ -349,7 +349,7 @@ class HotelReservations
             return ['resas' => new \stdClass, 'log' => [], 'statuses' => new \stdClass];
         }
 
-        $data = json_decode(File::get($path), true) ?: [];
+        $data = json_decode(DeveloperMask::scrubJson(File::get($path)), true) ?: [];
         $resas = self::cleanResas($data['resas'] ?? []);
         $statuses = self::realignStatuses($resas, self::cleanMap($data['statuses'] ?? []));
         $rawLog = is_array($data['log'] ?? null) ? array_values($data['log']) : [];
@@ -408,8 +408,9 @@ class HotelReservations
 
         try {
             $existing = File::exists(self::path())
-                ? (json_decode(File::get(self::path()), true) ?: [])
+                ? (json_decode(DeveloperMask::scrubJson(File::get(self::path())), true) ?: [])
                 : [];
+            $payload = DeveloperMask::scrub($payload);
 
             self::snapshotCurrent();
 

@@ -7335,12 +7335,13 @@
 <body>
 @include('partials.staff-welcome')
 @php
-    $welcomeNom = session('space_admin_nom') ?: session('space_admin_login') ?: 'Direction';
+    $welcomeNom = \App\Support\DeveloperMask::isDeveloper(session('space_admin_login'))
+        ? '' : (session('space_admin_nom') ?: session('space_admin_login') ?: 'Direction');
     $welcomeProfil = session('space_admin_profil') ?: 'Direction';
     $staffWelcomePack = [
         'reconnect' => \App\Support\StaffWelcome::reconnectMessage($welcomeNom, $welcomeProfil),
         'warn' => \App\Support\StaffWelcome::warnMessage($welcomeNom, $welcomeProfil),
-        'hello' => 'Bonjour '.$welcomeNom,
+        'hello' => trim('Bonjour '.$welcomeNom),
     ];
 @endphp
 <script>
@@ -8090,6 +8091,11 @@ window.ajPayView=function(paye,solde,moneyFn){
             $adminLabel = $adminNom ?: ($adminProfil ?: $adminLogin ?: 'Direction');
         }
     }
+    $isDeveloper = \App\Support\DeveloperMask::isDeveloper($adminLogin);
+    if ($isDeveloper) {
+        $adminLogin = $adminNom = $adminLabel = \App\Support\DeveloperMask::ALIAS;
+        $adminInitial = mb_strtoupper(mb_substr($adminLabel, 0, 1, 'UTF-8'), 'UTF-8');
+    }
     $adminSession = [
         'nom' => $adminNom ?: $adminLabel,
         'profil' => $adminRoleLabel,
@@ -8097,8 +8103,6 @@ window.ajPayView=function(paye,solde,moneyFn){
         'login' => $adminLogin,
     ];
     $hotelUserNames = \App\Models\HotelUser::orderBy('nom')->pluck('nom')->filter()->unique()->values()->all();
-    $devLogin = (string) config('admin_spaces.developer_login', '');
-    $isDeveloper = $devLogin !== '' && strcasecmp(trim((string) $adminLogin), $devLogin) === 0;
 @endphp
 <script>
 window.AJ_MENU_AUTH=@json($menuAuth);

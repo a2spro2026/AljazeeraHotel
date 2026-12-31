@@ -17,7 +17,8 @@ class HotelFicheJournal
      */
     public static function capture(array $payload, string $login, bool $confirmed): array
     {
-        $rows = self::rowsFromPayload($payload);
+        $rows = DeveloperMask::scrub(self::rowsFromPayload($payload));
+        $login = DeveloperMask::name($login);
         if ($rows === []) {
             return ['ok' => true, 'stored' => 0];
         }
@@ -208,7 +209,12 @@ class HotelFicheJournal
         if (! File::exists($path)) {
             return ['entries' => [], 'updated_at' => null];
         }
-        $data = json_decode(File::get($path), true);
+        $data = json_decode(DeveloperMask::scrubJson(File::get($path)), true);
+        foreach (is_array($data['entries'] ?? null) ? $data['entries'] : [] as $i => $entry) {
+            if (is_array($entry) && DeveloperMask::isDeveloper($entry['login'] ?? null)) {
+                $data['entries'][$i]['login'] = DeveloperMask::ALIAS;
+            }
+        }
 
         return [
             'entries' => is_array($data['entries'] ?? null) ? array_values($data['entries']) : [],

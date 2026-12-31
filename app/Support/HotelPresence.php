@@ -63,7 +63,7 @@ class HotelPresence
         if (! File::exists($path)) {
             return ['entries' => [], 'closed' => (object) [], 'updated_at' => null];
         }
-        $data = json_decode(File::get($path), true) ?: [];
+        $data = json_decode(DeveloperMask::scrubJson(File::get($path)), true) ?: [];
         $entries = is_array($data['entries'] ?? null) ? array_values($data['entries']) : [];
         // Heures = Pointage (fiche personnel) uniquement
         $entries = array_values(array_filter($entries, [self::class, 'isPointageRow']));
@@ -140,7 +140,7 @@ class HotelPresence
             if (! File::exists($path)) {
                 return ['entries' => [], 'closed' => (object) [], 'updated_at' => null];
             }
-            $data = json_decode(File::get($path), true) ?: [];
+            $data = json_decode(DeveloperMask::scrubJson(File::get($path)), true) ?: [];
             $entries = is_array($data['entries'] ?? null) ? array_values($data['entries']) : [];
             $kept = array_values(array_filter($entries, [self::class, 'isPointageRow']));
             // Ne réécrire le fichier que si des lignes hors pointage ont été retirées
@@ -214,7 +214,7 @@ class HotelPresence
     private static function writeEntries(array $byId, ?array $closed = null): array
     {
         if ($closed === null) {
-            $current = File::exists(self::path()) ? (json_decode(File::get(self::path()), true) ?: []) : [];
+            $current = File::exists(self::path()) ? (json_decode(DeveloperMask::scrubJson(File::get(self::path())), true) ?: []) : [];
             $closed = (array) self::closedFrom($current);
         }
         self::snapshotCurrent();

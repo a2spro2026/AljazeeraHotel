@@ -55,7 +55,7 @@ class HotelDayArchiveTest extends TestCase
 
     public function test_fiche_archive_refuses_non_developer(): void
     {
-        config(['admin_spaces.developer_login' => 'zerragui']);
+        config(['admin_spaces.developer_login' => 'dev.test']);
         $before = $this->reservationsHash();
 
         $this->withSession(['space_admin' => true, 'space_admin_login' => 'chef'])
@@ -67,10 +67,10 @@ class HotelDayArchiveTest extends TestCase
 
     public function test_fiche_archive_returns_server_journal_for_developer(): void
     {
-        config(['admin_spaces.developer_login' => 'zerragui']);
+        config(['admin_spaces.developer_login' => 'dev.test']);
         $before = $this->reservationsHash();
 
-        $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+        $this->withSession(['space_admin' => true, 'space_admin_login' => 'dev.test'])
             ->getJson('/admin/api/fiche-archive')
             ->assertOk()
             ->assertJsonPath('ok', true)
@@ -82,7 +82,7 @@ class HotelDayArchiveTest extends TestCase
                 'reservations_web', 'counts', 'generated_at',
             ]);
 
-        $occupees = $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+        $occupees = $this->withSession(['space_admin' => true, 'space_admin_login' => 'dev.test'])
             ->getJson('/admin/api/fiche-archive')
             ->json('occupees');
         if (is_array($occupees) && $occupees !== []) {
@@ -95,10 +95,10 @@ class HotelDayArchiveTest extends TestCase
 
     public function test_fiche_archive_keeps_an_unconfirmed_entry_and_filters_it(): void
     {
-        config(['admin_spaces.developer_login' => 'zerragui']);
+        config(['admin_spaces.developer_login' => 'dev.test']);
         $before = $this->reservationsHash();
 
-        $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+        $this->withSession(['space_admin' => true, 'space_admin_login' => 'dev.test'])
             ->postJson('/admin/api/fiche-archive', [
                 'resas' => [
                     '909' => [
@@ -119,7 +119,7 @@ class HotelDayArchiveTest extends TestCase
             ->assertOk()
             ->assertJsonPath('ok', true);
 
-        $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+        $this->withSession(['space_admin' => true, 'space_admin_login' => 'dev.test'])
             ->getJson('/admin/api/fiche-archive?client=Archive%20Test&responsable=Responsable%20Archive&from=2026-12-01&to=2026-12-31')
             ->assertOk()
             ->assertJsonFragment([
@@ -145,10 +145,10 @@ class HotelDayArchiveTest extends TestCase
 
     public function test_fiche_archive_full_period_gives_kpi_fields(): void
     {
-        config(['admin_spaces.developer_login' => 'zerragui']);
+        config(['admin_spaces.developer_login' => 'dev.test']);
         $before = $this->reservationsHash();
 
-        $payload = $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+        $payload = $this->withSession(['space_admin' => true, 'space_admin_login' => 'dev.test'])
             ->getJson('/admin/api/fiche-archive?from=2000-01-01&to=2031-12-31')
             ->assertOk()
             ->assertJsonStructure(['occupees', 'balance_sejours', 'bons', 'recettes', 'commandes_app', 'counts' => ['commandes_app']])
@@ -173,11 +173,11 @@ class HotelDayArchiveTest extends TestCase
 
     public function test_fiche_archive_page_has_six_kpis_and_no_global_filters(): void
     {
-        config(['admin_spaces.developer_login' => 'zerragui']);
+        config(['admin_spaces.developer_login' => 'dev.test']);
         $this->assertSame(':memory:', config('database.connections.sqlite.database'));
         $this->artisan('migrate')->assertSuccessful();
 
-        $html = $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+        $html = $this->withSession(['space_admin' => true, 'space_admin_login' => 'dev.test'])
             ->get('/admin')
             ->assertOk()
             ->getContent();
@@ -195,11 +195,11 @@ class HotelDayArchiveTest extends TestCase
 
     public function test_dashboard_shows_info_ticker_instead_of_room_filters(): void
     {
-        config(['admin_spaces.developer_login' => 'zerragui']);
+        config(['admin_spaces.developer_login' => 'dev.test']);
         $this->assertSame(':memory:', config('database.connections.sqlite.database'));
         $this->artisan('migrate')->assertSuccessful();
 
-        $html = $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+        $html = $this->withSession(['space_admin' => true, 'space_admin_login' => 'dev.test'])
             ->get('/admin')
             ->assertOk()
             ->getContent();
@@ -226,10 +226,10 @@ class HotelDayArchiveTest extends TestCase
 
     public function test_fiche_archive_filters_hotel_activity_by_day(): void
     {
-        config(['admin_spaces.developer_login' => 'zerragui']);
+        config(['admin_spaces.developer_login' => 'dev.test']);
         $before = $this->reservationsHash();
 
-        $payload = $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+        $payload = $this->withSession(['space_admin' => true, 'space_admin_login' => 'dev.test'])
             ->getJson('/admin/api/fiche-archive?jour=2026-12-20')
             ->assertOk()
             ->assertJsonPath('ok', true)

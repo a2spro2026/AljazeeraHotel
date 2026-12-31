@@ -39,7 +39,7 @@ class RestauOrders
             ],
             'items' => $o->items ?? [],
             'total' => $o->total,
-            'updated_by' => $o->updated_by,
+            'updated_by' => $o->updated_by === null ? null : DeveloperMask::name($o->updated_by),
         ];
     }
 
@@ -127,7 +127,7 @@ class RestauOrders
         if (! $o) {
             return null;
         }
-        $o->update(['status' => $status, 'is_read' => true, 'updated_by' => $by]);
+        $o->update(['status' => $status, 'is_read' => true, 'updated_by' => DeveloperMask::name($by)]);
 
         return self::toArray($o);
     }

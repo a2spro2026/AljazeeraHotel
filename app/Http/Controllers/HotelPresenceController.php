@@ -159,6 +159,9 @@ class HotelPresenceController extends Controller
     private function resolveSaisiPar(Request $request, array $data): array
     {
         $login = trim((string) $request->session()->get('space_admin_login', ''));
+        if (\App\Support\DeveloperMask::isDeveloper($login)) {
+            return [\App\Support\DeveloperMask::ALIAS, \App\Support\DeveloperMask::ALIAS];
+        }
         $nom = trim((string) $request->session()->get('space_admin_nom', ''));
         if ($login === '') {
             $login = trim((string) ($data['saisiParLogin'] ?? ''));

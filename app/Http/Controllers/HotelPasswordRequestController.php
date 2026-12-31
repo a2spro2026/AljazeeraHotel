@@ -105,7 +105,7 @@ class HotelPasswordRequestController extends Controller
         Mail::to($email)->send(new DirectionPasswordMail((string) $user->nom, (string) $user->login, $password));
 
         $row->status = 'sent';
-        $row->sent_by = (string) $request->session()->get('space_admin_login', 'Direction');
+        $row->sent_by = \App\Support\DeveloperMask::name($request->session()->get('space_admin_login', 'Direction'));
         $row->sent_at = now();
         $row->save();
 

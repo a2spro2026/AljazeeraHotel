@@ -30,7 +30,7 @@ class HotelAdminMessageTest extends TestCase
 
     public function test_staff_cannot_send_admin_message(): void
     {
-        config(['admin_spaces.developer_login' => 'zerragui']);
+        config(['admin_spaces.developer_login' => 'dev.test']);
         $before = $this->reservationsHash();
 
         $this->withSession(['space_admin' => true, 'space_admin_login' => 'chef'])
@@ -43,10 +43,10 @@ class HotelAdminMessageTest extends TestCase
 
     public function test_developer_can_send_and_staff_can_apply(): void
     {
-        config(['admin_spaces.developer_login' => 'zerragui']);
+        config(['admin_spaces.developer_login' => 'dev.test']);
         $before = $this->reservationsHash();
 
-        $created = $this->withSession(['space_admin' => true, 'space_admin_login' => 'zerragui'])
+        $created = $this->withSession(['space_admin' => true, 'space_admin_login' => 'dev.test'])
             ->postJson('/admin/api/admin-messages', [
                 'text' => 'Avertir le staff : fermeture de session et reconnexion après 2 heures.',
             ])
