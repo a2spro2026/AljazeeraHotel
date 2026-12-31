@@ -173,10 +173,10 @@ class StaffLoginOtp
             'space_admin_auth',
             ($managerProfil && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
         );
-        $welcome = (string) StaffWelcome::accessMessage(
+        $welcome = HotelExercice::welcome($request, (string) StaffWelcome::accessMessage(
             DeveloperMask::isDeveloper($user->login) ? '' : (string) $user->nom,
             (string) $user->profil
-        );
+        ));
         $route = config('admin_spaces.'.$space.'.route') ?? 'admin';
         $route = is_string($route) ? $route : 'admin';
         $direct = in_array($appRedirect, ['/app/direction', '/admin-app', '/admin'], true);

@@ -57,6 +57,13 @@ class HotelStayArchiveTest extends TestCase
             ->assertOk()
             ->assertJsonPath('items.0.title', 'Archive séjours 30/12/2026')
             ->assertJsonPath('items.0.date', '31/12/2026');
+
+        $this->withSession($this->direction())->get('/admin/api/archive-sejours/2026-12-31/voir')
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+        $this->withSession($this->direction())->get('/admin/api/archive-sejours/2026-12-31')
+            ->assertOk()
+            ->assertDownload('Archive-sejours-2026-12-31.pdf');
     }
 
     public function test_created_pdf_is_emailed_to_direction(): void

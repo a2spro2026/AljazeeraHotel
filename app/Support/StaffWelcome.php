@@ -38,6 +38,11 @@ class StaffWelcome
         return $hello.'votre session '.$role.' va bientôt se mettre en pause. Confirmez votre présence pour continuer sereinement.';
     }
 
+    public static function newYearMessage(int $year): string
+    {
+        return 'Bonjour, bienvenue en '.$year.'. Bonne année et félicitations pour le nouvel an. L’exercice '.$year.' est ouvert.';
+    }
+
     public static function loginHint(?string $statutKey): string
     {
         return match ((string) $statutKey) {

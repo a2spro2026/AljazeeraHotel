@@ -13,6 +13,10 @@ class EnsureAdminApiAccess
     {
         abort_unless($request->session()->get('space_admin'), 403, 'Connexion admin requise.');
 
+        if (\App\Support\HotelExercice::expired($request)) {
+            return \App\Support\HotelExercice::reconnect($request);
+        }
+
         $login = trim((string) $request->session()->get('space_admin_login', ''));
         abort_unless($login !== '', 403, 'Connexion admin requise.');
         abort_unless(AdminAccess::staffSessionValid($request), 403, 'Votre mot de passe a été modifié. Reconnectez-vous.');

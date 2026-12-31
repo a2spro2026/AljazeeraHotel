@@ -157,7 +157,7 @@ class HotelExerciceTest extends TestCase
         $this->get('/admin')->assertOk()->assertSee('id="ajExerciceVal">2026<', false)->assertSee('const year=2026;', false);
     }
 
-    public function test_midnight_moves_an_open_session_to_the_new_exercice(): void
+    public function test_midnight_asks_everyone_to_reconnect_then_wishes_the_new_year(): void
     {
         $this->travelTo(\Carbon\Carbon::parse('2026-12-31 23:30:00', HotelExercice::HOTEL_TZ));
         $this->makeUser('dir.ex', 'Direction');
@@ -166,7 +166,16 @@ class HotelExerciceTest extends TestCase
         $this->get('/admin')->assertOk()->assertSee('id="ajExerciceVal">2026<', false);
 
         $this->travelTo(\Carbon\Carbon::parse('2027-01-01 00:05:00', HotelExercice::HOTEL_TZ));
-        $this->get('/admin')->assertOk()->assertSee('id="ajExerciceVal">2027<', false)->assertSee('const year=2027;', false);
+        $this->get('/admin')->assertRedirect(route('app.direction'));
+        $this->get('/admin-app')->assertOk()->assertSee('exercice 2027 commence. Reconnectez-vous.', false);
+
+        $this->post('/espace/admin/login', ['login' => 'dir.ex', 'password' => 'Secret1234', 'exercice' => '2027'])
+            ->assertRedirect('/admin')
+            ->assertSessionHas('staff_welcome', \App\Support\StaffWelcome::newYearMessage(2027));
+        $this->get('/admin')->assertOk()
+            ->assertSee('id="ajExerciceVal">2027<', false)
+            ->assertSee('const year=2027;', false)
+            ->assertSee('félicitations pour le nouvel an', false);
 
         $this->post('/espace/admin/login', ['login' => 'dir.ex', 'password' => 'Secret1234', 'exercice' => '2026'])
             ->assertSessionHas(HotelExercice::SESSION_KEY, 2026);

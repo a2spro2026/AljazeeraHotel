@@ -2,7 +2,9 @@
 
 namespace App\Support;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Exercice (année) choisi à la connexion par la Direction et le développeur.
@@ -16,6 +18,10 @@ class HotelExercice
     public const PENDING_KEY = 'space_admin_exercice_pending';
 
     public const SEEN_KEY = 'space_admin_exercice_seen';
+
+    public const ROLLOVER_COOKIE = 'aj_year_rollover';
+
+    public const ROLLOVER_SESSION = 'space_year_rollover';
 
     public const HOTEL_TZ = 'Africa/Casablanca';
 
@@ -175,9 +181,66 @@ class HotelExercice
         return $auth;
     }
 
+    /** Session encore ouverte alors que l'année de l'hôtel a changé à minuit. */
+    public static function expired(Request $request): bool
+    {
+        if (! $request->session()->get('space_admin')
+            && ! $request->session()->get('space_facturation')
+            && ! $request->session()->get('space_commercial')) {
+            return false;
+        }
+
+        $current = self::current();
+        $seen = (int) $request->session()->get(self::SEEN_KEY, 0);
+        $chosen = $request->session()->get(self::SESSION_KEY);
+        $chosenYear = is_numeric($chosen) ? (int) $chosen : 0;
+
+        return ($seen > 0 && $seen < $current)
+            || ($seen === 0 && $chosenYear > 0 && $chosenYear < $current);
+    }
+
+    public static function reconnectMessage(): string
+    {
+        return 'L\'exercice '.self::current().' commence. Reconnectez-vous.';
+    }
+
+    public static function reconnect(Request $request): RedirectResponse|Response
+    {
+        $year = (string) self::current();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        $request->session()->put(self::ROLLOVER_SESSION, self::current());
+        cookie()->queue(cookie(self::ROLLOVER_COOKIE, $year, 180));
+
+        if ($request->expectsJson() || str_starts_with('/'.ltrim($request->path(), '/'), '/admin/api/')) {
+            return response()->json([
+                'ok' => false,
+                'reconnect' => true,
+                'message' => self::reconnectMessage(),
+            ], 401)->withCookie(cookie(self::ROLLOVER_COOKIE, $year, 180));
+        }
+
+        return redirect()->route('app.direction')
+            ->with('login_error', self::reconnectMessage())
+            ->withCookie(cookie(self::ROLLOVER_COOKIE, $year, 180));
+    }
+
+    public static function welcome(Request $request, string $normal): string
+    {
+        $flag = (int) $request->session()->pull(self::ROLLOVER_SESSION, 0);
+        $cookieYear = (int) $request->cookie(self::ROLLOVER_COOKIE, 0);
+        if ($flag === self::current() || $cookieYear === self::current()) {
+            cookie()->queue(cookie()->forget(self::ROLLOVER_COOKIE));
+
+            return StaffWelcome::newYearMessage(self::current());
+        }
+
+        return $normal;
+    }
+
     /**
      * À minuit, heure de l'hôtel, une session restée sur l'année qui vient de finir
-     * passe à la nouvelle année. Un exercice ancien rouvert ensuite reste choisi.
+     * doit se reconnecter. Un exercice ancien rouvert ensuite reste choisi.
      */
     public static function roll(Request $request): void
     {
@@ -185,23 +248,7 @@ class HotelExercice
             return;
         }
 
-        $current = self::current();
-        $seen = (int) $request->session()->get(self::SEEN_KEY, 0);
-        $chosen = $request->session()->get(self::SESSION_KEY);
-        $chosenYear = is_numeric($chosen) ? (int) $chosen : 0;
-        $previous = $seen > 0 ? $seen : $current - 1;
-        $crossed = ($seen > 0 && $seen < $current)
-            || ($seen === 0 && $chosenYear > 0 && $chosenYear === $current - 1);
-
-        if ($crossed && ($chosenYear === 0 || $chosenYear === $previous)) {
-            if (self::hasChoice($request) && in_array($current, self::allowed($request), true)) {
-                $request->session()->put(self::SESSION_KEY, $current);
-            } else {
-                $request->session()->forget(self::SESSION_KEY);
-            }
-        }
-
-        $request->session()->put(self::SEEN_KEY, $current);
+        $request->session()->put(self::SEEN_KEY, self::current());
     }
 
     /** Année affichée : celle choisie à la connexion si elle reste autorisée, sinon l'année en cours. */

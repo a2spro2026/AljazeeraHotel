@@ -183,9 +183,12 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         }
         $request->session()->flash(
             'staff_welcome',
-            StaffWelcome::accessMessage(
-                \App\Support\DeveloperMask::isDeveloper($config['login']) ? '' : (string) $config['login'],
-                (string) ($config['label'] ?? $gate)
+            \App\Support\HotelExercice::welcome(
+                $request,
+                StaffWelcome::accessMessage(
+                    \App\Support\DeveloperMask::isDeveloper($config['login']) ? '' : (string) $config['login'],
+                    (string) ($config['label'] ?? $gate)
+                )
             )
         );
 
@@ -352,6 +355,7 @@ Route::middleware('admin.api')->group(function () {
     Route::get('/admin/api/fiche-archive', [HotelDayArchiveController::class, 'index']);
     Route::post('/admin/api/fiche-archive', [HotelDayArchiveController::class, 'capture']);
     Route::get('/admin/api/archive-sejours', [HotelStayArchiveController::class, 'index']);
+    Route::get('/admin/api/archive-sejours/{id}/voir', [HotelStayArchiveController::class, 'view'])->where('id', '\d{4}-\d{2}-\d{2}');
     Route::get('/admin/api/archive-sejours/{id}', [HotelStayArchiveController::class, 'download'])->where('id', '\d{4}-\d{2}-\d{2}');
 
     Route::prefix('admin/api/admin-messages')->controller(HotelAdminMessageController::class)->group(function () {
@@ -437,6 +441,10 @@ foreach ($protected as $name => $view) {
             return redirect()->route('app.direction')
                 ->with('login_space', $name)
                 ->with('login_error', "Veuillez vous connecter à l'espace $label.");
+        }
+
+        if (\App\Support\HotelExercice::expired(request())) {
+            return \App\Support\HotelExercice::reconnect(request());
         }
 
         if (! \App\Support\AdminAccess::staffSessionValid(request())) {

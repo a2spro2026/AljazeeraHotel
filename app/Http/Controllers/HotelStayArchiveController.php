@@ -6,6 +6,7 @@ use App\Support\AdminAccess;
 use App\Support\HotelStayArchive;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class HotelStayArchiveController extends Controller
 {
@@ -28,6 +29,19 @@ class HotelStayArchiveController extends Controller
 
         return response()->download($path, 'Archive-sejours-'.$id.'.pdf', [
             'Content-Type' => 'application/pdf',
+        ]);
+    }
+
+    public function view(Request $request, string $id): Response
+    {
+        abort_unless($this->allowed($request), 403, 'Autorisation insuffisante.');
+        $path = HotelStayArchive::pdfPath($id);
+        abort_unless($path !== null, 404);
+
+        return response()->file($path, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="Archive-sejours-'.$id.'.pdf"',
+            'Cache-Control' => 'no-store, no-cache, must-revalidate',
         ]);
     }
 

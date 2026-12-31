@@ -6211,6 +6211,36 @@
             width:min(860px,100%);flex:1;min-height:0;background:#fff;border:0;border-radius:12px;
             box-shadow:0 18px 40px rgba(0,0,0,.28);
         }
+        #ajSheetPreview{
+            display:none;position:fixed;inset:0;z-index:100060;
+            background:rgba(6,15,36,.78);padding:16px 16px 18px;
+            flex-direction:column;align-items:center;gap:12px;
+        }
+        #ajSheetPreview.show{display:flex}
+        #ajSheetPreview .aj-sheet-bar{
+            width:min(1120px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;
+            background:#0b1c3f;color:#f6efdd;border-radius:14px;padding:10px 12px 10px 16px;
+            border:1px solid rgba(197,160,89,.45);
+        }
+        #ajSheetPreview .aj-sheet-bar strong{font:700 15px 'Montserrat',sans-serif;letter-spacing:.3px}
+        #ajSheetPreview .aj-sheet-bar span{display:block;margin-top:2px;font:600 11px 'Montserrat',sans-serif;color:#e0c07a}
+        #ajSheetPreview .aj-sheet-actions{display:flex;gap:8px;flex-shrink:0}
+        #ajSheetPreview .aj-sheet-actions button{
+            height:38px;border-radius:10px;padding:0 14px;cursor:pointer;
+            font:700 12px 'Montserrat',sans-serif;letter-spacing:.3px;
+        }
+        #ajSheetPreview .aj-sheet-close{border:1px solid rgba(246,239,221,.35);background:transparent;color:#f6efdd}
+        #ajSheetPreview .aj-sheet-print,#ajSheetPreview .aj-sheet-dl{border:0;background:#c5a059;color:#0b1c3f}
+        #ajSheetPreview .aj-sheet-dl{background:#f6efdd}
+        #ajSheetPreview iframe{
+            width:min(1120px,100%);flex:1;min-height:0;background:#fff;border:0;border-radius:12px;
+            box-shadow:0 18px 40px rgba(0,0,0,.28);
+        }
+        #adm-archive-sejours .arch-voir{
+            width:32px;height:32px;border:0;background:transparent;color:#0a1736;cursor:pointer;
+            display:inline-flex;align-items:center;justify-content:center;
+        }
+        #adm-archive-sejours .arch-voir svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
         .bc-modal{
             position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
             background:rgba(6,15,36,.45);padding:20px;
@@ -6286,7 +6316,7 @@
             border-radius:16px;
         }
         #fact-clt #fc_table{
-            min-width:1480px;width:100%;height:auto;table-layout:auto;
+            min-width:1600px;width:100%;height:auto;table-layout:auto;
             border-collapse:separate;border-spacing:0;
         }
         #fact-clt #fc_table thead th{
@@ -6557,6 +6587,15 @@
             margin-top:auto;padding:14px 28px;background:#0b2a4a;color:rgba(255,255,255,.85);
             font:600 11px 'Montserrat',sans-serif;text-align:center;z-index:1;
         }
+        #fcViewModal .fc-v-seal{
+            position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:8px 28px 16px;background:#f7f9fc;
+        }
+        #fcViewModal .fc-v-seal-box{position:relative;width:190px;height:190px}
+        #fcViewModal .fc-v-stamp{position:relative;z-index:1;width:156px;height:auto;display:block}
+        #fcViewModal .fc-v-sign{position:absolute;z-index:2;left:8px;top:28px;width:168px;height:auto;pointer-events:none}
+        #fcViewModal .fc-v-visa{min-width:180px;text-align:center;padding:8px 6px 4px}
+        #fcViewModal .fc-v-visa span{display:block;font:700 12px 'Montserrat',sans-serif;color:#0b2a4a;letter-spacing:.4px}
+        #fcViewModal .fc-v-visa i{display:block;margin:42px auto 0;width:150px;border-bottom:1px solid #0b2a4a}
         @media(max-width:700px){
             #fcViewModal .fc-view-sheet{min-height:0}
             #fcViewModal .fc-v-parties,#fcViewModal .fc-v-summary{display:grid;grid-template-columns:1fr}
@@ -7395,6 +7434,60 @@ window.AJ_ICO=(function(){
         pause:`<svg ${S}><circle cx="12" cy="12" r="9"/><path d="M10 9v6"/><path d="M14 9v6"/></svg>`
     };
 })();
+window.ajOpenSheetPreview=function(opts){
+    const o=opts||{};
+    let ov=document.getElementById('ajSheetPreview');
+    if(!ov){
+        ov=document.createElement('div');
+        ov.id='ajSheetPreview';
+        ov.setAttribute('aria-hidden','true');
+        ov.innerHTML=`<div class="aj-sheet-bar">
+            <div><strong id="ajSheetPreviewTitle">Feuille</strong><span id="ajSheetPreviewSub"></span></div>
+            <div class="aj-sheet-actions">
+                <button type="button" class="aj-sheet-close" id="ajSheetPreviewClose">Fermer</button>
+                <button type="button" class="aj-sheet-print" id="ajSheetPreviewPrint">Imprimer</button>
+                <button type="button" class="aj-sheet-dl" id="ajSheetPreviewDl">Télécharger</button>
+            </div>
+        </div>
+        <iframe id="ajSheetPreviewFrame" title="Aperçu de la feuille"></iframe>`;
+        document.body.appendChild(ov);
+        const close=()=>{
+            ov.classList.remove('show');
+            ov.setAttribute('aria-hidden','true');
+            const frame=document.getElementById('ajSheetPreviewFrame');
+            if(frame){frame.removeAttribute('src');frame.removeAttribute('srcdoc');}
+        };
+        ov.querySelector('#ajSheetPreviewClose')?.addEventListener('click',close);
+        ov.addEventListener('click',e=>{if(e.target===ov)close();});
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('show'))close();});
+        ov.querySelector('#ajSheetPreviewPrint')?.addEventListener('click',()=>{
+            const frame=document.getElementById('ajSheetPreviewFrame');
+            const win=frame?.contentWindow;
+            if(!win){alert('Impression impossible.');return;}
+            try{win.focus();}catch(e){}
+            setTimeout(()=>{try{win.print();}catch(e){alert('Impression impossible.');}},200);
+        });
+        ov.querySelector('#ajSheetPreviewDl')?.addEventListener('click',()=>{
+            if(typeof ov._ajDownload==='function')ov._ajDownload();
+        });
+    }
+    const title=document.getElementById('ajSheetPreviewTitle');
+    const sub=document.getElementById('ajSheetPreviewSub');
+    const dl=document.getElementById('ajSheetPreviewDl');
+    const frame=document.getElementById('ajSheetPreviewFrame');
+    if(title)title.textContent=o.title||'Feuille';
+    if(sub)sub.textContent=o.subtitle||'';
+    if(dl)dl.textContent=o.downloadLabel||'Télécharger';
+    ov._ajDownload=typeof o.onDownload==='function'?o.onDownload:null;
+    if(frame){
+        frame.removeAttribute('src');
+        frame.removeAttribute('srcdoc');
+        if(o.html)frame.srcdoc=o.html;
+        else if(o.src)frame.src=o.src;
+    }
+    ov.classList.add('show');
+    ov.setAttribute('aria-hidden','false');
+};
 </script>
 <script>
 (function(){
@@ -7768,18 +7861,17 @@ window.AJ_EXERCICE=(function(){
         if(!y||!s)return s;
         const d=s.date||s.dateRes;
         if(has(d))return s;
-        if(s.active&&live)return s;
         if(!before(d)||s.cancelled)return null;
-        if(s.active)return s;
-        /* Chambre occupée au passage d'année : le séjour suit dans le nouvel exercice. */
-        const end=yearOf(s.depart);
-        if(end&&end>=y)return s;
+        /* Séjour clôturé : il reste dans l'exercice où il a été clôturé. */
+        if(!s.active)return null;
+        /* Séjour encore en cours : seul le solde de l'exercice précédent est repris, payé à 0. */
         const lines=Array.isArray(s.paiements)?s.paiements:[];
         const since=lines.length?paidSince(lines,s.paye):(yearOf(s.encaisse)>=y?r2(s.paye):0);
         const v=report(s.montant,s.paye,since);
-        if(!v)return null;
+        const kept=lines.filter(p=>p&&payYear(p)>=y);
+        if(!v)return{...s,exReport:true,montant:since,total:since,ttc:since,paye:since,mnt:since,solde:0,paiements:kept};
         return{...s,exReport:true,montant:v.total,total:v.total,ttc:v.total,paye:v.paye,mnt:v.paye,solde:v.solde,
-            paiements:lines.filter(p=>p&&payYear(p)>=y)};
+            paiements:kept};
     };
     const stay=s=>stayView(s)!==null;
     const refDate=()=>{const n=new Date();if(!year||n.getFullYear()===year)return n;return year<n.getFullYear()?new Date(year,11,31):new Date(year,0,1);};
@@ -7793,7 +7885,7 @@ window.AJ_EXERCICE=(function(){
 })();
 (function(){
     const hotelYear=()=>+new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric'}).format(new Date());
-    const tick=()=>{if(window.AJ_EXERCICE&&hotelYear()!==window.AJ_EXERCICE.current)location.reload();};
+    const tick=()=>{if(window.AJ_EXERCICE&&hotelYear()!==window.AJ_EXERCICE.current)location.replace('/admin-app');};
     setInterval(tick,30000);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
 })();
@@ -9329,7 +9421,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                     <div class="table-wrap">
                         <table id="fc_table">
                             <thead><tr>
-                                <th>Date</th><th>N° facture</th><th>Nom client</th><th>N° Identité</th><th>Nationalité</th>
+                                <th>Date</th><th>N° facture</th><th>Nom client</th><th>Origine</th><th>N° Identité</th><th>Nationalité</th>
                                 <th>N° Chambre</th><th>Date arrivée</th><th>Heure arrivée</th><th>Date départ</th><th>Heure départ</th>
                                 <th>Nbrs nuités</th><th>Tarif/nuité</th><th>Total</th><th>Type rég.</th><th>N°</th><th>Bnq</th><th>Tiré</th><th>Date encaissé</th>
                                 <th class="no-print">Action</th>
@@ -9376,6 +9468,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                             <div class="field"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="fc_date"></div>
                             <div class="field"><label>N° facture</label><input type="text" id="fc_num" placeholder="Auto"></div>
                             <div class="field"><label>Nom client / société</label><input type="text" id="fc_nom" placeholder="Ex. Société ABC" autocomplete="off"></div>
+                            <div class="field"><label>Origine</label><input type="text" id="fc_origine" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
                             <div class="field"><label>N° Identité</label><input type="text" id="fc_cin" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
                             <div class="field"><label>Nationalité</label><input type="text" id="fc_nat" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
                             <div class="field"><label>N° Chambre</label><input type="text" id="fc_chambre" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
@@ -9425,10 +9518,10 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
 
                 <div class="bc-modal" id="fcAfterModal" aria-hidden="true">
                     <div class="bc-dialog" role="dialog" aria-modal="true">
-                        <h3>Facture enregistrée</h3>
-                        <p class="bc-sub">Imprimer maintenant ou fermer.</p>
+                        <h3>Facture créée</h3>
+                        <p class="bc-sub">Le responsable la vérifie avec Voir, puis Enregistrer pour ajouter le cachet.</p>
                         <div class="bc-dialog-actions">
-                            <button type="button" class="btn gold" id="fcAfterPrint">Imprimer</button>
+                            <button type="button" class="btn gold" id="fcAfterPrint" hidden>Imprimer</button>
                             <button type="button" class="btn ghost" id="fcAfterClose">Fermer</button>
                         </div>
                     </div>
@@ -9465,9 +9558,11 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                     <div class="bc-dialog fc-view-dialog" role="dialog" aria-modal="true">
                         <div class="fc-view-sheet" id="fcViewGrid"></div>
                         <div class="bc-dialog-actions">
-                            <button type="button" class="btn gold" id="fcViewPrint">Imprimer</button>
-                            <button type="button" class="btn gold" id="fcViewPdf" style="background:linear-gradient(135deg,#0a1736,#16305f);color:#f6efdd">PDF</button>
-                            <button type="button" class="btn ghost" id="fcViewOpts">Options</button>
+                            <button type="button" class="btn gold" id="fcViewPrint" hidden>Imprimer</button>
+                            <button type="button" class="btn gold" id="fcViewPdf" hidden style="background:linear-gradient(135deg,#0a1736,#16305f);color:#f6efdd">Télécharger</button>
+                            <button type="button" class="btn gold" id="fcViewSave" hidden>Enregistrer</button>
+                            <button type="button" class="btn gold" id="fcViewValidate" hidden>Valider</button>
+                            <button type="button" class="btn ghost" id="fcViewOpts" hidden>Options</button>
                             <button type="button" class="btn ghost" id="fcViewClose">Fermer</button>
                         </div>
                     </div>
@@ -9751,7 +9846,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                                     <th>Titre</th>
                                     <th>Date</th>
                                     <th>Période</th>
-                                    <th>PDF</th>
+                                    <th>Voir</th>
                                 </tr>
                             </thead>
                             <tbody id="archSejBody">
@@ -9911,9 +10006,9 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                 <div class="occ-head-row">
                     <h2 class="serif">C-Occupées</h2>
                     <div class="occ-head-actions">
-                        <button type="button" class="btn-gold occ-pdf-btn" id="occPdf" title="Télécharger en PDF la liste affichée">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
-                            PDF
+                        <button type="button" class="btn-gold occ-pdf-btn" id="occPdf" title="Voir la fiche C-Occupées">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                            Fiche
                         </button>
                         <button type="button" class="resa-eye-btn" id="occEyeBtn" aria-pressed="false" title="Afficher les barres de saisie" aria-label="Afficher les barres de saisie">
                             <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -13318,7 +13413,7 @@ FRNS.init();
 const FACTCLT = (function(){
     const K='aj_fact_clt';
     const TVA_RATE_DEFAULT=0.20;
-    const LOCK_IDS=['fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_type','fc_nreg','fc_bnq','fc_tire','fc_encaisse'];
+    const LOCK_IDS=['fc_origine','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_type','fc_nreg','fc_bnq','fc_tire','fc_encaisse'];
     const get=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
     const set=v=>localStorage.setItem(K,JSON.stringify(v));
     const uid=()=>'fc_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -13335,6 +13430,7 @@ const FACTCLT = (function(){
     const typeLabel=v=>({Esp:'Espèces',Chq:'Chèque',Eff:'Effet',Vir:'Virement',Vers:'Versement',TPE:'TPE','Carte Visa':'Carte Visa','En compte':'En compte'}[v]||v||'—');
     const icoOf=()=>({
         view:(window.AJ_ICO||{}).voir||'<span class="ibtn-txt">Voir</span>',
+        edit:(window.AJ_ICO||{}).edit||'<span class="ibtn-txt">Mod.</span>',
         print:(window.AJ_ICO||{}).print||'<span class="ibtn-txt">Imp.</span>'
     });
     let editId=null;
@@ -13344,6 +13440,7 @@ const FACTCLT = (function(){
     let currentStayRef='';
     let currentStayUids=[];
     let currentLines=[];
+    let currentCanal='';
     let selectedImportKeys=new Set();
     let lastPrintOpts={withHeader:true,withTva:false,tvaRate:TVA_RATE_DEFAULT};
 
@@ -13385,8 +13482,104 @@ const FACTCLT = (function(){
         return h;
     }
 
+    const hotelYear=()=>+new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric'}).format(new Date());
+    const hotelToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    function origineOfStay(s){
+        const canal=String((s&&(s.canal||s.origine))||'comptoir').trim()||'comptoir';
+        const label=window.ajOrigineLabel?window.ajOrigineLabel(canal):(canal||'Comptoir');
+        const nom=String((s&&s.commercialNom)||'').trim();
+        if(canal.toLowerCase()==='commercial'&&nom)return label+' ('+nom+')';
+        return label||'—';
+    }
+    function origineOfFacture(f){
+        if(!f)return '—';
+        if(String(f.origine||'').trim())return String(f.origine).trim();
+        if(f.canal)return origineOfStay(f);
+        const keys=factureStayKeys(f);
+        const stays=window.AJ_CALC&&typeof window.AJ_CALC.allStays==='function'?window.AJ_CALC.allStays({includeCancelled:true}):[];
+        const hit=stays.find(s=>keys.includes(String(s.uid||''))||keys.includes(String(s.ref||''))||keys.includes(String(s.id||'')));
+        return hit?origineOfStay(hit):'—';
+    }
+    function canEditFacture(){
+        if(window.AJ_IS_DEV===true||window.AJ_MENU_AUTH==null)return true;
+        return typeof window.ajFrnsPerm!=='function'||window.ajFrnsPerm('fact-clt','modifier')||window.ajFrnsPerm('fact-clt','saisir');
+    }
+    function canValidateFacture(){
+        return String(window.AJ_SESSION?.profil||'').trim().toLowerCase()==='direction';
+    }
+    function canEnregistrerFacture(){
+        if(canValidateFacture()||window.AJ_IS_DEV===true||window.AJ_MENU_AUTH==null)return true;
+        return typeof window.ajFrnsPerm!=='function'||window.ajFrnsPerm('fact-clt','voir')||window.ajFrnsPerm('fact-clt','modifier')||window.ajFrnsPerm('fact-clt','saisir');
+    }
+    function factureCachetee(f){
+        return !!(f&&(f.cachetee||f.validee));
+    }
+    function facturePrete(f){
+        return !!(f&&factureCachetee(f)&&f.validee);
+    }
+    function factureAsset(name){
+        return (window.location.origin||'')+'/images/'+name;
+    }
+    function factureSealHtml(f){
+        const stamp=factureCachetee(f)?`<img class="fc-v-stamp" src="${esc(factureAsset('facture-cachet.png'))}" alt="">`:'';
+        const sign=f&&f.validee?`<img class="fc-v-sign" src="${esc(factureAsset('facture-signature.png'))}" alt="">`:'';
+        const left=stamp||sign?`<div class="fc-v-seal-box">${stamp}${sign}</div>`:`<div></div>`;
+        return `<div class="fc-v-seal">${left}<div class="fc-v-visa"><span>Visa client</span><i></i></div></div>`;
+    }
+    function syncFactureActions(){
+        const id=printTargetId||afterSaveId;
+        const f=get().find(x=>x.id===id);
+        const ready=facturePrete(f);
+        const saveBtn=document.getElementById('fcViewSave');
+        const valBtn=document.getElementById('fcViewValidate');
+        const printBtn=document.getElementById('fcViewPrint');
+        const pdfBtn=document.getElementById('fcViewPdf');
+        const optsBtn=document.getElementById('fcViewOpts');
+        if(saveBtn)saveBtn.hidden=!(f&&canEnregistrerFacture()&&!factureCachetee(f));
+        if(valBtn)valBtn.hidden=!(f&&canValidateFacture()&&factureCachetee(f)&&!f.validee);
+        if(printBtn)printBtn.hidden=!ready;
+        if(pdfBtn)pdfBtn.hidden=!ready;
+        if(optsBtn)optsBtn.hidden=!ready;
+    }
+    function enregistrerFacture(){
+        if(!canEnregistrerFacture()){
+            alert('Enregistrement réservé au responsable.');
+            return;
+        }
+        const id=printTargetId||afterSaveId;
+        const list=get();
+        const i=list.findIndex(x=>x.id===id);
+        if(i<0){alert('Facture introuvable.');return;}
+        if(factureCachetee(list[i])){syncFactureActions();return;}
+        if(!confirm('Enregistrer cette facture ? Le cachet sera ajouté.'))return;
+        list[i]={...list[i],cachetee:true,cacheteeAt:Date.now(),cacheteePar:String(window.AJ_SESSION?.nom||window.AJ_SESSION?.login||'')};
+        set(list);
+        render();
+        showPreview(lastPrintOpts);
+    }
+    function validateFacture(){
+        if(!canValidateFacture()){
+            alert('Validation réservée à la Direction.');
+            return;
+        }
+        const id=printTargetId||afterSaveId;
+        const list=get();
+        const i=list.findIndex(x=>x.id===id);
+        if(i<0){alert('Facture introuvable.');return;}
+        if(!factureCachetee(list[i])){
+            alert('Le responsable doit d’abord enregistrer la facture.');
+            return;
+        }
+        if(list[i].validee){syncFactureActions();return;}
+        if(!confirm('Valider cette facture ? La signature sera ajoutée.'))return;
+        list[i]={...list[i],cachetee:true,validee:true,valideeAt:Date.now(),valideePar:String(window.AJ_SESSION?.nom||window.AJ_SESSION?.login||'Direction')};
+        set(list);
+        render();
+        showPreview(lastPrintOpts);
+    }
+
     function nextNum(){
-        const year=String(new Date().getFullYear());
+        const year=String(hotelYear());
         const nums=get().map(f=>{
             const m=String(f.num||'').match(/FC-(\d{4})-(\d+)/i);
             return m&&m[1]===year?parseInt(m[2],10):0;
@@ -13576,14 +13769,15 @@ const FACTCLT = (function(){
         currentStayRef='';
         currentStayUids=[];
         currentLines=[];
-        const today=new Date().toISOString().slice(0,10);
+        currentCanal='';
+        const today=hotelToday();
         const setVal=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
         setVal('fc_stay_uid','');
         setVal('fc_stay_uids','');
         setVal('fc_lines_json','');
         setVal('fc_date',typeof ajDate==='function'?ajDate(today):showDate(today));
         setVal('fc_num',nextNum());
-        ['fc_nom','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_nreg','fc_tire','fc_encaisse'].forEach(id=>setVal(id,''));
+        ['fc_nom','fc_origine','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_nreg','fc_tire','fc_encaisse'].forEach(id=>setVal(id,''));
         setVal('fc_type','Esp');
         setVal('fc_bnq','');
         setLocked(true);
@@ -13617,6 +13811,7 @@ const FACTCLT = (function(){
             date:toIso(document.getElementById('fc_date')?.value||''),
             num:String(document.getElementById('fc_num')?.value||'').trim()||nextNum(),
             nom:String(document.getElementById('fc_nom')?.value||'').trim(),
+            origine:String(document.getElementById('fc_origine')?.value||'').trim(),
             cin:String(document.getElementById('fc_cin')?.value||'').trim(),
             nat:String(document.getElementById('fc_nat')?.value||'').trim(),
             chambre:String(document.getElementById('fc_chambre')?.value||'').trim(),
@@ -13641,12 +13836,14 @@ const FACTCLT = (function(){
         currentStayRef=String(f.stayRef||'');
         currentStayUids=Array.isArray(f.stayUids)?f.stayUids.map(String):(currentStayUid?[currentStayUid]:[]);
         currentLines=Array.isArray(f.lines)?f.lines:[];
+        currentCanal=String(f.canal||'');
         setVal('fc_stay_uid',currentStayUid);
         setVal('fc_stay_uids',JSON.stringify(currentStayUids));
         setVal('fc_lines_json',JSON.stringify(currentLines));
         setVal('fc_date',showDate(f.date)==='—'?'':showDate(f.date));
         setVal('fc_num',f.num||'');
         setVal('fc_nom',f.nom||'');
+        setVal('fc_origine',origineOfFacture(f)==='—'?'':origineOfFacture(f));
         setVal('fc_cin',f.cin||'');
         setVal('fc_nat',f.nat||'');
         setVal('fc_chambre',f.chambre||'');
@@ -13669,7 +13866,7 @@ const FACTCLT = (function(){
     }
 
     function mapStayToFacture(s){
-        const today=new Date().toISOString().slice(0,10);
+        const today=hotelToday();
         const key=stayKey(s);
         const line={
             stayUid:key,
@@ -13691,6 +13888,8 @@ const FACTCLT = (function(){
             date:today,
             num:nextNum(),
             nom:s.nom||'',
+            canal:String(s.canal||'comptoir'),
+            origine:origineOfStay(s),
             cin:s.cin||'',
             nat:s.nationalite||s.nat||'',
             chambre:String(s.num||''),
@@ -13712,7 +13911,7 @@ const FACTCLT = (function(){
     function mapStaysToFacture(stays){
         if(!stays||!stays.length)return null;
         if(stays.length===1)return mapStayToFacture(stays[0]);
-        const today=new Date().toISOString().slice(0,10);
+        const today=hotelToday();
         const lines=stays.map(s=>{
             const key=stayKey(s);
             return {
@@ -13742,6 +13941,8 @@ const FACTCLT = (function(){
             date:today,
             num:nextNum(),
             nom:'',
+            canal:String(first.canal||'comptoir'),
+            origine:[...new Set(stays.map(origineOfStay).filter(v=>v&&v!=='—'))].join(' · ')||origineOfStay(first),
             cin:'',
             nat:first.nationalite||first.nat||'',
             chambre:rooms.join(' · '),
@@ -13885,6 +14086,14 @@ const FACTCLT = (function(){
             stayRef:currentStayRef||(prev&&prev.stayRef)||'',
             stayUids:stayUids.length?stayUids:(prev&&Array.isArray(prev.stayUids)?prev.stayUids:[]),
             lines:Array.isArray(data.lines)&&data.lines.length?data.lines:(prev&&Array.isArray(prev.lines)?prev.lines:[]),
+            canal:currentCanal||(prev&&prev.canal)||'',
+            origine:data.origine||(prev&&prev.origine)||'',
+            cachetee:!!(prev&&prev.cachetee),
+            cacheteeAt:prev&&prev.cacheteeAt||null,
+            cacheteePar:prev&&prev.cacheteePar||'',
+            validee:!!(prev&&prev.validee),
+            valideeAt:prev&&prev.valideeAt||null,
+            valideePar:prev&&prev.valideePar||'',
             updatedAt:Date.now()
         };
         const i=list.findIndex(x=>x.id===row.id);
@@ -13896,10 +14105,34 @@ const FACTCLT = (function(){
         currentStayRef='';
         currentStayUids=[];
         currentLines=[];
+        currentCanal='';
         closeModal('fcModal');
         render();
         window.ARCH?.render?.();
         openModal('fcAfterModal');
+    }
+
+    function stayAlreadyInvoiced(s){
+        const used=usedStayKeys();
+        return [s&&s.uid,s&&s.ref,s&&s.id,s&&stayKey(s)].some(k=>k&&used.has(String(k)));
+    }
+
+    function createFromClosedStay(s){
+        if(hotelYear()<2027)return null;
+        if(!s||s.cancelled)return null;
+        if(stayAlreadyInvoiced(s)){
+            const keys=[s.uid,s.ref,s.id,stayKey(s)].filter(Boolean).map(String);
+            return get().find(f=>factureStayKeys(f).some(k=>keys.includes(k)))||null;
+        }
+        const mapped=mapStayToFacture(s);
+        if(!mapped||!String(mapped.nom||'').trim()||!String(mapped.chambre||'').trim())return null;
+        const row={id:uid(),...mapped,auto:true,updatedAt:Date.now()};
+        const list=get();
+        list.push(row);
+        set(list);
+        render();
+        window.ARCH?.render?.();
+        return row;
     }
 
     function add(){
@@ -14099,6 +14332,7 @@ const FACTCLT = (function(){
                                 <div class="fc-v-box-body">
                                     <div class="fc-v-fields">
                                         <div class="fc-v-line"><span class="fc-line-ico">${fcIco('user')}</span><span class="txt"><b class="fc-v-name">${esc(f.nom||'—')}</b></span></div>
+                                        ${lineRow('Origine','pin',origineOfFacture(f))}
                                         ${lineRow('N° Identité','id',f.cin||'—')}
                                     </div>
                                 </div>
@@ -14146,6 +14380,7 @@ const FACTCLT = (function(){
                             </div>
                             <div class="fc-v-totals">${totRows}</div>
                         </div>
+                        ${factureSealHtml(f)}
                     </div>
                 </div>
                 ${footer}
@@ -14163,6 +14398,7 @@ const FACTCLT = (function(){
         lastPrintOpts=o;
         const sheet=document.getElementById('fcViewGrid');
         if(sheet)sheet.innerHTML=buildFactureSheet(f,o);
+        syncFactureActions();
         closeModal('fcPrintModal');
         openModal('fcViewModal');
     }
@@ -14187,6 +14423,8 @@ const FACTCLT = (function(){
     function askPrint(id){
         printTargetId=id||afterSaveId;
         if(!printTargetId){alert('Aucune facture à imprimer.');return;}
+        const ready=get().find(x=>x.id===printTargetId);
+        if(!facturePrete(ready)){alert('La facture sera prête après enregistrement du responsable et validation de la Direction.');return;}
         closeModal('fcAfterModal');
         closeModal('fcViewModal');
         const on=document.getElementById('fcOptHeaderOn');
@@ -14213,12 +14451,14 @@ const FACTCLT = (function(){
     function doPrint(){
         const f=currentFacture();
         if(!f)return;
+        if(!facturePrete(f)){alert('La facture sera prête après enregistrement du responsable et validation de la Direction.');return;}
         printFacture(f,lastPrintOpts,false);
     }
 
     function doPdf(){
         const f=currentFacture();
         if(!f)return;
+        if(!facturePrete(f)){alert('La facture sera prête après enregistrement du responsable et validation de la Direction.');return;}
         printFacture(f,lastPrintOpts,true);
     }
 
@@ -14296,6 +14536,13 @@ const FACTCLT = (function(){
             .fc-v-foot-left b{color:#f3e4a8;font-weight:700}
             .fc-v-foot-left .row{display:flex;align-items:center;gap:6px;margin:3px 0}
             .fc-v-foot-lite{margin-top:auto;padding:12px 18px;background:#0b2a4a;color:rgba(255,255,255,.85);font:600 10px Arial,sans-serif;text-align:center;z-index:1}
+            .fc-v-seal{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding:6px 18px 12px;background:#f7f9fc}
+            .fc-v-seal-box{position:relative;width:170px;height:170px}
+            .fc-v-stamp{position:relative;z-index:1;width:140px;height:auto;display:block}
+            .fc-v-sign{position:absolute;z-index:2;left:6px;top:24px;width:150px;height:auto}
+            .fc-v-visa{min-width:160px;text-align:center;padding:6px 4px}
+            .fc-v-visa span{display:block;font:700 11px Arial,sans-serif;color:#0b2a4a}
+            .fc-v-visa i{display:block;margin:36px auto 0;width:140px;border-bottom:1px solid #0b2a4a}
             @page{size:A4;margin:4mm 6mm 6mm}
             @media print{.sheet,.fc-v-sheet{min-height:277mm;border:0}}`;
         return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Facture ${esc(f.num||'')}</title><style>${css}</style></head><body>
@@ -14427,7 +14674,7 @@ const FACTCLT = (function(){
         if(kpiCh)kpiCh.textContent=String(chambres);
         if(kpiMnt)kpiMnt.innerHTML=typeof ajMoney==='function'?ajMoney(total):Number(total).toFixed(2);
         if(!list.length){
-            tb.innerHTML='<tr class="empty-row"><td colspan="19">Aucune facture client.</td></tr>';
+            tb.innerHTML='<tr class="empty-row"><td colspan="20">Aucune facture client.</td></tr>';
             return;
         }
         const ico=icoOf();
@@ -14437,6 +14684,7 @@ const FACTCLT = (function(){
                 <td>${esc(showDate(f.date))}</td>
                 <td>${esc(f.num||'—')}</td>
                 <td>${esc(f.nom||'—')}</td>
+                <td>${esc(origineOfFacture(f))}</td>
                 <td>${esc(f.cin||'—')}</td>
                 <td>${esc(f.nat||'—')}</td>
                 <td>${esc(f.chambre||'—')}</td>
@@ -14454,7 +14702,8 @@ const FACTCLT = (function(){
                 <td>${esc(showDate(f.encaisse))}</td>
                 <td class="no-print"><span class="tbl-actions">
                     <button type="button" class="ibtn" title="Voir" onclick="FACTCLT.view('${id}')">${ico.view}</button>
-                    <button type="button" class="ibtn" title="Imprimer" onclick="FACTCLT.askPrint('${id}')">${ico.print}</button>
+                    ${canEditFacture()?`<button type="button" class="ibtn" title="Modifier" onclick="FACTCLT.edit('${id}')">${ico.edit}</button>`:''}
+                    ${facturePrete(f)?`<button type="button" class="ibtn" title="Imprimer" onclick="FACTCLT.askPrint('${id}')">${ico.print}</button>`:''}
                 </span></td>
             </tr>`;
         }).join('');
@@ -14465,7 +14714,7 @@ const FACTCLT = (function(){
         document.getElementById('fcAdd')?.setAttribute('data-bound','1');
         document.getElementById('fcAdd')?.addEventListener('click',add);
         document.getElementById('fc_save_btn')?.addEventListener('click',save);
-        document.getElementById('fc_close_btn')?.addEventListener('click',()=>{editId=null;currentStayUid='';currentStayRef='';closeModal('fcModal');});
+        document.getElementById('fc_close_btn')?.addEventListener('click',()=>{editId=null;currentStayUid='';currentStayRef='';currentCanal='';closeModal('fcModal');});
         document.getElementById('fcImportClose')?.addEventListener('click',()=>closeModal('fcImportModal'));
         document.getElementById('fcImportQ')?.addEventListener('input',renderImportList);
         document.getElementById('fcImportGo')?.addEventListener('click',confirmImportSelection);
@@ -14512,6 +14761,8 @@ const FACTCLT = (function(){
         });
         document.getElementById('fcViewPrint')?.addEventListener('click',doPrint);
         document.getElementById('fcViewPdf')?.addEventListener('click',doPdf);
+        document.getElementById('fcViewSave')?.addEventListener('click',enregistrerFacture);
+        document.getElementById('fcViewValidate')?.addEventListener('click',validateFacture);
         document.getElementById('fcViewOpts')?.addEventListener('click',()=>{
             closeModal('fcViewModal');
             askPrint(printTargetId||afterSaveId);
@@ -14534,7 +14785,7 @@ const FACTCLT = (function(){
         render();
     }
 
-    return {init,render,add,edit,view,del,askPrint,save,listImportableStays,confirmImportSelection};
+    return {init,render,add,edit,view,del,askPrint,save,listImportableStays,confirmImportSelection,createFromClosedStay};
 })();
 window.FACTCLT=FACTCLT;
 FACTCLT.init();
@@ -26443,6 +26694,7 @@ const RESA=(function(){
         localStorage.setItem('aj_resa_log',JSON.stringify(log));
 
         window.AJ_RESA_SYNC?.touchLocal?.();
+        try{window.FACTCLT?.createFromClosedStay?.(finalized);}catch(e){console.error('closeStay facture',e);}
         try{
             render();
             window.DASH?.render();
@@ -27085,11 +27337,11 @@ const RESA=(function(){
             setTimeout(()=>host?.remove(),800);
         }
     }
-    async function exportOccPdf(){
+    async function downloadOccPdf(){
         if(window.ajOccPerm&&!window.ajOccPerm('imprimer')){alert('Téléchargement PDF non autorisé.');return;}
         const list=lastOccList||[];
         if(!list.length){alert('Aucun séjour à télécharger.');return;}
-        const btn=document.getElementById('occPdf');
+        const btn=document.getElementById('ajSheetPreviewDl');
         if(btn)btn.disabled=true;
         const day=iso(new Date());
         const html=occPdfHtml(list);
@@ -27098,6 +27350,20 @@ const RESA=(function(){
         }finally{
             if(btn)btn.disabled=false;
         }
+    }
+    function exportOccPdf(){
+        if(window.ajOccPerm&&!window.ajOccPerm('imprimer')){alert('Consultation de la fiche non autorisée.');return;}
+        const list=lastOccList||[];
+        if(!list.length){alert('Aucun séjour à afficher.');return;}
+        const html=occPdfHtml(list);
+        if(typeof window.ajOpenSheetPreview!=='function'){alert('Aperçu indisponible.');return;}
+        window.ajOpenSheetPreview({
+            title:'C-Occupées',
+            subtitle:list.length+' séjour(s)',
+            html,
+            downloadLabel:'Télécharger PDF',
+            onDownload:()=>{downloadOccPdf();}
+        });
     }
     function occFiltered(occupied){
         const month=document.getElementById('occMonth')?.value||'';
@@ -27176,8 +27442,8 @@ const RESA=(function(){
     }
 
     function render(){
-        /* Les soldes reportés de séjours clôturés se suivent dans les balances. */
-        const all=list().map(window.AJ_EXERCICE.stayView).filter(r=>r&&!r.exReport);
+        /* Séjour encore en cours repris au nouvel an : il reste dans C-Occupées. */
+        const all=list().map(window.AJ_EXERCICE.stayView).filter(r=>r&&(!r.exReport||r.active));
         const reserved=all.filter(r=>r.statut==='reservee');
         const refNum=r=>{const m=String(r.ref||r.id||'').match(/(\d+)/);return m?parseInt(m[1],10):0;};
         const occupied=all
@@ -27314,7 +27580,7 @@ const RESA=(function(){
         if(!row||!(num(row.solde)>0.009))return;
         openOccPayModal(roomNum);
     }
-    return{render,openPicker,resilierStay,nightsFromTo,liberateRoom,closeStay,openOccPayModal,openOccPayIfDue,applyOccPayment,exportOccPdf};
+    return{render,openPicker,resilierStay,nightsFromTo,liberateRoom,closeStay,openOccPayModal,openOccPayIfDue,applyOccPayment,exportOccPdf,downloadOccPdf};
 })();
 window.RESA=RESA;
 </script>
@@ -30096,16 +30362,37 @@ window.MKT=(function(){
             const data=await res.json().catch(()=>({}));
             if(!res.ok)throw new Error(data.message||'Archive indisponible');
             const items=Array.isArray(data.items)?data.items:[];
+            const voir=(window.AJ_ICO&&window.AJ_ICO.voir)||'Voir';
             body.innerHTML=items.length?items.map(item=>`<tr>
                 <td>${esc(item.title)}</td>
                 <td>${esc(item.date)}</td>
                 <td>${esc(item.period)}</td>
-                <td><a class="arch-dl" href="/admin/api/archive-sejours/${esc(item.id)}">Télécharger</a></td>
+                <td><button type="button" class="arch-voir" data-arch-voir="${esc(item.id)}" data-arch-title="${esc(item.title)}" data-arch-period="${esc(item.period)}" title="Voir" aria-label="Voir ${esc(item.title)}">${voir}</button></td>
             </tr>`).join(''):'<tr class="empty-row"><td colspan="4">Aucun PDF créé pour le moment.</td></tr>';
         }catch(e){
             body.innerHTML='<tr class="empty-row"><td colspan="4">Archive indisponible.</td></tr>';
         }
     }
+    body.addEventListener('click',e=>{
+        const btn=e.target.closest('[data-arch-voir]');
+        if(!btn)return;
+        const id=btn.getAttribute('data-arch-voir')||'';
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(id)||typeof window.ajOpenSheetPreview!=='function')return;
+        window.ajOpenSheetPreview({
+            title:btn.getAttribute('data-arch-title')||'Archive séjours',
+            subtitle:btn.getAttribute('data-arch-period')||'',
+            src:'/admin/api/archive-sejours/'+id+'/voir',
+            downloadLabel:'Télécharger',
+            onDownload:()=>{
+                const a=document.createElement('a');
+                a.href='/admin/api/archive-sejours/'+id;
+                a.download='Archive-sejours-'+id+'.pdf';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            }
+        });
+    });
     document.querySelector('.sb-item[data-target="adm-archive-sejours"]')?.addEventListener('click',()=>{loadArchiveSejours();});
     loadArchiveSejours();
 })();
