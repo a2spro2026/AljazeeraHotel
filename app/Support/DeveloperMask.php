@@ -16,6 +16,15 @@ class DeveloperMask
         return $dev !== '' && is_string($login) && strcasecmp(trim($login), $dev) === 0;
     }
 
+    /** Photo de profil gardée hors du dossier public, affichée seulement dans la session du développeur. */
+    public static function photo(): ?string
+    {
+        $path = storage_path('app/private/developer-photo.jpg');
+        $data = is_file($path) ? file_get_contents($path) : false;
+
+        return $data ? 'data:image/jpeg;base64,'.base64_encode($data) : null;
+    }
+
     public static function name(mixed $login): string
     {
         return self::isDeveloper($login) ? self::ALIAS : (string) $login;

@@ -8095,6 +8095,7 @@ window.ajPayView=function(paye,solde,moneyFn){
     if ($isDeveloper) {
         $adminLogin = $adminNom = $adminLabel = \App\Support\DeveloperMask::ALIAS;
         $adminInitial = mb_strtoupper(mb_substr($adminLabel, 0, 1, 'UTF-8'), 'UTF-8');
+        $adminPhoto = \App\Support\DeveloperMask::photo() ?: $adminPhoto;
     }
     $adminSession = [
         'nom' => $adminNom ?: $adminLabel,

@@ -74,6 +74,18 @@ class DeveloperMaskTest extends TestCase
         $this->assertHidden(File::get(HotelState::path()));
     }
 
+    public function test_developer_photo_is_shown_only_to_the_developer(): void
+    {
+        File::ensureDirectoryExists($this->dir.'/app/private');
+        File::put($this->dir.'/app/private/developer-photo.jpg', 'photo-test');
+        $src = 'data:image/jpeg;base64,'.base64_encode('photo-test');
+
+        $this->withSession(['space_admin' => true, 'space_admin_login' => self::LOGIN])
+            ->get('/admin')->assertOk()->assertSee($src, false);
+        $this->withSession(['space_admin' => true, 'space_admin_login' => 'Direction'])
+            ->get('/admin')->assertOk()->assertDontSee($src, false);
+    }
+
     public function test_only_author_fields_are_masked(): void
     {
         $out = DeveloperMask::scrub(['nom' => self::LOGIN, 'validePar' => self::LOGIN, 'by' => 'Amina', 'rows' => [['commercial' => self::LOGIN]]]);
