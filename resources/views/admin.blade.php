@@ -5291,7 +5291,7 @@
         }
         #ch-occupees .occ-filters{
             display:grid;
-            grid-template-columns:repeat(8,minmax(110px,1fr)) auto;
+            grid-template-columns:minmax(148px,1.3fr) repeat(9,minmax(96px,1fr)) auto;
             gap:12px;align-items:end;
             width:100%;margin:0;padding:12px 14px;
             background:#fff !important;
@@ -9614,6 +9614,8 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                 </div>
                 <div class="bc-filters arch-filters is-collapsed" id="archFiltersWrap">
                     <label>Mois<input type="month" id="archMonth"></label>
+                    <label>De<input type="text" class="js-date" id="archFrom" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></label>
+                    <label>À<input type="text" class="js-date" id="archTo" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></label>
                     <label>N° Chbr<input type="search" id="archChbr" placeholder="Ex. 201" autocomplete="off"></label>
                     <label>Nom Client<input type="search" id="archNom" placeholder="Client…" autocomplete="off"></label>
                     <label>ID CLT<input type="search" id="archCin" placeholder="CIN / Passeport" autocomplete="off"></label>
@@ -9864,6 +9866,8 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                                 <option value="">Tous les mois</option>
                             </select>
                         </label>
+                        <label>De<input type="text" class="js-date" id="occFrom" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></label>
+                        <label>À<input type="text" class="js-date" id="occTo" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off"></label>
                         <label>N° Chambre<input type="search" id="occChambre" placeholder="Ex. 201" autocomplete="off"></label>
                         <label>Nom Client<input type="search" id="occNom" placeholder="Rechercher un client" autocomplete="off"></label>
                         <label>ID CLT<input type="search" id="occCin" placeholder="CIN / Passeport" autocomplete="off"></label>
@@ -26853,8 +26857,14 @@ const RESA=(function(){
             if(names.includes(cur))respEl.value=cur;
         }
     }
+    function occDay(r){
+        const raw=String(r.date||r.dateRes||'').slice(0,10);
+        return /^\d{4}-\d{2}-\d{2}$/.test(raw)?raw:'';
+    }
     function occFiltered(occupied){
         const month=document.getElementById('occMonth')?.value||'';
+        const from=typeof ajIso==='function'?ajIso(document.getElementById('occFrom')?.value||''):'';
+        const to=typeof ajIso==='function'?ajIso(document.getElementById('occTo')?.value||''):'';
         const chambre=(document.getElementById('occChambre')?.value||'').trim().toLowerCase();
         const nom=(document.getElementById('occNom')?.value||'').trim().toLowerCase();
         const cin=(document.getElementById('occCin')?.value||'').trim().toLowerCase();
@@ -26872,6 +26882,9 @@ const RESA=(function(){
             if(payStatut==='solde'&&!sold)return false;
             if(payStatut==='nonsolde'&&sold)return false;
             if(month&&occMonthKey(r)!==month)return false;
+            const day=occDay(r);
+            if(from&&(!day||day<from))return false;
+            if(to&&(!day||day>to))return false;
             if(chambre&&!String(r.num).toLowerCase().includes(chambre))return false;
             if(nom&&!String(r.nom||'').toLowerCase().includes(nom))return false;
             if(cin&&!String(r.cin||'').toLowerCase().includes(cin))return false;
@@ -26988,14 +27001,14 @@ const RESA=(function(){
     }
 
     function initOccFilters(){
-        ['occChambre','occNom','occCin','occOrigine','occTreso'].forEach(id=>{
+        ['occChambre','occNom','occCin','occOrigine','occTreso','occFrom','occTo'].forEach(id=>{
             document.getElementById(id)?.addEventListener('input',render);
         });
-        ['occMonth','occResp','occPayStatut','occKpiTresoSel'].forEach(id=>{
+        ['occMonth','occResp','occPayStatut','occKpiTresoSel','occFrom','occTo'].forEach(id=>{
             document.getElementById(id)?.addEventListener('change',render);
         });
         document.getElementById('occReset')?.addEventListener('click',()=>{
-            ['occMonth','occChambre','occNom','occCin','occResp','occOrigine','occTreso','occPayStatut','occKpiTresoSel'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            ['occMonth','occFrom','occTo','occChambre','occNom','occCin','occResp','occOrigine','occTreso','occPayStatut','occKpiTresoSel'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
     }
@@ -27575,6 +27588,8 @@ const ARCH=(function(){
     }
     function filtered(){
         const month=document.getElementById('archMonth')?.value||'';
+        const from=typeof ajIso==='function'?ajIso(document.getElementById('archFrom')?.value||''):'';
+        const to=typeof ajIso==='function'?ajIso(document.getElementById('archTo')?.value||''):'';
         const chbr=(document.getElementById('archChbr')?.value||'').trim().toLowerCase();
         const nom=(document.getElementById('archNom')?.value||'').trim().toLowerCase();
         const cin=(document.getElementById('archCin')?.value||'').trim().toLowerCase();
@@ -27593,6 +27608,9 @@ const ARCH=(function(){
             if(payStatut==='solde'&&!sold)return false;
             if(payStatut==='nonsolde'&&sold)return false;
             if(month&&String(r.date).slice(0,7)!==month&&String(r.dateRes).slice(0,7)!==month)return false;
+            const day=String(r.dateRes||r.date||'').slice(0,10);
+            if(from&&(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<from))return false;
+            if(to&&(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day>to))return false;
             if(chbr&&!r.num.toLowerCase().includes(chbr))return false;
             if(nom&&!r.nom.toLowerCase().includes(nom))return false;
             if(cin&&!r.cin.toLowerCase().includes(cin))return false;
@@ -27642,6 +27660,8 @@ const ARCH=(function(){
         const fv=id=>(document.getElementById(id)?.value||'').trim();
         if(window.AJ_EXERCICE.year)filtres.push('Exercice : '+window.AJ_EXERCICE.year);
         if(fv('archMonth'))filtres.push('Mois : '+fv('archMonth'));
+        if(fv('archFrom'))filtres.push('De : '+fv('archFrom'));
+        if(fv('archTo'))filtres.push('À : '+fv('archTo'));
         if(fv('archChbr'))filtres.push('N° Chbr : '+fv('archChbr'));
         if(fv('archNom'))filtres.push('Client : '+fv('archNom'));
         if(fv('archCin'))filtres.push('ID CLT : '+fv('archCin'));
@@ -28369,13 +28389,14 @@ const ARCH=(function(){
         }).join(''):'<tr class="empty-row"><td colspan="28">Aucun séjour trouvé.</td></tr>';
     }
     function init(){
-        ['archMonth','archChbr','archNom','archCin'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
+        ['archMonth','archFrom','archTo','archChbr','archNom','archCin'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
+        ['archFrom','archTo'].forEach(id=>document.getElementById(id)?.addEventListener('change',render));
         ['archOrigine','archTreso'].forEach(id=>document.getElementById(id)?.addEventListener('change',render));
         document.getElementById('archStatut')?.addEventListener('change',render);
         document.getElementById('archFacture')?.addEventListener('change',render);
         document.getElementById('archPayStatut')?.addEventListener('change',render);
         document.getElementById('archReset')?.addEventListener('click',()=>{
-            ['archMonth','archChbr','archNom','archCin','archOrigine','archTreso','archStatut','archFacture','archPayStatut'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+            ['archMonth','archFrom','archTo','archChbr','archNom','archCin','archOrigine','archTreso','archStatut','archFacture','archPayStatut'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
         document.getElementById('archPrint')?.addEventListener('click',printTable);
@@ -28427,7 +28448,7 @@ const ARCH=(function(){
     function focusClient(opts){
         const num=String(opts?.num||'').trim();
         const nom=String(opts?.nom||'').trim();
-        ['archMonth','archCin','archOrigine','archTreso','archStatut','archFacture'].forEach(id=>{
+        ['archMonth','archFrom','archTo','archCin','archOrigine','archTreso','archStatut','archFacture'].forEach(id=>{
             const el=document.getElementById(id);
             if(el)el.value='';
         });
