@@ -7763,6 +7763,12 @@ window.AJ_EXERCICE=(function(){
     };
     return{year,y,current,live,yearOf,has,before,after,carry,paidSince,report,stay,stayView,refDate,clamp};
 })();
+(function(){
+    const hotelYear=()=>+new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric'}).format(new Date());
+    const tick=()=>{if(window.AJ_EXERCICE&&hotelYear()!==window.AJ_EXERCICE.current)location.reload();};
+    setInterval(tick,30000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+})();
 
 /* ===== Moteur de calcul unique (source de vérité pour tous les modules) ===== */
 window.AJ_CALC=(function(){

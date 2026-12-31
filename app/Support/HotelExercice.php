@@ -15,20 +15,29 @@ class HotelExercice
 
     public const PENDING_KEY = 'space_admin_exercice_pending';
 
+    public const SEEN_KEY = 'space_admin_exercice_seen';
+
+    public const HOTEL_TZ = 'Africa/Casablanca';
+
     public const AUTH_PREFIX = 'exercice-';
 
     public const FIRST_YEAR = 2026;
 
+    public static function clock(): \Carbon\CarbonInterface
+    {
+        return now(self::HOTEL_TZ);
+    }
+
     public static function current(): int
     {
-        return max(self::FIRST_YEAR, (int) now()->year);
+        return max(self::FIRST_YEAR, (int) self::clock()->year);
     }
 
     /** @return list<int> */
     public static function years(): array
     {
         // L'exercice suivant est proposé dès décembre.
-        $last = self::current() + ((int) now()->month === 12 ? 1 : 0);
+        $last = self::current() + ((int) self::clock()->month === 12 ? 1 : 0);
 
         return range($last, self::FIRST_YEAR);
     }
@@ -99,6 +108,7 @@ class HotelExercice
     public static function remember(Request $request, mixed $value): void
     {
         $request->session()->forget([self::SESSION_KEY, self::PENDING_KEY]);
+        $request->session()->put(self::SEEN_KEY, self::current());
         if (! self::hasChoice($request)) {
             return;
         }
@@ -165,9 +175,39 @@ class HotelExercice
         return $auth;
     }
 
+    /**
+     * À minuit, heure de l'hôtel, une session restée sur l'année qui vient de finir
+     * passe à la nouvelle année. Un exercice ancien rouvert ensuite reste choisi.
+     */
+    public static function roll(Request $request): void
+    {
+        if (! $request->session()->get('space_admin')) {
+            return;
+        }
+
+        $current = self::current();
+        $seen = (int) $request->session()->get(self::SEEN_KEY, 0);
+        $chosen = $request->session()->get(self::SESSION_KEY);
+        $chosenYear = is_numeric($chosen) ? (int) $chosen : 0;
+        $previous = $seen > 0 ? $seen : $current - 1;
+        $crossed = ($seen > 0 && $seen < $current)
+            || ($seen === 0 && $chosenYear > 0 && $chosenYear === $current - 1);
+
+        if ($crossed && ($chosenYear === 0 || $chosenYear === $previous)) {
+            if (self::hasChoice($request) && in_array($current, self::allowed($request), true)) {
+                $request->session()->put(self::SESSION_KEY, $current);
+            } else {
+                $request->session()->forget(self::SESSION_KEY);
+            }
+        }
+
+        $request->session()->put(self::SEEN_KEY, $current);
+    }
+
     /** Année affichée : celle choisie à la connexion si elle reste autorisée, sinon l'année en cours. */
     public static function active(Request $request): int
     {
+        self::roll($request);
         $value = $request->session()->get(self::SESSION_KEY);
 
         return self::permits($request, $value) ? (int) $value : self::current();

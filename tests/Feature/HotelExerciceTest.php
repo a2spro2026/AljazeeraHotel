@@ -157,6 +157,32 @@ class HotelExerciceTest extends TestCase
         $this->get('/admin')->assertOk()->assertSee('id="ajExerciceVal">2026<', false)->assertSee('const year=2026;', false);
     }
 
+    public function test_midnight_moves_an_open_session_to_the_new_exercice(): void
+    {
+        $this->travelTo(\Carbon\Carbon::parse('2026-12-31 23:30:00', HotelExercice::HOTEL_TZ));
+        $this->makeUser('dir.ex', 'Direction');
+        $this->post('/espace/admin/login', ['login' => 'dir.ex', 'password' => 'Secret1234', 'exercice' => '2026'])
+            ->assertSessionHas(HotelExercice::SESSION_KEY, 2026);
+        $this->get('/admin')->assertOk()->assertSee('id="ajExerciceVal">2026<', false);
+
+        $this->travelTo(\Carbon\Carbon::parse('2027-01-01 00:05:00', HotelExercice::HOTEL_TZ));
+        $this->get('/admin')->assertOk()->assertSee('id="ajExerciceVal">2027<', false)->assertSee('const year=2027;', false);
+
+        $this->post('/espace/admin/login', ['login' => 'dir.ex', 'password' => 'Secret1234', 'exercice' => '2026'])
+            ->assertSessionHas(HotelExercice::SESSION_KEY, 2026);
+        $this->get('/admin')->assertOk()->assertSee('id="ajExerciceVal">2026<', false);
+    }
+
+    public function test_hotel_midnight_starts_the_new_year_before_utc(): void
+    {
+        $this->travelTo(\Carbon\Carbon::parse('2026-12-31 23:30:00', HotelExercice::HOTEL_TZ));
+        $this->assertSame(2026, HotelExercice::current());
+
+        $this->travelTo(\Carbon\Carbon::parse('2027-01-01 00:10:00', HotelExercice::HOTEL_TZ));
+        $this->assertSame('2026-12-31', now('UTC')->toDateString());
+        $this->assertSame(2027, HotelExercice::current());
+    }
+
     public function test_years_and_login_forms(): void
     {
         $this->assertSame([2027, 2026], HotelExercice::years());

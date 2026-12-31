@@ -216,6 +216,7 @@ class AdminAccess
         }
         if ($key === 'aj_pers') {
             $menus[] = 'mon-avances';
+            $menus[] = 'pers-pointage';
         }
         if ($key === 'aj_origines') {
             $menus[] = 'mon-partenaire';
@@ -237,9 +238,38 @@ class AdminAccess
                 $filtered[$key] = $value;
             }
         }
+        if (isset($filtered['aj_pers']) && ! self::canReadMenus($request, ['pers-fiche', 'mon-avances'])) {
+            $filtered['aj_pers'] = self::pointageStaff($filtered['aj_pers']);
+        }
         $payload['keys'] = $filtered === [] ? new \stdClass : (object) $filtered;
 
         return $payload;
+    }
+
+    /** Liste utile au pointage, sans le dossier complet de la fiche personnel. */
+    public static function pointageStaff(mixed $list): array
+    {
+        if (! is_array($list)) {
+            return [];
+        }
+        $keep = ['id', 'nom', 'debut', 'fin', 'entree', 'photo'];
+        $out = [];
+        foreach ($list as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            $slim = [];
+            foreach ($keep as $field) {
+                if (array_key_exists($field, $row)) {
+                    $slim[$field] = $row[$field];
+                }
+            }
+            if (($slim['id'] ?? '') !== '' || ($slim['nom'] ?? '') !== '') {
+                $out[] = $slim;
+            }
+        }
+
+        return $out;
     }
 
     /** @return array<string,mixed> */

@@ -209,6 +209,41 @@ class AdminApiAccessTest extends TestCase
         $this->assertArrayNotHasKey('aj_restau_recettes', $keys);
     }
 
+    public function test_pointage_reads_staff_names_without_the_personnel_file(): void
+    {
+        $session = [
+            'space_admin' => true,
+            'space_admin_login' => 'resp.pt',
+            'space_admin_profil' => 'Réception',
+            'space_admin_auth' => [
+                'pers-pointage' => ['saisir' => true, 'modifier' => true, 'voir' => true],
+            ],
+        ];
+        $request = \Illuminate\Http\Request::create('/admin/api/state', 'GET');
+        $request->setLaravelSession($this->app['session.store']);
+        foreach ($session as $key => $value) {
+            $request->session()->put($key, $value);
+        }
+
+        $payload = \App\Support\AdminAccess::filterStatePayload($request, ['keys' => [
+            'aj_pers' => [[
+                'id' => 'Pe0001', 'nom' => 'Amina', 'cin' => 'AB123', 'remu' => '3000',
+                'debut' => '2025-03-01', 'fin' => '', 'entree' => '08:30', 'mobile' => '0600000000',
+            ]],
+            'aj_frns' => [['id' => 'F1']],
+        ]]);
+        $staff = (array) $payload['keys']->aj_pers;
+
+        $this->assertTrue(\App\Support\AdminAccess::canReadStateKey($request, 'aj_pers'));
+        $this->assertFalse(\App\Support\AdminAccess::canWriteStateKey($request, 'aj_pers'));
+        $this->assertSame('Amina', $staff[0]['nom']);
+        $this->assertSame('08:30', $staff[0]['entree']);
+        $this->assertArrayNotHasKey('cin', $staff[0]);
+        $this->assertArrayNotHasKey('remu', $staff[0]);
+        $this->assertArrayNotHasKey('mobile', $staff[0]);
+        $this->assertObjectNotHasProperty('aj_frns', $payload['keys']);
+    }
+
     public function test_restau_with_recette_write_can_save_receipts(): void
     {
         HotelUser::create([
