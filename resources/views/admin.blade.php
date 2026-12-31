@@ -8112,7 +8112,7 @@ window.AJ_USERS_NOMS=@json($hotelUserNames);
 window.AJ_IS_DEV=@json($isDeveloper);
 window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), 'current' => \App\Support\HotelExercice::current(), 'manage' => \App\Support\HotelExercice::canChoose(request())]);
 </script>
-<div class="admin-wrap">
+<div class="admin-wrap sb-collapsed">
     <aside class="sidebar" id="sidebar">
         <div class="sb-brand">
             <div class="aj-mark">
@@ -8333,7 +8333,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
         <div class="topbar">
             <div class="topbar-left">
                 <button class="hamb" id="hamb" type="button" aria-label="Ouvrir le menu">&#9776;</button>
-                <button class="sb-toggle" id="sbToggle" type="button" aria-label="Fermer le menu latéral" aria-expanded="true" title="Fermer le menu">
+                <button class="sb-toggle is-collapsed" id="sbToggle" type="button" aria-label="Ouvrir le menu latéral" aria-expanded="false" title="Ouvrir le menu">
                     <svg class="ico-collapse" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="4" width="7" height="16" rx="1.5"/>
                         <path d="M14 8l5 4-5 4"/>
@@ -11745,8 +11745,11 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
     const hamb=document.getElementById('hamb');
     hamb.addEventListener('click',()=>{sidebar.classList.add('open');overlay.classList.add('show')});
     overlay.addEventListener('click',()=>{sidebar.classList.remove('open');overlay.classList.remove('show')});
+    /* Menu latéral masqué par défaut : il s'ouvre à la demande et se referme après le choix d'un écran */
+    let sbCollapsed=true;
     function setSidebarCollapsed(collapsed){
         if(!adminWrap)return;
+        sbCollapsed=collapsed;
         adminWrap.classList.toggle('sb-collapsed',collapsed);
         if(sbToggle){
             sbToggle.classList.toggle('is-collapsed',collapsed);
@@ -11754,26 +11757,20 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
             sbToggle.setAttribute('aria-label',collapsed?'Ouvrir le menu latéral':'Fermer le menu latéral');
             sbToggle.title=collapsed?'Ouvrir le menu':'Fermer le menu';
         }
-        try{localStorage.setItem('aj_sb_collapsed',collapsed?'1':'0');}catch(e){}
     }
     sbToggle?.addEventListener('click',()=>{
         if(window.innerWidth<=900)return;
-        setSidebarCollapsed(!adminWrap.classList.contains('sb-collapsed'));
+        setSidebarCollapsed(!sbCollapsed);
     });
-    if(adminWrap){
-        let collapsed=false;
-        try{collapsed=localStorage.getItem('aj_sb_collapsed')==='1';}catch(e){}
-        if(window.innerWidth>900)setSidebarCollapsed(collapsed);
-        else adminWrap.classList.remove('sb-collapsed');
-    }
-    window.addEventListener('resize',()=>{
+    sidebar?.addEventListener('click',e=>{
+        if(window.innerWidth>900&&e.target.closest('.sb-item,.sb-brand'))setSidebarCollapsed(true);
+    });
+    const syncSidebar=()=>{
         if(window.innerWidth<=900)adminWrap?.classList.remove('sb-collapsed');
-        else{
-            let collapsed=false;
-            try{collapsed=localStorage.getItem('aj_sb_collapsed')==='1';}catch(e){}
-            setSidebarCollapsed(collapsed);
-        }
-    });
+        else setSidebarCollapsed(sbCollapsed);
+    };
+    syncSidebar();
+    window.addEventListener('resize',syncSidebar);
     document.querySelectorAll('.sb-parent').forEach(parent=>{
         parent.addEventListener('click',()=>{
             const sub=parent.nextElementSibling;
