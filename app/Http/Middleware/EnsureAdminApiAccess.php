@@ -177,6 +177,10 @@ class EnsureAdminApiAccess
             return AdminAccess::canReadMenus($request, AdminAccess::RESERVATION_MENUS);
         }
 
+        if (str_starts_with($path, '/admin/api/archive-sejours')) {
+            return AdminAccess::canReadMenus($request, ['adm-archive', 'adm-archive-sejours']);
+        }
+
         if (str_starts_with($path, '/admin/api/web-reservations')) {
             return AdminAccess::canReadMenus($request, array_merge(AdminAccess::RESERVATION_MENUS, ['bell-web']));
         }

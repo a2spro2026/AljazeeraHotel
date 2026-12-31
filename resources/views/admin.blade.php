@@ -1327,6 +1327,14 @@
             display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px
         }
         .occ-head-row h2,.pers-pro-head h2,.bc-head-row h2{margin:0}
+        .occ-head-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+        #ch-occupees .occ-pdf-btn{
+            height:40px;padding:0 14px;border-radius:10px;border:none;cursor:pointer;
+            display:inline-flex;align-items:center;gap:7px;
+            font-family:inherit;font-size:13px;font-weight:700;white-space:nowrap;
+        }
+        #ch-occupees .occ-pdf-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+        #ch-occupees .occ-pdf-btn:disabled{opacity:.6;cursor:wait}
         .occ-filters-wrap.is-collapsed,
         .bc-filters.is-collapsed,
         .arch-filters.is-collapsed{display:none!important}
@@ -4816,8 +4824,26 @@
         #adm-archive .empty-row td{height:180px;vertical-align:middle;text-align:center}
         .bp-filters{grid-template-columns:repeat(5,minmax(0,1fr)) auto}
         #adm-archive .bc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
-        #adm-archive .arch-filters{grid-template-columns:repeat(5,minmax(0,1fr))}
-        #adm-archive .arch-filters input,#adm-archive .arch-filters select{width:100%;min-width:0}
+        #adm-archive .arch-filters{
+            display:flex;flex-wrap:nowrap;align-items:end;gap:6px;
+            grid-template-columns:none;
+        }
+        #adm-archive .arch-filters label{flex:1 1 0;min-width:0;font-size:9px;gap:3px}
+        #adm-archive .arch-filters input,#adm-archive .arch-filters select{
+            width:100%;min-width:0;height:32px;padding:0 6px;font-size:12px;border-radius:8px;
+        }
+        #adm-archive .arch-filter-btns{flex:0 0 auto}
+        #adm-archive .bc-reset,#adm-archive .arch-print-btn{height:32px;padding:0 10px;font-size:12px}
+        #adm-archive .bc-cards{gap:8px;margin:0 0 8px}
+        #adm-archive .bc-card{padding:8px 10px 7px 14px;border-radius:10px}
+        #adm-archive .bc-card .bc-lbl{font-size:9px;letter-spacing:.8px}
+        #adm-archive .bc-card .bc-val{font-size:20px;margin-top:2px}
+        #adm-archive-sejours .arch-table{min-width:0}
+        #adm-archive-sejours .arch-dl{
+            display:inline-flex;align-items:center;justify-content:center;
+            height:30px;padding:0 10px;border-radius:8px;background:#0a1736;color:#f6efdd;
+            text-decoration:none;font-size:12px;font-weight:700;
+        }
         #adm-archive .arch-filter-btns{display:flex;align-items:center;gap:8px;align-self:end}
         #adm-archive .arch-print-btn{
             height:42px;padding:0 16px;border-radius:10px;border:none;cursor:pointer;
@@ -4954,10 +4980,12 @@
         @media(max-width:1200px){
             #adm-balance-clients .bc-cards,
             #adm-archive .bc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-            #adm-archive .arch-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+            #adm-archive .arch-filters{flex-wrap:wrap}
+            #adm-archive .arch-filters label{flex:1 1 120px}
         }
         @media(max-width:768px){
-            #adm-archive .arch-filters{grid-template-columns:1fr}
+            #adm-archive .arch-filters{flex-wrap:wrap}
+            #adm-archive .arch-filters label{flex:1 1 100%}
         }
         /* ===== Gestion Chambres (#adm-chambres) — Suivi statuts Semaine / Mois / Année ===== */
         .content:has(#adm-chambres.active){
@@ -8109,7 +8137,9 @@ window.ajPayView=function(paye,solde,moneyFn){
         'kind' => $adminUser?->kind ?: 'user',
         'login' => $adminLogin,
     ];
-    $hotelUserNames = \App\Models\HotelUser::orderBy('nom')->pluck('nom')->filter()->unique()->values()->all();
+    $hotelUserNames = \App\Models\HotelUser::orderBy('nom')->pluck('nom')->filter()->unique()
+        ->reject(fn ($n) => strcasecmp(trim((string) $n), \App\Support\DeveloperMask::ALIAS) === 0)
+        ->values()->all();
 @endphp
 <script>
 window.AJ_MENU_AUTH=@json($menuAuth);
@@ -8155,12 +8185,13 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                 <div class="sb-parent" id="admParent">
                     <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V10M10 21V10M14 21V10M18 21V10"/><path d="M3 10h18"/><path d="M12 3l9 7H3l9-7z"/><path d="M12 10v4"/><circle cx="12" cy="16.5" r="1.2"/></svg></span>
                     <span class="lbl">Administration</span>
-                    <span class="sb-badge">6</span>
+                    <span class="sb-badge">7</span>
                     <span class="caret">&#9662;</span>
                 </div>
                 <div class="sb-sub" id="admSub">
                     <div class="sb-item" data-target="adm-vue"><span class="sb-dot"></span><span class="lbl">Activité générale</span></div>
                     <div class="sb-item" data-target="adm-archive"><span class="sb-dot"></span><span class="lbl">Balance séjours</span></div>
+                    <div class="sb-item" data-target="adm-archive-sejours"><span class="sb-dot"></span><span class="lbl">Archive séjours</span></div>
                     <div class="sb-item" data-target="fact-clt"><span class="sb-dot"></span><span class="lbl">Facture client</span></div>
                     <div class="sb-item" data-target="adm-balance-clients"><span class="sb-dot"></span><span class="lbl">Balance Clients</span></div>
                     <div class="sb-item" data-target="adm-chambres"><span class="sb-dot"></span><span class="lbl">Gestion Chambres</span></div>
@@ -9596,6 +9627,12 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                 </div>
             </section>
             <section class="panel" id="adm-archive">
+                <div class="bc-cards">
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Réservations</div><div class="bc-val" id="archCount">0</div></article>
+                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Montant Total</div><div class="bc-val" id="archTotal">0.00</div></article>
+                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total Payé</div><div class="bc-val" id="archPaid">0.00</div></article>
+                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Total Solde</div><div class="bc-val" id="archDue">0.00</div></article>
+                </div>
                 <div class="bc-head bc-head-row">
                     <div>
                         <div class="bc-kicker">Administration</div>
@@ -9605,12 +9642,6 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                         <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
                         <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
                     </button>
-                </div>
-                <div class="bc-cards">
-                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Réservations</div><div class="bc-val" id="archCount">0</div></article>
-                    <article class="bc-card total"><span class="bc-accent"></span><div class="bc-lbl">Montant Total</div><div class="bc-val" id="archTotal">0.00</div></article>
-                    <article class="bc-card paid"><span class="bc-accent"></span><div class="bc-lbl">Total Payé</div><div class="bc-val" id="archPaid">0.00</div></article>
-                    <article class="bc-card due"><span class="bc-accent"></span><div class="bc-lbl">Total Solde</div><div class="bc-val" id="archDue">0.00</div></article>
                 </div>
                 <div class="bc-filters arch-filters is-collapsed" id="archFiltersWrap">
                     <label>Mois<input type="month" id="archMonth"></label>
@@ -9703,6 +9734,31 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                 </div>
                 <div class="bc-modal" id="archModal" aria-hidden="true">
                     <div class="bc-dialog" id="archDialog" role="dialog" aria-modal="true"></div>
+                </div>
+            </section>
+            <section class="panel" id="adm-archive-sejours">
+                <div class="bc-head bc-head-row">
+                    <div>
+                        <div class="bc-kicker">Administration</div>
+                        <h2 class="serif">Archive séjours</h2>
+                    </div>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table class="arch-table" id="archSejTable">
+                            <thead>
+                                <tr>
+                                    <th>Titre</th>
+                                    <th>Date</th>
+                                    <th>Période</th>
+                                    <th>PDF</th>
+                                </tr>
+                            </thead>
+                            <tbody id="archSejBody">
+                                <tr class="empty-row"><td colspan="4">Aucun PDF créé pour le moment.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
             @if($isDeveloper)
@@ -9854,10 +9910,16 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
             <section class="panel" id="ch-occupees">
                 <div class="occ-head-row">
                     <h2 class="serif">C-Occupées</h2>
-                    <button type="button" class="resa-eye-btn" id="occEyeBtn" aria-pressed="false" title="Afficher les barres de saisie" aria-label="Afficher les barres de saisie">
-                        <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                        <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
-                    </button>
+                    <div class="occ-head-actions">
+                        <button type="button" class="btn-gold occ-pdf-btn" id="occPdf" title="Télécharger en PDF la liste affichée">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+                            PDF
+                        </button>
+                        <button type="button" class="resa-eye-btn" id="occEyeBtn" aria-pressed="false" title="Afficher les barres de saisie" aria-label="Afficher les barres de saisie">
+                            <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                        </button>
+                    </div>
                 </div>
                 <div class="occ-filters-wrap is-collapsed" id="occFiltersWrap">
                     <div class="occ-filters" role="search" aria-label="Filtres C-Occupées">
@@ -11284,7 +11346,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
         if(id==='adm-fiche-archive'||id==='adm-message-admin')return window.AJ_IS_DEV===true;
         const auth=window.AJ_MENU_AUTH;
         if(auth==null)return true;
-        const row=auth[id];
+        const row=auth[id]||(id==='adm-archive-sejours'?auth['adm-archive']:null);
         return !!(row&&['saisir','modifier','supprimer','imprimer','voir'].some(k=>row[k]));
     };
     window.ajFrnsPerm=function(menu,perm){
@@ -11464,7 +11526,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
             const t=String(v||'').trim();
             if(!t||t==='—'||t==='-')return;
             const k=t.toLowerCase();
-            if(seen.has(k))return;
+            if(k==='développeur'||k==='developpeur'||seen.has(k))return;
             seen.add(k);
             out.push(t);
         });
@@ -18305,6 +18367,7 @@ const CFG=(function(){
         {id:'releve-frns',label:'Relevé Compte Frns',section:'Facturation',hint:'Relevé compte fournisseur'},
         {id:'adm-vue',label:'Activité générale',section:'Administration',hint:'Vue Direction — activité de l\'hôtel'},
         {id:'adm-archive',label:'Balance séjours',section:'Administration',hint:'Balance des séjours clôturés'},
+        {id:'adm-archive-sejours',label:'Archive séjours',section:'Administration',hint:'PDF quotidiens de 9h à 9h'},
         {id:'fact-clt',label:'Facture client',section:'Administration',hint:'Factures clients'},
         {id:'adm-balance-clients',label:'Balance Clients',section:'Administration',hint:'Soldes clients'},
         {id:'adm-chambres',label:'Gestion Chambres',section:'Administration',hint:'Administration du parc'},
@@ -26797,7 +26860,7 @@ const RESA=(function(){
             <td>${esc(r.tpaie||payTypeShort(r.type)||'—')}</td>
             <td>${esc(r.treso||tresoOf(r)||'—')}</td>
             <td>${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')}</td>
-            <td>${esc(r.commercial||'—')}</td>
+            <td>${esc(occResponsable(r.commercial))}</td>
             <td class="no-print">${occActionsHtml(r,closed)}</td>
         </tr>`;
     }
@@ -26824,11 +26887,17 @@ const RESA=(function(){
                 <div class="m-stay-cell"><span>Montant</span><b>${fmtDH(r.montant)}</b></div>
                 <div class="m-stay-cell"><span>Payé</span><b>${fmtDH(r.paye)}</b></div>
             </div>
-            <div class="m-stay-meta">ID ${esc(r.cin||'—')} · ${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')} · Resp. ${esc(r.commercial||'—')}</div>
+            <div class="m-stay-meta">ID ${esc(r.cin||'—')} · ${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')} · Resp. ${esc(occResponsable(r.commercial))}</div>
             ${occActionsHtml(r,closed)}
         </article>`;
     }
 
+    function occResponsable(name){
+        const t=String(name||'').trim();
+        const k=t.toLowerCase();
+        if(!t||t==='—'||k==='développeur'||k==='developpeur')return '—';
+        return t;
+    }
     const OCC_MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
     function occMonthKey(r){
         const raw=String(r.date||r.dateRes||'').slice(0,7);
@@ -26851,7 +26920,7 @@ const RESA=(function(){
         }
         if(respEl){
             const cur=respEl.value;
-            const names=[...new Set(occupied.map(r=>String(r.commercial||'').trim()).filter(n=>n&&n!=='—'))]
+            const names=[...new Set(occupied.map(r=>occResponsable(r.commercial)).filter(n=>n&&n!=='—'))]
                 .sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
             respEl.innerHTML='<option value="">Tous</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
             if(names.includes(cur))respEl.value=cur;
@@ -26860,6 +26929,175 @@ const RESA=(function(){
     function occDay(r){
         const raw=String(r.date||r.dateRes||'').slice(0,10);
         return /^\d{4}-\d{2}-\d{2}$/.test(raw)?raw:'';
+    }
+    let lastOccList=[];
+    function occFilterText(){
+        const fv=id=>(document.getElementById(id)?.value||'').trim();
+        const filtres=[];
+        if(window.AJ_EXERCICE?.year)filtres.push('Exercice : '+window.AJ_EXERCICE.year);
+        const month=fv('occMonth');
+        if(month)filtres.push('Mois : '+(document.getElementById('occMonth')?.selectedOptions[0]?.textContent||occMonthLabel(month)));
+        if(fv('occFrom'))filtres.push('De : '+fv('occFrom'));
+        if(fv('occTo'))filtres.push('À : '+fv('occTo'));
+        if(fv('occChambre'))filtres.push('N° Chambre : '+fv('occChambre'));
+        if(fv('occNom'))filtres.push('Client : '+fv('occNom'));
+        if(fv('occCin'))filtres.push('ID CLT : '+fv('occCin'));
+        if(fv('occResp'))filtres.push('Responsable : '+fv('occResp'));
+        if(fv('occOrigine'))filtres.push('Origine : '+fv('occOrigine'));
+        if(fv('occTreso'))filtres.push('Trésorerie : '+fv('occTreso'));
+        if(fv('occPayStatut')==='solde')filtres.push('Statut : Soldé');
+        if(fv('occPayStatut')==='nonsolde')filtres.push('Statut : Non soldé');
+        return filtres.length?filtres.join(' · '):'Liste affichée';
+    }
+    function occPdfHtml(list){
+        const now=new Date().toLocaleString('fr-FR');
+        const totNuits=list.reduce((s,r)=>s+num(r.nuits),0);
+        const totMnt=list.reduce((s,r)=>s+num(r.montant),0);
+        const totPaye=list.reduce((s,r)=>s+num(r.paye),0);
+        const totSolde=list.reduce((s,r)=>s+num(r.solde),0);
+        const rows=list.map(r=>{
+            const closed=!r.active||r.statut==='terminee';
+            const pay=window.ajPayView?window.ajPayView(r.paye,r.solde,fmtDH):{kind:'',amount:fmtDH(r.solde),cls:''};
+            const dateRes=r.lateEntry?(r.date||r.dateRes):(r.dateRes||r.date);
+            const dep=!closed&&r.openStay?'Ouverte':frDate(r.depart);
+            return `<tr>
+                <td>${esc(frDate(dateRes))}</td>
+                <td><strong>${esc(r.ref||r.id||'—')}</strong></td>
+                <td>${esc(r.num||'—')}</td>
+                <td class="l">${esc(r.nom||'—')}</td>
+                <td>${esc(r.cin||'—')}</td>
+                <td>${esc(frDate(r.date))}</td>
+                <td>${esc(r.heureArrivee||r.heure||'—')}</td>
+                <td>${esc(dep)}</td>
+                <td>${esc(r.heureDepart||'—')}</td>
+                <td>${esc(r.nuits)}</td>
+                <td class="r">${esc(fmtDH(r.tarif))}</td>
+                <td class="r">${esc(fmtDH(r.montant))}</td>
+                <td class="r">${esc(fmtDH(r.paye))}</td>
+                <td class="r ${num(r.solde)>0.009?'due':''}">${esc(pay.kind==='paid'?'Payé':(pay.amount||fmtDH(r.solde)))}</td>
+                <td>${esc(r.tpaie||payTypeShort(r.type)||'—')}</td>
+                <td>${esc(r.treso||tresoOf(r)||'—')}</td>
+                <td>${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')}</td>
+                <td>${esc(occResponsable(r.commercial))}</td>
+            </tr>`;
+        }).join('');
+        return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>C-Occupées — Al Jazeera Hotel</title>
+            <style>
+                @page{size:A4 landscape;margin:10mm}
+                body{font-family:Arial,Helvetica,sans-serif;color:#1a2332;margin:0;padding:8px;font-size:11px}
+                .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #c5a059;padding-bottom:8px;margin-bottom:10px}
+                .hd h1{font-family:Georgia,serif;margin:0;font-size:20px;color:#0a1736}
+                .hd .sub{color:#5c6677;font-size:11px;margin-top:3px}
+                .hd .meta{text-align:right;font-size:10.5px;color:#5c6677}
+                .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+                .kpi{border:1px solid #d9d0bc;border-radius:6px;padding:7px 10px;background:#faf8f3}
+                .kpi span{display:block;font-size:9.5px;text-transform:uppercase;color:#6b7280;letter-spacing:.6px}
+                .kpi b{font-size:14px;color:#0a1736}
+                .kpi.due b{color:#b91c1c}
+                table{width:100%;border-collapse:collapse}
+                th,td{border:1px solid #d9d0bc;padding:4px 5px;text-align:center;font-size:9px}
+                thead th{background:#0a1736;color:#f6efdd;text-transform:uppercase;font-size:8px;letter-spacing:.4px}
+                tbody tr:nth-child(even){background:#fbfaf6}
+                td.l{text-align:left}
+                td.r{text-align:right;font-variant-numeric:tabular-nums}
+                td.due{color:#b91c1c;font-weight:700}
+                tbody.tot td{background:#f3ebd8;font-weight:700;color:#0a1736;border-top:2px solid #c5a059}
+            </style></head><body>
+            <div class="hd">
+                <div><h1>Al Jazeera Hotel — C-Occupées</h1><div class="sub">Filtre : ${esc(occFilterText())}</div></div>
+                <div class="meta">${esc(now)}<br>${list.length} séjour(s)</div>
+            </div>
+            <div class="kpis">
+                <div class="kpi"><span>Séjours</span><b>${list.length}</b></div>
+                <div class="kpi"><span>Montant</span><b>${esc(fmtDH(totMnt))}</b></div>
+                <div class="kpi"><span>Payé</span><b>${esc(fmtDH(totPaye))}</b></div>
+                <div class="kpi${totSolde>0.009?' due':''}"><span>Solde dû</span><b>${esc(fmtDH(totSolde))}</b></div>
+            </div>
+            <table>
+                <thead><tr>
+                    <th>Date Rés</th><th>Réf Rés</th><th>N° Chbr</th><th>Nom Client</th><th>ID CLT</th>
+                    <th>Arrivée</th><th>H. Arr.</th><th>Départ</th><th>H. Dép.</th><th>Nuits</th>
+                    <th>Tarifs</th><th>Montant</th><th>Payé</th><th>Règlement</th><th>T/paie</th>
+                    <th>Tréso</th><th>Origine</th><th>Responsable</th>
+                </tr></thead>
+                <tbody>${rows}</tbody>
+                <tbody class="tot"><tr>
+                    <td colspan="9">Total</td>
+                    <td>${totNuits}</td>
+                    <td></td>
+                    <td class="r">${esc(fmtDH(totMnt))}</td>
+                    <td class="r">${esc(fmtDH(totPaye))}</td>
+                    <td class="r">${esc(fmtDH(totSolde))}</td>
+                    <td colspan="4"></td>
+                </tr></tbody>
+            </table>
+            </body></html>`;
+    }
+    function printOccPdfFallback(html){
+        const w=window.open('','_blank','width=1120,height=760');
+        if(!w){alert('PDF indisponible.');return;}
+        w.document.write(html);
+        w.document.close();
+        w.focus();
+        setTimeout(()=>{try{w.print();}catch(e){}},250);
+    }
+    function loadOccHtml2Pdf(){
+        if(window.html2pdf)return Promise.resolve(window.html2pdf);
+        return new Promise((resolve,reject)=>{
+            const s=document.createElement('script');
+            s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+            s.onload=()=>window.html2pdf?resolve(window.html2pdf):reject(new Error('html2pdf indisponible'));
+            s.onerror=()=>reject(new Error('Impossible de charger le moteur PDF'));
+            document.head.appendChild(s);
+        });
+    }
+    async function exportOccListPdf(html,filename){
+        let host=document.getElementById('occPdfHost');
+        if(host)host.remove();
+        host=document.createElement('div');
+        host.id='occPdfHost';
+        host.style.cssText='position:fixed;left:0;top:0;width:1120px;background:#fff;z-index:2147483646;padding:12px;box-sizing:border-box;';
+        const parsed=new DOMParser().parseFromString(html,'text/html');
+        parsed.querySelectorAll('style').forEach(st=>host.appendChild(st.cloneNode(true)));
+        const sheet=document.createElement('div');
+        sheet.className='sheet';
+        sheet.style.cssText='background:#fff;color:#1a2332;';
+        while(parsed.body.firstChild)sheet.appendChild(parsed.body.firstChild);
+        host.appendChild(sheet);
+        document.body.appendChild(host);
+        try{
+            await loadOccHtml2Pdf();
+            if(document.fonts&&document.fonts.ready)await document.fonts.ready.catch(()=>{});
+            await new Promise(r=>setTimeout(r,400));
+            const opt={
+                margin:[8,8,8,8],
+                filename:(filename||'C-Occupees')+'.pdf',
+                image:{type:'jpeg',quality:.98},
+                html2canvas:{scale:2,useCORS:true,logging:false,backgroundColor:'#ffffff',scrollX:0,scrollY:0},
+                jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},
+                pagebreak:{mode:['css','legacy'],avoid:['tr','.kpi']}
+            };
+            await window.html2pdf().set(opt).from(sheet).save();
+        }catch(err){
+            console.error(err);
+            printOccPdfFallback(html);
+        }finally{
+            setTimeout(()=>host?.remove(),800);
+        }
+    }
+    async function exportOccPdf(){
+        if(window.ajOccPerm&&!window.ajOccPerm('imprimer')){alert('Téléchargement PDF non autorisé.');return;}
+        const list=lastOccList||[];
+        if(!list.length){alert('Aucun séjour à télécharger.');return;}
+        const btn=document.getElementById('occPdf');
+        if(btn)btn.disabled=true;
+        const day=iso(new Date());
+        const html=occPdfHtml(list);
+        try{
+            await exportOccListPdf(html,'C-Occupees_'+day);
+        }finally{
+            if(btn)btn.disabled=false;
+        }
     }
     function occFiltered(occupied){
         const month=document.getElementById('occMonth')?.value||'';
@@ -26888,7 +27126,7 @@ const RESA=(function(){
             if(chambre&&!String(r.num).toLowerCase().includes(chambre))return false;
             if(nom&&!String(r.nom||'').toLowerCase().includes(nom))return false;
             if(cin&&!String(r.cin||'').toLowerCase().includes(cin))return false;
-            if(resp&&String(r.commercial||'').trim().toLowerCase()!==resp)return false;
+            if(resp&&occResponsable(r.commercial).toLowerCase()!==resp)return false;
             if(origine){
                 const label=String(window.ajOrigineLabel?window.ajOrigineLabel(r.canal):r.canal||'').toLowerCase();
                 const id=String(r.canal||'').toLowerCase();
@@ -26947,6 +27185,9 @@ const RESA=(function(){
             .sort((a,b)=>refNum(b)-refNum(a)||String(b.date||'').localeCompare(String(a.date||'')));
         fillOccSelects(occupied);
         const occList=occFiltered(occupied);
+        lastOccList=occList;
+        const occPdfBtn=document.getElementById('occPdf');
+        if(occPdfBtn)occPdfBtn.hidden=!!(window.ajOccPerm&&!window.ajOccPerm('imprimer'));
         const resaTb=document.getElementById('resaTbody');
         const resaCards=document.getElementById('resaCards');
         const occTb=document.getElementById('occTbody');
@@ -27011,6 +27252,7 @@ const RESA=(function(){
             ['occMonth','occFrom','occTo','occChambre','occNom','occCin','occResp','occOrigine','occTreso','occPayStatut','occKpiTresoSel'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
         });
+        document.getElementById('occPdf')?.addEventListener('click',()=>{exportOccPdf();});
     }
     initOccFilters();
     (function initOccEye(){
@@ -27072,7 +27314,7 @@ const RESA=(function(){
         if(!row||!(num(row.solde)>0.009))return;
         openOccPayModal(roomNum);
     }
-    return{render,openPicker,resilierStay,nightsFromTo,liberateRoom,closeStay,openOccPayModal,openOccPayIfDue,applyOccPayment};
+    return{render,openPicker,resilierStay,nightsFromTo,liberateRoom,closeStay,openOccPayModal,openOccPayIfDue,applyOccPayment,exportOccPdf};
 })();
 window.RESA=RESA;
 </script>
@@ -29840,6 +30082,32 @@ window.MKT=(function(){
     bind();
     if(document.querySelector('.panel.active[id^="mkt-"]'))load().catch(e=>note('mktLibNote',e.message,false));
     return {render(){load().catch(e=>note('mktLibNote',e.message,false));}};
+})();
+</script>
+<script>
+(function(){
+    const body=document.getElementById('archSejBody');
+    if(!body)return;
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    async function loadArchiveSejours(){
+        if(window.AJ_MENU_AUTH!=null&&window.ajMenuOn&&!window.ajMenuOn('adm-archive-sejours'))return;
+        try{
+            const res=await fetch('/admin/api/archive-sejours',{headers:{Accept:'application/json'},credentials:'same-origin'});
+            const data=await res.json().catch(()=>({}));
+            if(!res.ok)throw new Error(data.message||'Archive indisponible');
+            const items=Array.isArray(data.items)?data.items:[];
+            body.innerHTML=items.length?items.map(item=>`<tr>
+                <td>${esc(item.title)}</td>
+                <td>${esc(item.date)}</td>
+                <td>${esc(item.period)}</td>
+                <td><a class="arch-dl" href="/admin/api/archive-sejours/${esc(item.id)}">Télécharger</a></td>
+            </tr>`).join(''):'<tr class="empty-row"><td colspan="4">Aucun PDF créé pour le moment.</td></tr>';
+        }catch(e){
+            body.innerHTML='<tr class="empty-row"><td colspan="4">Archive indisponible.</td></tr>';
+        }
+    }
+    document.querySelector('.sb-item[data-target="adm-archive-sejours"]')?.addEventListener('click',()=>{loadArchiveSejours();});
+    loadArchiveSejours();
 })();
 </script>
 </body>

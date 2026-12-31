@@ -8,6 +8,7 @@ use App\Http\Controllers\HotelDayArchiveController;
 use App\Http\Controllers\HotelPresenceController;
 use App\Http\Controllers\HotelReservationController;
 use App\Http\Controllers\HotelStateController;
+use App\Http\Controllers\HotelStayArchiveController;
 use App\Http\Controllers\HotelMailConfigController;
 use App\Http\Controllers\HotelMarketingController;
 use App\Http\Controllers\HotelPasswordRequestController;
@@ -350,6 +351,8 @@ Route::middleware('admin.api')->group(function () {
 
     Route::get('/admin/api/fiche-archive', [HotelDayArchiveController::class, 'index']);
     Route::post('/admin/api/fiche-archive', [HotelDayArchiveController::class, 'capture']);
+    Route::get('/admin/api/archive-sejours', [HotelStayArchiveController::class, 'index']);
+    Route::get('/admin/api/archive-sejours/{id}', [HotelStayArchiveController::class, 'download'])->where('id', '\d{4}-\d{2}-\d{2}');
 
     Route::prefix('admin/api/admin-messages')->controller(HotelAdminMessageController::class)->group(function () {
         Route::get('/', 'index');

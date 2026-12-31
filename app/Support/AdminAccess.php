@@ -37,7 +37,7 @@ class AdminAccess
 
     public const RESERVATION_MENUS = [
         'dashboard', 'ch-reservations', 'ch-occupees', 'ch-etat', 'ch-calendrier',
-        'adm-archive', 'adm-vue', 'fact-clt', 'adm-balance-clients', 'adm-balance-paiement',
+        'adm-archive', 'adm-archive-sejours', 'adm-vue', 'fact-clt', 'adm-balance-clients', 'adm-balance-paiement',
         'bell-alertes',
     ];
 
