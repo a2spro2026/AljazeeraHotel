@@ -1806,7 +1806,8 @@
             letter-spacing:.22em;text-transform:none!important;color:#8a6a2c;margin:2px 0 8px;text-align:center;
         }
         .rm-form-grid.heberg-line .field.rf-refman-field,
-        .rm-form-grid.heberg-line .field.rf-codeprest-field{flex:1 1 140px;min-width:128px}
+        .rm-form-grid.heberg-line .field.rf-codeprest-field,
+        .rm-form-grid.heberg-line .field.rf-societe-field{flex:1 1 140px;min-width:128px}
         .rm-form-grid.heberg-line .field label{font-size:9px;letter-spacing:.35px;margin-bottom:4px}
         .rm-form-grid.heberg-line .field input,
         .rm-form-grid.heberg-line .field select{
@@ -6478,10 +6479,11 @@
             display:flex;flex-direction:column;min-height:0;background:#f7f9fc;
         }
         #fcViewModal .fc-v-content{flex:0 0 auto;position:relative;z-index:1}
-        #fcViewModal .fc-v-parties{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+        #fcViewModal .fc-v-parties{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;align-items:stretch}
         #fcViewModal .fc-v-box{
             border:0;border-radius:14px;overflow:hidden;background:#fff;
             box-shadow:0 8px 20px rgba(11,42,74,.07);
+            display:flex;flex-direction:column;min-height:100%;
         }
         #fcViewModal .fc-v-box h4{
             margin:0;padding:10px 14px;display:flex;align-items:center;gap:8px;
@@ -6493,24 +6495,31 @@
             background:linear-gradient(145deg,#f7e7b4,#d4af37);color:#0b2a4a;box-shadow:0 3px 8px rgba(212,175,55,.25);
         }
         #fcViewModal .fc-v-box h4 .fc-hico svg{width:14px;height:14px}
-        #fcViewModal .fc-v-box-body{padding:8px 14px 12px}
+        #fcViewModal .fc-v-box-body{padding:10px 14px 12px;flex:1 1 auto}
         #fcViewModal .fc-v-fields{
-            display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;
+            display:flex;flex-direction:column;gap:0;
         }
         #fcViewModal .fc-v-name{
-            margin:0;font:800 14px/1.25 'Montserrat',sans-serif;color:#0b2a4a;letter-spacing:.2px;
+            margin:0;font:800 15px/1.3 'Montserrat',sans-serif;color:#0b2a4a;letter-spacing:.2px;
         }
         #fcViewModal .fc-v-line{
-            display:flex;align-items:center;gap:8px;margin:0;min-width:0;
+            display:flex;align-items:center;gap:10px;margin:0;min-width:0;
+            padding:7px 0;border-bottom:1px solid #f1f4f8;
             font:500 12px/1.3 'Montserrat',sans-serif;color:#5b6b7c;
         }
+        #fcViewModal .fc-v-line:last-child{border-bottom:0;padding-bottom:2px}
+        #fcViewModal .fc-v-line.is-name{align-items:flex-start;padding-top:2px;padding-bottom:10px}
         #fcViewModal .fc-v-line .fc-line-ico{
             width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
             background:#eef4fa;color:#1a5f8f;flex-shrink:0;
         }
         #fcViewModal .fc-v-line .fc-line-ico svg{width:12px;height:12px}
-        #fcViewModal .fc-v-line .txt{flex:1 1 auto;min-width:0}
-        #fcViewModal .fc-v-line .txt b{color:#0b2a4a;font-weight:700}
+        #fcViewModal .fc-v-line .txt{
+            flex:1 1 auto;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+        }
+        #fcViewModal .fc-v-line.is-name .txt{display:block}
+        #fcViewModal .fc-v-k{flex:0 0 auto;white-space:nowrap;color:#6b7c8d;font-weight:600}
+        #fcViewModal .fc-v-line .txt b{color:#0b2a4a;font-weight:700;text-align:right;min-width:0}
         #fcViewModal .fc-v-table-wrap{
             border:0;border-radius:14px;overflow:hidden;margin-bottom:12px;background:#fff;
             box-shadow:0 8px 20px rgba(11,42,74,.07);
@@ -9422,7 +9431,6 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                             <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
                             <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-6.5 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c6.5 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
                         </button>
-                        <button type="button" class="bc-add" id="fcAdd">Ajouter</button>
                     </div>
                 </div>
                 <div class="bc-cards" id="fcCards">
@@ -9432,7 +9440,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                 <div class="bc-filters is-collapsed" id="fcFilters">
                     <label>Mois<input type="month" id="fcMonth"></label>
                     <label>N° facture<input type="search" id="fcNumQ" placeholder="N° facture" autocomplete="off"></label>
-                    <label>Nom client<input type="search" id="fcNomQ" placeholder="Nom client" autocomplete="off"></label>
+                    <label>Nom<input type="search" id="fcNomQ" placeholder="Nom" autocomplete="off"></label>
                     <label>Montant<input type="search" id="fcMntQ" placeholder="Montant" autocomplete="off" inputmode="decimal"></label>
                     <label>N° chambre<input type="search" id="fcChQ" placeholder="N° chambre" autocomplete="off"></label>
                     <button type="button" class="bc-reset" id="fcReset">Effacer</button>
@@ -9441,39 +9449,13 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                     <div class="table-wrap">
                         <table id="fc_table">
                             <thead><tr>
-                                <th>Date</th><th>N° facture</th><th>Réf/Réser</th><th>Code Prest</th><th>Nom client</th><th>Source</th><th>N° Identité</th><th>Nationalité</th>
-                                <th>N° Chambre</th><th>Date arrivée</th><th>Heure arrivée</th><th>Date départ</th><th>Heure départ</th>
-                                <th>Nbrs nuités</th><th>Tarif/nuité</th><th>Total</th><th>Type rég.</th><th>N°</th><th>Bnq</th><th>Tiré</th><th>Date encaissé</th>
+                                <th>Date</th><th>N° facture</th><th>Réf/Réser</th><th>Code Prest</th><th>Nom</th><th>Source</th><th>N° Identité</th><th>Nationalité</th>
+                                <th>N° Chambre</th><th>Date arrivée</th><th>Hr Arri</th><th>Date départ</th><th>Hr Dép</th>
+                                <th>Nbrs nuités</th><th>Nbrs personnes</th><th>Tarif/nuité</th><th>Total</th><th>Type rég.</th>
                                 <th class="no-print">Action</th>
                             </tr></thead>
                             <tbody id="fc_tbody"></tbody>
                         </table>
-                    </div>
-                </div>
-
-                <div class="bc-modal" id="fcImportModal" aria-hidden="true">
-                    <div class="bc-dialog fc-import-dialog" role="dialog" aria-modal="true">
-                        <h3>Choisir un ou plusieurs séjours</h3>
-                        <p class="bc-sub">Cochez les séjours à regrouper (ex. staff société). <span id="fcImportCount"></span></p>
-                        <div class="fc-import-filters">
-                            <input type="search" id="fcImportQ" placeholder="Nom, chambre, CIN…" autocomplete="off">
-                        </div>
-                        <div class="table-wrap fc-import-wrap">
-                            <table id="fc_import_table">
-                                <thead><tr>
-                                    <th class="fc-check-col"><input type="checkbox" id="fcImportAll" title="Tout sélectionner" aria-label="Tout sélectionner"></th>
-                                    <th>Client</th><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Nuités</th><th>Total</th><th>Solde</th>
-                                </tr></thead>
-                                <tbody id="fc_import_tbody"></tbody>
-                            </table>
-                        </div>
-                        <div class="fc-import-bar">
-                            <div class="fc-import-bar-info" id="fcImportSelInfo">Aucun séjour sélectionné</div>
-                            <div class="bc-dialog-actions" style="margin:0">
-                                <button type="button" class="btn gold" id="fcImportGo" disabled>Créer la facture</button>
-                                <button type="button" class="btn ghost" id="fcImportClose">Fermer</button>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -9499,6 +9481,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                             <div class="field"><label>Date départ</label><input type="text" id="fc_dep_date" class="fc-lock" readonly tabindex="-1"></div>
                             <div class="field"><label>Heure départ</label><input type="time" id="fc_dep_heure" class="fc-lock" readonly tabindex="-1"></div>
                             <div class="field"><label>Nbrs nuités</label><input type="number" id="fc_nuits" class="fc-lock" readonly tabindex="-1"></div>
+                            <div class="field"><label>Nbrs personnes</label><input type="number" id="fc_personnes" class="fc-lock" readonly tabindex="-1"></div>
                             <div class="field"><label>Tarif / nuité</label><input type="number" id="fc_tarif" class="fc-lock" readonly tabindex="-1" step="0.01"></div>
                             <div class="field"><label>Total</label><input type="number" id="fc_total" class="fc-lock" readonly tabindex="-1" step="0.01"></div>
                             <div class="field"><label>Type rég.</label>
@@ -13434,9 +13417,15 @@ FRNS.init();
 const FACTCLT = (function(){
     const K='aj_fact_clt';
     const TVA_RATE_DEFAULT=0.20;
-    const LOCK_IDS=['fc_origine','fc_ref_manuelle','fc_code_prest','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_type','fc_nreg','fc_bnq','fc_tire','fc_encaisse'];
-    const get=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
-    const set=v=>localStorage.setItem(K,JSON.stringify(v));
+    const LOCK_IDS=['fc_origine','fc_ref_manuelle','fc_code_prest','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_personnes','fc_tarif','fc_total','fc_type','fc_nreg','fc_bnq','fc_tire','fc_encaisse'];
+    const getAll=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+    const get=()=>getAll().filter(f=>f&&!f._deleted);
+    const set=v=>{
+        const live=(Array.isArray(v)?v:[]).filter(f=>f&&!f._deleted);
+        const liveIds=new Set(live.map(f=>String(f.id||'')));
+        const deleted=getAll().filter(f=>f&&f._deleted&&!liveIds.has(String(f.id||'')));
+        localStorage.setItem(K,JSON.stringify(live.concat(deleted)));
+    };
     const uid=()=>'fc_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     const num=v=>Number(v)||0;
     const money=v=>typeof ajMoneyDH==='function'?ajMoneyDH(v):(Number(v||0).toFixed(2)+' DH');
@@ -13462,7 +13451,6 @@ const FACTCLT = (function(){
     let currentStayUids=[];
     let currentLines=[];
     let currentCanal='';
-    let selectedImportKeys=new Set();
     let lastPrintOpts={withHeader:true,withTva:false,tvaRate:TVA_RATE_DEFAULT};
 
     function normalizeTvaRate(v){
@@ -13536,6 +13524,31 @@ const FACTCLT = (function(){
     }
     function codePrestOfStay(s){
         return String((s&&s.codePrest)||'').trim();
+    }
+    function societeOfStay(s){
+        return String((s&&s.societe)||'').trim();
+    }
+    function billNameOfStay(s){
+        return societeOfStay(s)||String((s&&s.nom)||'').trim();
+    }
+    function personnesOfStay(s){
+        return Math.max(1,Math.round(num(s&&s.personnes)||1));
+    }
+    function stayByFactureKey(key){
+        const k=String(key||'');
+        if(!k)return null;
+        const stays=window.AJ_CALC&&typeof window.AJ_CALC.allStays==='function'?window.AJ_CALC.allStays({includeCancelled:true}):[];
+        return stays.find(s=>[s&&s.uid,s&&s.ref,s&&s.id].some(v=>v&&String(v)===k))||null;
+    }
+    function personnesOfLine(line){
+        if(line&&Number(line.personnes)>0)return Math.max(1,Math.round(Number(line.personnes)));
+        const stay=stayByFactureKey(line&&line.stayUid);
+        return stay?personnesOfStay(stay):1;
+    }
+    function personnesOfFacture(f){
+        const lines=factureLines(f);
+        if(lines.length)return lines.reduce((sum,line)=>sum+personnesOfLine(line),0);
+        return Math.max(1,Math.round(num(f&&f.personnes)||1));
     }
     function codePrestOfFacture(f){
         if(!f)return '—';
@@ -13627,7 +13640,7 @@ const FACTCLT = (function(){
 
     function nextNum(){
         const year=String(hotelYear());
-        const nums=get().map(f=>{
+        const nums=getAll().map(f=>{
             const m=String(f.num||'').match(/FC-(\d{4})-(\d+)/i);
             return m&&m[1]===year?parseInt(m[2],10):0;
         });
@@ -13665,50 +13678,6 @@ const FACTCLT = (function(){
         return String(s.uid||s.ref||s.id||('num_'+s.num+'_'+s.date));
     }
 
-    function readJson(key,fallback){
-        try{
-            const v=JSON.parse(localStorage.getItem(key)||'null');
-            return v==null?fallback:v;
-        }catch(e){return fallback;}
-    }
-
-    function normalizeImportStay(raw,extra){
-        const base=raw&&typeof raw==='object'?raw:{};
-        const uid=String(base.uid||base.ref||base.id||('lg_'+String(base.num||'')+'_'+String(base.date||'')+'_'+String(base.nom||'').slice(0,12)));
-        const mapped={
-            ...base,
-            uid,
-            id:base.ref||base.id||uid,
-            ref:base.ref||base.id||uid,
-            num:String(base.num||''),
-            nom:base.nom||'',
-            cin:base.cin||'',
-            nationalite:base.nationalite||base.nat||'',
-            date:String(base.date||'').slice(0,10),
-            depart:String(base.depart||'').slice(0,10),
-            heureArrivee:base.heureArrivee||base.heure||'',
-            heureDepart:base.heureDepart||'',
-            nuits:num(base.nuits||base.jours),
-            tarif:num(base.tarif),
-            total:num(base.total!=null?base.total:(base.montant!=null?base.montant:base.ttc)),
-            montant:num(base.montant!=null?base.montant:(base.total!=null?base.total:base.ttc)),
-            solde:num(base.solde),
-            type:base.type||'Esp',
-            nreg:base.nreg||'',
-            bnq:base.bnq||'',
-            tire:base.tire||'',
-            encaisse:base.encaisse||'',
-            active:false,
-            cancelled:!!base.cancelled,
-            statut:'terminee',
-            ...(extra||{})
-        };
-        if(window.AJ_CALC&&typeof window.AJ_CALC.normalizeStay==='function'){
-            try{return window.AJ_CALC.normalizeStay(mapped,{active:false,statut:'terminee'});}catch(e){}
-        }
-        return mapped;
-    }
-
     /* Séjours d'un exercice précédent repris dans l'exercice affiché. */
     function exCarriedKeys(){
         const keys=new Set();
@@ -13717,62 +13686,6 @@ const FACTCLT = (function(){
             [s.uid,s.ref,s.id].forEach(k=>{if(k)keys.add(String(k));});
         });
         return keys;
-    }
-    function listImportableStays(){
-        const used=usedStayKeys();
-        const byKey=new Map();
-        const ex=window.AJ_EXERCICE;
-        const carried=ex.year?exCarriedKeys():null;
-        const push=s=>{
-            if(!s||s.cancelled)return;
-            if(s.active)return;
-            if(!ex.has(s.date||s.dateRes)&&![s.uid,s.ref,s.id].some(k=>k&&carried.has(String(k))))return;
-            const st=String(s.statut||'');
-            if(st&&st!=='terminee'&&st!=='annulee'&&st!==''){
-                /* garder seulement les séjours terminés / historiques */
-            }
-            if(st==='occupee'||st==='reservee')return;
-            const k=stayKey(s);
-            if(!k||used.has(k))return;
-            const ref=String(s.ref||s.id||'');
-            if(ref&&used.has(ref))return;
-            if(!byKey.has(k))byKey.set(k,s);
-        };
-
-        if(window.AJ_CALC&&typeof window.AJ_CALC.allStays==='function'){
-            window.AJ_CALC.allStays({includeCancelled:false}).forEach(s=>{
-                if(!s.active&&!s.cancelled)push(s);
-            });
-        }
-
-        const resas=readJson('aj_ch_resa',{})||{};
-        const logRaw=readJson('aj_resa_log',[]);
-        const log=Array.isArray(logRaw)?logRaw:[];
-        const isClosed=x=>!!(x&&(x.closed||x.statusChambre==='terminee'||x.statut==='terminee'));
-        log.forEach((x,idx)=>{
-            if(!x||x.cancelled)return;
-            const room=String(x.num||'');
-            const cur=resas[room];
-            const closed=isClosed(x);
-            const sameCurrent=!!(cur&&cur.validated&&(
-                (x.uid&&cur.uid&&String(x.uid)===String(cur.uid))
-                ||(
-                    String(x.nom||'').trim().toLowerCase()===String(cur.nom||'').trim().toLowerCase()
-                    && String(x.date||'').slice(0,10)===String(cur.date||'').slice(0,10)
-                )
-            ));
-            if(sameCurrent&&!closed)return;
-            const superseded=!!(cur&&cur.validated&&!sameCurrent);
-            const orphan=!cur||!cur.validated;
-            if(closed||superseded||orphan){
-                push(normalizeImportStay(x,{_fromLog:true,_idx:idx}));
-            }
-        });
-
-        return [...byKey.values()].sort((a,b)=>
-            String(b.depart||b.date||'').localeCompare(String(a.depart||a.date||''))
-            ||String(a.num||'').localeCompare(String(b.num||''))
-        );
     }
 
     function openModal(id){
@@ -13869,6 +13782,7 @@ const FACTCLT = (function(){
             depDate:toIso(document.getElementById('fc_dep_date')?.value||''),
             depHeure:String(document.getElementById('fc_dep_heure')?.value||'').trim(),
             nuits:num(document.getElementById('fc_nuits')?.value),
+            personnes:personnesOfFacture({lines,personnes:num(document.getElementById('fc_personnes')?.value)}),
             tarif:num(document.getElementById('fc_tarif')?.value),
             total:num(document.getElementById('fc_total')?.value),
             type:typeEl?.value||'Esp',
@@ -13903,6 +13817,7 @@ const FACTCLT = (function(){
         setVal('fc_dep_date',showDate(f.depDate)==='—'?'':showDate(f.depDate));
         setVal('fc_dep_heure',f.depHeure||'');
         setVal('fc_nuits',f.nuits!=null?String(f.nuits):'');
+        setVal('fc_personnes',String(personnesOfFacture(f)));
         setVal('fc_tarif',f.tarif!=null?String(f.tarif):'');
         setVal('fc_total',f.total!=null?String(f.total):'');
         ensureSelectOption(document.getElementById('fc_type'),f.type||'Esp');
@@ -13922,7 +13837,7 @@ const FACTCLT = (function(){
         const line={
             stayUid:key,
             chambre:String(s.num||''),
-            guestNom:s.nom||'',
+            personnes:personnesOfStay(s),
             arrDate:s.date||'',
             arrHeure:s.heureArrivee||s.heure||'',
             depDate:s.depart||'',
@@ -13938,19 +13853,21 @@ const FACTCLT = (function(){
             lines:[line],
             date:today,
             num:nextNum(),
-            nom:s.nom||'',
+            nom:billNameOfStay(s),
+            societe:societeOfStay(s),
             canal:String(s.canal||'comptoir'),
             origine:origineOfStay(s),
             refManuelle:refManuelleOfStay(s),
             codePrest:codePrestOfStay(s),
-            cin:s.cin||'',
-            nat:s.nationalite||s.nat||'',
+            cin:societeOfStay(s)?'':(s.cin||''),
+            nat:societeOfStay(s)?'':(s.nationalite||s.nat||''),
             chambre:String(s.num||''),
             arrDate:s.date||'',
             arrHeure:s.heureArrivee||s.heure||'',
             depDate:s.depart||'',
             depHeure:s.heureDepart||'',
             nuits:num(s.nuits),
+            personnes:personnesOfStay(s),
             tarif:num(s.tarif),
             total:num(s.total!=null?s.total:s.montant),
             type:s.type||'Esp',
@@ -13961,166 +13878,11 @@ const FACTCLT = (function(){
         };
     }
 
-    function mapStaysToFacture(stays){
-        if(!stays||!stays.length)return null;
-        if(stays.length===1)return mapStayToFacture(stays[0]);
-        const today=hotelToday();
-        const lines=stays.map(s=>{
-            const key=stayKey(s);
-            return {
-                stayUid:key,
-                chambre:String(s.num||''),
-                guestNom:s.nom||'',
-                arrDate:s.date||'',
-                arrHeure:s.heureArrivee||s.heure||'',
-                depDate:s.depart||'',
-                depHeure:s.heureDepart||'',
-                nuits:num(s.nuits),
-                tarif:num(s.tarif),
-                montant:num(s.total!=null?s.total:s.montant)
-            };
-        });
-        const rooms=[...new Set(lines.map(l=>l.chambre).filter(Boolean))];
-        const total=lines.reduce((s,l)=>s+num(l.montant),0);
-        const nuits=lines.reduce((s,l)=>s+num(l.nuits),0);
-        const arrDates=lines.map(l=>String(l.arrDate||'')).filter(Boolean).sort();
-        const depDates=lines.map(l=>String(l.depDate||'')).filter(Boolean).sort();
-        const first=stays[0];
-        return {
-            stayUid:lines[0].stayUid,
-            stayRef:String(first.ref||first.id||''),
-            stayUids:lines.map(l=>l.stayUid),
-            lines,
-            date:today,
-            num:nextNum(),
-            nom:'',
-            canal:String(first.canal||'comptoir'),
-            origine:[...new Set(stays.map(origineOfStay).filter(v=>v&&v!=='—'))].join(' · ')||origineOfStay(first),
-            refManuelle:[...new Set(stays.map(refManuelleOfStay).filter(Boolean))].join(' · '),
-            codePrest:[...new Set(stays.map(codePrestOfStay).filter(Boolean))].join(' · '),
-            cin:'',
-            nat:first.nationalite||first.nat||'',
-            chambre:rooms.join(' · '),
-            arrDate:arrDates[0]||'',
-            arrHeure:'',
-            depDate:depDates[depDates.length-1]||'',
-            depHeure:'',
-            nuits,
-            tarif:0,
-            total:+total.toFixed(2),
-            type:first.type||'Esp',
-            nreg:first.nreg||'',
-            bnq:first.bnq||'',
-            tire:first.tire||'',
-            encaisse:first.encaisse||''
-        };
-    }
-
-    function updateImportSelBar(visibleList){
-        const info=document.getElementById('fcImportSelInfo');
-        const go=document.getElementById('fcImportGo');
-        const all=document.getElementById('fcImportAll');
-        const keys=visibleList?visibleList.map(stayKey):[];
-        const selected=keys.filter(k=>selectedImportKeys.has(k));
-        const total=selected.reduce((sum,k)=>{
-            const s=(visibleList||listImportableStays()).find(x=>stayKey(x)===k);
-            return sum+num(s?(s.total!=null?s.total:s.montant):0);
-        },0);
-        if(info){
-            info.innerHTML=selected.length
-                ?`<b>${selected.length}</b> séjour${selected.length>1?'s':''} · Total <b>${esc(money(total))}</b>`
-                :'Aucun séjour sélectionné';
-        }
-        if(go)go.disabled=!selected.length;
-        if(all){
-            all.checked=!!keys.length&&keys.every(k=>selectedImportKeys.has(k));
-            all.indeterminate=!!selected.length&&selected.length<keys.length;
-        }
-    }
-
-    function renderImportList(){
-        const tb=document.getElementById('fc_import_tbody');
-        if(!tb)return;
-        const q=(document.getElementById('fcImportQ')?.value||'').trim().toLowerCase();
-        let list=listImportableStays();
-        if(q){
-            list=list.filter(s=>{
-                const blob=[s.nom,s.num,s.cin,s.ref,s.id].join(' ').toLowerCase();
-                return blob.includes(q);
-            });
-        }
-        const valid=new Set(listImportableStays().map(stayKey));
-        selectedImportKeys=new Set([...selectedImportKeys].filter(k=>valid.has(k)));
-        const countEl=document.getElementById('fcImportCount');
-        if(countEl)countEl.textContent=list.length? (list.length+' séjour'+(list.length>1?'s':'')) : '';
-        if(!list.length){
-            tb.innerHTML='<tr class="empty-row"><td colspan="8">Aucun séjour à facturer.<br>Clôturez une occupation dans <b>C-Occupées</b>, puis réessayez.</td></tr>';
-            updateImportSelBar([]);
-            return;
-        }
-        tb.innerHTML=list.map(s=>{
-            const k=stayKey(s);
-            const checked=selectedImportKeys.has(k);
-            const solde=num(s.solde);
-            const soldeCls=solde>0.009?'fc-solde-due':'fc-solde-ok';
-            return `<tr class="fc-import-row${checked?' is-checked':''}" data-stay="${esc(k)}" tabindex="0">
-                <td class="fc-check-col"><input type="checkbox" class="fc-import-check" data-stay="${esc(k)}" ${checked?'checked':''} aria-label="Sélectionner"></td>
-                <td><div class="fc-client">${esc(s.nom||'—')}</div>${s.cin?`<div class="fc-cin">${esc(s.cin)}</div>`:''}</td>
-                <td>${esc(s.num||'—')}</td>
-                <td>${esc(showDate(s.date))}</td>
-                <td>${esc(showDate(s.depart))}</td>
-                <td>${esc(s.nuits||0)}</td>
-                <td class="fc-money">${esc(money(s.total!=null?s.total:s.montant))}</td>
-                <td class="fc-money ${soldeCls}">${esc(money(solde))}</td>
-            </tr>`;
-        }).join('');
-        tb.querySelectorAll('.fc-import-check').forEach(chk=>{
-            chk.addEventListener('click',e=>e.stopPropagation());
-            chk.addEventListener('change',()=>{
-                const k=chk.getAttribute('data-stay');
-                if(chk.checked)selectedImportKeys.add(k); else selectedImportKeys.delete(k);
-                const tr=chk.closest('tr');
-                if(tr)tr.classList.toggle('is-checked',chk.checked);
-                updateImportSelBar(list);
-            });
-        });
-        tb.querySelectorAll('tr.fc-import-row').forEach(tr=>{
-            tr.addEventListener('click',e=>{
-                if(e.target.closest('input'))return;
-                const chk=tr.querySelector('.fc-import-check');
-                if(!chk)return;
-                chk.checked=!chk.checked;
-                chk.dispatchEvent(new Event('change'));
-            });
-        });
-        updateImportSelBar(list);
-    }
-
-    function confirmImportSelection(){
-        const all=listImportableStays();
-        const stays=all.filter(s=>selectedImportKeys.has(stayKey(s)));
-        if(!stays.length){alert('Sélectionnez au moins un séjour.');return;}
-        clearForm();
-        const mapped=mapStaysToFacture(stays);
-        fillForm(mapped);
-        const lbl=document.getElementById('fcStayLabel');
-        if(lbl){
-            lbl.textContent=stays.length>1
-                ? (stays.length+' chambres regroupées — saisissez le nom de la société, puis validez.')
-                : ('Séjour Ch. '+(stays[0].num||'')+' · '+(stays[0].nom||'')+' — nom client modifiable.');
-        }
-        selectedImportKeys=new Set();
-        closeModal('fcImportModal');
-        openModal('fcModal');
-        const nom=document.getElementById('fc_nom');
-        if(nom&&stays.length>1){nom.placeholder='Nom de la société';nom.focus();}
-    }
-
     function save(){
         const data=readForm();
         const stayUids=Array.isArray(data.stayUids)?data.stayUids.filter(Boolean):[];
         if(!data.stayUid&&!stayUids.length&&!editId){
-            alert('Choisissez un séjour terminé via Ajouter. Saisie libre interdite.');
+            alert('La facture se crée à la clôture du séjour. Saisie libre interdite.');
             return;
         }
         if(!data.nom||!data.chambre){
@@ -14174,15 +13936,128 @@ const FACTCLT = (function(){
         return [s&&s.uid,s&&s.ref,s&&s.id,s&&stayKey(s)].some(k=>k&&used.has(String(k)));
     }
 
+    function societeKey(v){
+        return String(v||'').trim().toLowerCase();
+    }
+    function factureLines(f){
+        if(Array.isArray(f&&f.lines)&&f.lines.length)return f.lines.slice();
+        if(!f)return [];
+        return [{
+            stayUid:f.stayUid||'',
+            chambre:f.chambre||'',
+            personnes:Math.max(1,Math.round(num(f.personnes)||1)),
+            arrDate:f.arrDate||'',
+            arrHeure:f.arrHeure||'',
+            depDate:f.depDate||'',
+            depHeure:f.depHeure||'',
+            nuits:num(f.nuits),
+            tarif:num(f.tarif),
+            montant:num(f.total)
+        }];
+    }
+    function rebuildFactureFromLines(base,lines){
+        const rooms=[...new Set(lines.map(l=>String(l.chambre||'')).filter(Boolean))];
+        const total=lines.reduce((sum,l)=>sum+num(l.montant!=null?l.montant:(num(l.nuits)*num(l.tarif))),0);
+        const nuits=lines.reduce((sum,l)=>sum+num(l.nuits),0);
+        const personnes=lines.reduce((sum,l)=>sum+personnesOfLine(l),0);
+        const stayUids=[...new Set(lines.map(l=>String(l.stayUid||'')).filter(Boolean))];
+        const arrDates=lines.map(l=>String(l.arrDate||'')).filter(Boolean).sort();
+        const depDates=lines.map(l=>String(l.depDate||'')).filter(Boolean).sort();
+        return {
+            ...base,
+            lines,
+            stayUids,
+            stayUid:stayUids[0]||base.stayUid||'',
+            chambre:rooms.join(' · '),
+            nuits,
+            personnes,
+            tarif:lines.length===1?num(lines[0].tarif):0,
+            total:+total.toFixed(2),
+            arrDate:arrDates[0]||base.arrDate||'',
+            depDate:depDates[depDates.length-1]||base.depDate||'',
+            updatedAt:Date.now()
+        };
+    }
+    function openSocieteFacture(list,societe){
+        const key=societeKey(societe);
+        if(!key)return null;
+        return list.find(f=>!factureCachetee(f)&&!f.validee&&societeKey(f.societe)===key)||null;
+    }
+    function mergeOpenSocieteFactures(){
+        const all=getAll();
+        const live=all.filter(f=>f&&!f._deleted);
+        const groups={};
+        live.forEach(f=>{
+            if(factureCachetee(f)||f.validee)return;
+            const key=societeKey(f.societe);
+            if(!key)return;
+            (groups[key]||(groups[key]=[])).push(f);
+        });
+        let changed=false;
+        const drop=new Set();
+        const mergedById={};
+        Object.values(groups).forEach(group=>{
+            if(group.length<2)return;
+            group.sort((a,b)=>String(a.num||'').localeCompare(String(b.num||''),'fr',{numeric:true}));
+            const keep=group[0];
+            const lines=[];
+            const seen=new Set();
+            group.forEach(f=>{
+                factureLines(f).forEach(line=>{
+                    const k=String(line.stayUid||'')+'|'+String(line.chambre||'');
+                    if(seen.has(k))return;
+                    seen.add(k);
+                    lines.push(line);
+                });
+            });
+            const refs=[...new Set(group.map(f=>f.refManuelle).filter(Boolean))];
+            const codes=[...new Set(group.map(f=>f.codePrest).filter(Boolean))];
+            mergedById[keep.id]=rebuildFactureFromLines({
+                ...keep,
+                refManuelle:refs.join(' · '),
+                codePrest:codes.join(' · '),
+                cin:'',
+                nat:''
+            },lines);
+            group.slice(1).forEach(f=>drop.add(f.id));
+            changed=true;
+        });
+        if(!changed)return false;
+        const next=all.map(f=>{
+            if(mergedById[f.id])return mergedById[f.id];
+            if(drop.has(f.id))return {id:f.id,num:f.num,date:f.date,_deleted:true};
+            return f;
+        });
+        localStorage.setItem(K,JSON.stringify(next));
+        return true;
+    }
+
     function createFromClosedStay(s){
         if(hotelYear()<2027)return null;
         if(!s||s.cancelled)return null;
+        mergeOpenSocieteFactures();
         if(stayAlreadyInvoiced(s)){
             const keys=[s.uid,s.ref,s.id,stayKey(s)].filter(Boolean).map(String);
             return get().find(f=>factureStayKeys(f).some(k=>keys.includes(k)))||null;
         }
         const mapped=mapStayToFacture(s);
         if(!mapped||!String(mapped.nom||'').trim()||!String(mapped.chambre||'').trim())return null;
+        const societe=societeOfStay(s);
+        const open=societe?openSocieteFacture(get(),societe):null;
+        if(open){
+            const lines=factureLines(open).concat(mapped.lines||[]);
+            const refs=[...new Set([open.refManuelle,mapped.refManuelle].filter(Boolean))];
+            const codes=[...new Set([open.codePrest,mapped.codePrest].filter(Boolean))];
+            const row=rebuildFactureFromLines({
+                ...open,
+                refManuelle:refs.join(' · '),
+                codePrest:codes.join(' · ')
+            },lines);
+            set(get().map(f=>f.id===open.id?row:f));
+            render();
+            window.ARCH?.render?.();
+            return row;
+        }
         const row={id:uid(),...mapped,auto:true,updatedAt:Date.now()};
         const list=get();
         list.push(row);
@@ -14190,14 +14065,6 @@ const FACTCLT = (function(){
         render();
         window.ARCH?.render?.();
         return row;
-    }
-
-    function add(){
-        const q=document.getElementById('fcImportQ');
-        if(q)q.value='';
-        selectedImportKeys=new Set();
-        renderImportList();
-        openModal('fcImportModal');
     }
 
     function edit(id){
@@ -14329,7 +14196,7 @@ const FACTCLT = (function(){
               <div class="fc-v-tot-row is-total"><span>TOTAL TTC</span><b>${esc(money(total))} MAD</b></div>`
             :`<div class="fc-v-tot-row"><span>Sous-total</span><b>${esc(money(sousTotal||total))} MAD</b></div>
               <div class="fc-v-tot-row is-total"><span>TOTAL TTC</span><b>${esc(money(total))} MAD</b></div>`;
-        const lineRow=(label,ico,val)=>`<div class="fc-v-line"><span class="fc-line-ico">${fcIco(ico)}</span><span class="txt">${esc(label)} : <b>${esc(val)}</b></span></div>`;
+        const lineRow=(label,ico,val)=>`<div class="fc-v-line"><span class="fc-line-ico">${fcIco(ico)}</span><span class="txt"><span class="fc-v-k">${esc(label)}</span><b>${esc(val)}</b></span></div>`;
         const headBlock=`
             <div class="fc-v-headblock">
                 <div class="fc-v-titlebar">
@@ -14375,7 +14242,7 @@ const FACTCLT = (function(){
             </footer>`:`
             <div class="fc-v-foot-lite">Facture ${esc(f.num||'')} · ${esc(showDate(f.date))}</div>`;
         const lines=Array.isArray(f.lines)&&f.lines.length?f.lines:[{
-            chambre:f.chambre,guestNom:'',nuits:f.nuits,tarif:f.tarif,montant:sousTotal||total
+            chambre:f.chambre,personnes:personnesOfFacture(f),nuits:f.nuits,tarif:f.tarif,montant:sousTotal||total
         }];
         return `
             <div class="fc-v-sheet">
@@ -14388,7 +14255,7 @@ const FACTCLT = (function(){
                                 <h4><span class="fc-hico">${fcIco('user')}</span> Facturé à</h4>
                                 <div class="fc-v-box-body">
                                     <div class="fc-v-fields">
-                                        <div class="fc-v-line"><span class="fc-line-ico">${fcIco('user')}</span><span class="txt"><b class="fc-v-name">${esc(f.nom||'—')}</b></span></div>
+                                        <div class="fc-v-line is-name"><span class="fc-line-ico">${fcIco('user')}</span><span class="txt"><b class="fc-v-name">${esc(f.nom||'—')}</b></span></div>
                                         ${lineRow('Source','pin',origineOfFacture(f))}
                                         ${lineRow('Réf/Réser','id',refManuelleOfFacture(f))}
                                         ${lineRow('Code Prest','id',codePrestOfFacture(f))}
@@ -14402,6 +14269,7 @@ const FACTCLT = (function(){
                                     <div class="fc-v-fields">
                                         ${lineRow('Arrivée','cal',arrTxt)}
                                         ${lineRow('Départ','cal',depTxt)}
+                                        ${lineRow('Nbrs personnes','user',String(personnesOfFacture(f)))}
                                     </div>
                                 </div>
                             </div>
@@ -14420,9 +14288,8 @@ const FACTCLT = (function(){
                                     ${lines.map(line=>{
                                         const mnt=num(line.montant!=null?line.montant:(num(line.nuits)*num(line.tarif)));
                                         const ch=line.chambre||f.chambre||'—';
-                                        const guest=line.guestNom?` · ${esc(line.guestNom)}`:'';
                                         return `<tr>
-                                            <td class="ch">Hébergement – Chambre ${esc(ch)}${guest}</td>
+                                            <td class="ch">Hébergement – Chambre ${esc(ch)}</td>
                                             <td class="c">${esc(line.nuits||0)}</td>
                                             <td class="r">${esc(money(line.tarif))}</td>
                                             <td class="r">${esc(money(mnt))} MAD</td>
@@ -14472,7 +14339,10 @@ const FACTCLT = (function(){
 
     function del(id){
         if(!confirm('Supprimer cette facture client ? Le séjour redeviendra importable.'))return;
-        set(get().filter(x=>x.id!==id));
+        const all=getAll();
+        const i=all.findIndex(x=>x&&x.id===id);
+        if(i>=0)all[i]={id:all[i].id,num:all[i].num,date:all[i].date,_deleted:true};
+        localStorage.setItem(K,JSON.stringify(all));
         if(editId===id){editId=null;closeModal('fcModal');}
         if(afterSaveId===id)afterSaveId=null;
         render();
@@ -14551,17 +14421,21 @@ const FACTCLT = (function(){
             .fc-v-banner-lite{padding:16px 18px 0;background:#f7f9fc;z-index:1}
             .fc-v-body{position:relative;z-index:1;padding:0 18px 14px;flex:1 1 auto;display:flex;flex-direction:column;min-height:0;background:#f7f9fc}
             .fc-v-content{flex:0 0 auto;position:relative;z-index:1}
-            .fc-v-parties{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-            .fc-v-box{border:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 18px rgba(11,42,74,.07)}
+            .fc-v-parties{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;align-items:stretch}
+            .fc-v-box{border:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 18px rgba(11,42,74,.07);display:flex;flex-direction:column;min-height:100%}
             .fc-v-box h4{margin:0;padding:11px 12px;display:flex;align-items:center;gap:8px;font:700 12px Arial,sans-serif;color:#0b2a4a;background:#fff;border-bottom:1px solid #eef2f7;text-transform:uppercase}
             .fc-hico{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f7e7b4,#d4af37);color:#0b2a4a}
-            .fc-v-box-body{padding:6px 12px 10px}
-            .fc-v-fields{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
-            .fc-v-name{margin:0;font:800 12px Arial,sans-serif;color:#0b2a4a}
-            .fc-v-line{display:flex;align-items:center;gap:6px;margin:0;min-width:0;font:500 10.5px/1.3 Arial,sans-serif;color:#5b6b7c}
+            .fc-v-box-body{padding:8px 12px 10px;flex:1 1 auto}
+            .fc-v-fields{display:flex;flex-direction:column;gap:0}
+            .fc-v-name{margin:0;font:800 13px/1.3 Arial,sans-serif;color:#0b2a4a}
+            .fc-v-line{display:flex;align-items:center;gap:8px;margin:0;min-width:0;padding:6px 0;border-bottom:1px solid #f1f4f8;font:500 10.5px/1.3 Arial,sans-serif;color:#5b6b7c}
+            .fc-v-line:last-child{border-bottom:0}
+            .fc-v-line.is-name{align-items:flex-start;padding-top:2px;padding-bottom:8px}
             .fc-line-ico{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#eef4fa;color:#1a5f8f;flex-shrink:0}
-            .fc-v-line .txt{flex:1 1 auto;min-width:0}
-            .fc-v-line .txt b{color:#0b2a4a;font-weight:700}
+            .fc-v-line .txt{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+            .fc-v-line.is-name .txt{display:block}
+            .fc-v-k{flex:0 0 auto;white-space:nowrap;color:#6b7c8d;font-weight:600}
+            .fc-v-line .txt b{color:#0b2a4a;font-weight:700;text-align:right;min-width:0}
             .fc-v-table-wrap{border:0;border-radius:12px;overflow:hidden;margin-bottom:10px;background:#fff;box-shadow:0 6px 14px rgba(11,42,74,.06)}
             .fc-v-table{width:100%;border-collapse:collapse}
             .fc-v-table th{background:linear-gradient(135deg,#0b2a4a,#123a63);color:#fff;padding:8px 10px;font:700 9px Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-align:left;border:0}
@@ -14722,6 +14596,7 @@ const FACTCLT = (function(){
     function render(){
         const tb=document.getElementById('fc_tbody');
         if(!tb)return;
+        mergeOpenSocieteFactures();
         const list=filtered();
         const total=list.reduce((s,f)=>s+num(f.total),0);
         const chambres=list.reduce((s,f)=>{
@@ -14733,7 +14608,7 @@ const FACTCLT = (function(){
         if(kpiCh)kpiCh.textContent=String(chambres);
         if(kpiMnt)kpiMnt.innerHTML=typeof ajMoney==='function'?ajMoney(total):Number(total).toFixed(2);
         if(!list.length){
-            tb.innerHTML='<tr class="empty-row"><td colspan="22">Aucune facture client.</td></tr>';
+            tb.innerHTML='<tr class="empty-row"><td colspan="19">Aucune facture client.</td></tr>';
             return;
         }
         const ico=icoOf();
@@ -14754,13 +14629,10 @@ const FACTCLT = (function(){
                 <td>${esc(showDate(f.depDate))}</td>
                 <td>${esc(f.depHeure||'—')}</td>
                 <td>${esc(f.nuits||0)}</td>
+                <td>${esc(personnesOfFacture(f))}</td>
                 <td>${esc(money(f.tarif))}</td>
                 <td>${esc(money(f.total))}</td>
                 <td>${esc(typeLabel(f.type))}</td>
-                <td>${esc(f.nreg||'—')}</td>
-                <td>${esc(f.bnq||'—')}</td>
-                <td>${esc(f.tire||'—')}</td>
-                <td>${esc(showDate(f.encaisse))}</td>
                 <td class="no-print"><span class="tbl-actions">
                     <button type="button" class="ibtn" title="Voir" onclick="FACTCLT.view('${id}')">${ico.view}</button>
                     ${canEditFacture()?`<button type="button" class="ibtn" title="Modifier" onclick="FACTCLT.edit('${id}')">${ico.edit}</button>`:''}
@@ -14771,22 +14643,10 @@ const FACTCLT = (function(){
     }
 
     function bind(){
-        if(document.getElementById('fcAdd')?.dataset.bound)return;
-        document.getElementById('fcAdd')?.setAttribute('data-bound','1');
-        document.getElementById('fcAdd')?.addEventListener('click',add);
+        if(document.getElementById('fcEyeBtn')?.dataset.bound)return;
+        document.getElementById('fcEyeBtn')?.setAttribute('data-bound','1');
         document.getElementById('fc_save_btn')?.addEventListener('click',save);
         document.getElementById('fc_close_btn')?.addEventListener('click',()=>{editId=null;currentStayUid='';currentStayRef='';currentCanal='';closeModal('fcModal');});
-        document.getElementById('fcImportClose')?.addEventListener('click',()=>closeModal('fcImportModal'));
-        document.getElementById('fcImportQ')?.addEventListener('input',renderImportList);
-        document.getElementById('fcImportGo')?.addEventListener('click',confirmImportSelection);
-        document.getElementById('fcImportAll')?.addEventListener('change',e=>{
-            const q=(document.getElementById('fcImportQ')?.value||'').trim().toLowerCase();
-            let list=listImportableStays();
-            if(q)list=list.filter(s=>[s.nom,s.num,s.cin,s.ref,s.id].join(' ').toLowerCase().includes(q));
-            if(e.target.checked)list.forEach(s=>selectedImportKeys.add(stayKey(s)));
-            else list.forEach(s=>selectedImportKeys.delete(stayKey(s)));
-            renderImportList();
-        });
         document.getElementById('fcReset')?.addEventListener('click',()=>{
             ['fcMonth','fcNumQ','fcNomQ','fcMntQ','fcChQ'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
             render();
@@ -14829,12 +14689,12 @@ const FACTCLT = (function(){
             askPrint(printTargetId||afterSaveId);
         });
         document.getElementById('fcViewClose')?.addEventListener('click',()=>closeModal('fcViewModal'));
-        ['fcImportModal','fcModal','fcAfterModal','fcPrintModal','fcViewModal'].forEach(id=>{
+        ['fcModal','fcAfterModal','fcPrintModal','fcViewModal'].forEach(id=>{
             document.getElementById(id)?.addEventListener('click',e=>{if(e.target.id===id)closeModal(id);});
         });
         document.addEventListener('keydown',e=>{
             if(e.key!=='Escape')return;
-            ['fcPrintModal','fcAfterModal','fcViewModal','fcModal','fcImportModal'].forEach(id=>{
+            ['fcPrintModal','fcAfterModal','fcViewModal','fcModal'].forEach(id=>{
                 if(document.getElementById(id)?.classList.contains('show'))closeModal(id);
             });
         });
@@ -14846,7 +14706,7 @@ const FACTCLT = (function(){
         render();
     }
 
-    return {init,render,add,edit,view,del,askPrint,save,listImportableStays,confirmImportSelection,createFromClosedStay};
+    return {init,render,edit,view,del,askPrint,save,createFromClosedStay};
 })();
 window.FACTCLT=FACTCLT;
 FACTCLT.init();
@@ -23244,6 +23104,9 @@ const CHETAT=(function(){
                     <div class="field rf-codeprest-field"><label>Code Prest</label>
                         <input type="text" id="rf_code_prest" value="${esc(d.codePrest||'')}" placeholder="Code prestation" maxlength="40" autocomplete="off">
                     </div>
+                    <div class="field rf-societe-field"><label>Société</label>
+                        <input type="text" id="rf_societe" value="${esc(d.societe||'')}" placeholder="Si la société paie" maxlength="80" autocomplete="off">
+                    </div>
                     <div class="field" id="rfCommercialWrap"${canal==='commercial'?'':' hidden'}>
                         <label>Commercial</label>
                         <input type="text" id="rf_commercial_nom" value="${esc(d.commercialNom||'')}" placeholder="Nom">
@@ -23637,6 +23500,7 @@ const CHETAT=(function(){
             commercialNom:canal==='commercial'?(document.getElementById('rf_commercial_nom')?.value.trim()||''):'',
             refManuelle:document.getElementById('rf_ref_manuelle')?.value.trim()||'',
             codePrest:document.getElementById('rf_code_prest')?.value.trim()||'',
+            societe:document.getElementById('rf_societe')?.value.trim()||'',
             nom:document.getElementById('rf_nom')?.value.trim(),
             nationalite:document.getElementById('rf_nationalite')?.value.trim()||'',
             idType:document.getElementById('rf_idType')?.value||'CIN',
@@ -23710,7 +23574,7 @@ const CHETAT=(function(){
     }
 
     function setFormReadonly(ro){
-        ['rf_date','rf_depart','rf_heureArrivee','rf_heureDepart','rf_nom','rf_nationalite','rf_cin','rf_tel','rf_email','rf_commercial_nom','rf_ref_manuelle','rf_code_prest','rf_personnes','rf_nuits','rf_tarif'].forEach(id=>{
+        ['rf_date','rf_depart','rf_heureArrivee','rf_heureDepart','rf_nom','rf_nationalite','rf_cin','rf_tel','rf_email','rf_commercial_nom','rf_ref_manuelle','rf_code_prest','rf_societe','rf_personnes','rf_nuits','rf_tarif'].forEach(id=>{
             const el=document.getElementById(id);if(el)el.readOnly=ro;
         });
         ['rf_idType'].forEach(id=>{
@@ -23768,6 +23632,7 @@ const CHETAT=(function(){
             commercial:d.commercial||'',canal:d.canal||'',commercialNom:d.commercialNom||'',
             refManuelle:d.refManuelle||'',
             codePrest:d.codePrest||'',
+            societe:d.societe||'',
             nom:d.nom,nationalite:d.nationalite||'',
             idType:d.idType||'CIN',cin:d.cin||'',tel:d.tel||'',email:d.email||'',
             personnes:num(d.personnes)||1,nuits:num(d.nuits)||1,tarif:num(d.tarif),
@@ -23893,6 +23758,7 @@ const CHETAT=(function(){
             commercial:d.commercial||'',canal:d.canal||'',commercialNom:d.commercialNom||'',
             refManuelle:d.refManuelle||'',
             codePrest:d.codePrest||'',
+            societe:d.societe||'',
             nom:d.nom,nationalite:d.nationalite||'',
             idType:d.idType||'CIN',cin:d.cin||'',tel:d.tel||'',email:d.email||'',
             personnes:num(d.personnes)||1,nuits:num(d.nuits)||1,tarif:num(d.tarif),
@@ -23950,6 +23816,13 @@ const CHETAT=(function(){
                 alert('Impossible d\'enregistrer la saisie tardive. Réessayez dans un instant.');
                 return;
             }
+        }
+        if(finished&&result&&result.ok){
+            try{
+                const log=JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[];
+                const stay=(Array.isArray(log)?log:[]).find(x=>x&&String(x.ref||x.id||'')===String(result.code||''));
+                if(stay)window.FACTCLT?.createFromClosedStay?.(stay);
+            }catch(e){console.error('late entry facture',e);}
         }
         try{
             const roomRef=roomByNum(room.num)||room;
@@ -25816,9 +25689,10 @@ const DASH=(function(){
     function factureKeys(){
         const keys=new Set();
         loadArr('aj_fact_clt').forEach(f=>{
-            if(f&&f.stayUid)keys.add(String(f.stayUid));
-            if(f&&f.stayRef)keys.add(String(f.stayRef));
-            if(f&&Array.isArray(f.stayUids))f.stayUids.forEach(k=>{if(k)keys.add(String(k));});
+            if(!f||f._deleted)return;
+            if(f.stayUid)keys.add(String(f.stayUid));
+            if(f.stayRef)keys.add(String(f.stayRef));
+            if(Array.isArray(f.stayUids))f.stayUids.forEach(k=>{if(k)keys.add(String(k));});
         });
         return keys;
     }
@@ -26770,6 +26644,7 @@ const RESA=(function(){
             commercialNom:cur.commercialNom||row.commercialNom||'',
             refManuelle:cur.refManuelle||row.refManuelle||'',
             codePrest:cur.codePrest||row.codePrest||'',
+            societe:cur.societe||row.societe||'',
             repas:cur.repas||row.repas||[],
             type:row.type||cur.type||'',
             nreg:cur.nreg||row.nreg||'',
@@ -27254,7 +27129,7 @@ const RESA=(function(){
                 <div class="m-stay-cell"><span>Montant</span><b>${fmtDH(r.montant)}</b></div>
                 <div class="m-stay-cell"><span>Payé</span><b>${fmtDH(r.paye)}</b></div>
             </div>
-            <div class="m-stay-meta">ID ${esc(r.cin||'—')} · ${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')} · Réf/Réser ${esc(occRefManuelle(r))} · Code Prest ${esc(occCodePrest(r))} · Resp. ${esc(occResponsable(r.commercial))}</div>
+            <div class="m-stay-meta">ID ${esc(r.cin||'—')} · ${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')} · Réf/Réser ${esc(occRefManuelle(r))} · Code Prest ${esc(occCodePrest(r))}${r.societe?' · Société '+esc(r.societe):''} · Resp. ${esc(occResponsable(r.commercial))}</div>
             ${occActionsHtml(r,closed)}
         </article>`;
     }
@@ -28134,7 +28009,7 @@ const ARCH=(function(){
     function facturesList(){
         try{
             const v=JSON.parse(localStorage.getItem('aj_fact_clt')||'[]');
-            return Array.isArray(v)?v:[];
+            return Array.isArray(v)?v.filter(f=>f&&!f._deleted):[];
         }catch(e){return[];}
     }
     function factureOfStay(r){
@@ -28176,6 +28051,7 @@ const ARCH=(function(){
                 ref:src.ref||src.id||'—',
                 refManuelle:String(src.refManuelle||'').trim(),
                 codePrest:String(src.codePrest||'').trim(),
+                societe:String(src.societe||'').trim(),
                 num:String(src.num||'—'),
                 floor:src.floor||'—',
                 nom:src.nom||'—',
@@ -28741,6 +28617,7 @@ const ARCH=(function(){
                 <label>Source<select id="ae_canal">${origines.map(o=>`<option value="${esc(o.id)}"${o.id===curCanal?' selected':''}>${esc(o.label)}</option>`).join('')}</select></label>
                 <label>Réf/Réser<input type="text" id="ae_ref_manuelle" value="${esc(cleanVal(r.refManuelle))}" maxlength="40" autocomplete="off"></label>
                 <label>Code Prest<input type="text" id="ae_code_prest" value="${esc(cleanVal(r.codePrest))}" maxlength="40" autocomplete="off"></label>
+                <label>Société<input type="text" id="ae_societe" value="${esc(cleanVal(r.societe))}" maxlength="80" autocomplete="off"></label>
                 <label>Responsable<select id="ae_comm">${(typeof window.ajResponsablesList==='function'?window.ajResponsablesList(cleanVal(r.commercial)):[cleanVal(r.commercial)].filter(Boolean)).map(n=>`<option value="${esc(n)}"${n.toLowerCase()===cleanVal(r.commercial).toLowerCase()?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
                 <label data-ae-inst>N° Rég<input type="text" id="ae_nreg" value="${esc(cleanVal(r.nreg))}"></label>
                 <label data-ae-inst>Banque<input type="text" id="ae_bnq" value="${esc(cleanVal(r.bnq))}"></label>
@@ -28876,6 +28753,7 @@ const ARCH=(function(){
                 canal:document.getElementById('ae_canal')?.value||'comptoir',
                 refManuelle:(document.getElementById('ae_ref_manuelle')?.value||'').trim(),
                 codePrest:(document.getElementById('ae_code_prest')?.value||'').trim(),
+                societe:(document.getElementById('ae_societe')?.value||'').trim(),
                 commercial:(document.getElementById('ae_comm')?.value||'').trim(),
                 nreg,bnq,tire,encaisse
             };
@@ -28963,6 +28841,7 @@ const ARCH=(function(){
                     <div><span>Source</span><b>${esc(r.origine)}</b></div>
                     <div><span>Réf/Réser</span><b>${esc(r.refManuelle||'—')}</b></div>
                     <div><span>Code Prest</span><b>${esc(r.codePrest||'—')}</b></div>
+                    <div><span>Société</span><b>${esc(r.societe||'—')}</b></div>
                     <div><span>Resp.</span><b>${esc(r.commercial)}</b></div>
                 </div>
                 <div class="si-act">

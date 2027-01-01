@@ -44,6 +44,15 @@ class ReservationHebergementTest extends TestCase
         $this->assertStringContainsString('<label>Réf/Réser</label>', $html);
         $this->assertStringContainsString('id="rf_code_prest"', $html);
         $this->assertStringContainsString('<label>Code Prest</label>', $html);
+        $this->assertStringContainsString('id="rf_societe"', $html);
+        $this->assertStringContainsString('<label>Société</label>', $html);
+        $this->assertStringContainsString('societe:document.getElementById(\'rf_societe\')', $html);
+        $this->assertStringContainsString('nom:billNameOfStay(s)', $html);
+        $this->assertStringContainsString('function mergeOpenSocieteFactures()', $html);
+        $this->assertStringContainsString('openSocieteFacture(get(),societe)', $html);
+        $this->assertStringContainsString('personnes:personnesOfStay(s)', $html);
+        $this->assertStringContainsString('function personnesOfFacture(f)', $html);
+        $this->assertStringNotContainsString('line.guestNom', $html);
         $this->assertStringContainsString('<label>Pers</label>', $html);
         $this->assertStringContainsString('<label class="rf-restau">Restau</label>', $html);
         $this->assertStringContainsString("label:'+ déjeuner'", $html);
@@ -78,9 +87,23 @@ class ReservationHebergementTest extends TestCase
         $this->assertContains('Réf/Réser', $fcCols[1]);
         $this->assertContains('Code Prest', $fcCols[1]);
         $this->assertContains('Source', $fcCols[1]);
-        $this->assertSame(22, count($fcCols[1]));
+        $this->assertContains('Nbrs personnes', $fcCols[1]);
+        $this->assertContains('Nom', $fcCols[1]);
+        $this->assertContains('Hr Arri', $fcCols[1]);
+        $this->assertContains('Hr Dép', $fcCols[1]);
+        $this->assertNotContains('Nom client', $fcCols[1]);
+        $this->assertNotContains('Heure arrivée', $fcCols[1]);
+        $this->assertNotContains('Heure départ', $fcCols[1]);
+        $this->assertNotContains('Bnq', $fcCols[1]);
+        $this->assertNotContains('Tiré', $fcCols[1]);
+        $this->assertNotContains('Date encaissé', $fcCols[1]);
+        $this->assertSame(19, count($fcCols[1]));
         $this->assertStringContainsString('id="fc_ref_manuelle"', $html);
         $this->assertStringContainsString('id="fc_code_prest"', $html);
+        $this->assertStringNotContainsString('id="fcAdd"', $html);
+        $this->assertStringNotContainsString('id="fcImportModal"', $html);
+        $this->assertStringContainsString('fc-v-line is-name', $html);
+        $this->assertStringContainsString('class="fc-v-k"', $html);
 
         $this->assertStringContainsString('<label>Origine</label><select id="mp_origine">', $html);
     }
