@@ -110,6 +110,7 @@ class HotelStayArchive
             'period' => $period,
             'created_at' => HotelExercice::clock()->toIso8601String(),
             'emailed' => false,
+            'style' => 2,
         ];
         self::writeIndex($index);
         self::sendOne($id);
@@ -119,45 +120,41 @@ class HotelStayArchive
     {
         $data = self::collect($start, $end);
         $pdf = new SimplePdf;
+        $pdf->brand('AL JAZEERA HOTEL', $title, 'Période : '.$period.'  |  Heure de l’hôtel');
         $pdf->addPage();
-        $pdf->title($title);
-        $pdf->line('Période : '.$period.'  |  Heure de l’hôtel');
-        $pdf->gap(6);
 
-        $pdf->line('1. Réservations soldées', 11);
-        $pdf->table(
-            ['Réf', 'Ch', 'Client', 'Arrivée', 'Départ', 'Montant', 'Payé', 'Solde'],
-            $data['soldes'],
-            [70, 40, 180, 70, 70, 80, 80, 80]
-        );
-        $pdf->line('Réservations non soldées', 11);
-        $pdf->table(
-            ['Réf', 'Ch', 'Client', 'Arrivée', 'Départ', 'Montant', 'Payé', 'Solde'],
-            $data['nonsoldes'],
-            [70, 40, 180, 70, 70, 80, 80, 80]
-        );
+        $stayHead = ['Réf', 'Ch', 'Client', 'Arrivée', 'Départ', 'Montant', 'Payé', 'Solde'];
+        $stayW = [78, 42, 250, 78, 78, 86, 86, 87];
+        $stayA = ['left', 'left', 'left', 'left', 'left', 'right', 'right', 'right'];
 
-        $pdf->line('2. Bons d’achat fournisseurs', 11);
+        $pdf->section('1. Réservations soldées');
+        $pdf->table($stayHead, $data['soldes'], $stayW, $stayA);
+        $pdf->section('Réservations non soldées');
+        $pdf->table($stayHead, $data['nonsoldes'], $stayW, $stayA);
+
+        $pdf->section('2. Bons d’achat fournisseurs');
         $pdf->table(
             ['Date', 'N°', 'Fournisseur', 'Total', 'Payé', 'Solde'],
             $data['bons'],
-            [80, 70, 250, 90, 90, 90]
+            [90, 80, 355, 86, 87, 87],
+            ['left', 'left', 'left', 'right', 'right', 'right']
         );
 
-        $pdf->line('3. Pointage du personnel', 11);
+        $pdf->section('3. Pointage du personnel');
         $pdf->table(
             ['Nom', 'Statut', 'Arrivée', 'Départ'],
             $data['pointage'],
-            [220, 100, 100, 100]
+            [360, 145, 140, 140]
         );
 
-        $pdf->line('4. Recettes restaurant', 11);
+        $pdf->section('4. Recettes restaurant');
         $pdf->table(
             ['Date', 'N°', 'Montant'],
             $data['recettes'],
-            [120, 120, 120]
+            [180, 180, 160],
+            ['left', 'left', 'right']
         );
-        $pdf->line('Total recettes : '.$data['recettesTotal']);
+        $pdf->total('Total recettes : '.$data['recettesTotal']);
 
         return $pdf->output();
     }

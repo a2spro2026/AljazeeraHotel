@@ -6233,9 +6233,10 @@
         #ajSheetPreview .aj-sheet-print,#ajSheetPreview .aj-sheet-dl{border:0;background:#c5a059;color:#0b1c3f}
         #ajSheetPreview .aj-sheet-dl{background:#f6efdd}
         #ajSheetPreview iframe{
-            width:min(1120px,100%);flex:1;min-height:0;background:#fff;border:0;border-radius:12px;
+            width:min(1280px,100%);flex:1;min-height:0;background:#2b2b2b;border:0;border-radius:12px;
             box-shadow:0 18px 40px rgba(0,0,0,.28);
         }
+        #ajSheetPreview .aj-sheet-bar{width:min(1280px,100%)}
         #adm-archive-sejours .arch-voir{
             width:32px;height:32px;border:0;background:transparent;color:#0a1736;cursor:pointer;
             display:inline-flex;align-items:center;justify-content:center;
@@ -30381,7 +30382,7 @@ window.MKT=(function(){
         window.ajOpenSheetPreview({
             title:btn.getAttribute('data-arch-title')||'Archive séjours',
             subtitle:btn.getAttribute('data-arch-period')||'',
-            src:'/admin/api/archive-sejours/'+id+'/voir',
+            src:'/admin/api/archive-sejours/'+id+'/voir#zoom=page-width',
             downloadLabel:'Télécharger',
             onDownload:()=>{
                 const a=document.createElement('a');
