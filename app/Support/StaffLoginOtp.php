@@ -162,6 +162,8 @@ class StaffLoginOtp
         $request->session()->put('space_auth_epoch', max(1, (int) $user->auth_epoch));
         $request->session()->put('space_admin_profil', $user->profil);
         $request->session()->put('space_admin_nom', $user->nom);
+        $request->session()->put('space_admin_code', (string) $user->code);
+        HotelPresence::autoArrivee((string) $user->login, (string) $user->nom, (string) $user->code);
         if ($gate !== 'admin') {
             $request->session()->put("space_$gate", true);
         }

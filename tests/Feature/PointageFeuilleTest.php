@@ -165,6 +165,8 @@ class PointageFeuilleTest extends TestCase
             ->assertSee('id="ptCloture"', false)
             ->assertSee('id="phBody"', false)
             ->assertSee('<th>Nom complet</th><th>Profil</th><th>Arrivée</th><th>Heure</th><th>Départ</th><th>Heure</th><th>Statut</th><th>Remarque</th>', false)
+            ->assertSee('window.POINTAGE?.fillLists?.();', false)
+            ->assertSee('Une feuille clôturée garde les personnes déjà pointées', false)
             ->assertSee('id="phDrawer"', false)
             ->assertSee('<th>Réf Poin</th>', false)
             ->assertDontSee('id="pt_nom"', false);

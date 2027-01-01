@@ -17468,6 +17468,8 @@ const PERS=(function(){
                 if(editId===del.dataset.peDel)close();
                 render();
                 window.CFG?.refreshUserSources?.();
+                window.POINTAGE?.fillLists?.();
+                window.POINTAGE?.paintBadge?.();
             }
         });
     }
@@ -17939,13 +17941,25 @@ const POINTAGE=(function(){
         if(!text){el.hidden=true;el.textContent='';el.className='hint';return;}
         el.hidden=false;el.textContent=text;el.className='hint '+(cls||'');
     }
-    /* Personnel attendu ce jour : fiche personnel dont le contrat couvre la date */
+    /* Personnel attendu ce jour : fiche personnel dont le contrat couvre la date.
+       Une feuille clôturée garde les personnes déjà pointées, même si la fiche a été retirée ensuite. */
     function effectif(date){
         const list=typeof window.PERS?.list==='function'?window.PERS.list():[];
-        return (Array.isArray(list)?list:[])
+        const active=(Array.isArray(list)?list:[])
             .filter(p=>p&&p.id&&p.nom)
-            .filter(p=>(!p.debut||p.debut<=date)&&(!p.fin||p.fin>=date))
-            .sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr',{sensitivity:'base'}));
+            .filter(p=>(!p.debut||p.debut<=date)&&(!p.fin||p.fin>=date));
+        if(closedInfo(date)){
+            const seen=new Set(active.map(p=>String(p.id).toLowerCase()));
+            const entries=typeof window.SUIVI?.entries==='function'?window.SUIVI.entries():[];
+            (Array.isArray(entries)?entries:[]).forEach(r=>{
+                if(!r||String(r.date||'').slice(0,10)!==date)return;
+                const id=String(r.peId||'').trim();
+                if(!id||seen.has(id.toLowerCase()))return;
+                seen.add(id.toLowerCase());
+                active.push({id,nom:r.nom||id,profil:''});
+            });
+        }
+        return active.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr',{sensitivity:'base'}));
     }
     function rowOf(peId,date){
         return typeof window.SUIVI?.findDay==='function'?window.SUIVI.findDay(peId,date):null;

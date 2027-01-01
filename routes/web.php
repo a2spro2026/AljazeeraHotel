@@ -179,6 +179,9 @@ Route::post('/espace/{space}/login', function (Request $request, string $space) 
         $request->session()->put("space_{$gate}_login", $config['login']);
         $request->session()->forget(["space_{$gate}_profil", "space_{$gate}_nom", "space_{$gate}_auth"]);
         if ($gate === 'admin') {
+            \App\Support\HotelPresence::autoArrivee((string) $config['login'], (string) $config['login']);
+        }
+        if ($gate === 'admin') {
             \App\Support\HotelExercice::remember($request, $request->input('exercice'));
         }
         $request->session()->flash(
@@ -259,6 +262,12 @@ Route::post('/espace/mot-de-passe-oublie', [HotelPasswordRequestController::clas
 // Déconnexion d'un espace
 Route::post('/espace/{space}/logout', function (Request $request, string $space) {
     StaffLoginOtp::clear($request);
+    $logoutLogin = trim((string) $request->session()->get('space_admin_login', $request->session()->get("space_{$space}_login", '')));
+    $logoutNom = trim((string) $request->session()->get('space_admin_nom', ''));
+    $logoutCode = trim((string) $request->session()->get('space_admin_code', ''));
+    if ($logoutLogin !== '') {
+        \App\Support\HotelPresence::autoSortie($logoutLogin, $logoutNom !== '' ? $logoutNom : $logoutLogin, $logoutCode !== '' ? $logoutCode : null);
+    }
     $request->session()->forget([
         "space_$space",
         "space_{$space}_login",
@@ -273,6 +282,7 @@ Route::post('/espace/{space}/logout', function (Request $request, string $space)
             'space_admin_profil',
             'space_admin_nom',
             'space_admin_auth',
+            'space_admin_code',
         ]);
     }
 

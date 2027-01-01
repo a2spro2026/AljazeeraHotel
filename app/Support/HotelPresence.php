@@ -437,6 +437,153 @@ class HotelPresence
         }
     }
 
+    /** Connexion : première Entrée du jour pour la fiche liée au compte. */
+    public static function autoArrivee(string $login, string $nom, ?string $code = null): void
+    {
+        try {
+            self::writeAutoArrivee($login, $nom, $code);
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
+
+    private static function writeAutoArrivee(string $login, string $nom, ?string $code): void
+    {
+        $staff = self::staffForAccount($login, $nom, $code);
+        if ($staff === null || DeveloperMask::isDeveloper($login)) {
+            return;
+        }
+
+        $now = HotelExercice::clock();
+        $date = $now->toDateString();
+        if (self::isClosed($date) || ! self::contractCovers($staff, $date)) {
+            return;
+        }
+        $existing = self::dayRow((string) $staff['id'], $date);
+        $statut = (string) ($existing['statut'] ?? '');
+        if ($existing !== null && ($statut !== '' || ! empty($existing['arrivee']))) {
+            return;
+        }
+
+        self::upsertPointage(
+            (string) $staff['id'],
+            (string) $staff['nom'],
+            $date,
+            $now->toIso8601String(),
+            null,
+            null,
+            $login,
+            $nom !== '' ? $nom : $login,
+            'present'
+        );
+    }
+
+    /** Déconnexion : Sortie du jour si l'Entrée est déjà enregistrée. */
+    public static function autoSortie(string $login, string $nom, ?string $code = null): void
+    {
+        try {
+            self::writeAutoSortie($login, $nom, $code);
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
+
+    private static function writeAutoSortie(string $login, string $nom, ?string $code): void
+    {
+        $staff = self::staffForAccount($login, $nom, $code);
+        if ($staff === null || DeveloperMask::isDeveloper($login)) {
+            return;
+        }
+
+        $now = HotelExercice::clock();
+        $date = $now->toDateString();
+        if (self::isClosed($date)) {
+            return;
+        }
+
+        $row = self::dayRow((string) $staff['id'], $date);
+        $statut = (string) ($row['statut'] ?? '');
+        if ($row === null || ! in_array($statut, self::STATUTS_TRAVAIL, true) || empty($row['arrivee']) || ! empty($row['depart'])) {
+            return;
+        }
+
+        self::upsertPointage(
+            (string) $staff['id'],
+            (string) ($staff['nom'] ?? $nom),
+            $date,
+            (string) $row['arrivee'],
+            $now->toIso8601String(),
+            null,
+            $login,
+            $nom !== '' ? $nom : $login,
+            $statut
+        );
+    }
+
+    /** @return array<string,mixed>|null */
+    private static function staffForAccount(string $login, string $nom, ?string $code): ?array
+    {
+        $keys = (array) (HotelState::load()['keys'] ?? []);
+        $list = $keys['aj_pers'] ?? [];
+        if (! is_array($list)) {
+            return null;
+        }
+
+        $code = trim((string) $code);
+        $loginKey = self::nameKey($login);
+        $nomKey = self::nameKey($nom);
+        $byName = [];
+        foreach ($list as $row) {
+            if (! is_array($row) || trim((string) ($row['id'] ?? '')) === '' || trim((string) ($row['nom'] ?? '')) === '') {
+                continue;
+            }
+            $id = trim((string) $row['id']);
+            if ($code !== '' && (strcasecmp($id, $code) === 0 || strcasecmp(trim((string) ($row['userCode'] ?? '')), $code) === 0)) {
+                return $row;
+            }
+            $rowNom = self::nameKey((string) $row['nom']);
+            $rowLogin = self::nameKey((string) ($row['login'] ?? ''));
+            if (($nomKey !== '' && $rowNom === $nomKey) || ($loginKey !== '' && $rowLogin === $loginKey)) {
+                $byName[$id] = $row;
+            }
+        }
+
+        return count($byName) === 1 ? array_values($byName)[0] : null;
+    }
+
+    private static function nameKey(string $value): string
+    {
+        $value = preg_replace('/\s+/u', ' ', trim($value)) ?? '';
+
+        return mb_strtolower($value);
+    }
+
+    /** @param  array<string,mixed>  $staff */
+    private static function contractCovers(array $staff, string $date): bool
+    {
+        $debut = substr(trim((string) ($staff['debut'] ?? '')), 0, 10);
+        $fin = substr(trim((string) ($staff['fin'] ?? '')), 0, 10);
+
+        return ($debut === '' || $debut <= $date) && ($fin === '' || $fin >= $date);
+    }
+
+    /** @return array<string,mixed>|null */
+    private static function dayRow(string $peId, string $date): ?array
+    {
+        $pe = mb_strtolower(trim($peId));
+        foreach (self::load()['entries'] as $row) {
+            if (! is_array($row) || substr((string) ($row['date'] ?? ''), 0, 10) !== $date) {
+                continue;
+            }
+            $rowPe = mb_strtolower(trim((string) ($row['peId'] ?? '')));
+            if ($rowPe === $pe) {
+                return $row;
+            }
+        }
+
+        return null;
+    }
+
     /**
      * Clôture de la feuille du jour : chaque personne attendue doit avoir un statut.
      *

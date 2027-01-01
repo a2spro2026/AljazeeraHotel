@@ -94,6 +94,7 @@ class AdminAccess
 
         $request->session()->put('space_admin_profil', $user->profil);
         $request->session()->put('space_admin_nom', $user->nom);
+        $request->session()->put('space_admin_code', (string) $user->code);
         $request->session()->put(
             'space_admin_auth',
             ($managerProfil && ! $hasAuthMatrix) ? null : ($authMatrix ?? [])
