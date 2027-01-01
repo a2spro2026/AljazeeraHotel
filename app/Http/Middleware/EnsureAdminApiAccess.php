@@ -182,7 +182,10 @@ class EnsureAdminApiAccess
         }
 
         if (str_starts_with($path, '/admin/api/archive-sejours')) {
-            return AdminAccess::canReadMenus($request, ['adm-archive', 'adm-archive-sejours']);
+            return AdminAccess::canReadMenus($request, [
+                'mon-arch-jour', 'adm-archive', 'adm-archive-sejours',
+                'mon-tresorerie', 'mon-partenaire', 'mon-avances', 'mon-caisse',
+            ]);
         }
 
         if (str_starts_with($path, '/admin/api/web-reservations')) {

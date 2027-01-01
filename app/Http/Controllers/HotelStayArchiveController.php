@@ -27,7 +27,7 @@ class HotelStayArchiveController extends Controller
         $path = HotelStayArchive::pdfPath($id);
         abort_unless($path !== null, 404);
 
-        return response()->download($path, 'Archive-sejours-'.$id.'.pdf', [
+        return response()->download($path, 'Archive-journalier-'.$id.'.pdf', [
             'Content-Type' => 'application/pdf',
         ]);
     }
@@ -40,13 +40,16 @@ class HotelStayArchiveController extends Controller
 
         return response()->file($path, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="Archive-sejours-'.$id.'.pdf"',
+            'Content-Disposition' => 'inline; filename="Archive-journalier-'.$id.'.pdf"',
             'Cache-Control' => 'no-store, no-cache, must-revalidate',
         ]);
     }
 
     private function allowed(Request $request): bool
     {
-        return AdminAccess::canReadMenus($request, ['adm-archive', 'adm-archive-sejours']);
+        return AdminAccess::canReadMenus($request, [
+            'mon-arch-jour', 'adm-archive', 'adm-archive-sejours',
+            'mon-tresorerie', 'mon-partenaire', 'mon-avances', 'mon-caisse',
+        ]);
     }
 }

@@ -4838,8 +4838,8 @@
         #adm-archive .bc-card{padding:8px 10px 7px 14px;border-radius:10px}
         #adm-archive .bc-card .bc-lbl{font-size:9px;letter-spacing:.8px}
         #adm-archive .bc-card .bc-val{font-size:20px;margin-top:2px}
-        #adm-archive-sejours .arch-table{min-width:0}
-        #adm-archive-sejours .arch-dl{
+        #mon-arch-jour .arch-table{min-width:0}
+        #mon-arch-jour .arch-dl{
             display:inline-flex;align-items:center;justify-content:center;
             height:30px;padding:0 10px;border-radius:8px;background:#0a1736;color:#f6efdd;
             text-decoration:none;font-size:12px;font-weight:700;
@@ -6237,11 +6237,11 @@
             box-shadow:0 18px 40px rgba(0,0,0,.28);
         }
         #ajSheetPreview .aj-sheet-bar{width:min(1280px,100%)}
-        #adm-archive-sejours .arch-voir{
+        #mon-arch-jour .arch-voir{
             width:32px;height:32px;border:0;background:transparent;color:#0a1736;cursor:pointer;
             display:inline-flex;align-items:center;justify-content:center;
         }
-        #adm-archive-sejours .arch-voir svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+        #mon-arch-jour .arch-voir svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
         .bc-modal{
             position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
             background:rgba(6,15,36,.45);padding:20px;
@@ -7865,14 +7865,8 @@ window.AJ_EXERCICE=(function(){
         if(!before(d)||s.cancelled)return null;
         /* Séjour clôturé : il reste dans l'exercice où il a été clôturé. */
         if(!s.active)return null;
-        /* Séjour encore en cours : seul le solde de l'exercice précédent est repris, payé à 0. */
-        const lines=Array.isArray(s.paiements)?s.paiements:[];
-        const since=lines.length?paidSince(lines,s.paye):(yearOf(s.encaisse)>=y?r2(s.paye):0);
-        const v=report(s.montant,s.paye,since);
-        const kept=lines.filter(p=>p&&payYear(p)>=y);
-        if(!v)return{...s,exReport:true,montant:since,total:since,ttc:since,paye:since,mnt:since,solde:0,paiements:kept};
-        return{...s,exReport:true,montant:v.total,total:v.total,ttc:v.total,paye:v.paye,mnt:v.paye,solde:v.solde,
-            paiements:kept};
+        /* Séjour encore en cours : le paiement suit le statut de la réservation. */
+        return s;
     };
     const stay=s=>stayView(s)!==null;
     const refDate=()=>{const n=new Date();if(!year||n.getFullYear()===year)return n;return year<n.getFullYear()?new Date(year,11,31):new Date(year,0,1);};
@@ -8278,13 +8272,12 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                 <div class="sb-parent" id="admParent">
                     <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V10M10 21V10M14 21V10M18 21V10"/><path d="M3 10h18"/><path d="M12 3l9 7H3l9-7z"/><path d="M12 10v4"/><circle cx="12" cy="16.5" r="1.2"/></svg></span>
                     <span class="lbl">Administration</span>
-                    <span class="sb-badge">7</span>
+                    <span class="sb-badge">6</span>
                     <span class="caret">&#9662;</span>
                 </div>
                 <div class="sb-sub" id="admSub">
                     <div class="sb-item" data-target="adm-vue"><span class="sb-dot"></span><span class="lbl">Activité générale</span></div>
                     <div class="sb-item" data-target="adm-archive"><span class="sb-dot"></span><span class="lbl">Balance séjours</span></div>
-                    <div class="sb-item" data-target="adm-archive-sejours"><span class="sb-dot"></span><span class="lbl">Archive séjours</span></div>
                     <div class="sb-item" data-target="fact-clt"><span class="sb-dot"></span><span class="lbl">Facture client</span></div>
                     <div class="sb-item" data-target="adm-balance-clients"><span class="sb-dot"></span><span class="lbl">Balance Clients</span></div>
                     <div class="sb-item" data-target="adm-chambres"><span class="sb-dot"></span><span class="lbl">Gestion Chambres</span></div>
@@ -8392,7 +8385,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                 <div class="sb-parent" id="monParent">
                     <span class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01M17 12h.01M7 12h.01"/></svg></span>
                     <span class="lbl">Trésorerie</span>
-                    <span class="sb-badge">4</span>
+                    <span class="sb-badge">5</span>
                     <span class="caret">&#9662;</span>
                 </div>
                 <div class="sb-sub" id="monSub">
@@ -8400,6 +8393,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                     <div class="sb-item" data-target="mon-partenaire"><span class="sb-dot"></span><span class="lbl">Suivi E/ Partenaire</span></div>
                     <div class="sb-item" data-target="mon-avances"><span class="sb-dot"></span><span class="lbl">Suivi Avan/Perso</span></div>
                     <div class="sb-item" data-target="mon-caisse"><span class="sb-dot"></span><span class="lbl">Etat Caisse</span></div>
+                    <div class="sb-item" data-target="mon-arch-jour"><span class="sb-dot"></span><span class="lbl">Arch/jour</span></div>
                 </div>
             </div>
 
@@ -9832,31 +9826,6 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                     <div class="bc-dialog" id="archDialog" role="dialog" aria-modal="true"></div>
                 </div>
             </section>
-            <section class="panel" id="adm-archive-sejours">
-                <div class="bc-head bc-head-row">
-                    <div>
-                        <div class="bc-kicker">Administration</div>
-                        <h2 class="serif">Archive séjours</h2>
-                    </div>
-                </div>
-                <div class="block bc-table-card">
-                    <div class="table-wrap">
-                        <table class="arch-table" id="archSejTable">
-                            <thead>
-                                <tr>
-                                    <th>Titre</th>
-                                    <th>Date</th>
-                                    <th>Période</th>
-                                    <th>Voir</th>
-                                </tr>
-                            </thead>
-                            <tbody id="archSejBody">
-                                <tr class="empty-row"><td colspan="4">Aucun PDF créé pour le moment.</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
             @if($isDeveloper)
             <section class="panel" id="adm-fiche-archive">
                 <div class="bc-head bc-head-row">
@@ -10703,6 +10672,32 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                     </table>
                 </div>
             </section>
+            <section class="panel" id="mon-arch-jour">
+                <div class="bc-head bc-head-row">
+                    <div>
+                        <div class="bc-kicker">Trésorerie</div>
+                        <h2 class="serif">Arch/jour</h2>
+                    </div>
+                </div>
+                <div class="block bc-table-card">
+                    <div class="table-wrap">
+                        <table class="arch-table" id="archSejTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>N°</th>
+                                    <th>Titre</th>
+                                    <th>Période</th>
+                                    <th>Voir</th>
+                                </tr>
+                            </thead>
+                            <tbody id="archSejBody">
+                                <tr class="empty-row"><td colspan="5">Aucun PDF créé pour le moment.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
 
             <section class="panel" id="mkt-biblio">
                 <h2 class="serif">Biblio</h2>
@@ -11442,7 +11437,9 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
         if(id==='adm-fiche-archive'||id==='adm-message-admin')return window.AJ_IS_DEV===true;
         const auth=window.AJ_MENU_AUTH;
         if(auth==null)return true;
-        const row=auth[id]||(id==='adm-archive-sejours'?auth['adm-archive']:null);
+        const row=auth[id]
+            ||(id==='mon-arch-jour'?(auth['adm-archive-sejours']||auth['adm-archive']||auth['mon-tresorerie']||auth['mon-partenaire']||auth['mon-avances']||auth['mon-caisse']):null)
+            ||(id==='adm-archive-sejours'?auth['adm-archive']:null);
         return !!(row&&['saisir','modifier','supprimer','imprimer','voir'].some(k=>row[k]));
     };
     window.ajFrnsPerm=function(menu,perm){
@@ -18619,7 +18616,6 @@ const CFG=(function(){
         {id:'releve-frns',label:'Relevé Compte Frns',section:'Facturation',hint:'Relevé compte fournisseur'},
         {id:'adm-vue',label:'Activité générale',section:'Administration',hint:'Vue Direction — activité de l\'hôtel'},
         {id:'adm-archive',label:'Balance séjours',section:'Administration',hint:'Balance des séjours clôturés'},
-        {id:'adm-archive-sejours',label:'Archive séjours',section:'Administration',hint:'PDF quotidiens de 9h à 9h'},
         {id:'fact-clt',label:'Facture client',section:'Administration',hint:'Factures clients'},
         {id:'adm-balance-clients',label:'Balance Clients',section:'Administration',hint:'Soldes clients'},
         {id:'adm-chambres',label:'Gestion Chambres',section:'Administration',hint:'Administration du parc'},
@@ -18637,6 +18633,7 @@ const CFG=(function(){
         {id:'mon-partenaire',label:'Suivi E/ Partenaire',section:'Trésorerie',hint:'Relevés par origine : clients, montant, paiements, solde · Imprimer = relevé et PDF'},
         {id:'mon-avances',label:'Suivi Avan/Perso',section:'Trésorerie',hint:'Avances sur salaire du personnel · Imprimer = fiche à signer et PDF'},
         {id:'mon-caisse',label:'Etat Caisse',section:'Trésorerie',hint:'Mouvements de caisse journaliers (page à venir)'},
+        {id:'mon-arch-jour',label:'Arch/jour',section:'Trésorerie',hint:'Archives journalières de 9h à 9h'},
         {id:'mkt-biblio',label:'Biblio',section:'Marketing',hint:'Photos et vidéos à publier ou déjà publiées'},
         {id:'mkt-diffusion',label:'Diffusion',section:'Marketing',hint:'Studio Facebook, Instagram, TikTok et Facebook Ads'},
         {id:'mkt-balpub',label:'Bal/Pub',section:'Marketing',hint:'Dépenses payées pour chaque lancement'},
@@ -30357,7 +30354,7 @@ window.MKT=(function(){
     if(!body)return;
     const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     async function loadArchiveSejours(){
-        if(window.AJ_MENU_AUTH!=null&&window.ajMenuOn&&!window.ajMenuOn('adm-archive-sejours'))return;
+        if(window.AJ_MENU_AUTH!=null&&window.ajMenuOn&&!window.ajMenuOn('mon-arch-jour'))return;
         try{
             const res=await fetch('/admin/api/archive-sejours',{headers:{Accept:'application/json'},credentials:'same-origin'});
             const data=await res.json().catch(()=>({}));
@@ -30365,13 +30362,14 @@ window.MKT=(function(){
             const items=Array.isArray(data.items)?data.items:[];
             const voir=(window.AJ_ICO&&window.AJ_ICO.voir)||'Voir';
             body.innerHTML=items.length?items.map(item=>`<tr>
-                <td>${esc(item.title)}</td>
                 <td>${esc(item.date)}</td>
+                <td>${esc(item.numero)}</td>
+                <td>${esc(item.title)}</td>
                 <td>${esc(item.period)}</td>
-                <td><button type="button" class="arch-voir" data-arch-voir="${esc(item.id)}" data-arch-title="${esc(item.title)}" data-arch-period="${esc(item.period)}" title="Voir" aria-label="Voir ${esc(item.title)}">${voir}</button></td>
-            </tr>`).join(''):'<tr class="empty-row"><td colspan="4">Aucun PDF créé pour le moment.</td></tr>';
+                <td><button type="button" class="arch-voir" data-arch-voir="${esc(item.id)}" data-arch-title="${esc(item.title)}" data-arch-period="${esc(item.period)}" data-arch-num="${esc(item.numero)}" title="Voir" aria-label="Voir ${esc(item.title)}">${voir}</button></td>
+            </tr>`).join(''):'<tr class="empty-row"><td colspan="5">Aucun PDF créé pour le moment.</td></tr>';
         }catch(e){
-            body.innerHTML='<tr class="empty-row"><td colspan="4">Archive indisponible.</td></tr>';
+            body.innerHTML='<tr class="empty-row"><td colspan="5">Archive indisponible.</td></tr>';
         }
     }
     body.addEventListener('click',e=>{
@@ -30380,21 +30378,21 @@ window.MKT=(function(){
         const id=btn.getAttribute('data-arch-voir')||'';
         if(!/^\d{4}-\d{2}-\d{2}$/.test(id)||typeof window.ajOpenSheetPreview!=='function')return;
         window.ajOpenSheetPreview({
-            title:btn.getAttribute('data-arch-title')||'Archive séjours',
+            title:btn.getAttribute('data-arch-title')||'Arch/jour',
             subtitle:btn.getAttribute('data-arch-period')||'',
             src:'/admin/api/archive-sejours/'+id+'/voir#zoom=page-width',
             downloadLabel:'Télécharger',
             onDownload:()=>{
                 const a=document.createElement('a');
                 a.href='/admin/api/archive-sejours/'+id;
-                a.download='Archive-sejours-'+id+'.pdf';
+                a.download='Archive-journalier-'+(btn.getAttribute('data-arch-num')||id)+'.pdf';
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
             }
         });
     });
-    document.querySelector('.sb-item[data-target="adm-archive-sejours"]')?.addEventListener('click',()=>{loadArchiveSejours();});
+    document.querySelector('.sb-item[data-target="mon-arch-jour"]')?.addEventListener('click',()=>{loadArchiveSejours();});
     loadArchiveSejours();
 })();
 </script>

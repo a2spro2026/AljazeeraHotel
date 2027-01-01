@@ -42,28 +42,38 @@ class HotelStayArchiveTest extends TestCase
 
         $items = HotelStayArchive::list();
         $this->assertCount(1, $items);
-        $this->assertSame('Archive séjours 30/12/2026', $items[0]['title']);
-        $this->assertSame('31/12/2026', $items[0]['date']);
-        $this->assertStringContainsString('30/12/2026 09:00', $items[0]['period']);
+        $this->assertSame('Archive journalier 01', $items[0]['title']);
+        $this->assertSame('01', $items[0]['numero']);
+        $this->assertSame('30/12/2026', $items[0]['date']);
+        $this->assertStringContainsString('du 30/12/2026 09:00 au 31/12/2026 09:00', $items[0]['period']);
 
         $pdf = HotelStayArchive::pdfPath('2026-12-31');
         $this->assertNotNull($pdf);
         $bytes = File::get($pdf);
         $this->assertStringStartsWith('%PDF-1.4', $bytes);
-        $this->assertStringContainsString('Archive s', $bytes);
+        $this->assertStringContainsString('Archive journalier', $bytes);
+        $this->assertStringContainsString('C-occup', $bytes);
+        $this->assertStringContainsString('Balance s', $bytes);
+        $this->assertStringContainsString('Etat caisse', $bytes);
+        $this->assertStringContainsString('Etat cr', $bytes);
+        $this->assertStringContainsString('Document Direction', $bytes);
+        $this->assertStringContainsString('Synth', $bytes);
+        $this->assertStringContainsString('Total pointage', $bytes);
+        $this->assertGreaterThanOrEqual(6, substr_count($bytes, 'Total'));
         $this->assertGreaterThan(800, strlen($bytes));
 
         $this->withSession($this->direction())->getJson('/admin/api/archive-sejours')
             ->assertOk()
-            ->assertJsonPath('items.0.title', 'Archive séjours 30/12/2026')
-            ->assertJsonPath('items.0.date', '31/12/2026');
+            ->assertJsonPath('items.0.title', 'Archive journalier 01')
+            ->assertJsonPath('items.0.numero', '01')
+            ->assertJsonPath('items.0.date', '30/12/2026');
 
         $this->withSession($this->direction())->get('/admin/api/archive-sejours/2026-12-31/voir')
             ->assertOk()
             ->assertHeader('content-type', 'application/pdf');
         $this->withSession($this->direction())->get('/admin/api/archive-sejours/2026-12-31')
             ->assertOk()
-            ->assertDownload('Archive-sejours-2026-12-31.pdf');
+            ->assertDownload('Archive-journalier-2026-12-31.pdf');
     }
 
     public function test_created_pdf_is_emailed_to_direction(): void
@@ -126,6 +136,7 @@ class HotelStayArchiveTest extends TestCase
         File::put(HotelState::path(), json_encode(['keys' => [
             'aj_bons' => [['id' => 'B1', 'num' => 'BA1', 'date' => '2026-12-30', 'frnsNom' => 'Fournisseur', 'total' => 80]],
             'aj_restau_recettes' => [['id' => 'C1', 'num' => 'RC1', 'date' => '2026-12-30', 'montant' => 120]],
+            'aj_fact_clt' => [['id' => 'F1', 'num' => 'FC-2026-1', 'date' => '2026-12-30', 'nom' => 'Client Test', 'ttc' => 400, 'statut' => 'créée']],
             'aj_cfg_hotel' => ['email' => ''],
         ], 'timestamps' => []]));
         File::put(HotelPresence::path(), json_encode(['entries' => [[

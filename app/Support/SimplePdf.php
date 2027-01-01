@@ -24,6 +24,9 @@ class SimplePdf
 
     private string $docSub = '';
 
+    /** @var array{0: list<string>, 1: list<float>, 2: list<string>}|null */
+    private ?array $openTable = null;
+
     public function brand(string $hotel, string $title, string $sub): void
     {
         $this->hotel = $hotel;
@@ -47,7 +50,7 @@ class SimplePdf
     {
         $this->ensure(16);
         $this->write($this->left, $this->y, $text, $size, false, '0.22 0.28 0.36');
-        $this->y -= 13;
+        $this->y -= 14;
     }
 
     public function gap(float $size = 8): void
@@ -57,42 +60,68 @@ class SimplePdf
 
     public function section(string $text): void
     {
-        $this->ensure(28);
-        $this->gap(6);
-        $top = $this->y + 11;
-        $this->fill($this->left, $top - 16, $this->right - $this->left, 18, '0.04 0.09 0.21');
-        $this->fill($this->left, $top - 16, 4, 18, '0.77 0.63 0.35');
-        $this->write($this->left + 12, $this->y - 1, $text, 10, true, '1 1 1');
-        $this->y -= 22;
+        $this->ensure(92);
+        $this->gap(10);
+        $this->write($this->left, $this->y, $text, 11, true, '0.06 0.12 0.24');
+        $this->y -= 6;
+        $this->fill($this->left, $this->y, 42, 1.6, '0.72 0.58 0.30');
+        $this->fill($this->left + 46, $this->y + 0.5, $this->right - $this->left - 46, 0.4, '0.86 0.80 0.68');
+        $this->y -= 16;
     }
 
     public function total(string $text): void
     {
-        $this->ensure(22);
-        $boxW = 220;
+        $this->ensure(24);
+        $boxW = min($this->right - $this->left, max(236, (mb_strlen($text) * 4.6) + 28));
         $x = $this->right - $boxW;
-        $this->fill($x, $this->y - 6, $boxW, 18, '0.96 0.93 0.86');
-        $this->write($x + 10, $this->y, $text, 9, true, '0.04 0.09 0.21');
-        $this->y -= 20;
+        $this->fill($x, $this->y - 7, $boxW, 18, '0.97 0.94 0.88');
+        $this->fill($x, $this->y - 7, 3, 18, '0.72 0.58 0.30');
+        $this->write($x + 12, $this->y - 1, $text, 8, true, '0.06 0.12 0.24');
+        $this->y -= 22;
+    }
+
+    /** @param  list<array{0: string, 1: string}>  $items */
+    public function summary(string $title, array $items): void
+    {
+        $this->ensure(78);
+        $this->gap(8);
+        $top = $this->y + 12;
+        $h = 62;
+        $this->fill($this->left, $top - $h, $this->right - $this->left, $h, '0.06 0.12 0.24');
+        $this->fill($this->left, $top - $h, $this->right - $this->left, 2.2, '0.72 0.58 0.30');
+        $this->write($this->left + 16, $this->y, $title, 9, true, '0.86 0.74 0.46');
+        $this->y -= 22;
+        $count = max(1, count($items));
+        $slot = ($this->right - $this->left - 24) / $count;
+        foreach ($items as $i => $item) {
+            $x = $this->left + 16 + ($i * $slot);
+            $this->write($x, $this->y + 8, (string) ($item[0] ?? ''), 8, false, '0.86 0.74 0.46');
+            $this->write($x, $this->y - 6, (string) ($item[1] ?? ''), 12, true, '1 1 1');
+        }
+        $this->y = $top - $h - 10;
     }
 
     /** @param  list<string>  $headers @param  list<list<string>>  $rows @param  list<float>  $widths @param  list<string>  $align */
     public function table(array $headers, array $rows, array $widths, array $align = []): void
     {
+        $this->ensure(40);
+        $this->openTable = [$headers, $widths, $align];
         $this->row($headers, $widths, $align, true, false);
         if ($rows === []) {
-            $this->ensure(18);
-            $this->fill($this->left, $this->y - 4, array_sum($widths), 16, '0.97 0.96 0.93');
-            $this->write($this->left + 8, $this->y, 'Aucun élément sur cette période.', 8, false, '0.42 0.46 0.52');
-            $this->y -= 18;
-            $this->gap(4);
+            $this->openTable = null;
+            $this->ensure(20);
+            $this->fill($this->left, $this->y - 5, array_sum($widths), 18, '0.98 0.96 0.92');
+            $this->write($this->left + 10, $this->y, 'Aucun élément sur cette période.', 8, false, '0.45 0.42 0.36');
+            $this->y -= 20;
+            $this->gap(6);
 
             return;
         }
         foreach ($rows as $i => $row) {
             $this->row($row, $widths, $align, false, $i % 2 === 1);
         }
-        $this->gap(6);
+        $this->openTable = null;
+        $this->gap(8);
     }
 
     public function output(): string
@@ -143,49 +172,51 @@ class SimplePdf
 
     private function drawChrome(): void
     {
-        $this->fill(0, $this->height - 62, $this->width, 62, '0.04 0.09 0.21');
-        $this->fill(0, $this->height - 66, $this->width, 4, '0.77 0.63 0.35');
-        $this->write($this->left, $this->height - 28, $this->hotel, 11, true, '0.96 0.91 0.78');
-        $this->write($this->left, $this->height - 46, $this->docTitle !== '' ? $this->docTitle : 'Archive séjours', 16, true, '1 1 1');
+        $this->fill(0, 0, $this->width, $this->height, '0.985 0.975 0.955');
+        $this->fill(0, $this->height - 78, $this->width, 78, '0.06 0.12 0.24');
+        $this->fill(0, $this->height - 82, $this->width, 4, '0.72 0.58 0.30');
+        $this->write($this->left, $this->height - 24, $this->hotel, 9, true, '0.86 0.74 0.46');
+        $this->write($this->right - 118, $this->height - 24, 'RAPPORT DIRECTION', 8, true, '0.86 0.74 0.46');
+        $this->write($this->left, $this->height - 46, $this->docTitle !== '' ? $this->docTitle : 'Archive journalier', 18, true, '1 1 1');
         if ($this->docSub !== '') {
-            $this->write($this->left + 360, $this->height - 44, $this->docSub, 9, false, '0.90 0.84 0.68');
+            $this->write($this->left, $this->height - 64, $this->docSub, 9, false, '0.96 0.93 0.86');
         }
-        $this->y = $this->height - 86;
+        $this->y = $this->height - 104;
     }
 
     private function drawFooter(int $page, int $total): void
     {
-        $this->fill(0, 0, $this->width, 26, '0.04 0.09 0.21');
-        $this->fill(0, 26, $this->width, 3, '0.77 0.63 0.35');
-        $this->write($this->left, 10, $this->hotel.'  ·  Archive séjours', 8, false, '0.96 0.91 0.78');
+        $this->fill(0, 0, $this->width, 28, '0.06 0.12 0.24');
+        $this->fill(0, 28, $this->width, 2.4, '0.72 0.58 0.30');
+        $this->write($this->left, 11, $this->hotel.'   ·   Document Direction', 8, false, '0.90 0.84 0.68');
         $label = 'Page '.$page.' / '.$total;
-        $this->write($this->right - 58, 10, $label, 8, true, '1 1 1');
+        $this->write($this->right - 62, 11, $label, 8, true, '1 1 1');
     }
 
     /** @param  list<string>  $cells @param  list<float>  $widths @param  list<string>  $align */
     private function row(array $cells, array $widths, array $align, bool $header, bool $alt): void
     {
-        $h = $header ? 16 : 14;
-        $this->ensure($h + 4);
+        $h = $header ? 18 : 16;
+        $this->ensure($h + 6);
         $tableW = array_sum($widths);
-        $top = $this->y + 10;
+        $top = $this->y + 11;
         if ($header) {
-            $this->fill($this->left, $top - $h, $tableW, $h, '0.10 0.22 0.42');
+            $this->fill($this->left, $top - $h, $tableW, $h, '0.10 0.18 0.32');
         } elseif ($alt) {
-            $this->fill($this->left, $top - $h, $tableW, $h, '0.96 0.94 0.89');
+            $this->fill($this->left, $top - $h, $tableW, $h, '0.965 0.945 0.905');
         } else {
             $this->fill($this->left, $top - $h, $tableW, $h, '1 1 1');
         }
-        $this->stroke($this->left, $top - $h, $tableW, $h, '0.82 0.78 0.68');
+        $this->fill($this->left, $top - $h, $tableW, 0.35, '0.86 0.80 0.68');
         $x = $this->left;
         foreach ($widths as $i => $width) {
-            $size = $header ? 8 : 7;
-            $text = $this->clip((string) ($cells[$i] ?? ''), $width - 8, $size);
-            $tx = $x + 4;
+            $size = $header ? 8 : 8;
+            $text = $this->clip((string) ($cells[$i] ?? ''), $width - 10, $size);
+            $tx = $x + 6;
             if (($align[$i] ?? '') === 'right') {
-                $tx = $x + $width - 4 - $this->textWidth($text, $size);
+                $tx = $x + $width - 6 - $this->textWidth($text, $size);
             }
-            $this->write($tx, $this->y, $text, $size, $header, $header ? '1 1 1' : '0.10 0.16 0.26');
+            $this->write($tx, $this->y, $text, $size, $header, $header ? '0.96 0.93 0.86' : '0.12 0.16 0.24');
             $x += $width;
         }
         $this->y -= $h;
@@ -196,8 +227,14 @@ class SimplePdf
         if ($this->page < 0) {
             $this->addPage();
         }
-        if ($this->y - $need < 40) {
+        if ($this->y - $need < 46) {
+            $resume = $this->openTable;
+            $this->openTable = null;
             $this->addPage();
+            if ($resume !== null) {
+                $this->openTable = $resume;
+                $this->row($resume[0], $resume[1], $resume[2], true, false);
+            }
         }
     }
 

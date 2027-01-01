@@ -47,9 +47,10 @@ class TresorerieMenuTest extends TestCase
             ['mon-partenaire', 'Suivi E/ Partenaire'],
             ['mon-avances', 'Suivi Avan/Perso'],
             ['mon-caisse', 'Etat Caisse'],
+            ['mon-arch-jour', 'Arch/jour'],
         ], array_map(fn ($i) => [$i[1], $i[2]], $items));
 
-        foreach (['mon-tresorerie', 'mon-partenaire', 'mon-avances', 'mon-caisse'] as $id) {
+        foreach (['mon-tresorerie', 'mon-partenaire', 'mon-avances', 'mon-caisse', 'mon-arch-jour'] as $id) {
             $this->assertMatchesRegularExpression('#<section class="panel[^"]*" id="'.$id.'">#', $html, $id);
         }
         foreach (['mon-caisse'] as $id) {
@@ -57,7 +58,11 @@ class TresorerieMenuTest extends TestCase
         }
         $this->assertStringNotContainsString('id="mon-salaires"', $html);
         $this->assertStringNotContainsString('id="mon-charges"', $html);
-        $this->assertStringContainsString('<span class="sb-badge">4</span>', $html);
+        $this->assertStringNotContainsString('Archive séjours', $html);
+        $this->assertStringContainsString('<span class="lbl">Trésorerie</span>', $html);
+        $this->assertMatchesRegularExpression('#<span class="lbl">Trésorerie</span>\s*<span class="sb-badge">5</span>#', $html);
+        $this->assertStringContainsString('<th>Date</th>', $html);
+        $this->assertStringContainsString('id="archSejTable"', $html);
     }
 
     public function test_suivi_monetaire_affiche_recherche_tableau_et_saisie(): void

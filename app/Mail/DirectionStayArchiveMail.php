@@ -29,7 +29,7 @@ class DirectionStayArchiveMail extends Mailable
             htmlString: '<p>Bonjour,</p>'
                 .'<p>Le rapport <b>'.e($this->title).'</b> est créé.</p>'
                 .'<p>Période : '.e($this->period).'</p>'
-                .'<p>Le PDF est joint et aussi disponible dans Archive séjours.</p>'
+                .'<p>Le PDF est joint et aussi disponible dans Arch/jour.</p>'
                 .'<p>Al Jazeera Hotel</p>',
         );
     }
