@@ -301,6 +301,53 @@ class AdminAccess
         ];
     }
 
+    public static function userCanHandleReservation(HotelUser $user): bool
+    {
+        $auth = $user->autorisations;
+        $hasMatrix = is_array($auth) && $auth !== [];
+        if (in_array($user->profil, ['Direction', 'Administration'], true) && ! $hasMatrix) {
+            return true;
+        }
+        if (! is_array($auth)) {
+            return false;
+        }
+
+        foreach (['ch-reservations', 'ch-occupees'] as $menu) {
+            $row = $auth[$menu] ?? null;
+            if (! is_array($row)) {
+                continue;
+            }
+            foreach (['saisir', 'modifier', 'supprimer', 'imprimer', 'voir'] as $perm) {
+                if (! empty($row[$perm])) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /** @return list<string> */
+    public static function reservationResponsableNames(): array
+    {
+        if (! Schema::hasTable('hotel_users')) {
+            return [];
+        }
+
+        $alias = DeveloperMask::ALIAS;
+
+        return HotelUser::query()
+            ->orderBy('nom')
+            ->get()
+            ->filter(fn (HotelUser $user) => self::userCanHandleReservation($user))
+            ->map(fn (HotelUser $user) => trim((string) $user->nom))
+            ->filter()
+            ->reject(fn (string $nom) => strcasecmp($nom, $alias) === 0)
+            ->unique(fn (string $nom) => mb_strtolower($nom))
+            ->values()
+            ->all();
+    }
+
     public static function canManageUsers(Request $request): bool
     {
         if (self::isFullAccess($request)) {

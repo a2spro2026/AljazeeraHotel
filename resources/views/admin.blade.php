@@ -8250,11 +8250,13 @@ window.ajPayView=function(paye,solde,moneyFn){
     $hotelUserNames = \App\Models\HotelUser::orderBy('nom')->pluck('nom')->filter()->unique()
         ->reject(fn ($n) => strcasecmp(trim((string) $n), \App\Support\DeveloperMask::ALIAS) === 0)
         ->values()->all();
+    $hotelResponsables = \App\Support\AdminAccess::reservationResponsableNames();
 @endphp
 <script>
 window.AJ_MENU_AUTH=@json($menuAuth);
 window.AJ_SESSION=@json($adminSession);
 window.AJ_USERS_NOMS=@json($hotelUserNames);
+window.AJ_RESPONSABLES=@json($hotelResponsables);
 window.AJ_IS_DEV=@json($isDeveloper);
 window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), 'current' => \App\Support\HotelExercice::current(), 'manage' => \App\Support\HotelExercice::canChoose(request())]);
 </script>
@@ -11632,23 +11634,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
     };
     window.ajResponsablesList=function(extra){
         const raw=[];
-        if(Array.isArray(window.AJ_USERS_NOMS))raw.push(...window.AJ_USERS_NOMS);
-        try{
-            const u=JSON.parse(localStorage.getItem('aj_cfg_users_noms')||localStorage.getItem('aj_cfg_commerciaux')||'[]')||[];
-            u.forEach(c=>raw.push(typeof c==='string'?c:(c&&c.nom)));
-        }catch(e){}
-        try{
-            const p=JSON.parse(localStorage.getItem('aj_pers')||'[]')||[];
-            p.forEach(x=>{if(x&&!x._deleted)raw.push(x.nom);});
-        }catch(e){}
-        try{
-            const resas=JSON.parse(localStorage.getItem('aj_resas')||'{}')||{};
-            Object.values(resas).forEach(r=>raw.push(r&&r.commercial));
-            const log=JSON.parse(localStorage.getItem('aj_resa_log')||'[]')||[];
-            log.forEach(r=>raw.push(r&&r.commercial));
-        }catch(e){}
-        const s=window.AJ_SESSION||{};
-        raw.push(s.nom,s.login);
+        if(Array.isArray(window.AJ_RESPONSABLES))raw.push(...window.AJ_RESPONSABLES);
         if(Array.isArray(extra))raw.push(...extra);
         else if(extra)raw.push(extra);
         const seen=new Set(), out=[];
