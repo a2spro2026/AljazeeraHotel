@@ -1795,17 +1795,22 @@
             display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;
         }
         .rm-form-grid.heberg-line .field{flex:1 1 110px;min-width:96px;margin:0}
-        .rm-form-grid.heberg-line .field.meals{flex:1 1 160px}
-        .rm-form-grid.heberg-line .field.rf-sous-field{
-            flex:1 1 140px;min-width:130px;
+        .rm-form-grid.heberg-line .heberg-break{flex:1 0 100%;height:0;margin:0;padding:0;border:0}
+        .rm-form-grid.heberg-line .field.rf-origine-field{flex:1.7 1 176px;min-width:158px}
+        .rm-form-grid.heberg-line .field.rf-pers-field{flex:0 0 68px;min-width:62px;max-width:72px}
+        .rm-form-grid.heberg-line .field.meals{
+            flex:1 0 100%;min-width:0;display:flex;flex-direction:column;align-items:center;
         }
-        .rm-form-grid.heberg-line .field.rf-sous-field input{
-            font-weight:700;color:#1769aa;background:#eef6fc;border-color:#d7e8f5;
+        .rm-form-grid.heberg-line .field.meals label.rf-restau{
+            font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;font-style:italic;
+            letter-spacing:.22em;text-transform:none!important;color:#8a6a2c;margin:2px 0 8px;text-align:center;
         }
+        .rm-form-grid.heberg-line .field.rf-refman-field,
+        .rm-form-grid.heberg-line .field.rf-codeprest-field{flex:1 1 140px;min-width:128px}
         .rm-form-grid.heberg-line .field label{font-size:9px;letter-spacing:.35px;margin-bottom:4px}
         .rm-form-grid.heberg-line .field input,
         .rm-form-grid.heberg-line .field select{
-            min-height:0;padding:6px 8px;font-size:12px;border-radius:8px;
+            width:100%;box-sizing:border-box;min-height:0;padding:6px 8px;font-size:12px;border-radius:8px;
         }
         .rf-origine{position:relative}
         .rf-origine-btn{
@@ -1846,18 +1851,22 @@
             border:0;border-radius:8px;background:#c5a059;color:#fff;font:700 11px 'Montserrat',sans-serif;padding:0 10px;cursor:pointer;
         }
         .heberg-line .rf-origine-field{overflow:visible;z-index:3}
-        .rf-meals{display:flex;flex-wrap:nowrap;gap:4px;margin:0}
+        .rf-meals{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0}
         .rf-meal{
-            appearance:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;
-            padding:6px 8px;border-radius:999px;font:700 10px 'Montserrat',sans-serif;letter-spacing:.1px;
+            appearance:none;cursor:pointer;white-space:nowrap;
+            padding:8px 13px;border-radius:999px;border:1.5px solid transparent;
+            font:700 11px 'Montserrat',sans-serif;letter-spacing:.2px;
+            box-shadow:0 1px 2px rgba(10,23,54,.06);
+            transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease;
         }
-        .rf-meal.m-petit-dej{color:#1d4ed8;background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.35)}
-        .rf-meal.m-petit-dej.is-on{color:#fff;background:#2563eb;border-color:#2563eb}
-        .rf-meal.m-dej{color:#047857;background:rgba(5,150,105,.12);border-color:rgba(5,150,105,.35)}
-        .rf-meal.m-dej.is-on{color:#fff;background:#059669;border-color:#059669}
-        .rf-meal.m-diner{color:#854d0e;background:rgba(234,179,8,.2);border-color:rgba(202,138,4,.45)}
-        .rf-meal.m-diner.is-on{color:#1a1304;background:#eab308;border-color:#eab308}
-        .rf-meal:disabled{opacity:.5;cursor:default}
+        .rf-meal:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(10,23,54,.1)}
+        .rf-meal.m-petit-dej{color:#8a4b08;background:linear-gradient(180deg,#fff8e8,#ffe7b0);border-color:#e0a63a}
+        .rf-meal.m-petit-dej.is-on{color:#fff;background:linear-gradient(180deg,#f0b429,#d4890c);border-color:#b87308;box-shadow:0 4px 12px rgba(212,137,12,.28)}
+        .rf-meal.m-dej{color:#0d6b4d;background:linear-gradient(180deg,#f1fbf6,#cfeedd);border-color:#3cb58a}
+        .rf-meal.m-dej.is-on{color:#fff;background:linear-gradient(180deg,#2bb57d,#178a5c);border-color:#12724c;box-shadow:0 4px 12px rgba(23,138,92,.28)}
+        .rf-meal.m-diner{color:#7a2148;background:linear-gradient(180deg,#fff1f6,#f8d0de);border-color:#d4658c}
+        .rf-meal.m-diner.is-on{color:#fff;background:linear-gradient(180deg,#d4527c,#b23362);border-color:#922650;box-shadow:0 4px 12px rgba(178,51,98,.28)}
+        .rf-meal:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
         .rf-pay-hint{margin:0 0 10px;font:600 12px 'Montserrat',sans-serif;color:#8a5a12}
         .rf-pay-hint[hidden]{display:none}
         .rf-pay-pills{
@@ -4922,7 +4931,7 @@
             font-family:inherit;font-size:13.5px;color:var(--text-dark);background:#fff;
         }
         #adm-archive table.arch-table{
-            width:100%;min-width:2100px;height:auto;table-layout:auto;border-collapse:separate;border-spacing:0;
+            width:100%;min-width:2340px;height:auto;table-layout:auto;border-collapse:separate;border-spacing:0;
         }
         #adm-archive table.arch-table thead th{
             position:sticky!important;top:0!important;z-index:12!important;
@@ -5369,51 +5378,55 @@
             border:none;border-radius:0;background:transparent;box-shadow:none;
         }
         #ch-occupees table.occ-table{
-            width:100%;min-width:1680px;height:auto;
+            width:100%;min-width:1920px;height:auto;
             table-layout:fixed;border-collapse:separate !important;border-spacing:0;
         }
-        /* 1 Date rés · 2 Réf · 3 N° · 4 Nom · 5 ID · 6 Arrivée · 7 H.arr · 8 Départ · 9 H.dép
-           10 Nuits · 11 Tarif · 12 Montant · 13 Payé · 14 Solde · 15 Mode · 16 Tréso · 17 Origine · 18 Resp · 19 Action */
+        /* 1 Date rés · 2 Réf · 3 Réf/Réser · 4 Code Prest · 5 N° · 6 Nom · 7 ID · 8 Arrivée · 9 H.arr · 10 Départ · 11 H.dép
+           12 Nuits · 13 Tarif · 14 Montant · 15 Payé · 16 Solde · 17 Mode · 18 Tréso · 19 Source · 20 Resp · 21 Action */
         #ch-occupees table.occ-table th:nth-child(1),
         #ch-occupees table.occ-table td:nth-child(1){width:92px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(2),
         #ch-occupees table.occ-table td:nth-child(2){width:78px;text-align:center;font-weight:600}
         #ch-occupees table.occ-table th:nth-child(3),
-        #ch-occupees table.occ-table td:nth-child(3){width:64px;text-align:center;font-weight:700}
+        #ch-occupees table.occ-table td:nth-child(3){width:110px;text-align:center;overflow:hidden;text-overflow:ellipsis}
         #ch-occupees table.occ-table th:nth-child(4),
-        #ch-occupees table.occ-table td:nth-child(4){width:148px;white-space:normal;text-align:left;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table td:nth-child(4){width:100px;text-align:center;overflow:hidden;text-overflow:ellipsis}
         #ch-occupees table.occ-table th:nth-child(5),
-        #ch-occupees table.occ-table td:nth-child(5){width:96px;text-align:center}
+        #ch-occupees table.occ-table td:nth-child(5){width:64px;text-align:center;font-weight:700}
         #ch-occupees table.occ-table th:nth-child(6),
-        #ch-occupees table.occ-table td:nth-child(6){width:92px;text-align:center}
+        #ch-occupees table.occ-table td:nth-child(6){width:148px;white-space:normal;text-align:left;overflow:hidden;text-overflow:ellipsis}
         #ch-occupees table.occ-table th:nth-child(7),
-        #ch-occupees table.occ-table td:nth-child(7){width:64px;text-align:center}
+        #ch-occupees table.occ-table td:nth-child(7){width:96px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(8),
         #ch-occupees table.occ-table td:nth-child(8){width:92px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(9),
         #ch-occupees table.occ-table td:nth-child(9){width:64px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(10),
-        #ch-occupees table.occ-table td:nth-child(10){width:52px;text-align:center;font-weight:600}
+        #ch-occupees table.occ-table td:nth-child(10){width:92px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(11),
-        #ch-occupees table.occ-table td:nth-child(11),
+        #ch-occupees table.occ-table td:nth-child(11){width:64px;text-align:center}
         #ch-occupees table.occ-table th:nth-child(12),
-        #ch-occupees table.occ-table td:nth-child(12),
+        #ch-occupees table.occ-table td:nth-child(12){width:52px;text-align:center;font-weight:600}
         #ch-occupees table.occ-table th:nth-child(13),
         #ch-occupees table.occ-table td:nth-child(13),
         #ch-occupees table.occ-table th:nth-child(14),
-        #ch-occupees table.occ-table td:nth-child(14){width:88px;text-align:right}
+        #ch-occupees table.occ-table td:nth-child(14),
         #ch-occupees table.occ-table th:nth-child(15),
-        #ch-occupees table.occ-table td:nth-child(15){width:88px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table td:nth-child(15),
         #ch-occupees table.occ-table th:nth-child(16),
-        #ch-occupees table.occ-table td:nth-child(16){width:72px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table td:nth-child(16){width:88px;text-align:right}
         #ch-occupees table.occ-table th:nth-child(17),
         #ch-occupees table.occ-table td:nth-child(17){width:88px;text-align:center;overflow:hidden;text-overflow:ellipsis}
         #ch-occupees table.occ-table th:nth-child(18),
-        #ch-occupees table.occ-table td:nth-child(18){width:110px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table td:nth-child(18){width:72px;text-align:center;overflow:hidden;text-overflow:ellipsis}
         #ch-occupees table.occ-table th:nth-child(19),
-        #ch-occupees table.occ-table td:nth-child(19){width:148px;text-align:center}
-        #ch-occupees table.occ-table td:nth-child(19) .bc-actions{justify-content:center;flex-wrap:nowrap;gap:4px}
-        #ch-occupees table.occ-table td:nth-child(19) .bc-ico{width:24px;height:24px;flex:0 0 24px}
+        #ch-occupees table.occ-table td:nth-child(19){width:88px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table th:nth-child(20),
+        #ch-occupees table.occ-table td:nth-child(20){width:110px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+        #ch-occupees table.occ-table th:nth-child(21),
+        #ch-occupees table.occ-table td:nth-child(21){width:148px;text-align:center}
+        #ch-occupees table.occ-table td:nth-child(21) .bc-actions{justify-content:center;flex-wrap:nowrap;gap:4px}
+        #ch-occupees table.occ-table td:nth-child(21) .bc-ico{width:24px;height:24px;flex:0 0 24px}
         @keyframes occ-solde-blink{
             0%,100%{color:#dc2626;opacity:1}
             50%{color:#b91c1c;opacity:.28}
@@ -6326,7 +6339,7 @@
             border-radius:16px;
         }
         #fact-clt #fc_table{
-            min-width:1600px;width:100%;height:auto;table-layout:auto;
+            min-width:1840px;width:100%;height:auto;table-layout:auto;
             border-collapse:separate;border-spacing:0;
         }
         #fact-clt #fc_table thead th{
@@ -9426,7 +9439,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                     <div class="table-wrap">
                         <table id="fc_table">
                             <thead><tr>
-                                <th>Date</th><th>N° facture</th><th>Nom client</th><th>Origine</th><th>N° Identité</th><th>Nationalité</th>
+                                <th>Date</th><th>N° facture</th><th>Réf/Réser</th><th>Code Prest</th><th>Nom client</th><th>Source</th><th>N° Identité</th><th>Nationalité</th>
                                 <th>N° Chambre</th><th>Date arrivée</th><th>Heure arrivée</th><th>Date départ</th><th>Heure départ</th>
                                 <th>Nbrs nuités</th><th>Tarif/nuité</th><th>Total</th><th>Type rég.</th><th>N°</th><th>Bnq</th><th>Tiré</th><th>Date encaissé</th>
                                 <th class="no-print">Action</th>
@@ -9473,7 +9486,9 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                             <div class="field"><label>Date</label><input type="text" class="js-date" placeholder="jj/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" id="fc_date"></div>
                             <div class="field"><label>N° facture</label><input type="text" id="fc_num" placeholder="Auto"></div>
                             <div class="field"><label>Nom client / société</label><input type="text" id="fc_nom" placeholder="Ex. Société ABC" autocomplete="off"></div>
-                            <div class="field"><label>Origine</label><input type="text" id="fc_origine" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
+                            <div class="field"><label>Source</label><input type="text" id="fc_origine" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
+                            <div class="field"><label>Réf/Réser</label><input type="text" id="fc_ref_manuelle" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
+                            <div class="field"><label>Code Prest</label><input type="text" id="fc_code_prest" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
                             <div class="field"><label>N° Identité</label><input type="text" id="fc_cin" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
                             <div class="field"><label>Nationalité</label><input type="text" id="fc_nat" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
                             <div class="field"><label>N° Chambre</label><input type="text" id="fc_chambre" class="fc-lock" readonly tabindex="-1" autocomplete="off"></div>
@@ -9750,7 +9765,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                     <label>N° Chbr<input type="search" id="archChbr" placeholder="Ex. 201" autocomplete="off"></label>
                     <label>Nom Client<input type="search" id="archNom" placeholder="Client…" autocomplete="off"></label>
                     <label>ID CLT<input type="search" id="archCin" placeholder="CIN / Passeport" autocomplete="off"></label>
-                    <label>Origine
+                    <label>Source
                         <select id="archOrigine"><option value="">Toutes</option></select>
                     </label>
                     <label>Tréso
@@ -9798,6 +9813,8 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                                 <tr>
                                     <th>Date Rés</th>
                                     <th>Réf Rés</th>
+                                    <th>Réf/Réser</th>
+                                    <th>Code Prest</th>
                                     <th>N° Chbr</th>
                                     <th>Étage</th>
                                     <th>Nom Client</th>
@@ -9819,15 +9836,15 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                                     <th>N° Rég</th>
                                     <th>Nom Tiré</th>
                                     <th>Date Encaiss.</th>
-                                    <th>Origine</th>
-                                    <th>Formules</th>
+                                    <th>Source</th>
+                                    <th>Restauration</th>
                                     <th>Responsable</th>
                                     <th>Statut</th>
                                     <th class="no-print">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="archBody">
-                                <tr class="empty-row"><td colspan="28">Aucune réservation enregistrée.</td></tr>
+                                <tr class="empty-row"><td colspan="30">Aucune réservation enregistrée.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -10013,7 +10030,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                                 <option value="">Tous</option>
                             </select>
                         </label>
-                        <label>Origine<input type="search" id="occOrigine" placeholder="Commercial, Booking…" autocomplete="off"></label>
+                        <label>Source<input type="search" id="occOrigine" placeholder="Commercial, Booking…" autocomplete="off"></label>
                         <label>Trésorerie<input type="search" id="occTreso" placeholder="Caisse, Trésorerie…" autocomplete="off"></label>
                         <label>Statut
                             <select id="occPayStatut">
@@ -10032,6 +10049,8 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                                 <tr>
                                     <th scope="col">Date Rés</th>
                                     <th scope="col">Réf Rés</th>
+                                    <th scope="col">Réf/Réser</th>
+                                    <th scope="col">Code Prest</th>
                                     <th scope="col">N° Chbr</th>
                                     <th scope="col">Nom Client</th>
                                     <th scope="col">ID CLT</th>
@@ -10046,13 +10065,13 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                                     <th scope="col">Règlement</th>
                                     <th scope="col">T/paie</th>
                                     <th scope="col">Tréso</th>
-                                    <th scope="col">Origine</th>
+                                    <th scope="col">Source</th>
                                     <th scope="col">Responsable</th>
                                     <th scope="col" class="no-print">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="occTbody">
-                                <tr class="empty-row"><td colspan="19">Aucune chambre occupée.</td></tr>
+                                <tr class="empty-row"><td colspan="21">Aucune chambre occupée.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -11620,7 +11639,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
         }catch(e){}
         try{
             const p=JSON.parse(localStorage.getItem('aj_pers')||'[]')||[];
-            p.forEach(x=>raw.push(x&&x.nom));
+            p.forEach(x=>{if(x&&!x._deleted)raw.push(x.nom);});
         }catch(e){}
         try{
             const resas=JSON.parse(localStorage.getItem('aj_resas')||'{}')||{};
@@ -13429,7 +13448,7 @@ FRNS.init();
 const FACTCLT = (function(){
     const K='aj_fact_clt';
     const TVA_RATE_DEFAULT=0.20;
-    const LOCK_IDS=['fc_origine','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_type','fc_nreg','fc_bnq','fc_tire','fc_encaisse'];
+    const LOCK_IDS=['fc_origine','fc_ref_manuelle','fc_code_prest','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_type','fc_nreg','fc_bnq','fc_tire','fc_encaisse'];
     const get=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
     const set=v=>localStorage.setItem(K,JSON.stringify(v));
     const uid=()=>'fc_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -13515,6 +13534,32 @@ const FACTCLT = (function(){
         const stays=window.AJ_CALC&&typeof window.AJ_CALC.allStays==='function'?window.AJ_CALC.allStays({includeCancelled:true}):[];
         const hit=stays.find(s=>keys.includes(String(s.uid||''))||keys.includes(String(s.ref||''))||keys.includes(String(s.id||'')));
         return hit?origineOfStay(hit):'—';
+    }
+    function refManuelleOfStay(s){
+        return String((s&&s.refManuelle)||'').trim();
+    }
+    function refManuelleOfFacture(f){
+        if(!f)return '—';
+        const stored=String(f.refManuelle||'').trim();
+        if(stored)return stored;
+        const keys=factureStayKeys(f);
+        const stays=window.AJ_CALC&&typeof window.AJ_CALC.allStays==='function'?window.AJ_CALC.allStays({includeCancelled:true}):[];
+        const hits=stays.filter(s=>keys.includes(String(s.uid||''))||keys.includes(String(s.ref||''))||keys.includes(String(s.id||'')));
+        const vals=[...new Set(hits.map(refManuelleOfStay).filter(Boolean))];
+        return vals.length?vals.join(' · '):'—';
+    }
+    function codePrestOfStay(s){
+        return String((s&&s.codePrest)||'').trim();
+    }
+    function codePrestOfFacture(f){
+        if(!f)return '—';
+        const stored=String(f.codePrest||'').trim();
+        if(stored)return stored;
+        const keys=factureStayKeys(f);
+        const stays=window.AJ_CALC&&typeof window.AJ_CALC.allStays==='function'?window.AJ_CALC.allStays({includeCancelled:true}):[];
+        const hits=stays.filter(s=>keys.includes(String(s.uid||''))||keys.includes(String(s.ref||''))||keys.includes(String(s.id||'')));
+        const vals=[...new Set(hits.map(codePrestOfStay).filter(Boolean))];
+        return vals.length?vals.join(' · '):'—';
     }
     function canEditFacture(){
         if(window.AJ_IS_DEV===true||window.AJ_MENU_AUTH==null)return true;
@@ -13793,7 +13838,7 @@ const FACTCLT = (function(){
         setVal('fc_lines_json','');
         setVal('fc_date',typeof ajDate==='function'?ajDate(today):showDate(today));
         setVal('fc_num',nextNum());
-        ['fc_nom','fc_origine','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_nreg','fc_tire','fc_encaisse'].forEach(id=>setVal(id,''));
+        ['fc_nom','fc_origine','fc_ref_manuelle','fc_code_prest','fc_cin','fc_nat','fc_chambre','fc_arr_date','fc_arr_heure','fc_dep_date','fc_dep_heure','fc_nuits','fc_tarif','fc_total','fc_nreg','fc_tire','fc_encaisse'].forEach(id=>setVal(id,''));
         setVal('fc_type','Esp');
         setVal('fc_bnq','');
         setLocked(true);
@@ -13828,6 +13873,8 @@ const FACTCLT = (function(){
             num:String(document.getElementById('fc_num')?.value||'').trim()||nextNum(),
             nom:String(document.getElementById('fc_nom')?.value||'').trim(),
             origine:String(document.getElementById('fc_origine')?.value||'').trim(),
+            refManuelle:String(document.getElementById('fc_ref_manuelle')?.value||'').trim(),
+            codePrest:String(document.getElementById('fc_code_prest')?.value||'').trim(),
             cin:String(document.getElementById('fc_cin')?.value||'').trim(),
             nat:String(document.getElementById('fc_nat')?.value||'').trim(),
             chambre:String(document.getElementById('fc_chambre')?.value||'').trim(),
@@ -13860,6 +13907,8 @@ const FACTCLT = (function(){
         setVal('fc_num',f.num||'');
         setVal('fc_nom',f.nom||'');
         setVal('fc_origine',origineOfFacture(f)==='—'?'':origineOfFacture(f));
+        setVal('fc_ref_manuelle',refManuelleOfFacture(f)==='—'?'':refManuelleOfFacture(f));
+        setVal('fc_code_prest',codePrestOfFacture(f)==='—'?'':codePrestOfFacture(f));
         setVal('fc_cin',f.cin||'');
         setVal('fc_nat',f.nat||'');
         setVal('fc_chambre',f.chambre||'');
@@ -13906,6 +13955,8 @@ const FACTCLT = (function(){
             nom:s.nom||'',
             canal:String(s.canal||'comptoir'),
             origine:origineOfStay(s),
+            refManuelle:refManuelleOfStay(s),
+            codePrest:codePrestOfStay(s),
             cin:s.cin||'',
             nat:s.nationalite||s.nat||'',
             chambre:String(s.num||''),
@@ -13959,6 +14010,8 @@ const FACTCLT = (function(){
             nom:'',
             canal:String(first.canal||'comptoir'),
             origine:[...new Set(stays.map(origineOfStay).filter(v=>v&&v!=='—'))].join(' · ')||origineOfStay(first),
+            refManuelle:[...new Set(stays.map(refManuelleOfStay).filter(Boolean))].join(' · '),
+            codePrest:[...new Set(stays.map(codePrestOfStay).filter(Boolean))].join(' · '),
             cin:'',
             nat:first.nationalite||first.nat||'',
             chambre:rooms.join(' · '),
@@ -14104,6 +14157,8 @@ const FACTCLT = (function(){
             lines:Array.isArray(data.lines)&&data.lines.length?data.lines:(prev&&Array.isArray(prev.lines)?prev.lines:[]),
             canal:currentCanal||(prev&&prev.canal)||'',
             origine:data.origine||(prev&&prev.origine)||'',
+            refManuelle:data.refManuelle||(prev&&prev.refManuelle)||'',
+            codePrest:data.codePrest||(prev&&prev.codePrest)||'',
             cachetee:!!(prev&&prev.cachetee),
             cacheteeAt:prev&&prev.cacheteeAt||null,
             cacheteePar:prev&&prev.cacheteePar||'',
@@ -14348,7 +14403,9 @@ const FACTCLT = (function(){
                                 <div class="fc-v-box-body">
                                     <div class="fc-v-fields">
                                         <div class="fc-v-line"><span class="fc-line-ico">${fcIco('user')}</span><span class="txt"><b class="fc-v-name">${esc(f.nom||'—')}</b></span></div>
-                                        ${lineRow('Origine','pin',origineOfFacture(f))}
+                                        ${lineRow('Source','pin',origineOfFacture(f))}
+                                        ${lineRow('Réf/Réser','id',refManuelleOfFacture(f))}
+                                        ${lineRow('Code Prest','id',codePrestOfFacture(f))}
                                         ${lineRow('N° Identité','id',f.cin||'—')}
                                     </div>
                                 </div>
@@ -14690,7 +14747,7 @@ const FACTCLT = (function(){
         if(kpiCh)kpiCh.textContent=String(chambres);
         if(kpiMnt)kpiMnt.innerHTML=typeof ajMoney==='function'?ajMoney(total):Number(total).toFixed(2);
         if(!list.length){
-            tb.innerHTML='<tr class="empty-row"><td colspan="20">Aucune facture client.</td></tr>';
+            tb.innerHTML='<tr class="empty-row"><td colspan="22">Aucune facture client.</td></tr>';
             return;
         }
         const ico=icoOf();
@@ -14699,6 +14756,8 @@ const FACTCLT = (function(){
             return `<tr data-fc-id="${id}">
                 <td>${esc(showDate(f.date))}</td>
                 <td>${esc(f.num||'—')}</td>
+                <td>${esc(refManuelleOfFacture(f))}</td>
+                <td>${esc(codePrestOfFacture(f))}</td>
                 <td>${esc(f.nom||'—')}</td>
                 <td>${esc(origineOfFacture(f))}</td>
                 <td>${esc(f.cin||'—')}</td>
@@ -17245,7 +17304,8 @@ MONAVANCE.init();
 const PERS=(function(){
     const K='aj_pers';
     const esc=s=>{let t=s==null?'':String(s);const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)t=m[3]+'/'+m[2]+'/'+m[1];return t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));};
-    const load=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')||[];}catch(e){return[];}};
+    const loadAll=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+    const load=()=>loadAll().filter(p=>p&&!p._deleted);
     const store=list=>localStorage.setItem(K,JSON.stringify(list));
     const today=()=>window.AJ_CALC?window.AJ_CALC.todayIso():new Date().toISOString().slice(0,10);
     const val=id=>document.getElementById(id)?.value.trim()||'';
@@ -17341,7 +17401,7 @@ const PERS=(function(){
     }
     function open(person){
         editId=person?.id||null;
-        const list=load();
+        const list=loadAll();
         document.getElementById('pe_date').value=ajDate(person?.date||today());
         document.getElementById('pe_id').value=person?.id||nextId(list);
         document.getElementById('pe_nom').value=person?.nom||'';
@@ -17406,13 +17466,13 @@ const PERS=(function(){
         if(!data.profil){alert('Le profil est obligatoire.');return;}
         if(data.remu==='NaN'){alert('Rémunération invalide.');return;}
         if(data.debut&&data.fin&&data.fin<data.debut){alert('La date de fin doit être après la date de début.');return;}
-        const list=load();
+        const list=loadAll();
         if(editId){
-            const i=list.findIndex(p=>p.id===editId);
+            const i=list.findIndex(p=>p.id===editId&&!p._deleted);
             if(i>=0)list[i]={...list[i],...data,id:editId,photo:photoCopy,cinCopy,dipCopy};
         }else{
             if(!data.id)data.id=nextId(list);
-            if(list.some(p=>p.id===data.id)){alert('Cet ID existe déjà.');return;}
+            if(list.some(p=>p.id===data.id&&!p._deleted)){alert('Cet ID existe déjà.');return;}
             list.push({...data,photo:photoCopy,cinCopy,dipCopy});
         }
         try{ store(list); }
@@ -17464,7 +17524,11 @@ const PERS=(function(){
             }
             if(del){
                 if(!confirm('Retirer cet employé de la liste ?'))return;
-                store(list.filter(x=>x.id!==del.dataset.peDel));
+                const all=loadAll();
+                const i=all.findIndex(x=>x&&x.id===del.dataset.peDel);
+                if(i<0)return;
+                all[i]={...all[i],_deleted:true};
+                store(all);
                 if(editId===del.dataset.peDel)close();
                 render();
                 window.CFG?.refreshUserSources?.();
@@ -23083,7 +23147,7 @@ const CHETAT=(function(){
         const me=sessionCommercialName()||selected||'';
         return`<input type="text" id="rf_commercial" class="is-locked-comm" value="${esc(me)}" readonly tabindex="-1" title="Responsable connecté (login)">`;
     }
-    const MEALS=[{id:'petit-dej',label:'+ petit déj'},{id:'dej',label:'+ déj'},{id:'diner',label:'+ dîner'}];
+    const MEALS=[{id:'petit-dej',label:'+ petit déj'},{id:'dej',label:'+ déjeuner'},{id:'diner',label:'+ dîner'}];
     function canalOf(d){
         const raw=String((d&&d.canal)||'').trim();
         const all=window.ajOrigines?window.ajOrigines():[];
@@ -23172,35 +23236,41 @@ const CHETAT=(function(){
             <div class="rm-form-sec">
                 <h4 class="rm-form-sec-title">Hébergement</h4>
                 <div class="rm-form-grid heberg-line">
-                    <div class="field rf-origine-field"><label>Origine</label>
+                    <div class="field rf-origine-field"><label>Source</label>
                         <div class="rf-origine" id="rfOrigine">
                             <div class="rf-origine-bar">
                                 <button type="button" class="rf-origine-btn" id="rfOrigineBtn">${esc(window.ajOrigineLabel?window.ajOrigineLabel(canal):canal)}</button>
-                                <button type="button" class="rf-origine-plus" id="rfOrigineAdd" title="Ajouter une origine" aria-label="Ajouter une origine">+</button>
+                                <button type="button" class="rf-origine-plus" id="rfOrigineAdd" title="Ajouter une source" aria-label="Ajouter une source">+</button>
                             </div>
                             <input type="hidden" id="rf_canal" value="${esc(canal)}">
                             <div class="rf-origine-menu" id="rfOrigineMenu" hidden>
                                 <div id="rfOrigineList"></div>
                             </div>
                             <div class="rf-origine-new" id="rfOrigineNew" hidden>
-                                <input type="text" id="rfOrigineName" placeholder="Nouvelle origine" maxlength="40" autocomplete="off">
+                                <input type="text" id="rfOrigineName" placeholder="Nouvelle source" maxlength="40" autocomplete="off">
                                 <button type="button" id="rfOrigineOk">OK</button>
                             </div>
                         </div>
+                    </div>
+                    <div class="field rf-refman-field"><label>Réf/Réser</label>
+                        <input type="text" id="rf_ref_manuelle" value="${esc(d.refManuelle||'')}" placeholder="Booking, agence…" maxlength="40" autocomplete="off">
+                    </div>
+                    <div class="field rf-codeprest-field"><label>Code Prest</label>
+                        <input type="text" id="rf_code_prest" value="${esc(d.codePrest||'')}" placeholder="Code prestation" maxlength="40" autocomplete="off">
                     </div>
                     <div class="field" id="rfCommercialWrap"${canal==='commercial'?'':' hidden'}>
                         <label>Commercial</label>
                         <input type="text" id="rf_commercial_nom" value="${esc(d.commercialNom||'')}" placeholder="Nom">
                     </div>
-                    <div class="field"><label>Personnes</label><input type="number" id="rf_personnes" min="1" value="${esc(persVal)}" placeholder="${lateEntryOpen?'':'1'}"></div>
+                    <div class="field rf-pers-field"><label>Pers</label><input type="number" id="rf_personnes" min="1" value="${esc(persVal)}" placeholder="${lateEntryOpen?'':'1'}"></div>
                     <div class="field"><label>Nuités</label><input type="number" id="rf_nuits" min="1" value="${esc(nuitsVal)}" placeholder="${lateEntryOpen?'':'1'}"></div>
                     <div class="field"><label>Tarif / u</label>
                         <input type="number" id="rf_tarif" min="0" step="0.01" value="${esc(tarifVal)}" placeholder="${lateEntryOpen?'0.00':''}">
                     </div>
-                    <div class="field meals"><label>Formules</label>
+                    <div class="heberg-break" aria-hidden="true"></div>
+                    <div class="field meals"><label class="rf-restau">Restau</label>
                         <div class="rf-meals" id="rfMeals">${MEALS.map(m=>`<button type="button" class="rf-meal m-${m.id}${repas.includes(m.id)?' is-on':''}" data-meal="${m.id}" aria-pressed="${repas.includes(m.id)}">${esc(m.label)}</button>`).join('')}</div>
                     </div>
-                    <div class="field rf-sous-field"><label>Sous-total (nuités × tarif)</label><input type="text" id="rf_sous" readonly tabindex="-1"></div>
                 </div>
             </div>
             <div class="rm-form-sec"${(occEditOpen||lateEntryOpen||d.validated)?'':' hidden'}>
@@ -23579,6 +23649,8 @@ const CHETAT=(function(){
                 :(sessionCommercialName()||document.getElementById('rf_commercial')?.value.trim()||''),
             canal,
             commercialNom:canal==='commercial'?(document.getElementById('rf_commercial_nom')?.value.trim()||''):'',
+            refManuelle:document.getElementById('rf_ref_manuelle')?.value.trim()||'',
+            codePrest:document.getElementById('rf_code_prest')?.value.trim()||'',
             nom:document.getElementById('rf_nom')?.value.trim(),
             nationalite:document.getElementById('rf_nationalite')?.value.trim()||'',
             idType:document.getElementById('rf_idType')?.value||'CIN',
@@ -23652,7 +23724,7 @@ const CHETAT=(function(){
     }
 
     function setFormReadonly(ro){
-        ['rf_date','rf_depart','rf_heureArrivee','rf_heureDepart','rf_nom','rf_nationalite','rf_cin','rf_tel','rf_email','rf_commercial_nom','rf_personnes','rf_nuits','rf_tarif'].forEach(id=>{
+        ['rf_date','rf_depart','rf_heureArrivee','rf_heureDepart','rf_nom','rf_nationalite','rf_cin','rf_tel','rf_email','rf_commercial_nom','rf_ref_manuelle','rf_code_prest','rf_personnes','rf_nuits','rf_tarif'].forEach(id=>{
             const el=document.getElementById(id);if(el)el.readOnly=ro;
         });
         ['rf_idType'].forEach(id=>{
@@ -23708,6 +23780,8 @@ const CHETAT=(function(){
             heureArrivee:d.heureArrivee||d.heure||'',heureDepart:d.heureDepart||'',heure:d.heureArrivee||d.heure||'',
             num:key,floor:d.floor||floorLbl(room.floor),
             commercial:d.commercial||'',canal:d.canal||'',commercialNom:d.commercialNom||'',
+            refManuelle:d.refManuelle||'',
+            codePrest:d.codePrest||'',
             nom:d.nom,nationalite:d.nationalite||'',
             idType:d.idType||'CIN',cin:d.cin||'',tel:d.tel||'',email:d.email||'',
             personnes:num(d.personnes)||1,nuits:num(d.nuits)||1,tarif:num(d.tarif),
@@ -23831,6 +23905,8 @@ const CHETAT=(function(){
             heureArrivee:d.heureArrivee||d.heure||'',heureDepart:d.heureDepart||'',heure:d.heureArrivee||d.heure||'',
             num:key,floor:d.floor||floorLbl(room.floor),
             commercial:d.commercial||'',canal:d.canal||'',commercialNom:d.commercialNom||'',
+            refManuelle:d.refManuelle||'',
+            codePrest:d.codePrest||'',
             nom:d.nom,nationalite:d.nationalite||'',
             idType:d.idType||'CIN',cin:d.cin||'',tel:d.tel||'',email:d.email||'',
             personnes:num(d.personnes)||1,nuits:num(d.nuits)||1,tarif:num(d.tarif),
@@ -26706,6 +26782,8 @@ const RESA=(function(){
             personnes:cur.personnes||row.personnes||1,
             canal:cur.canal||row.canal||'comptoir',
             commercialNom:cur.commercialNom||row.commercialNom||'',
+            refManuelle:cur.refManuelle||row.refManuelle||'',
+            codePrest:cur.codePrest||row.codePrest||'',
             repas:cur.repas||row.repas||[],
             type:row.type||cur.type||'',
             nreg:cur.nreg||row.nreg||'',
@@ -27129,6 +27207,15 @@ const RESA=(function(){
         </div>`;
     }
 
+    function occRefManuelle(r){
+        const v=String(r?.refManuelle||'').trim();
+        return v||'—';
+    }
+    function occCodePrest(r){
+        const v=String(r?.codePrest||'').trim();
+        return v||'—';
+    }
+
     function occRowHtml(r){
         const closed=!r.active||r.statut==='terminee';
         const pay=window.ajPayView(r.paye,r.solde,fmtDH);
@@ -27137,6 +27224,8 @@ const RESA=(function(){
         return`<tr class="resa-row${closed?' is-closed':''}${payTone}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <td>${frDate(r.lateEntry?(r.date||r.dateRes):(r.dateRes||r.date))}</td>
             <td>${esc(r.ref||r.id)}</td>
+            <td>${esc(occRefManuelle(r))}</td>
+            <td>${esc(occCodePrest(r))}</td>
             <td>${esc(r.num||'—')}</td>
             <td>${esc(r.nom||'—')}</td>
             <td>${esc(r.cin||'—')}</td>
@@ -27167,7 +27256,7 @@ const RESA=(function(){
         const payTone=pay.kind==='unpaid'?' pay-due':(pay.kind==='partial'?' pay-partial':(paid?' pay-paid':''));
         return`<article class="m-stay-card${closed?' is-closed':''}${payTone}" data-num="${esc(r.num)}" data-statut="${esc(r.statut)}">
             <div class="m-stay-head">
-                <div class="m-stay-room">Ch. ${esc(r.num||'—')} · ${esc(r.ref||r.id||'—')}</div>
+                <div class="m-stay-room">Ch. ${esc(r.num||'—')} · ${esc(r.ref||r.id||'—')}${occRefManuelle(r)!=='—'?' · '+esc(occRefManuelle(r)):''}${occCodePrest(r)!=='—'?' · '+esc(occCodePrest(r)):''}</div>
                 <span class="m-stay-tag${closed?' is-closed':(paid?' is-paid':'')}">${esc(tag)}</span>
             </div>
             <div class="m-stay-name">${esc(r.nom||'—')}</div>
@@ -27179,7 +27268,7 @@ const RESA=(function(){
                 <div class="m-stay-cell"><span>Montant</span><b>${fmtDH(r.montant)}</b></div>
                 <div class="m-stay-cell"><span>Payé</span><b>${fmtDH(r.paye)}</b></div>
             </div>
-            <div class="m-stay-meta">ID ${esc(r.cin||'—')} · ${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')} · Resp. ${esc(occResponsable(r.commercial))}</div>
+            <div class="m-stay-meta">ID ${esc(r.cin||'—')} · ${esc(window.ajOrigineLabel?(window.ajOrigineLabel(r.canal)||'—'):'—')} · Réf/Réser ${esc(occRefManuelle(r))} · Code Prest ${esc(occCodePrest(r))} · Resp. ${esc(occResponsable(r.commercial))}</div>
             ${occActionsHtml(r,closed)}
         </article>`;
     }
@@ -27235,7 +27324,7 @@ const RESA=(function(){
         if(fv('occNom'))filtres.push('Client : '+fv('occNom'));
         if(fv('occCin'))filtres.push('ID CLT : '+fv('occCin'));
         if(fv('occResp'))filtres.push('Responsable : '+fv('occResp'));
-        if(fv('occOrigine'))filtres.push('Origine : '+fv('occOrigine'));
+        if(fv('occOrigine'))filtres.push('Source : '+fv('occOrigine'));
         if(fv('occTreso'))filtres.push('Trésorerie : '+fv('occTreso'));
         if(fv('occPayStatut')==='solde')filtres.push('Statut : Soldé');
         if(fv('occPayStatut')==='nonsolde')filtres.push('Statut : Non soldé');
@@ -27255,6 +27344,8 @@ const RESA=(function(){
             return `<tr>
                 <td>${esc(frDate(dateRes))}</td>
                 <td><strong>${esc(r.ref||r.id||'—')}</strong></td>
+                <td>${esc(occRefManuelle(r))}</td>
+                <td>${esc(occCodePrest(r))}</td>
                 <td>${esc(r.num||'—')}</td>
                 <td class="l">${esc(r.nom||'—')}</td>
                 <td>${esc(r.cin||'—')}</td>
@@ -27307,14 +27398,14 @@ const RESA=(function(){
             </div>
             <table>
                 <thead><tr>
-                    <th>Date Rés</th><th>Réf Rés</th><th>N° Chbr</th><th>Nom Client</th><th>ID CLT</th>
+                    <th>Date Rés</th><th>Réf Rés</th><th>Réf/Réser</th><th>Code Prest</th><th>N° Chbr</th><th>Nom Client</th><th>ID CLT</th>
                     <th>Arrivée</th><th>H. Arr.</th><th>Départ</th><th>H. Dép.</th><th>Nuits</th>
                     <th>Tarifs</th><th>Montant</th><th>Payé</th><th>Règlement</th><th>T/paie</th>
-                    <th>Tréso</th><th>Origine</th><th>Responsable</th>
+                    <th>Tréso</th><th>Source</th><th>Responsable</th>
                 </tr></thead>
                 <tbody>${rows}</tbody>
                 <tbody class="tot"><tr>
-                    <td colspan="9">Total</td>
+                    <td colspan="11">Total</td>
                     <td>${totNuits}</td>
                     <td></td>
                     <td class="r">${esc(fmtDH(totMnt))}</td>
@@ -27507,7 +27598,7 @@ const RESA=(function(){
             bindRows(resaCards);
         }
         if(occTb){
-            occTb.innerHTML=occList.length?occList.map(occRowHtml).join(''):'<tr class="empty-row"><td colspan="19">Aucune chambre occupée.</td></tr>';
+            occTb.innerHTML=occList.length?occList.map(occRowHtml).join(''):'<tr class="empty-row"><td colspan="21">Aucune chambre occupée.</td></tr>';
         }
         if(occCards){
             occCards.innerHTML=occList.length?occList.map(occCardHtml).join(''):`<div class="m-stay-card"><div class="m-stay-name" style="color:#667085;font-size:13px;text-transform:none">Aucune chambre occupée.</div></div>`;
@@ -28097,6 +28188,8 @@ const ARCH=(function(){
                 uid:src.uid||'',
                 dateRes:src.dateRes||src.date||'',
                 ref:src.ref||src.id||'—',
+                refManuelle:String(src.refManuelle||'').trim(),
+                codePrest:String(src.codePrest||'').trim(),
                 num:String(src.num||'—'),
                 floor:src.floor||'—',
                 nom:src.nom||'—',
@@ -28186,13 +28279,13 @@ const ARCH=(function(){
         const box=document.getElementById('archDialog');
         if(!m||!box||!r)return;
         const fields=[
-            ['Date Rés',showDate(r.dateRes)],['Réf Rés',r.ref],['N° Chambre',r.num],['Étage',r.floor],
+            ['Date Rés',showDate(r.dateRes)],['Réf Rés',r.ref],['Réf/Réser',r.refManuelle||'—'],['Code Prest',r.codePrest||'—'],['N° Chambre',r.num],['Étage',r.floor],
             ['Nom Client',r.nom],['Nationalité',r.nationalite],['Type ID',r.idType],['ID CLT',r.cin],
             ['Téléphone',r.tel],['E-mail',r.email],['Arrivée',showDate(r.date)],['Départ',showDate(r.depart)],
             ['Nuits',r.nuits],['Personnes',r.personnes],['Tarif / nuit',money(r.tarif)],['Montant',money(r.montant)],
             ['Payé',money(r.paye)],['Solde',money(r.solde)],['T/paie',r.tpaie],['Trésorerie',r.treso],
             ['N° Rég',r.nreg],['Nom Tiré',r.tire],['Date Encaiss.',showDate(r.encaisse)],
-            ['Origine',r.origine],['Formules',r.repas],['Responsable',r.commercial],['Statut',statutLabel[r.statut]||r.statut]
+            ['Source',r.origine],['Restauration',r.repas],['Responsable',r.commercial],['Statut',statutLabel[r.statut]||r.statut]
         ];
         box.innerHTML=`<h3>${esc(r.ref)} — Ch. ${esc(r.num)}</h3><p class="bc-sub">${esc(r.nom)}</p>
             <div class="bc-grid">${fields.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
@@ -28213,7 +28306,7 @@ const ARCH=(function(){
         if(fv('archChbr'))filtres.push('N° Chbr : '+fv('archChbr'));
         if(fv('archNom'))filtres.push('Client : '+fv('archNom'));
         if(fv('archCin'))filtres.push('ID CLT : '+fv('archCin'));
-        if(fv('archOrigine'))filtres.push('Origine : '+(document.getElementById('archOrigine').selectedOptions[0]?.textContent||fv('archOrigine')));
+        if(fv('archOrigine'))filtres.push('Source : '+(document.getElementById('archOrigine').selectedOptions[0]?.textContent||fv('archOrigine')));
         if(fv('archTreso'))filtres.push('Tréso : '+fv('archTreso'));
         if(fv('archStatut'))filtres.push('Statut : '+(statutLabel[fv('archStatut')]||fv('archStatut')));
         if(fv('archFacture')==='oui')filtres.push('Facturé : Oui');
@@ -28229,6 +28322,8 @@ const ARCH=(function(){
         const rowsHtml=list.map(r=>`<tr>
             <td>${esc(showDate(r.dateRes))}</td>
             <td><strong>${esc(r.ref)}</strong></td>
+            <td>${esc(r.refManuelle||'—')}</td>
+            <td>${esc(r.codePrest||'—')}</td>
             <td>${esc(r.num)}</td>
             <td class="l">${esc(r.nom)}</td>
             <td>${esc(r.cin)}</td>
@@ -28282,13 +28377,13 @@ const ARCH=(function(){
             </div>
             <table>
                 <thead><tr>
-                    <th>Date Rés</th><th>Réf</th><th>Chbr</th><th>Nom Client</th><th>ID CLT</th>
+                    <th>Date Rés</th><th>Réf</th><th>Réf/Réser</th><th>Code Prest</th><th>Chbr</th><th>Nom Client</th><th>ID CLT</th>
                     <th>Arrivée</th><th>Départ</th><th>Nuits</th><th>Tarif</th><th>Montant</th>
-                    <th>Payé</th><th>Solde</th><th>T/paie</th><th>Tréso</th><th>Origine</th><th>Responsable</th><th>Statut</th>
+                    <th>Payé</th><th>Solde</th><th>T/paie</th><th>Tréso</th><th>Source</th><th>Responsable</th><th>Statut</th>
                 </tr></thead>
                 <tbody>${rowsHtml}</tbody>
                 <tbody class="tot"><tr>
-                    <td colspan="7" class="l">TOTAL (${list.length} séjour${list.length>1?'s':''})</td>
+                    <td colspan="9" class="l">TOTAL (${list.length} séjour${list.length>1?'s':''})</td>
                     <td>${totNuits}</td><td>—</td>
                     <td class="r">${money(totMnt)}</td><td class="r">${money(totPaye)}</td><td class="r ${totSolde>0.009?'due':''}">${money(totSolde)}</td>
                     <td colspan="5"></td>
@@ -28657,7 +28752,9 @@ const ARCH=(function(){
                 <label>Montant Payé<input type="number" id="ae_paye" min="0" step="0.01" value="${esc(r.paye)}"></label>
                 <label>Solde<input type="text" id="ae_solde" value="${esc(money(r.solde))}" readonly></label>
                 <label>Type de paiement<select id="ae_type">${allPayOpts.map(([v,l])=>`<option value="${esc(v)}"${v===curType?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
-                <label>Origine<select id="ae_canal">${origines.map(o=>`<option value="${esc(o.id)}"${o.id===curCanal?' selected':''}>${esc(o.label)}</option>`).join('')}</select></label>
+                <label>Source<select id="ae_canal">${origines.map(o=>`<option value="${esc(o.id)}"${o.id===curCanal?' selected':''}>${esc(o.label)}</option>`).join('')}</select></label>
+                <label>Réf/Réser<input type="text" id="ae_ref_manuelle" value="${esc(cleanVal(r.refManuelle))}" maxlength="40" autocomplete="off"></label>
+                <label>Code Prest<input type="text" id="ae_code_prest" value="${esc(cleanVal(r.codePrest))}" maxlength="40" autocomplete="off"></label>
                 <label>Responsable<select id="ae_comm">${(typeof window.ajResponsablesList==='function'?window.ajResponsablesList(cleanVal(r.commercial)):[cleanVal(r.commercial)].filter(Boolean)).map(n=>`<option value="${esc(n)}"${n.toLowerCase()===cleanVal(r.commercial).toLowerCase()?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
                 <label data-ae-inst>N° Rég<input type="text" id="ae_nreg" value="${esc(cleanVal(r.nreg))}"></label>
                 <label data-ae-inst>Banque<input type="text" id="ae_bnq" value="${esc(cleanVal(r.bnq))}"></label>
@@ -28791,6 +28888,8 @@ const ARCH=(function(){
                 sous:montant,ht:montant,ttc:montant,montant,total:montant,
                 paye,mnt:paye,solde,type,paiements,
                 canal:document.getElementById('ae_canal')?.value||'comptoir',
+                refManuelle:(document.getElementById('ae_ref_manuelle')?.value||'').trim(),
+                codePrest:(document.getElementById('ae_code_prest')?.value||'').trim(),
                 commercial:(document.getElementById('ae_comm')?.value||'').trim(),
                 nreg,bnq,tire,encaisse
             };
@@ -28875,7 +28974,9 @@ const ARCH=(function(){
                     <div><span>Montant</span><b>${money(r.montant)}</b></div>
                     <div><span>Payé</span><b>${money(r.paye)}</b></div>
                     <div><span>${esc(pay.label)}</span><b class="${pay.cls}">${esc(pay.kind==='paid'?'Réglée':pay.amount)}</b></div>
-                    <div><span>Origine</span><b>${esc(r.origine)}</b></div>
+                    <div><span>Source</span><b>${esc(r.origine)}</b></div>
+                    <div><span>Réf/Réser</span><b>${esc(r.refManuelle||'—')}</b></div>
+                    <div><span>Code Prest</span><b>${esc(r.codePrest||'—')}</b></div>
                     <div><span>Resp.</span><b>${esc(r.commercial)}</b></div>
                 </div>
                 <div class="si-act">
@@ -28892,6 +28993,8 @@ const ARCH=(function(){
             return `<tr class="${payTone}">
             <td>${esc(showDate(r.dateRes))}</td>
             <td><strong>${esc(r.ref)}</strong></td>
+            <td>${esc(r.refManuelle||'—')}</td>
+            <td>${esc(r.codePrest||'—')}</td>
             <td>${esc(r.num)}</td>
             <td>${esc(r.floor)}</td>
             <td class="arch-left">${esc(r.nom)}</td>
@@ -28934,7 +29037,7 @@ const ARCH=(function(){
                 </div>`;
             })()}</td>
         </tr>`;
-        }).join(''):'<tr class="empty-row"><td colspan="28">Aucun séjour trouvé.</td></tr>';
+        }).join(''):'<tr class="empty-row"><td colspan="30">Aucun séjour trouvé.</td></tr>';
     }
     function init(){
         ['archMonth','archFrom','archTo','archChbr','archNom','archCin'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
@@ -29034,8 +29137,8 @@ window.FICHEARCH=(function(){
     };
     const printIco=(window.AJ_ICO||{}).print||'Imprimer';
     const stayCols=[
-        {k:'ref',l:'Réf'},{k:'num',l:'Chambre'},{k:'nom',l:'Client'},{k:'responsable',l:'Responsable'},
-        {k:'origine',l:'Origine',fmt:origineOf},{k:'date',l:'Arrivée',fmt:r=>showDate(r.date)},
+        {k:'ref',l:'Réf'},{k:'ref_manuelle',l:'Réf/Réser'},{k:'code_prest',l:'Code Prest'},{k:'num',l:'Chambre'},{k:'nom',l:'Client'},{k:'responsable',l:'Responsable'},
+        {k:'origine',l:'Source',fmt:origineOf},{k:'date',l:'Arrivée',fmt:r=>showDate(r.date)},
         {k:'depart',l:'Départ',fmt:r=>showDate(r.depart)},{k:'status',l:'Statut'},
         {k:'montant',l:'Montant',fmt:r=>money(r.montant)},{k:'paye',l:'Payé',fmt:r=>money(r.paye)},
         {k:'solde',l:'Solde',fmt:r=>money(r.solde)}

@@ -534,7 +534,7 @@ class HotelPresence
         $nomKey = self::nameKey($nom);
         $byName = [];
         foreach ($list as $row) {
-            if (! is_array($row) || trim((string) ($row['id'] ?? '')) === '' || trim((string) ($row['nom'] ?? '')) === '') {
+            if (! is_array($row) || ! empty($row['_deleted']) || trim((string) ($row['id'] ?? '')) === '' || trim((string) ($row['nom'] ?? '')) === '') {
                 continue;
             }
             $id = trim((string) $row['id']);

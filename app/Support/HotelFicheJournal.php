@@ -133,6 +133,8 @@ class HotelFicheJournal
         return [
             'uid' => (string) ($row['uid'] ?? ''),
             'ref' => (string) ($row['ref'] ?? ($row['id'] ?? '')),
+            'ref_manuelle' => (string) ($row['refManuelle'] ?? ($row['ref_manuelle'] ?? '')),
+            'code_prest' => (string) ($row['codePrest'] ?? ($row['code_prest'] ?? '')),
             'num' => (string) ($row['num'] ?? ''),
             'nom' => (string) ($row['nom'] ?? ''),
             'responsable' => (string) ($row['commercial'] ?? ($row['responsable'] ?? '')),

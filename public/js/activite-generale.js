@@ -240,6 +240,7 @@
     const pers = read('aj_pers', []);
     const today = todayIso();
     const actifs = pers.filter((p) => {
+      if (!p || p._deleted) return false;
       const fin = String(p.fin || '').slice(0, 10);
       return !fin || fin >= today;
     });

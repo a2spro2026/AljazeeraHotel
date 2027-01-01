@@ -272,7 +272,7 @@ class AdminAccess
         $keep = ['id', 'nom', 'debut', 'fin', 'entree', 'photo'];
         $out = [];
         foreach ($list as $row) {
-            if (! is_array($row)) {
+            if (! is_array($row) || ! empty($row['_deleted'])) {
                 continue;
             }
             $slim = [];
