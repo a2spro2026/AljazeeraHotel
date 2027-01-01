@@ -238,12 +238,28 @@ class AdminAccess
                 $filtered[$key] = $value;
             }
         }
-        if (isset($filtered['aj_pers']) && ! self::canReadMenus($request, ['pers-fiche', 'mon-avances'])) {
+        if (isset($filtered['aj_pers']) && ! self::canSeePersonnelFile($request) && ! self::canReadMenus($request, ['mon-avances'])) {
             $filtered['aj_pers'] = self::pointageStaff($filtered['aj_pers']);
         }
         $payload['keys'] = $filtered === [] ? new \stdClass : (object) $filtered;
 
         return $payload;
+    }
+
+    /** La fiche détaillée reste à la Direction et au développeur, même si le menu est coché. */
+    public static function canSeePersonnelFile(Request $request): bool
+    {
+        if (self::isFullAccess($request)) {
+            return true;
+        }
+
+        $login = trim((string) $request->session()->get('space_admin_login', ''));
+        $devLogin = trim((string) config('admin_spaces.developer_login', ''));
+        if ($devLogin !== '' && strcasecmp($login, $devLogin) === 0) {
+            return true;
+        }
+
+        return strcasecmp((string) $request->session()->get('space_admin_profil', ''), 'Direction') === 0;
     }
 
     /** Liste utile au pointage, sans le dossier complet de la fiche personnel. */

@@ -97,7 +97,7 @@ class PointageFeuilleTest extends TestCase
             ->assertStatus(422)
             ->assertJsonPath('missing', ['Pe9002']);
 
-        $this->pointer($this->responsable(), 'Pe9002', ['statut' => 'conge'])->assertOk();
+        $this->pointer($this->responsable(), 'Pe9002', ['statut' => 'autre'])->assertOk();
 
         $closed = $this->withSession($this->responsable())
             ->postJson('/admin/api/presence/cloture', ['date' => self::DATE, 'peIds' => ['Pe9001', 'Pe9002']])
@@ -164,6 +164,7 @@ class PointageFeuilleTest extends TestCase
             ->assertSee('id="ptRef"', false)
             ->assertSee('id="ptCloture"', false)
             ->assertSee('id="phBody"', false)
+            ->assertSee('<th>Nom complet</th><th>Profil</th><th>Arrivée</th><th>Heure</th><th>Départ</th><th>Heure</th><th>Statut</th><th>Remarque</th>', false)
             ->assertSee('id="phDrawer"', false)
             ->assertSee('<th>Réf Poin</th>', false)
             ->assertDontSee('id="pt_nom"', false);

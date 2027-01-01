@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\File;
 class HotelPresence
 {
     /** Statuts de la feuille de présence ; seuls les deux premiers portent des heures. */
-    public const STATUTS = ['present', 'retard', 'absent', 'conge', 'repos', 'maladie'];
+    public const STATUTS = ['present', 'retard', 'absent', 'conge', 'repos', 'maladie', 'autre'];
 
     public const STATUTS_TRAVAIL = ['present', 'retard'];
 

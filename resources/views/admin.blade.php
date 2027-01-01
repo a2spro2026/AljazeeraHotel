@@ -5901,7 +5901,7 @@
         #ptMsg.ok{color:#1f7a45}
         #ptMsg.err{color:#b91c1c}
         #ptOverlay{padding:12px}
-        #ptOverlay .pt-kpis{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+        #ptOverlay .pt-kpis{grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
         #ptOverlay .pt-kpi{align-items:center;text-align:center;padding:10px 8px;gap:4px}
         #ptOverlay .pt-kpi b{font-size:26px}
         #ptOverlay .pt-ks{border-top:4px solid currentColor}
@@ -5911,6 +5911,7 @@
         #ptOverlay .pt-ks.c-conge{color:#2563eb;background:#eff6ff}
         #ptOverlay .pt-ks.c-repos{color:#64748b;background:#f8fafc}
         #ptOverlay .pt-ks.c-maladie{color:#7c3aed;background:#f5f3ff}
+        #ptOverlay .pt-ks.c-autre{color:#0f766e;background:#f0fdfa}
         #ptOverlay .pt-ks b{color:inherit}
         #ptOverlay .pt-table th,#ptOverlay .pt-table td{text-align:center;vertical-align:middle}
         #ptOverlay .pt-table .pt-person{justify-content:flex-start;text-align:left;width:250px;max-width:100%;margin:0 auto}
@@ -5922,6 +5923,9 @@
         #ptOverlay .pt-hm.is-late{background:#fff7ed;border-color:#fdba74;color:#c2410c}
         #ptOverlay .pt-hm.is-plan{background:#f1f5f9;border-color:#e2e8f0;color:var(--navy-mid)}
         #ptOverlay .pt-table .pt-rem{text-align:center}
+        #ptOverlay .pt-table td.is-off{background:#f3f4f6;color:#98a2b3}
+        #ptOverlay .pt-table td.is-off .pt-sel,#ptOverlay .pt-table td.is-off .pt-hm{opacity:.45;filter:grayscale(1)}
+        #ptOverlay .pt-done{display:inline-block;min-width:70px;padding:7px 10px;border-radius:8px;background:#eef2f6;color:#667085;font:700 11px 'Montserrat',sans-serif;letter-spacing:.4px;text-transform:uppercase}
         @media (max-width:1100px){#ptOverlay .pt-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
         #ptOverlay .pt-modal{width:min(1600px,98vw);max-width:none;height:96vh;max-height:96vh;overflow:hidden;padding:22px 22px 18px;display:flex;flex-direction:column}
         #ptOverlay .pt-m-head,#ptOverlay .pt-kpis,#ptOverlay .pt-bar,#ptOverlay .pt-closed,#ptOverlay #ptMsg{flex:0 0 auto}
@@ -5966,7 +5970,7 @@
         .ph-drawer .ph-d-head .ph-x{position:static;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer}
         .ph-drawer .ph-d-head .ph-x:hover{background:rgba(197,160,89,.35);border-color:#c5a059}
         .ph-drawer .ph-d-body{flex:1 1 auto;min-height:0;overflow:hidden;padding:14px 20px;display:flex;flex-direction:column;gap:12px}
-        .ph-drawer .ph-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;flex:0 0 auto}
+        .ph-drawer .ph-kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;flex:0 0 auto}
         .ph-drawer .ph-kpi{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 6px;border-radius:11px;background:#fff;border:1px solid rgba(10,23,54,.08);border-top:3px solid currentColor;box-shadow:0 4px 12px rgba(10,23,54,.04)}
         .ph-drawer .ph-kpi span{font:700 9px 'Montserrat',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#667085}
         .ph-drawer .ph-kpi b{font:700 22px/1 'Cormorant Garamond',serif;color:inherit}
@@ -5976,6 +5980,7 @@
         .ph-drawer .ph-kpi.c-conge{color:#2563eb;background:#eff6ff}
         .ph-drawer .ph-kpi.c-repos{color:#64748b;background:#f8fafc}
         .ph-drawer .ph-kpi.c-maladie{color:#7c3aed;background:#f5f3ff}
+        .ph-drawer .ph-kpi.c-autre{color:#0f766e;background:#f0fdfa}
         .ph-drawer .ph-chart-card{flex:0 0 auto;background:#fff;border:1px solid #e6eaf0;border-radius:14px;padding:12px 14px 10px;box-shadow:0 6px 18px rgba(10,23,54,.05)}
         .ph-drawer .ph-chart-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-bottom:10px}
         .ph-drawer .ph-chart{border:1px solid #eef1f6;border-radius:11px;padding:10px 12px 6px;background:linear-gradient(180deg,#fcfdff 0%,#f6f8fc 100%)}
@@ -6003,6 +6008,7 @@
         .ph-drawer .ph-pill.c-conge{background:#2563eb}
         .ph-drawer .ph-pill.c-repos{background:#64748b}
         .ph-drawer .ph-pill.c-maladie{background:#7c3aed}
+        .ph-drawer .ph-pill.c-autre{background:#0f766e}
         .ph-drawer .ph-rem{max-width:220px;margin:0 auto;font-size:12px;color:#475467;line-height:1.35;white-space:pre-wrap;word-break:break-word}
         .ph-drawer .ph-d-foot{display:flex;justify-content:flex-end;gap:10px;padding:12px 22px;background:#fff;border-top:1px solid #e6eaf0;flex:0 0 auto}
         @media (max-width:760px){
@@ -6032,6 +6038,8 @@
         :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.c-conge{background:#2563eb}
         :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.c-repos{background:#64748b}
         :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.c-maladie{background:#7c3aed}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel.c-autre{background:#0f766e}
+        :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-sel:disabled{opacity:.55;cursor:not-allowed}
         #ptOverlay .pt-menu{position:fixed;z-index:80;min-width:170px;padding:6px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 14px 34px rgba(10,23,54,.22)}
         #ptOverlay .pt-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;cursor:pointer;font:600 13px 'Montserrat',sans-serif;color:#344054;text-align:left}
         #ptOverlay .pt-menu button:hover{background:#f3f5f9}
@@ -6044,6 +6052,7 @@
         #ptOverlay .pt-menu button.on.c-conge .pt-box{background:#2563eb}
         #ptOverlay .pt-menu button.on.c-repos .pt-box{background:#64748b}
         #ptOverlay .pt-menu button.on.c-maladie .pt-box{background:#7c3aed}
+        #ptOverlay .pt-menu button.on.c-autre .pt-box{background:#0f766e}
         :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-time{display:flex;align-items:center;gap:6px}
         :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-time input{width:96px;min-height:34px;border:1px solid #e7ebf0;border-radius:8px;padding:2px 8px;font:600 13px 'Montserrat',sans-serif;color:var(--navy-mid)}
         :is(#pers-pointage,#ptOverlay,#phDrawer) .pt-time button{min-height:34px;border:0;border-radius:8px;padding:0 10px;cursor:pointer;font:700 10px 'Montserrat',sans-serif;letter-spacing:.4px;text-transform:uppercase;background:var(--navy-mid);color:#fff;white-space:nowrap}
@@ -7771,6 +7780,7 @@ window.AJ_STATE_SYNC=(function(){
         window.MONAVANCE?.render?.();
         window.AJ_CHEF_BELL?.ping?.();
         window.PERS?.render?.();
+        window.POINTAGE?.render?.();
     }
 
     async function syncFromServer(force){
@@ -8501,7 +8511,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                         <path d="M21 3v6h-6"/>
                     </svg>
                 </button>
-                <div class="aj-bell-wrap" id="ajPtWrap" @if($menuAuth !== null && empty(array_filter((array)($menuAuth['pers-pointage'] ?? [])))) hidden @endif>
+                <div class="aj-bell-wrap" id="ajPtWrap" @if($menuAuth !== null && empty(array_filter((array)($menuAuth['pers-pointage'] ?? []))) && empty(array_filter((array)($menuAuth['pers-fiche'] ?? [])))) hidden @endif>
                     <button type="button" class="aj-bell aj-pt-bell" id="ajPtBtn" aria-label="Feuille de pointage du jour" title="Feuille de pointage du jour">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="5" y="4" width="14" height="17" rx="2"/>
@@ -10303,7 +10313,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                             <select id="ph_statut">
                                 <option value="">Tous</option>
                                 <option value="present">Présent</option><option value="retard">Retard</option><option value="absent">Absent</option>
-                                <option value="conge">Congé</option><option value="repos">Repos</option><option value="maladie">Maladie</option>
+                                <option value="conge">Congé</option><option value="repos">Repos</option><option value="maladie">Maladie</option><option value="autre">Autre</option>
                             </select>
                         </label>
                     </div>
@@ -10337,6 +10347,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                         <div class="ph-kpi c-conge"><span>Congé</span><b id="phK_conge">0</b></div>
                         <div class="ph-kpi c-repos"><span>Repos</span><b id="phK_repos">0</b></div>
                         <div class="ph-kpi c-maladie"><span>Maladie</span><b id="phK_maladie">0</b></div>
+                        <div class="ph-kpi c-autre"><span>Autre</span><b id="phK_autre">0</b></div>
                     </div>
                     <div class="ph-chart-card">
                         <div class="ph-chart-bar">
@@ -10353,7 +10364,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                     </div>
                     <div class="table-wrap ph-table-wrap">
                         <table class="pt-table ph-d-table">
-                            <thead><tr><th>Personnel</th><th>Entrée</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Remarque</th></tr></thead>
+                            <thead><tr><th>Nom complet</th><th>Arrivée</th><th>Heure</th><th>Départ</th><th>Heure</th><th>Statut</th><th>Remarque</th></tr></thead>
                             <tbody id="phDBody"></tbody>
                         </table>
                     </div>
@@ -10385,6 +10396,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                     <div class="pt-kpi pt-ks c-conge"><span>Congé</span><b id="ptK_conge">0</b></div>
                     <div class="pt-kpi pt-ks c-repos"><span>Repos</span><b id="ptK_repos">0</b></div>
                     <div class="pt-kpi pt-ks c-maladie"><span>Maladie</span><b id="ptK_maladie">0</b></div>
+                    <div class="pt-kpi pt-ks c-autre"><span>Autre</span><b id="ptK_autre">0</b></div>
                 </div>
                 <div class="block pt-sheet">
                     <div class="pt-bar">
@@ -10408,7 +10420,7 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
                     <p class="hint" id="ptMsg" hidden></p>
                     <div class="table-wrap">
                         <table class="pt-table">
-                            <thead><tr><th>Nom personnel</th><th>Profil</th><th>Entrée</th><th>Statut</th><th>Arrivée</th><th>Départ</th><th>Remarque</th></tr></thead>
+                            <thead><tr><th>Nom complet</th><th>Profil</th><th>Arrivée</th><th>Heure</th><th>Départ</th><th>Heure</th><th>Statut</th><th>Remarque</th></tr></thead>
                             <tbody id="ptBody"></tbody>
                         </table>
                     </div>
@@ -11433,8 +11445,14 @@ window.AJ_EXERCICE_AUTH=@json(['years' => \App\Support\HotelExercice::years(), '
 </div>
 
 <script>
+    window.ajCanSeePersFiche=function(){
+        if(window.AJ_IS_DEV===true)return true;
+        if(window.AJ_MENU_AUTH==null)return true;
+        return String(window.AJ_SESSION?.profil||'')==='Direction';
+    };
     window.ajMenuOn=function(id){
         if(id==='adm-fiche-archive'||id==='adm-message-admin')return window.AJ_IS_DEV===true;
+        if(id==='pers-fiche'&&!window.ajCanSeePersFiche())return false;
         const auth=window.AJ_MENU_AUTH;
         if(auth==null)return true;
         const row=auth[id]
@@ -17467,7 +17485,7 @@ const SUIVI=(function(){
     const PDF_ICO=(window.AJ_ICO||{}).pdf||'';
     let entries=Array.isArray(window.AJ_SERVER_PRESENCE?.entries)?window.AJ_SERVER_PRESENCE.entries:[];
     let closedDays=window.AJ_SERVER_PRESENCE?.closed&&typeof window.AJ_SERVER_PRESENCE.closed==='object'?window.AJ_SERVER_PRESENCE.closed:{};
-    const ST_LBL={present:'Présent',retard:'Retard',absent:'Absent',conge:'Congé',repos:'Repos',maladie:'Maladie'};
+    const ST_LBL={present:'Présent',retard:'Retard',absent:'Absent',conge:'Congé',repos:'Repos',maladie:'Maladie',autre:'Autre'};
     const isWork=r=>!r?.statut||r.statut==='present'||r.statut==='retard';
 
     const pad=n=>String(n).padStart(2,'0');
@@ -17856,17 +17874,18 @@ window.SUIVI=SUIVI;
 /* ===== Pointage personnel → présence / suivi ===== */
 const POINTAGE=(function(){
     const API=window.AJ_PRESENCE_API;
-    const ALERT_HOUR=10;
     const STATUTS=[
         {id:'present',l:'Présent'},
         {id:'retard',l:'Retard'},
         {id:'absent',l:'Absent'},
         {id:'conge',l:'Congé'},
         {id:'repos',l:'Repos'},
-        {id:'maladie',l:'Maladie'}
+        {id:'maladie',l:'Maladie'},
+        {id:'autre',l:'Autre'}
     ];
+    const CHOIX=STATUTS.filter(s=>!['present','retard'].includes(s.id));
     const TRAVAIL=['present','retard'];
-    const ABSENCES=['absent','conge','maladie'];
+    const ABSENCES=['absent','conge','repos','maladie','autre'];
     const ENTREE_DEFAUT='08:30';
     const csrf=()=>document.querySelector('meta[name="csrf-token"]')?.content||'';
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -17898,6 +17917,11 @@ const POINTAGE=(function(){
         if(window.AJ_MENU_AUTH==null||isDirection())return true;
         const row=window.AJ_MENU_AUTH['pers-pointage'];
         return !!(row&&(row.saisir||row.modifier));
+    }
+    function canCount(){
+        if(window.AJ_MENU_AUTH==null||isDirection())return true;
+        const on=row=>!!(row&&['saisir','modifier','supprimer','imprimer','voir'].some(k=>row[k]));
+        return on(window.AJ_MENU_AUTH['pers-pointage'])||on(window.AJ_MENU_AUTH['pers-fiche']);
     }
     function canPrint(){
         if(window.AJ_MENU_AUTH==null||isDirection())return true;
@@ -17956,27 +17980,26 @@ const POINTAGE=(function(){
         const {p,row,statut}=r;
         const id=esc(p.id);
         const work=TRAVAIL.includes(statut);
+        const absent=!!statut&&!work;
         const photo=p.photo?.data&&String(p.photo.type||'').startsWith('image/')?`<img src="${p.photo.data}" alt="">`:esc(initials(p.nom));
         const cur=STATUTS.find(s=>s.id===statut);
-        const st=`<button type="button" class="pt-sel${cur?' set c-'+cur.id:''}" data-pt-open="${id}" aria-haspopup="listbox"${ro?' disabled':''}><span>${esc(cur?cur.l:'Statut')}</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+        const st=`<button type="button" class="pt-sel${cur?' set c-'+cur.id:''}" data-pt-open="${id}" aria-haspopup="listbox"${ro||work?' disabled':''}><span>${esc(cur?cur.l:'Statut')}</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
         const arr=hhmm(row?.arrivee), dep=hhmm(row?.depart);
         const entree=/^\d{2}:\d{2}$/.test(p.entree||'')?p.entree:ENTREE_DEFAUT;
         const late=entree&&arr&&arr>entree;
-        const arrCell=statut&&!work
-            ?'<span class="pt-na">—</span>'
-            :arr?`<span class="pt-hm${late?' is-late':''}"${late?` title="Après l'heure d'entrée (${esc(entree)})"`:''}>${esc(arr)}</span>`
-            :`<div class="pt-time"><button type="button" data-pt-arrnow="${id}"${ro?' disabled':''}>Arrivée</button></div>`;
-        const depCell=!work
-            ?'<span class="pt-na">—</span>'
-            :dep?`<span class="pt-hm is-dep">${esc(dep)}</span>`
-            :`<div class="pt-time"><button type="button" class="pt-dep-btn" data-pt-depnow="${id}"${ro||!arr?' disabled':''}>Départ</button></div>`;
+        const off=absent?' is-off':'';
+        const arrBtn=absent?'<span class="pt-na">—</span>':arr?'<span class="pt-done">Entrée</span>':`<div class="pt-time"><button type="button" data-pt-arrnow="${id}"${ro?' disabled':''}>Entrée</button></div>`;
+        const arrHour=absent||!arr?'<span class="pt-na">—</span>':`<span class="pt-hm${late?' is-late':''}"${late?` title="Après l'heure d'entrée (${esc(entree)})"`:''}>${esc(arr)}</span>`;
+        const depBtn=absent?'<span class="pt-na">—</span>':dep?'<span class="pt-done">Sortie</span>':`<div class="pt-time"><button type="button" class="pt-dep-btn" data-pt-depnow="${id}"${ro||!arr?' disabled':''}>Sortie</button></div>`;
+        const depHour=absent||!dep?'<span class="pt-na">—</span>':`<span class="pt-hm is-dep">${esc(dep)}</span>`;
         return`<tr class="${statut?'':'is-miss'}">
             <td><div class="pt-person"><span class="pt-avatar">${photo}</span><div><b>${esc(p.nom)}</b><small>${id}</small></div></div></td>
             <td>${esc(p.profil||'—')}</td>
-            <td>${entree?`<span class="pt-hm is-plan">${esc(entree)}</span>`:'<span class="pt-na" title="À renseigner dans la fiche personnel">—</span>'}</td>
-            <td><div class="pt-st">${st}</div></td>
-            <td>${arrCell}</td>
-            <td>${depCell}</td>
+            <td class="${off.trim()}">${arrBtn}</td>
+            <td class="${off.trim()}">${arrHour}</td>
+            <td class="${off.trim()}">${depBtn}</td>
+            <td class="${off.trim()}">${depHour}</td>
+            <td class="${work?'is-off':''}"><div class="pt-st">${st}</div></td>
             <td class="pt-rem-cell"><textarea class="pt-rem" rows="2" maxlength="500" placeholder="Optionnel" data-pt-rem="${id}"${ro||!statut?' disabled':''}>${esc(row?.remarque||'')}</textarea></td>
         </tr>`;
     }
@@ -17994,7 +18017,7 @@ const POINTAGE=(function(){
         });
         const typing=$('ptBody').contains(document.activeElement)&&(document.activeElement.tagName==='TEXTAREA'||(document.activeElement.tagName==='INPUT'&&document.activeElement.type!=='checkbox'));
         if(!typing)$('ptBody').innerHTML=rows.length?rows.map(r=>rowHtml(r,date,ro)).join('')
-            :`<tr class="empty-row"><td colspan="7">${s.total?(filter==='miss'?'Tout le personnel est pointé.':'Aucun résultat.'):'Aucun personnel actif à cette date (Administration → Personnel).'}</td></tr>`;
+            :`<tr class="empty-row"><td colspan="8">${s.total?(filter==='miss'?'Tout le personnel est pointé.':'Aucun résultat.'):'Aucun personnel actif à cette date (Administration → Personnel).'}</td></tr>`;
         const set=(id,v)=>{const el=$(id);if(el)el.textContent=String(v);};
         set('ptKTotal',s.total);set('ptKMiss',s.miss);
         STATUTS.forEach(st=>set('ptK_'+st.id,s.rows.filter(r=>r.statut===st.id).length));
@@ -18019,13 +18042,13 @@ const POINTAGE=(function(){
         ['ptPrint','ptPdf'].forEach(id=>{const b=$(id);if(b)b.disabled=!canPrint();});
         paintBadge();
     }
-    /* Icône Pointage : non pointés du jour après l'heure limite.
+    /* Icône Pointage : nombre de personnels encore à pointer aujourd'hui.
        Menu Pointage (Direction) : feuilles clôturées pas encore consultées. */
     function paintBadge(){
         const dot=$('ajPtDot'), btn=$('ajPtBtn');
         if(dot){
             const today=todayIso();
-            const n=canSaisir()&&+nowHHMM().slice(0,2)>=ALERT_HOUR&&!closedInfo(today)?stats(today).miss:0;
+            const n=canCount()&&!closedInfo(today)?stats(today).miss:0;
             dot.hidden=!n;
             dot.textContent=String(n);
             btn?.classList.toggle('is-alert',!!n);
@@ -18165,9 +18188,12 @@ const POINTAGE=(function(){
         const cell=(k,v)=>`<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
         const lines=s.rows.map((r,i)=>{
             const work=TRAVAIL.includes(r.statut);
-            return`<tr><td>${i+1}</td><td>${esc(r.p.id)}</td><td>${esc(r.p.nom)}</td><td>${esc(r.p.profil||'—')}</td>
+            const arr=work?hhmm(r.row?.arrivee):'';
+            const dep=work?hhmm(r.row?.depart):'';
+            return`<tr><td>${i+1}</td><td>${esc(r.p.nom)}</td><td>${esc(r.p.profil||'—')}</td>
+                <td>${esc(arr?'Entrée':'—')}</td><td>${esc(arr||'—')}</td>
+                <td>${esc(dep?'Sortie':'—')}</td><td>${esc(dep||'—')}</td>
                 <td><b class="s-${esc(r.statut||'none')}">${esc(r.statut?statutLabel(r.statut):'Non pointé')}</b></td>
-                <td>${esc(work?hhmm(r.row?.arrivee)||'—':'—')}</td><td>${esc(work?hhmm(r.row?.depart)||'—':'—')}</td>
                 <td>${esc(r.row?.remarque||'')}</td></tr>`;
         }).join('');
         return`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Feuille de présence ${esc(frDate(date))}</title>
@@ -18176,7 +18202,7 @@ const POINTAGE=(function(){
                 .sheet table.pt th{background:#0b1b3a;color:#fff;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:7px 6px;text-align:left}
                 .sheet table.pt td{border-bottom:1px solid #e7ebf0;padding:6px;font-size:11px}
                 .sheet .s-present{color:#166534}.sheet .s-retard{color:#b45309}.sheet .s-absent{color:#b91c1c}
-                .sheet .s-conge{color:#1d4ed8}.sheet .s-repos{color:#475569}.sheet .s-maladie{color:#6d28d9}.sheet .s-none{color:#b91c1c}
+                .sheet .s-conge{color:#1d4ed8}.sheet .s-repos{color:#475569}.sheet .s-maladie{color:#6d28d9}.sheet .s-autre{color:#0f766e}.sheet .s-none{color:#b91c1c}
                 .sheet .grid.g6{grid-template-columns:repeat(6,1fr)}
             </style></head><body><div class="sheet">
             <div class="hd">
@@ -18190,10 +18216,10 @@ const POINTAGE=(function(){
                 </div>
             </div>
             <h3>Synthèse</h3>
-            <div class="grid g6">${cell('Effectif',s.total)}${cell('Présents',count('present')+count('retard'))}${cell('Absents',count('absent'))}${cell('Dont retards',count('retard'))}${cell('Congés / Repos',count('conge')+count('repos'))}${cell('Maladie',count('maladie'))}</div>
+            <div class="grid g6">${cell('Effectif',s.total)}${cell('Présents',count('present')+count('retard'))}${cell('Absents',count('absent'))}${cell('Congés / Repos',count('conge')+count('repos'))}${cell('Maladie',count('maladie'))}${cell('Autre',count('autre'))}</div>
             <h3>Détail du personnel</h3>
-            <table class="pt"><thead><tr><th>#</th><th>ID</th><th>Nom personnel</th><th>Profil</th><th>Statut</th><th>Arrivée</th><th>Départ</th><th>Remarque</th></tr></thead>
-            <tbody>${lines||'<tr><td colspan="8">Aucun personnel.</td></tr>'}</tbody></table>
+            <table class="pt"><thead><tr><th>#</th><th>Nom complet</th><th>Profil</th><th>Arrivée</th><th>Heure</th><th>Départ</th><th>Heure</th><th>Statut</th><th>Remarque</th></tr></thead>
+            <tbody>${lines||'<tr><td colspan="9">Aucun personnel.</td></tr>'}</tbody></table>
             <div class="sign">
                 <div><span>Responsable du pointage</span><em>${esc(info?.parNom||who)}</em></div>
                 <div><span>Visa Direction</span><em></em></div>
@@ -18231,7 +18257,7 @@ const POINTAGE=(function(){
         const cur=statutOf(rowOf(peId,dateIso()));
         const m=document.createElement('div');
         m.id='ptMenu';m.className='pt-menu';m.setAttribute('role','listbox');
-        m.innerHTML=STATUTS.map(s=>`<button type="button" role="option" class="c-${s.id}${cur===s.id?' on':''}" data-pt-pick="${s.id}" aria-selected="${cur===s.id}"><i class="pt-box">${cur===s.id?'<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i>${esc(s.l)}</button>`).join('');
+        m.innerHTML=CHOIX.map(s=>`<button type="button" role="option" class="c-${s.id}${cur===s.id?' on':''}" data-pt-pick="${s.id}" aria-selected="${cur===s.id}"><i class="pt-box">${cur===s.id?'<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i>${esc(s.l)}</button>`).join('');
         m.addEventListener('click',e=>{
             const b=e.target.closest('[data-pt-pick]');
             if(!b)return;
@@ -18256,7 +18282,7 @@ const POINTAGE=(function(){
     }
     function onBody(e){
         const op=e.target.closest('[data-pt-open]');
-        if(op){openMenu(op);return;}
+        if(op){if(!op.disabled)openMenu(op);return;}
         const an=e.target.closest('[data-pt-arrnow]');
         if(an){send(an.dataset.ptArrnow,{statut:statutOf(rowOf(an.dataset.ptArrnow,dateIso()))||'present',arrivee:nowHHMM()});return;}
         const dn=e.target.closest('[data-pt-depnow]');
@@ -18352,7 +18378,7 @@ const PTHIST=(function(){
     /* Heures actives = arrivée → départ ; inactives = journée de 8 h non travaillée (absent / maladie = 8 h) */
     function hoursOf(r){
         const st=statutOf(r);
-        if(st==='absent'||st==='maladie')return{act:0,ina:DAY_MIN};
+        if(st==='absent'||st==='maladie'||st==='autre')return{act:0,ina:DAY_MIN};
         if(st!=='present'&&st!=='retard')return{act:0,ina:0};
         const today=typeof P()?.todayIso==='function'?P().todayIso():(window.AJ_CALC?.todayIso?.()||new Date().toISOString().slice(0,10));
         const a=new Date(r.arrivee), d=r.depart?new Date(r.depart):(String(r.date).slice(0,10)===today?new Date():null);
@@ -18372,7 +18398,7 @@ const PTHIST=(function(){
         return map;
     }
     function counts(rows){
-        const c={present:0,retard:0,absent:0,conge:0,repos:0,maladie:0};
+        const c={present:0,retard:0,absent:0,conge:0,repos:0,maladie:0,autre:0};
         rows.forEach(r=>{const s=statutOf(r);if(c[s]!=null)c[s]++;});
         return c;
     }
@@ -18496,7 +18522,7 @@ const PTHIST=(function(){
         $('phSub').textContent=info
             ?'Clôturée par '+(info.parNom||info.parLogin||'—')+(info.at?' à '+(pp?.hhmm?.(info.at)||''):'')+' · '+day.length+' agent(s) pointé(s)'
             :day.length+' agent(s) pointé(s) · Feuille non clôturée';
-        ['present','retard','absent','conge','repos','maladie'].forEach(s=>{
+        ['present','retard','absent','conge','repos','maladie','autre'].forEach(s=>{
             const el=$('phK_'+s);if(el)el.textContent=String(k[s]||0);
         });
         const per=$('ph_dper')?.value||'';
@@ -18511,13 +18537,14 @@ const PTHIST=(function(){
             const late=ent&&arr&&arr>ent;
             return`<tr>
                 <td><div class="pt-person"><span class="pt-avatar">${photo}</span><div><b>${esc(nom)}</b><small>${esc(pe)}${profilOf(pe)?' · '+esc(profilOf(pe)):''}</small></div></div></td>
-                <td><span class="ph-hm is-plan">${esc(ent)}</span></td>
+                <td>${arr?'<span class="ph-hm is-plan">Entrée</span>':'<span class="pt-na">—</span>'}</td>
                 <td>${arr?`<span class="ph-hm ${late?'is-late':'is-arr'}">${esc(arr)}</span>`:'<span class="pt-na">—</span>'}</td>
+                <td>${dep?'<span class="ph-hm is-plan">Sortie</span>':'<span class="pt-na">—</span>'}</td>
                 <td>${dep?`<span class="ph-hm is-dep">${esc(dep)}</span>`:'<span class="pt-na">—</span>'}</td>
                 <td><span class="ph-pill c-${esc(st)}">${esc(pp?.statutLabel?.(st)||st)}</span></td>
                 <td>${r.remarque?`<div class="ph-rem">${esc(r.remarque)}</div>`:'<span class="pt-na">—</span>'}</td>
             </tr>`;
-        }).join(''):'<tr class="empty-row"><td colspan="6">Aucun pointage.</td></tr>';
+        }).join(''):'<tr class="empty-row"><td colspan="7">Aucun pointage.</td></tr>';
         paintChart();
     }
     async function markSeen(date){
@@ -18624,7 +18651,7 @@ const CFG=(function(){
         {id:'ch-etages',label:'Étages',section:'Hébergement',hint:'Organisation par étage'},
         {id:'ch-dispo',label:'Config Chambres',section:'Hébergement',hint:'Paramétrage chambres'},
         {id:'ch-calendrier',label:'Calendrier',section:'Pilotage',hint:'Planning d’occupation'},
-        {id:'pers-fiche',label:'Fiche Personnel',section:'Exploitation',hint:'Dossiers du personnel'},
+        {id:'pers-fiche',label:'Fiche Personnel',section:'Exploitation',hint:'Direction : dossiers du personnel. Personnel : affiche seulement le nombre sur la cloche, la fiche reste masquée'},
         {id:'pers-pointage',label:'Pointage',section:'Exploitation',hint:'Affecter la saisie des heures (Valider = saisir/modifier)'},
         {id:'pers-taches',label:'Gestion des Taches',section:'Exploitation',hint:'Affectation des tâches'},
         {id:'pers-suivi',label:'Suivi Journalier',section:'Exploitation',hint:'Suivi quotidien'},
@@ -22048,6 +22075,7 @@ window.AJ_OPS_REFRESH=(function(){
             window.AJ_RESA_SYNC?.refreshUi?.();
             window.DASH?.render?.();
             window.POINTAGE?.fillLists?.();
+            window.POINTAGE?.paintBadge?.();
             const active=document.querySelector('.panel.active')?.id||'';
             if(active==='pers-suivi')window.SUIVI?.render?.();
             if(active==='pers-pointage')window.PTHIST?.render?.();
